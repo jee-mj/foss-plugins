@@ -1,0 +1,70 @@
+diff --git a/plugins/lifeform/CMakeLists.txt b/plugins/lifeform/CMakeLists.txt
+index 875de8c1ea3a8e2939f8796f745f676afc6075bc..6ebcb190ec1c07fdb5481f8fd0990ab2b3a161fe 100644
+--- a/plugins/lifeform/CMakeLists.txt
++++ b/plugins/lifeform/CMakeLists.txt
+@@ -22,6 +22,9 @@ if(DOWNSPOUT_ENABLE_DPF AND DOWNSPOUT_DPF_DIR)
+             src/dpf/LifeformUI.cpp
+     )
+     target_link_libraries(lifeform-dsp PUBLIC downspout_lifeform_core)
++    if(TARGET lifeform-vst3)
++        target_compile_definitions(lifeform-vst3 PRIVATE DOWNSPOUT_LIFEFORM_VST3)
++    endif()
+     target_include_directories(lifeform PUBLIC
+         "${CMAKE_CURRENT_SOURCE_DIR}/include"
+         "${CMAKE_CURRENT_SOURCE_DIR}/src/dpf"
+diff --git a/plugins/luma/CMakeLists.txt b/plugins/luma/CMakeLists.txt
+index 50a7f140077c6935c3b9a1dd6133760fe0bbfedf..d465e9727401c193d30cdb54c1f61e7539e42d71 100644
+--- a/plugins/luma/CMakeLists.txt
++++ b/plugins/luma/CMakeLists.txt
+@@ -22,6 +22,9 @@ if(DOWNSPOUT_ENABLE_DPF AND DOWNSPOUT_DPF_DIR)
+             src/dpf/LumaUI.cpp
+     )
+     target_link_libraries(luma-dsp PUBLIC downspout_luma_core)
++    if(TARGET luma-vst3)
++        target_compile_definitions(luma-vst3 PRIVATE DOWNSPOUT_LUMA_VST3)
++    endif()
+     target_include_directories(luma PUBLIC
+         "${CMAKE_CURRENT_SOURCE_DIR}/include"
+         "${CMAKE_CURRENT_SOURCE_DIR}/src/dpf"
+diff --git a/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp b/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
+index ff7fadb6f18b0e7110297cf030938b81b34475c3..9ee4b3c1b2dfd8b462556ea39bae1615b3d0d23b 100644
+--- a/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
++++ b/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
+@@ -63,6 +63,9 @@
+ #include <string>
+ #include <vector>
+
++#ifdef DOWNSPOUT_LIFEFORM_VST3
++# include "LifeformState.hpp"
++#endif
+ #ifdef DOWNSPOUT_SYRINX_VST3_STATE
+ # include "syrinx_vst3_state.hpp"
+ #endif
+@@ -867,7 +870,12 @@ public:
+             }
+             info->media_type = V3_EVENT;
+             info->direction = busDirection;
++           #if defined(DOWNSPOUT_LIFEFORM_VST3) || defined(DOWNSPOUT_LUMA_VST3)
++            info->channel_count = busDirection == V3_OUTPUT ? 16 : 1;
++           #else
+             info->channel_count = 1;
++           #endif
++           #line 861
+             strncpy_utf16(info->bus_name, busDirection == V3_INPUT ? "Event/MIDI Input"
+                                                                    : "Event/MIDI Output", 128);
+             info->bus_type = V3_MAIN;
+@@ -1195,6 +1203,14 @@ public:
+                                 fParameterValueChangesForUI[kVst3InternalParameterBaseCount + j] = true;
+                             }
+                            #endif
++                           #ifdef DOWNSPOUT_LIFEFORM_VST3
++                            if (j == downspout::lifeform::kParamSeed)
++                            {
++                                restoreLifeformSeed(*static_cast<Plugin*>(fPlugin.getInstancePointer()), fvalue);
++                                break;
++                            }
++                           #endif
++                           #line 1137
+                             fPlugin.setParameterValue(j, fvalue);
+                             break;
+                         }

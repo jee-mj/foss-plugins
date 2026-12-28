@@ -1,0 +1,264 @@
+diff --git a/plugins/gremlin-driver/include/gremlin_driver_processor.hpp b/plugins/gremlin-driver/include/gremlin_driver_processor.hpp
+index 24cb243..cacd350 100644
+--- a/plugins/gremlin-driver/include/gremlin_driver_processor.hpp
++++ b/plugins/gremlin-driver/include/gremlin_driver_processor.hpp
+@@ -38,6 +38,7 @@ struct ProcessResult {
+ 
+ class Processor {
+ public:
++    Processor();
+     void init(double sampleRate);
+     void activate();
+ 
+diff --git a/plugins/gremlin-driver/src/gremlin_driver_processor.cpp b/plugins/gremlin-driver/src/gremlin_driver_processor.cpp
+index 4396e81..8085e24 100644
+--- a/plugins/gremlin-driver/src/gremlin_driver_processor.cpp
++++ b/plugins/gremlin-driver/src/gremlin_driver_processor.cpp
+@@ -24,6 +24,11 @@ int clampi(const int value, const int minValue, const int maxValue) noexcept
+ 
+ }  // namespace
+ 
++Processor::Processor()
++{
++    resetToDefaults();
++}
++
+ void Processor::init(const double sampleRate)
+ {
+     sampleRate_ = sampleRate > 1.0 ? sampleRate : 44100.0;
+@@ -38,7 +43,9 @@ void Processor::activate()
+     randomState_ = 0x3c6ef372u;
+     randomizeBlocksRemaining_ = 0;
+     lastSentCc_.fill(-1);
+-    resetToDefaults();
++    // Preserve host-restored controls; discard only clock/randomize runtime.
++    // A pending action release still belongs to an attack already delivered to the host.
++    status_ = Status {};
+ }
+ 
+ void Processor::resetToDefaults()
+@@ -63,7 +70,6 @@ void Processor::resetToDefaults()
+         triggers_[i].chance = kTriggerParamSpecs[i * 3 + 2].defaultValue;
+     }
+ 
+-    status_ = Status {};
+ }
+ 
+ void Processor::setClockMode(const int mode)
+diff --git a/plugins/gremlin-driver/tests/gremlin_driver_core_tests.cpp b/plugins/gremlin-driver/tests/gremlin_driver_core_tests.cpp
+index daf67d0..7c95fe5 100644
+--- a/plugins/gremlin-driver/tests/gremlin_driver_core_tests.cpp
++++ b/plugins/gremlin-driver/tests/gremlin_driver_core_tests.cpp
+@@ -83,6 +83,7 @@ void testActionPulses()
+             // A zero-frame call cannot consume a cross-block release. Stop/locate still
+             // releases a last-sample press at the next real frame, exactly once.
+             require(p.processBlock(0, stopped, nullptr, 0).eventCount == 0, "zero-frame call emitted MIDI");
++            if (frames == 1u) p.activate(); // preserve the matching release across a host suspend/resume
+             const auto stop = p.processBlock(frames, stopped, nullptr, 0);
+             for (std::uint32_t i = 0; i < stop.eventCount; ++i)
+             {
+@@ -97,6 +98,47 @@ void testActionPulses()
+     }
+ }
+ 
++void testActivationKeepsState()
++{
++    using namespace downspout::gremlin_driver;
++    Processor p;
++    require(p.getClockMode()==1 && nearlyEqual(p.getBpm(),120.0f) && p.getPassInput(),
++            "fresh constructor defaults");
++    p.setClockMode(1);
++    p.setBpm(137.0f);
++    p.setPassInput(false);
++    for (std::size_t i=0; i<kLaneCount; ++i) {
++        p.setLaneTarget(i,0); p.setLaneShape(i,2); p.setLaneRate(i,0.36f);
++        p.setLaneDepth(i,0.29f); p.setLaneCenter(i,0.17f);
++    }
++    for (std::size_t i=0; i<kTriggerCount; ++i) {
++        p.setTriggerAction(i,0); p.setTriggerRate(i,0.63f); p.setTriggerChance(i,0.27f);
++    }
++    for (double rate : {44100.0,48000.0,96000.0}) {
++        p.init(rate);
++        p.triggerRandomize(); // pending randomization is transient
++        p.activate();
++        require(p.getClockMode()==1 && nearlyEqual(p.getBpm(),137.0f) && !p.getPassInput(),
++                "global settings lost at activation");
++        for (std::size_t i=0; i<kLaneCount; ++i) {
++            const auto& lane=p.getLane(i);
++            require(lane.target==0 && lane.shape==2 && nearlyEqual(lane.rate,0.36f)
++                 && nearlyEqual(lane.depth,0.29f) && nearlyEqual(lane.center,0.17f), "lane settings lost");
++        }
++        for (std::size_t i=0; i<kTriggerCount; ++i) {
++            const auto& t=p.getTrigger(i);
++            require(t.action==0 && nearlyEqual(t.rate,0.63f) && nearlyEqual(t.chance,0.27f), "trigger settings lost");
++        }
++        MidiMessage note{0,3,{0x90,60,100,0}};
++        const TransportSnapshot stopped{true,false,false,120.0f};
++        require(p.processBlock(64,stopped,&note,1).eventCount==0,
++                "reactivation must clear queued randomize and honor pass-input disabled");
++    }
++    p.setBpm(151.0f);
++    p.activate();
++    require(nearlyEqual(p.getBpm(),151.0f), "late tempo state lost at activation");
++}
++
+ }  // namespace
+ 
+ int main()
+@@ -175,5 +217,6 @@ int main()
+     require(!foundBlockedInput, "gremlin-driver pass input switch should block incoming MIDI");
+ 
+     testActionPulses();
++    testActivationKeepsState();
+     return 0;
+ }
+diff --git a/plugins/gremlin/include/gremlin_processor.hpp b/plugins/gremlin/include/gremlin_processor.hpp
+index 03a504c..8274850 100644
+--- a/plugins/gremlin/include/gremlin_processor.hpp
++++ b/plugins/gremlin/include/gremlin_processor.hpp
+@@ -25,6 +25,7 @@ class Processor {
+ public:
+     static constexpr std::uint32_t kMaxOutputMidiEvents = 64;
+ 
++    Processor();
+     void init(double sampleRate);
+     void activate();
+ 
+diff --git a/plugins/gremlin/src/gremlin_processor.cpp b/plugins/gremlin/src/gremlin_processor.cpp
+index 188b6be..691f60e 100644
+--- a/plugins/gremlin/src/gremlin_processor.cpp
++++ b/plugins/gremlin/src/gremlin_processor.cpp
+@@ -41,10 +41,14 @@ int findIndex(const std::array<std::uint8_t, Count>& ids, const std::uint8_t val
+ 
+ }  // namespace
+ 
++Processor::Processor()
++{
++    resetToDefaults();
++}
++
+ void Processor::init(const double sampleRate)
+ {
+     sampleRate_ = sampleRate > 1.0 ? sampleRate : 48000.0;
+-    engine_ = flues::gremlin::GremlinEngine(static_cast<float>(sampleRate_));
+     activate();
+ }
+ 
+@@ -53,7 +57,16 @@ void Processor::activate()
+     engine_ = flues::gremlin::GremlinEngine(static_cast<float>(sampleRate_));
+     rngState_ = 0x4d3c2b1au;
+     currentNote_ = -1;
+-    resetToDefaults();
++    // Reset only runtime state: hosts can restore parameters before activation.
++    lastMuteLeds_.fill(0u);
++    lastSoloMuteLeds_.fill(0u);
++    lastRecArmLeds_.fill(0u);
++    lastBankLeds_.fill(0u);
++    soloHeld_ = false;
++    ledInitialized_ = false;
++    ledRefreshSamples_ = 0;
++    status_.controllerActivity = 0.0f;
++    status_.soloHeld = false;
+     applyLiveState();
+ }
+ 
+@@ -67,17 +80,7 @@ void Processor::resetToDefaults()
+ 
+     macros_.fill(0.5f);
+     momentary_.fill(false);
+-    lastMuteLeds_.fill(0u);
+-    lastSoloMuteLeds_.fill(0u);
+-    lastRecArmLeds_.fill(0u);
+-    lastBankLeds_.fill(0u);
+     masterTrim_ = 0.45f;
+-    soloHeld_ = false;
+-    ledInitialized_ = false;
+-    ledRefreshSamples_ = 0;
+-    status_.controllerActivity = 0.0f;
+-    status_.currentScene = static_cast<std::uint32_t>(SceneId::manual);
+-    status_.soloHeld = false;
+ }
+ 
+ void Processor::setLiveParameter(const LiveParamId id, float value)
+diff --git a/plugins/gremlin/tests/gremlin_core_tests.cpp b/plugins/gremlin/tests/gremlin_core_tests.cpp
+index 0942024..8f9f384 100644
+--- a/plugins/gremlin/tests/gremlin_core_tests.cpp
++++ b/plugins/gremlin/tests/gremlin_core_tests.cpp
+@@ -194,10 +194,77 @@ Signature renderSceneSignature(const downspout::gremlin::SceneId scene)
+     return measureRenderedSignature(left, right);
+ }
+ 
++void testActivationKeepsState()
++{
++    using namespace downspout::gremlin;
++    Processor p, fresh;
++    const auto configure = [](Processor& x) {
++        for (std::size_t i = 0; i < kLiveParamCount; ++i) {
++            const auto& spec = kLiveParamSpecs[i];
++            x.setLiveParameter(static_cast<LiveParamId>(i), spec.minimum + (spec.maximum-spec.minimum)*0.62f);
++        }
++        for (std::size_t i = 0; i < kHiddenParamCount; ++i) {
++            const auto& spec = kHiddenParamSpecs[i];
++            x.setHiddenParameter(static_cast<HiddenParamId>(i), spec.minimum + (spec.maximum-spec.minimum)*0.37f);
++        }
++        for (std::size_t i = 0; i < kMacroCount; ++i)
++            x.setMacro(static_cast<MacroId>(i), 0.73f);
++        for (std::size_t i = 0; i < kMomentaryCount; ++i)
++            x.setMomentary(static_cast<MomentaryId>(i), i % 2 == 0);
++        x.setMasterTrim(0.26f);
++    };
++    for (std::size_t i = 0; i < kLiveParamCount; ++i)
++        require(nearlyEqual(p.getLiveParameter(static_cast<LiveParamId>(i)), kLiveParamSpecs[i].defaultValue),
++                "fresh constructor must initialize live defaults");
++    configure(p); // state may be restored before init or activation
++    configure(fresh);
++    p.init(44100.0);
++    std::array<float, 512> left{}, right{}, refLeft{}, refRight{};
++    MidiMessage note{0,3,{0x90,60,100,0}};
++    p.processBlock(left.data(), right.data(), left.size(), &note, 1);
++    for (double sampleRate : {44100.0, 48000.0, 96000.0}) {
++        p.init(sampleRate);
++        p.activate();
++        fresh.init(sampleRate);
++        fresh.activate();
++        for (std::size_t i = 0; i < kLiveParamCount; ++i) {
++            const auto& spec = kLiveParamSpecs[i];
++            const float chosen = spec.minimum+(spec.maximum-spec.minimum)*0.62f;
++            const float expected = spec.integer ? std::round(chosen) : chosen;
++            require(nearlyEqual(p.getLiveParameter(static_cast<LiveParamId>(i)), expected),
++                    "live parameter lost across activation");
++        }
++        require(nearlyEqual(p.getLiveParameter(LiveParamId::damage), 0.62f), "nondefault damage lost");
++        for (std::size_t i = 0; i < kHiddenParamCount; ++i) {
++            const auto& spec = kHiddenParamSpecs[i];
++            require(nearlyEqual(p.getHiddenParameter(static_cast<HiddenParamId>(i)), spec.minimum+(spec.maximum-spec.minimum)*0.37f),
++                    "hidden parameter lost across activation");
++        }
++        for (std::size_t i = 0; i < kMacroCount; ++i)
++            require(nearlyEqual(p.getMacro(static_cast<MacroId>(i)), 0.73f), "macro lost");
++        for (std::size_t i = 0; i < kMomentaryCount; ++i)
++            require(p.getMomentary(static_cast<MomentaryId>(i)) == (i%2==0), "explicit momentary parameter lost");
++        require(nearlyEqual(p.getMasterTrim(),0.26f) && !p.getLedFeedback(), "trim/default LED lost");
++        std::array<MidiMessage, Processor::kMaxOutputMidiEvents> events{};
++        std::uint32_t count = 0;
++        p.processBlock(left.data(),right.data(),left.size(),nullptr,0,events.data(),&count,events.size());
++        fresh.processBlock(refLeft.data(),refRight.data(),refLeft.size(),nullptr,0);
++        require(count==0 && left==refLeft && right==refRight,
++                "activation must clear held notes/tails and suppress default hardware feedback");
++        p.processBlock(left.data(),right.data(),left.size(),&note,1);
++    }
++    p.setLiveParameter(LiveParamId::damage,0.11f); // restore after activation
++    p.setLedFeedback(true);
++    p.activate();
++    require(nearlyEqual(p.getLiveParameter(LiveParamId::damage),0.11f) && p.getLedFeedback(),
++             "late state/LED opt-in lost across activation");
++}
++
+ }  // namespace
+ 
+ int main()
+ {
++    testActivationKeepsState();
+     using downspout::gremlin::ActionId;
+     using downspout::gremlin::LiveParamId;
+     using downspout::gremlin::MidiMessage;

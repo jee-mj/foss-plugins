@@ -1,0 +1,175 @@
+diff --git a/juce_XWindowSystem_linux.cpp b/juce_XWindowSystem_linux.cpp
+index 5b21531..348a21c 100644
+--- a/juce_XWindowSystem_linux.cpp
++++ b/juce_XWindowSystem_linux.cpp
+@@ -523,4 +523,9 @@ static void updateKeyStates (int keycode, bool press) noexcept
+ }
+
++static bool isKeyStateDown (int keycode) noexcept
++{
++    return (Keys::keyStates [keycode >> 3] & (1 << (keycode & 7))) != 0;
++}
++
+ static void updateKeyModifiers (int status) noexcept
+ {
+@@ -1132,79 +1137,36 @@ namespace DisplayHelpers
+     }
+
+-    static double getDisplayScale (const String& name, double dpi)
++    static double getDisplayScale (::Display* display, const String& name, double dpi)
+     {
++        // amsynth: modified this for better integration with KDE's
++        // "Legacy applications (X11): Apply scaling themselves" setting which sets
++        // "Gdk/WindowScalingFactor" to 1 but sets Xft.dpi to 96 * scale
++
++        if (const char *scale = getenv("GDK_SCALE"))
++        {
++            int integerValue = atoi(scale);
++            if (integerValue > 0)
++                return integerValue;
++        }
++
+         if (auto* xSettings = XWindowSystem::getInstance()->getXSettings())
+         {
+             auto windowScalingFactorSetting = xSettings->getSetting (XWindowSystem::getWindowScalingFactorSettingName());
+
+             if (windowScalingFactorSetting.isValid()
+-                && windowScalingFactorSetting.integerValue > 0)
++                && windowScalingFactorSetting.integerValue > 1)
+             {
+                 return (double) windowScalingFactorSetting.integerValue;
+             }
+         }
+
+-        if (name.isNotEmpty())
++        if (const char *stringValue = XGetDefault(display, "Xft", "dpi"))
+         {
+-            // Ubuntu and derived distributions now save a per-display scale factor as a configuration
+-            // variable. This can be changed in the Monitor system settings panel.
+-            ChildProcess dconf;
+-
+-            if (File ("/usr/bin/dconf").existsAsFile()
+-                && dconf.start ("/usr/bin/dconf read /com/ubuntu/user-interface/scale-factor", ChildProcess::wantStdOut))
+-            {
+-                if (dconf.waitForProcessToFinish (200))
+-                {
+-                    auto jsonOutput = dconf.readAllProcessOutput().replaceCharacter ('\'', '"');
+-
+-                    if (dconf.getExitCode() == 0 && jsonOutput.isNotEmpty())
+-                    {
+-                        auto jsonVar = JSON::parse (jsonOutput);
+-
+-                        if (auto* object = jsonVar.getDynamicObject())
+-                        {
+-                            auto scaleFactorVar = object->getProperty (name);
+-
+-                            if (! scaleFactorVar.isVoid())
+-                            {
+-                                auto scaleFactor = ((double) scaleFactorVar) / 8.0;
+-
+-                                if (scaleFactor > 0.0)
+-                                    return scaleFactor;
+-                            }
+-                        }
+-                    }
+-                }
+-            }
++            int integerValue = atoi(stringValue);
++            if (integerValue > 96.0)
++                return integerValue / 96.0;
+         }
+
+-        {
+-            // Other gnome based distros now use gsettings for a global scale factor
+-            ChildProcess gsettings;
+-
+-            if (File ("/usr/bin/gsettings").existsAsFile()
+-                && gsettings.start ("/usr/bin/gsettings get org.gnome.desktop.interface scaling-factor", ChildProcess::wantStdOut))
+-            {
+-                if (gsettings.waitForProcessToFinish (200))
+-                {
+-                    auto gsettingsOutput = StringArray::fromTokens (gsettings.readAllProcessOutput(), true);
+-
+-                    if (gsettingsOutput.size() >= 2 && gsettingsOutput[1].length() > 0)
+-                    {
+-                        auto scaleFactor = gsettingsOutput[1].getDoubleValue();
+-
+-                        if (scaleFactor > 0.0)
+-                            return scaleFactor;
+-
+-                        return 1.0;
+-                    }
+-                }
+-            }
+-        }
+-
+-        // If no scale factor is set by GNOME or Ubuntu then calculate from monitor dpi
+-        // We use the same approach as chromium which simply divides the dpi by 96
+-        // and then rounds the result
+-        return round (dpi / 96.0);
++        return 1.0;
+     }
+
+@@ -2635,5 +2597,5 @@ Array<Displays::Display> XWindowSystem::findDisplays (float masterScale) const
+                                                   + ((static_cast<double> (crtc->height) * 25.4 * 0.5) / static_cast<double> (output->mm_height));
+
+-                                        auto scale = DisplayHelpers::getDisplayScale (output->name, d.dpi);
++                                        auto scale = DisplayHelpers::getDisplayScale (display, output->name, d.dpi);
+                                         scale = (scale <= 0.1 || ! JUCEApplicationBase::isStandaloneApp()) ? 1.0 : scale;
+
+@@ -3418,8 +3380,12 @@ void XWindowSystem::handleKeyPressEvent (LinuxComponentPeer* peer, XKeyEvent& ke
+     int keyCode = 0;
+     bool keyDownChange = false;
++    bool isAutoRepeat = false;
+     KeySym sym;
+
+     {
+         XWindowSystemUtilities::ScopedXLock xLock;
++
++        // A key that is still down repeats: handleKeyReleaseEvent skips the release X11 sends before each repeat
++        isAutoRepeat = isKeyStateDown ((int) keyEvent.keycode);
+         updateKeyStates ((int) keyEvent.keycode, true);
+
+@@ -3527,5 +3493,21 @@ void XWindowSystem::handleKeyPressEvent (LinuxComponentPeer* peer, XKeyEvent& ke
+
+     if (keyPressed)
+-        peer->handleKeyPress (keyCode, unicodeChar);
++    {
++        if (! peer->handleKeyPress (keyCode, unicodeChar) && ! isAutoRepeat)
++        {
++            // Key was not consumed by any JUCE component. If this is an embedded
++            // plugin window, forward the event to the parent (host) window so the
++            // DAW can handle it (e.g. for computer keyboard MIDI input). Auto-repeats
++            // are not forwarded: the host would take each one for a new key press,
++            // and its computer keyboard MIDI input would play the note again.
++            if (auto parentWindow = peer->getParentWindow())
++            {
++                XEvent ev;
++                ev.xkey = keyEvent;
++                ev.xkey.window = parentWindow;
++                X11Symbols::getInstance()->xSendEvent (display, parentWindow, True, KeyPressMask, &ev);
++            }
++        }
++    }
+ }
+
+@@ -3565,5 +3547,18 @@ void XWindowSystem::handleKeyReleaseEvent (LinuxComponentPeer* peer, const XKeyE
+
+         if (keyDownChange)
+-            peer->handleKeyUpOrDown (false);
++        {
++            if (! peer->handleKeyUpOrDown (false))
++            {
++                // Key release was not consumed. Forward to the parent (host)
++                // window so the DAW can process it.
++                if (auto parentWindow = peer->getParentWindow())
++                {
++                    XEvent ev;
++                    ev.xkey = keyEvent;
++                    ev.xkey.window = parentWindow;
++                    X11Symbols::getInstance()->xSendEvent (display, parentWindow, True, KeyReleaseMask, &ev);
++                }
++            }
++        }
+     }
+ }

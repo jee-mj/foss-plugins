@@ -8,4 +8,4 @@
 
 Native Linux CPU build is the actionable route. Freeze JUCE and other fetched build inputs before packaging; no acceleration dependency justified. Backend/pin/model arrays remain empty because no inference or GPU backend is being proposed. Windows artifacts do not validate Wine.
 
-Evaluation/build/load/model/provider/host validation: **not-run**. No binaries or models acquired, built or executed. Future AMD hardware model/provider/host stages are **not-run-policy** because AMD hardware execution is outside this campaign; no AMD provider is established here. Existing copyright evidence is preserved; firmware/dependency attribution remains a separate informational review.
+Evaluation/build/load/model/provider/host validation: **not-run**. No binaries or models acquired, built or executed. Future AMD hardware model/provider/host stages are **not-run-policy** because AMD hardware execution is outside the documented validation scope; no AMD provider is established here. Existing copyright evidence is preserved; firmware/dependency attribution remains a separate informational review.

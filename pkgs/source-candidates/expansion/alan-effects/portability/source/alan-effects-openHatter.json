@@ -1,0 +1,866 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "8977f2a8cf7e9528e1b9fb70eb6b771c0d87d61c",
+        "path": "CHANGELOG.md",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "CHANGELOG.md",
+      "sha256": "d02b94c868dddf26d45f4900b2b60a2db46e96cb78536721b79c3c9a5ce62b7e",
+      "size": 6892
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "238f797ceec9625230f21f5a387a034decc3a38e",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "bf387f6ad47333f0344e214cc9378d29a78a6fac4ec10f7366d4c6e543b15519",
+      "size": 4296
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "511be85085ff1bec66a3612d6299f4df64152e86",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "README.md",
+      "sha256": "d207f40553f84ccc3d58a84bbabc706e0326c139c7c6e1536219607997478f76",
+      "size": 5842
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4733f72a7f5aabe387e0284fd1e1f3a3043f4824",
+        "path": "Source/Core/Effects.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Core/Effects.cpp",
+      "sha256": "3c0b1189886db47a3cce4cf688c19b065595b89d475d87e21089815de8629ed3",
+      "size": 14354
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b58d803134306de7b9a130ed4f15208141560f3d",
+        "path": "Source/Core/Effects.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Core/Effects.h",
+      "sha256": "2c89a0c869d6302a6a6b4b099c1af46436d8088595846dc6b9b12f2fe307500d",
+      "size": 9325
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b8f1217e8aaab6e35bfb47d1e28e69672b8d0f29",
+        "path": "Source/Core/HatEngine.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Core/HatEngine.cpp",
+      "sha256": "3fee25befaab1626727e7dca36ae5d91245b1af6cb6fd1392a93e95a84a6f384",
+      "size": 26833
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ca52bd39742fe38645ad8fe492da0d6f5b65b099",
+        "path": "Source/Core/HatEngine.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Core/HatEngine.h",
+      "sha256": "09cb2f96c2b7d1b759d845e3329c9fcf555b3b7011a413b46e3250956b414453",
+      "size": 6436
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "eefcceb326e668708fb28ab364294dc8db9f9f76",
+        "path": "Source/Core/HatSynth.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Core/HatSynth.cpp",
+      "sha256": "2ec8f1a5b1ec48f5cdabe2f262fb1cbb8abb8348619a966240ed05120792ee2e",
+      "size": 62000
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "506388db1d5e49817f35ca275a9ed87c4dcc771a",
+        "path": "Source/Core/HatSynth.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Core/HatSynth.h",
+      "sha256": "25307308c53688ac3636939e99c0754bf69d19ec68fe7a17c7b41bda1ca8878e",
+      "size": 12043
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "22c92720f5e71814eea8d93c43364d351fddf526",
+        "path": "Source/Plugin/Controls.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/Controls.cpp",
+      "sha256": "873ec9b2f8b545d96b1bc801d59d84e3e3ffa807f749ec3512471e64447a97df",
+      "size": 24764
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "2259a2dc7217a6c502ac8441bca79e00c1c8f357",
+        "path": "Source/Plugin/Controls.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/Controls.h",
+      "sha256": "83705d775c3f54b0390c2e71c66ea023bf0710bdb57380e2736ee9eed6466cfa",
+      "size": 5606
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "373f652e22bb02b720de68b5f45876236772af19",
+        "path": "Source/Plugin/EdmLookAndFeel.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/EdmLookAndFeel.cpp",
+      "sha256": "d18275d4866fd2e7c2506c16d0922eb1ec6afb242054b7fe6f158b4320e1bd03",
+      "size": 9079
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c7e9baa382e3937f00eec3afcc0eca29caa51be6",
+        "path": "Source/Plugin/EdmLookAndFeel.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/EdmLookAndFeel.h",
+      "sha256": "8932c7b2705b877338b5aacb8095bc0ba4df2147c9e6b43290f4391be7ccf6bd",
+      "size": 1377
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d50887d8566b942c847926e9956658e1b7ab45fa",
+        "path": "Source/Plugin/Panels.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/Panels.cpp",
+      "sha256": "13e63c4848177c4b06085f5d9d8647ddaef3685b22fd20c98fb32603609ebcaa",
+      "size": 44066
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8daba7a215a2295e7b9f605acb8212322e26a080",
+        "path": "Source/Plugin/Panels.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/Panels.h",
+      "sha256": "4f5404ae49fe4b69981e9465c67d3af513d45a8fd1123d862c055cac72a4235c",
+      "size": 6104
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ee87d27334d354f11e4fea02351edc5624fe9ca5",
+        "path": "Source/Plugin/Parameters.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/Parameters.cpp",
+      "sha256": "78f71a226315829133cef46c5d8fa33bac18c7de60d2cc56ecbbdebf29d3040c",
+      "size": 22990
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e5e3eaf527111e00d3860d19b607f95c5c959cc0",
+        "path": "Source/Plugin/Parameters.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/Parameters.h",
+      "sha256": "d96e8e0997cfd782ebe46e44ee8cc77e950663cf5f4c5e66c700b2541ca0f51e",
+      "size": 5376
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "23085f206c34e1067ee47d0e008c61211718c723",
+        "path": "Source/Plugin/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/PluginEditor.cpp",
+      "sha256": "a8641a39c3273bcb671b951b12e539337b62bbb453420fc0b7f843a4aeca4929",
+      "size": 38646
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "11ba17de9f192a99a22eb25ef5529d0ab01b1abf",
+        "path": "Source/Plugin/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/PluginEditor.h",
+      "sha256": "52139f0be37d4cf2a1a823ed46b711f07f85fb712d6cb6ea6eb6f63a7b3e8854",
+      "size": 3398
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3d6a55136675a66fc4a4d4901371601bdf048804",
+        "path": "Source/Plugin/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/PluginProcessor.cpp",
+      "sha256": "5cdc7b3196da2b5614eb640db6109d11bfdcd28f8b6d385c976e4f9b9689ad3c",
+      "size": 55366
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6224732cf3bc3a273a193cd02edd5e5ace82ada2",
+        "path": "Source/Plugin/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/PluginProcessor.h",
+      "sha256": "b65c48c2c7ec0605573e2b921dc2369c7154e4e32d4b2dc71a123551d3bebdaa",
+      "size": 9148
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b9735b5dd216b44866955f5cf6c6f1dbac74c691",
+        "path": "Source/Plugin/Presets.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/Presets.cpp",
+      "sha256": "8daef65a57fcb21ee36dddf8503ce0edb4235623445466e33e146e29cddbf79a",
+      "size": 28540
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "68d90631c7cb1c0adb412857d79a3ab87d262a86",
+        "path": "Source/Plugin/Presets.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/Presets.h",
+      "sha256": "8d5d60a7e744c226135b88d48b21ff45a46dfd2be121a0da26b67dc56c00a62f",
+      "size": 764
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "39eb86402176a3ee615f68b395d7c22ca373956f",
+        "path": "Source/Plugin/Theme.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/Plugin/Theme.h",
+      "sha256": "444153dd32a1695063e292149c352354aa1d29b700a4e622bdd3057a2360e0e1",
+      "size": 1301
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ad636efbb764c335d3aedacea5b12663a5195e7c",
+        "path": "Source/suite/AbCompare.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/AbCompare.cpp",
+      "sha256": "272a06b5a95a41a048e7242a13e627db1f8501c5caef7dff777a5867e2cdeaca",
+      "size": 984
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "73abf148c3a7bb5e577f066e840287d2807f3e3a",
+        "path": "Source/suite/AbCompare.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/AbCompare.h",
+      "sha256": "404bf7e5fbfe1204c625a86f37df75b3cd31dab5d79967e30fb0487cd40da587",
+      "size": 758
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "59880bd3882ee45007996a01f69ab125135ce381",
+        "path": "Source/suite/EqNotes.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/EqNotes.h",
+      "sha256": "b439641a3f8c53269992d53d5fde4cecb42232cf301ceef2f7cba23cc531e0b8",
+      "size": 5131
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0028",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3e172ef90e7b9e8d571df92999eb73dbbd4a6f03",
+        "path": "Source/suite/ExtendedSettings.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/ExtendedSettings.h",
+      "sha256": "8ae34c6165127aba35fe503f47ee594d44b9a956018bc68bcba132c8cde16364",
+      "size": 35476
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0029",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d3810795217c613637eaa76e77384044cd16f3cb",
+        "path": "Source/suite/ExtendedSettingsDialog.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/ExtendedSettingsDialog.h",
+      "sha256": "68f797f1df901ec0a54244d01cca662203abc4e6ca19d1ca1e098894ab9a7794",
+      "size": 43443
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0030",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "07c0bedf38912fa508b6e067cceffe14d4d24588",
+        "path": "Source/suite/FamilyLayout.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/FamilyLayout.h",
+      "sha256": "31659f7306ce2cf6555665d69df7f43ca3be3f6e7abae5743e5a569dcc4d54e4",
+      "size": 282
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0031",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "58d4b7287cdd4edc98aa1badb09c8263e7ae902c",
+        "path": "Source/suite/LastSessionState.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/LastSessionState.h",
+      "sha256": "1d72a47a340b3b8fb485024fb666010269e562ef4483d924ba361cc2a5ce56e6",
+      "size": 12198
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0032",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+        "path": "Source/suite/LockFreeQueue.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "size": 3703
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0033",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f459672852494c6de21659d30562a76d7a3a4ee7",
+        "path": "Source/suite/LowLatencyStandaloneApp.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "size": 7207
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0034",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "069c5b484638af9e2000374d8270648d52b3fb5b",
+        "path": "Source/suite/MidiCcControls.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/MidiCcControls.h",
+      "sha256": "8ad4109fd5ed0af2e819e051dd4f8f8e64d3e0fa1fd2f62965488ed57f3253c1",
+      "size": 5445
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0035",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "11670dce9f74494e3ef112f655b5755b4bd6566c",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "b176dc0a4d6ed16a241f574f31213c7d8f774f91cf1b7d12092e9fdc1c949f1b",
+      "size": 22458
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0036",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "654b58db2498f519098159f9fc90fe0e1c19b1f0",
+        "path": "Source/suite/MidiCcSpans.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/MidiCcSpans.h",
+      "sha256": "1b2671f07477d1b232d8100eb84b2c6318c188f1fcab93ee27fc83c1d84cbd64",
+      "size": 856
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0037",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3d8052209a4ce423716c203ecbceab74147007df",
+        "path": "Source/suite/ParameterUndo.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/ParameterUndo.cpp",
+      "sha256": "a69c26fc24041963d92dc7b4c9996957ecfa0763154aaf651361b5604b7d0096",
+      "size": 2553
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0038",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "00f6e6ea8623ad2dcab9fac9c0de8cad994b936f",
+        "path": "Source/suite/ParameterUndo.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/ParameterUndo.h",
+      "sha256": "29740580bebc21100ba1a4698fb760fe1e01debeb2bae7efa1baabeca43191c5",
+      "size": 1447
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0039",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "feca4e930a2e76f5d2e8ab9b80e58397114ac041",
+        "path": "Source/suite/PatchBankManager.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/PatchBankManager.h",
+      "sha256": "06d5c4d5135f1b18299240e71013fdbc59d565425d3a154150c0a40f6af07ad0",
+      "size": 28557
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0040",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0aec215d74a0ef891257bec9a5e3dc11a1eec79d",
+        "path": "Source/suite/PatchBrowserComponent.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/PatchBrowserComponent.h",
+      "sha256": "07753a609122ec3c1fe25b9f3de96f22d4f7d110681249f05428a3c7e9d0ad04",
+      "size": 29379
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0041",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "86f556023ac26d213e7addcbe78540e9a51dc4e6",
+        "path": "Source/suite/PostFxRack.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/PostFxRack.h",
+      "sha256": "7f9b64d22b991f3ecbbac6ea13b4a827f94901261a139ca7dfc2e07d30678021",
+      "size": 20343
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0042",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a4538dbc55edb8f278107b2452a2ecccc9c0bcf3",
+        "path": "Source/suite/PresetBrowser.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/PresetBrowser.cpp",
+      "sha256": "75bfe98bcd28dcd693488880ffcf0398b8ed26ecf0ce1b0e430441c72c08f4d7",
+      "size": 11359
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0043",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9a6b34b512ebb604d1c8604f1bc93bd0ef67e319",
+        "path": "Source/suite/PresetBrowser.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/PresetBrowser.h",
+      "sha256": "abcc36103ffebeb3ee28bffd6e87824ba909987ea0aedf50c2402a4c58811c00",
+      "size": 2385
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0044",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8b278d3dc15467de843fd60aa9462a4ed79f5066",
+        "path": "Source/suite/PresetLibrary.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/PresetLibrary.cpp",
+      "sha256": "5667a45adc276c8e07190c688f970f3f8fd86db3a2e1987199a4f7d5e42201cf",
+      "size": 7354
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0045",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f483f4b31914df433aa199ea64be7cbcc776437e",
+        "path": "Source/suite/PresetLibrary.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/PresetLibrary.h",
+      "sha256": "657ccb78b26cfd860b1a27d9d34866ee0793e707424e36802e6f61613c20fdcd",
+      "size": 1771
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0046",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f1de24fa7662737efdfbb558cee9e627b0949d1c",
+        "path": "Source/suite/SafetyLimiter.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/SafetyLimiter.h",
+      "sha256": "1a55b736451e89edec991ac10e1a017a77aa8e7570b8083453b427b75dc2fac4",
+      "size": 7912
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0047",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+        "path": "Source/suite/StandaloneAudioBridge.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "size": 8962
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0048",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "360842dca93019ba4f1f5f1afff31cc3615832cd",
+        "path": "Source/suite/SuiteBar.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/SuiteBar.cpp",
+      "sha256": "f883bebc56b4629e57357144eae32f98545f31f5633e40437af787eec2b52438",
+      "size": 3724
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0049",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "145a44d86bd4cabc5ea9fbb29683aba05a4cae78",
+        "path": "Source/suite/SuiteBar.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/SuiteBar.h",
+      "sha256": "cea238e437e5a1ece86ad50736d3a0ceb48323dc41a4933b94dc0efd04331ef2",
+      "size": 979
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0050",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5f0aa629ea3d14fdd0495487f98a25ccd48ed749",
+        "path": "Source/suite/SuiteStyle.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/SuiteStyle.h",
+      "sha256": "c1a2627d820e5427944edf89ad6845274cf01da401fbbff0a4c6e2f31cda1fc6",
+      "size": 402
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0051",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5bbadd4de904a4ceb7e837fd1bc6c4dbc6a59932",
+        "path": "Source/suite/SuiteToolbar.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/SuiteToolbar.h",
+      "sha256": "4d95297eb6955a72de8fd2de2ac8fb069b7b60d0091d4cac6cad5a342cf3416c",
+      "size": 4436
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0052",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b7a7b26fe3139589bc3697ccc8fabfbf09321964",
+        "path": "Source/suite/WavDragButton.cpp",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/WavDragButton.cpp",
+      "sha256": "25ca0cba73c31e48e2ee643fe87a53f896226e4dd83432c5cc5dfb537650a216",
+      "size": 1132
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0053",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9274c1169f78b4274175666df462f3cf69bb1727",
+        "path": "Source/suite/WavDragButton.h",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "Source/suite/WavDragButton.h",
+      "sha256": "1ff2d322d0a43f2889843b695a5c4e1e27ac45f2a456a1a6c9f09590bd32138e",
+      "size": 642
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0056",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9d0a720e7b35652381fa4a42e81f1757b120a0e1",
+        "path": "cmake/OpenAMSuite.cmake",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250",
+      "size": 4964
+    }
+  ],
+  "fullProjectionId": "alan-effects-openHatter",
+  "fullSourceNar": "sha256-/M9Z5zpOccb0ZFG5OPHPHj+AWJ3iP8/D7+tSHTIDdZ4=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "9aa4ebda0d761290c2d103aa86be7237d3192a47",
+        "path": "assets/cymbal-motion.svg",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "assets/cymbal-motion.svg",
+      "sha256": "428466e195c4fee00f93250fb22a50a60afb7798a2121d125698fa3d2549c000",
+      "size": 3044
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "3c33978d76c21c11df1a17e4467df6be3ed5f97d",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openHatter",
+        "revision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "path": "assets/icon.png",
+      "sha256": "1573c38585ce504006cd27e19c1a574dd612543460d285c41f5ee2994622a211",
+      "size": 1345248
+    }
+  ],
+  "projectionId": "alan-effects-openHatter-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-/SsuLdpXYZzFk5LG2SO1sN/qhqaX+VXNL8Vk2cUJnfc="
+}

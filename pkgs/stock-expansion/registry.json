@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "nixpkgsRevision": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+  "inputNarHashes": {
+    "juce": "sha256-RUrKQFRLX68L3ROCUFaODSaRMH6zPpAKbc4/e5yDcZ4=",
+    "asd-notices-vst3": "sha256-pWgRAM/MEjMFlEZzoqpMPC9oielQIY/vZ5l9nLSz0Ug=",
+    "asd-notices-clap": "sha256-VlmAUQ7NhpZc2iLuTahqTcFRrMQBCuXP2/k2NOXXS6s=",
+    "lovelysix-deps": "sha256-Cwt2tQaJYJHdIGV+4OhyWCJSxPy+5XSJRyF8pqEAwZk=",
+    "lovelysix-registry-vendor": "sha256-kbNoXOiu4arci8qCFsgwAZe4zIExJWi/FA6b+DWGZ5E=",
+    "lovelysix-notices": "sha256-drrCBNlpW0WIaMtkA85+HUF7I6qynXJQQPuKngDXlwM=",
+    "lovelysix-bank": "sha256-EtxCL+GTNL+5VBa8rAEsZspUSTDRFR9XdskpUuZQ4WM=",
+    "lovelysix-source": "sha256-ISPcNUh0Pym2HE5J6SVe/ZVdj/GEzMZIL249KjVqtIo=",
+    "asd-source": "sha256-X8BjHONuBx8ypS/bmhPR3bgSlBDew5V8RP5XKG0lEpY=",
+    "zeta-processor": "sha256-tyhYsQjOkiDjlgwCDDUUq7ghoml6NgbA6dC+6YCI/wQ=",
+    "zeta-source": "sha256-O07f2Hbl3BQ2IKKYw7T3IYwFev6vP92Myn/VoW6IPSY=",
+    "k3-source": "sha256-OkyAA+rkclAu5eAjq6ACTFW6JEUOIzb9A+h6QHra584=",
+    "cz1-source": "sha256-aM1eB5+hvmzz0pGTsClpsEtv0kU8KI1s14CJlvaDAtY=",
+    "r2-source": "sha256-0Y0FqH6qg7gdQ6dQ14rdXfxAUS1bY0ZfKjPNsqiQgP0=",
+    "vanguard-source": "sha256-LSSOMH0hQDOef1dkrlO9znKzDHpnft4ROwULGVWT0B4=",
+    "nl3-source": "sha256-XXQsd3Ks9XBtFqo19JqMZ07HuZhH8IqpGVibihYDjXY="
+  },
+  "products": {
+    "asd": {
+      "product": "asd.4op",
+      "upstream": "https://github.com/asd-303/asd.4op",
+      "sourcePins": {
+        "product": "b1b0fc06222b098cb016a1696606cc47c85c903f"
+      },
+      "version": "0.1.0",
+      "sourceLicense": "GPL-3.0-or-later",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "dev.asd303.4op",
+          "bundle": "asd.4op.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "83DB10F63B975A92863C08AAE6D60678",
+          "bundle": "asd.4op.vst3"
+        }
+      ],
+      "inputKeys": [
+        "asd-source",
+        "asd-notices-vst3",
+        "asd-notices-clap"
+      ],
+      "factoryContent": "63 factory OPAL parameter/harmonic records",
+      "releaseGates": [
+        "Original name/logo explicitly excluded from source code license; no distribution clearance inferred.",
+        "Complete exact Rust/C++ bridge, build-script, dependency notice and preferred-source replay.",
+        "Do not expose as a public package or install by default until gates close."
+      ]
+    },
+    "lovelysix": {
+      "product": "LovelySix",
+      "upstream": "https://github.com/code-alt/LovelySix",
+      "sourcePins": {
+        "product": "152351af8cfb9db05add1f3e194b35d7a30403d3"
+      },
+      "version": "0.2.0",
+      "sourceLicense": "GPL-3.0-or-later",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "org.lovelysix.lovelysix",
+          "bundle": "LovelySix.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "4C6F76656C7953697853796E74683031",
+          "bundle": "LovelySix.vst3"
+        }
+      ],
+      "inputKeys": [
+        "lovelysix-source",
+        "lovelysix-bank",
+        "lovelysix-deps",
+        "lovelysix-registry-vendor",
+        "lovelysix-notices"
+      ],
+      "factoryContent": "96 publisher-authored factory JSON records",
+      "releaseGates": [
+        "Complete exact hosted Linux Cargo graph replay and linked notice/corresponding-source closure.",
+        "Verify distribution scope of publisher-authored sequence/control presets; no external protected music or firmware acquisition.",
+        "Do not expose as a public package or install by default until gates close."
+      ]
+    },
+    "cz1": {
+      "product": "OpenAM-CZ1",
+      "upstream": "https://github.com/alanmarcero/OpenAM-CZ1",
+      "sourcePins": {
+        "product": "3fe322d20dda904a2009ff2b3e67ead7bdd44085",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "1.0.1",
+      "sourceLicense": "MPL-2.0",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F637A31",
+          "bundle": "OpenAM-CZ1.vst3"
+        }
+      ],
+      "inputKeys": [
+        "cz1-source",
+        "juce"
+      ],
+      "factoryContent": "64 embedded and 64 original scalar Studio Classics",
+      "releaseGates": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "No firmware or ROM supplied or needed for native software synthesis; do not distribute hardware content.",
+        "Do not expose as a public package or install by default until gates close."
+      ]
+    },
+    "k3": {
+      "product": "OpenAM-K3",
+      "upstream": "https://github.com/alanmarcero/OpenAM-K3",
+      "sourcePins": {
+        "product": "36e73422a21dc86660920a9b1a3227f5fa8446ee",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "1.0.1",
+      "sourceLicense": "MPL-2.0",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F6B336D",
+          "bundle": "OpenAM-K3.vst3"
+        }
+      ],
+      "inputKeys": [
+        "k3-source",
+        "juce"
+      ],
+      "factoryContent": "100 scalar timbres plus additive harmonic waves",
+      "releaseGates": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "No firmware or ROM supplied or needed for native software synthesis; do not distribute hardware content.",
+        "Do not expose as a public package or install by default until gates close."
+      ]
+    },
+    "nl3": {
+      "product": "OpenAM-NL3",
+      "upstream": "https://github.com/alanmarcero/OpenAM-NL3",
+      "sourcePins": {
+        "product": "10c2370e485d8409316ef56c9e94fa3c174b50f0",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "0.3.8",
+      "sourceLicense": "MPL-2.0",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F6E6C33",
+          "bundle": "OpenAM-NL3.vst3"
+        }
+      ],
+      "inputKeys": [
+        "nl3-source",
+        "juce"
+      ],
+      "factoryContent": "256 fixed SysEx tone parameter records",
+      "releaseGates": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "Explicit v0.3.8 re-pin; do not silently replace former v0.3.6.",
+        "Do not expose as a public package or install by default until gates close."
+      ]
+    },
+    "r2": {
+      "product": "OpenAM-R2",
+      "upstream": "https://github.com/alanmarcero/OpenAM-R2",
+      "sourcePins": {
+        "product": "739db9b940dbbd9efba60bcdca651796b39433ae",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "0.3.7",
+      "sourceLicense": "MPL-2.0",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F617232",
+          "bundle": "OpenAM-R2.vst3"
+        }
+      ],
+      "inputKeys": [
+        "r2-source",
+        "juce"
+      ],
+      "factoryContent": "128 publisher program parameter records",
+      "releaseGates": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "Do not expose as a public package or install by default until gates close."
+      ]
+    },
+    "vanguard": {
+      "product": "openVanguard",
+      "upstream": "https://github.com/alanmarcero/openVanguard",
+      "sourcePins": {
+        "product": "d595783aa5a3a52aacde85e7522d060bc7c3bd67",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "1.0.1",
+      "sourceLicense": "MPL-2.0",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F766764",
+          "bundle": "openVanguard.vst3"
+        }
+      ],
+      "inputKeys": [
+        "vanguard-source",
+        "juce"
+      ],
+      "factoryContent": "128 fixed 96-float factory parameter records",
+      "releaseGates": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "Do not expose as a public package or install by default until gates close."
+      ]
+    },
+    "zeta": {
+      "product": "openZeta",
+      "upstream": "https://github.com/alanmarcero/openZeta",
+      "sourcePins": {
+        "product": "008df62996b1f82d4865f2141c9abea1a9f406d0",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "1.0.1",
+      "sourceLicense": "MPL-2.0",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F7A6574",
+          "bundle": "openZeta.vst3"
+        }
+      ],
+      "inputKeys": [
+        "zeta-source",
+        "juce",
+        "zeta-processor"
+      ],
+      "factoryContent": "128 active parameter presets; 640 padding records",
+      "releaseGates": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "Do not expose as a public package or install by default until gates close."
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 """Exercise the offline renderer's public CLI and immutable identity boundary."""
 
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import subprocess
 import sys
 import tempfile
@@ -36,12 +36,14 @@ class RenderAccelerationMatrixTests(unittest.TestCase):
         self.assertEqual(len(rows), 104)
         self.assertEqual([(r[0][2:], r[1].strip("`")) for r in rows], list(identities.items()))
 
-    def test_summary_counts_and_published_cpu_packages(self):
+    def test_release_counts_and_native_references(self):
         text = self.write_matrix()
         for count in ("**104** canonical repositories", "**99** complete", "**5** blocked-evidence",
-                      "**98** backend records", "**4** packaged", "**100** catalog-only"):
+                      "**98** backend records", "**3** packaged", "**101** catalog-only"):
             self.assertIn(count, text)
-        for attribute in ("audio-restoration-vst", "intersect", "peakeater", "toneshifteq"):
+        self.assertIn("release catalogue", text)
+        for attribute in ("audio-restoration-vst", "peakeater", "toneshifteq",
+                          "instawidth", "sub-orbit", "reevr", "vaporizer2", "wolf-shaper"):
             self.assertIn(f"`packages.x86_64-linux.{attribute}`", text)
         self.assertIn("`null`", text)
 
@@ -76,6 +78,20 @@ class RenderAccelerationMatrixTests(unittest.TestCase):
         result = self.run_cli("--check")
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertFalse(self.output.exists())
+
+    def test_local_references_rejected_before_writing(self):
+        catalog = json.loads((ROOT / "catalog/audio-104.json").read_text())
+        changed = Path(self.temp.name) / "catalog.json"
+        local = "/nix/" + "store/" + "0" * 32 + "-example"
+        for item in (local, local.replace("/", "%2F"), {"artifact": "output-name"},
+                     {local: "example"}, "file:///example", str(PureWindowsPath("C:/", "Users", "example"))):
+            with self.subTest(item=item):
+                catalog["notes"] = [item]
+                changed.write_text(json.dumps(catalog))
+                result = self.run_cli("--catalog", str(changed), "--write")
+                self.assertEqual(result.returncode, 2)
+                self.assertNotIn(local, result.stderr)
+                self.assertFalse(self.output.exists())
 
     def test_identity_drift_rejected_before_overwriting_output(self):
         catalog = json.loads((ROOT / "catalog/audio-104.json").read_text())

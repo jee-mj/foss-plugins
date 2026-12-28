@@ -20,4 +20,4 @@ No NVIDIA/AMD inference integration is indicated. Package attribute/runtime ID n
 
 ## Validation / next action
 
-All six stages **not-run**. Resolve dependency commits/hashes, establish Linux VST3 CPU build, then measure mono-safety, latency and host behavior. No GPU hardware execution occurred; future AMD model/provider/host stages remain `not-run-policy` under campaign policy.
+All six stages **not-run**. Resolve dependency commits/hashes, establish Linux VST3 CPU build, then measure mono-safety, latency and host behavior. No GPU hardware execution occurred; future AMD model/provider/host stages remain `not-run-policy` under validation scope.

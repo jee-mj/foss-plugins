@@ -9,4 +9,4 @@ Pinned source: `yonie/WetReverb@477ce9a78a82fbd4e92e1e6144631fb61d966f4c`, inspe
 
 One `wet-reverb` conventional DSP component covers five parameterized modes, which share requirements. No NN backend or vendor GPU dependency established. Native Linux build investigation is useful; Windows/Wine acceptance is separate.
 
-All campaign build/runtime stages unrun; compilation cannot be inferred from build declarations. No artifacts acquired. Existing copyright information is unchanged. Next: reconcile SDK/release pins and native packaging if authorized.
+All local build/runtime stages unrun; compilation cannot be inferred from build declarations. No artifacts acquired. Existing copyright information is unchanged. Next: reconcile SDK/release pins and native packaging if authorized.

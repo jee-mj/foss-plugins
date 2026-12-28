@@ -66,11 +66,14 @@ def _reference(value):
     return _https(value) or _relative(value)
 
 
+def _digest(value):
+    return _text(value) and bool(re.fullmatch(r"sha256:[0-9a-fA-F]{64}|sha256-[A-Za-z0-9+/]{43}=", value))
+
+
 def _artifact(value):
     if not _text(value):
         return False
-    if (re.fullmatch(r"sha256:[0-9a-fA-F]{64}", value)
-            or re.fullmatch(r"sha256-[A-Za-z0-9+/]{43}=", value)):
+    if _digest(value):
         return True
     parts = value.split("/")
     return (len(parts) >= 4 and parts[:3] == ["", "nix", "store"]
@@ -87,9 +90,9 @@ class _Validator:
     def error(self, path, message):
         self.errors.append(f"{path}: {message}")
 
-    def public_data(self, value):
+    def public_data(self, value, *, catalog=False):
         # Also inspect prose/extension fields, where private model paths can leak.
-        stack = [("acceleration", value)]
+        stack = [("catalog" if catalog else "acceleration", value)]
         seen = set()
         while stack:
             path, item = stack.pop()
@@ -97,10 +100,16 @@ class _Validator:
                 if id(item) in seen:
                     continue
                 seen.add(id(item))
+                if catalog and isinstance(item, dict):
+                    if item.get("artifact") is not None and not _digest(item["artifact"]):
+                        self.error(path, "catalog artifact requires a SHA-256 digest")
+                    stack.extend((path, key) for key in item)
                 children = sorted(item.items(), key=lambda pair: str(pair[0])) if isinstance(item, dict) else list(enumerate(item))
-                stack.extend((f"{path}.{key}", child) for key, child in reversed(children))
+                stack.extend((path if catalog else f"{path}.{key}", child) for key, child in reversed(children))
             elif isinstance(item, str):
                 decoded = unquote(item)
+                if catalog and re.search(r"/(?:nix/store|home|Users|tmp|run/user)/|file://", decoded, re.I):
+                    self.error(path, "local paths must not enter the catalog")
                 # URL paths are public references, not local absolute paths.
                 # Strip URLs before decoding so encoded spaces remain inside them.
                 prose = unquote(re.sub(r"https?://[^\s\"'<>`]+", "", item, flags=re.I))
@@ -293,6 +302,13 @@ class _Validator:
             if status in ("passed", "failed") and not any(self.matches(e, b, stage, status, models) for e in evidence):
                 self.error(path + ".validation." + stage, "requires matching backend-local verification evidence subject (stage, source, runtime, artifact, model and environment)")
         return b
+
+
+def portable_catalog_errors(catalog: dict) -> list[str]:
+    """Publication is stricter than reading historical, store-backed assessments."""
+    validator = _Validator()
+    validator.public_data(catalog, catalog=True)
+    return validator.errors
 
 
 def validation_errors(entry: dict, *, require_assessed: bool = False) -> list[str]:

@@ -1,0 +1,354 @@
+[
+  {
+    "lineRange": [
+      1,
+      53
+    ],
+    "path": "source-notices/supplement/01-juce.txt",
+    "sha256": "6318e8f9bfcd5471de3608ea1ed10953279e912b9c76b78d55575b90f6bf1bf2",
+    "size": 2718,
+    "sourcePath": "deps/juce/LICENSE.md",
+    "sourceSha256": "6318e8f9bfcd5471de3608ea1ed10953279e912b9c76b78d55575b90f6bf1bf2"
+  },
+  {
+    "lineRange": [
+      1,
+      9
+    ],
+    "path": "source-notices/supplement/02-vst3.txt",
+    "sha256": "8f35d780c42fcbcd3b0f6c4a291e88947c05976194f2c820fb66ada0e651028f",
+    "size": 328,
+    "sourcePath": "deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/JUCE_UPSTREAM.txt",
+    "sourceSha256": "8f35d780c42fcbcd3b0f6c4a291e88947c05976194f2c820fb66ada0e651028f"
+  },
+  {
+    "lineRange": [
+      1,
+      24
+    ],
+    "path": "source-notices/supplement/03-vst3.txt",
+    "sha256": "d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca",
+    "size": 1257,
+    "sourcePath": "deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/LICENSE.txt",
+    "sourceSha256": "d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca"
+  },
+  {
+    "lineRange": [
+      1,
+      24
+    ],
+    "path": "source-notices/supplement/04-vst3.txt",
+    "sha256": "d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca",
+    "size": 1257,
+    "sourcePath": "deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/LICENSE.txt",
+    "sourceSha256": "d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca"
+  },
+  {
+    "lineRange": [
+      1,
+      24
+    ],
+    "path": "source-notices/supplement/05-vst3.txt",
+    "sha256": "d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca",
+    "size": 1257,
+    "sourcePath": "deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/LICENSE.txt",
+    "sourceSha256": "d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca"
+  },
+  {
+    "lineRange": [
+      1,
+      24
+    ],
+    "path": "source-notices/supplement/06-vst3.txt",
+    "sha256": "d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca",
+    "size": 1257,
+    "sourcePath": "deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/LICENSE.txt",
+    "sourceSha256": "d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca"
+  },
+  {
+    "lineRange": [
+      1,
+      6
+    ],
+    "path": "source-notices/supplement/07-zlib.txt",
+    "sha256": "4f017be6c0347ffb2f49e9da025cc899c482f4bc763ef00f2396671f4c2a2734",
+    "size": 150,
+    "sourcePath": "deps/juce/modules/juce_core/zip/zlib/JUCE_UPSTREAM.txt",
+    "sourceSha256": "4f017be6c0347ffb2f49e9da025cc899c482f4bc763ef00f2396671f4c2a2734"
+  },
+  {
+    "lineRange": [
+      1,
+      22
+    ],
+    "path": "source-notices/supplement/08-zlib.txt",
+    "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+    "size": 1002,
+    "sourcePath": "deps/juce/modules/juce_core/zip/zlib/LICENSE",
+    "sourceSha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+  },
+  {
+    "lineRange": [
+      1,
+      115
+    ],
+    "path": "source-notices/supplement/09-zlib.txt",
+    "sha256": "4026d921213bb2e311d8d42b44ef53361c102d5d45ae32f93f8e52eaee8d068f",
+    "size": 5291,
+    "sourcePath": "deps/juce/modules/juce_core/zip/zlib/README",
+    "sourceSha256": "4026d921213bb2e311d8d42b44ef53361c102d5d45ae32f93f8e52eaee8d068f"
+  },
+  {
+    "lineRange": [
+      1,
+      96
+    ],
+    "path": "source-notices/supplement/10-luna.txt",
+    "sha256": "38a15ccf20d093e7351614f25973c33ed843f0d82a968fbd4734f85d1442364e",
+    "size": 3486,
+    "sourcePath": "deps/juce/modules/juce_graphics/drawables/lunasvg/JUCE_UPSTREAM.txt",
+    "sourceSha256": "38a15ccf20d093e7351614f25973c33ed843f0d82a968fbd4734f85d1442364e"
+  },
+  {
+    "lineRange": [
+      1,
+      21
+    ],
+    "path": "source-notices/supplement/11-luna.txt",
+    "sha256": "e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4",
+    "size": 1104,
+    "sourcePath": "deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/LICENSE",
+    "sourceSha256": "e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4"
+  },
+  {
+    "lineRange": [
+      1,
+      21
+    ],
+    "path": "source-notices/supplement/12-pluto.txt",
+    "sha256": "e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4",
+    "size": 1104,
+    "sourcePath": "deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/LICENSE",
+    "sourceSha256": "e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4"
+  },
+  {
+    "lineRange": [
+      1,
+      166
+    ],
+    "path": "source-notices/supplement/13-ftl.txt",
+    "sha256": "e60d07dfb2c5264f9f405fa52bf0d4f85429dd9ae1bc2ffcff8af1924ef720d1",
+    "size": 6718,
+    "sourcePath": "deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/FTL.TXT",
+    "sourceSha256": "e60d07dfb2c5264f9f405fa52bf0d4f85429dd9ae1bc2ffcff8af1924ef720d1"
+  },
+  {
+    "lineRange": [
+      1,
+      42
+    ],
+    "path": "source-notices/supplement/14-harfbuzz.txt",
+    "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+    "size": 1971,
+    "sourcePath": "deps/juce/modules/juce_graphics/fonts/harfbuzz/COPYING",
+    "sourceSha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+  },
+  {
+    "lineRange": [
+      1,
+      23
+    ],
+    "path": "source-notices/supplement/15-ijg.txt",
+    "sha256": "9d51c8b59470ba0c0a0d315df25ddf76f913432b082d2a5ffe9fc795f8d2d944",
+    "size": 906,
+    "sourcePath": "deps/juce/modules/juce_graphics/image_formats/jpglib/JUCE_UPSTREAM.txt",
+    "sourceSha256": "9d51c8b59470ba0c0a0d315df25ddf76f913432b082d2a5ffe9fc795f8d2d944"
+  },
+  {
+    "lineRange": [
+      1,
+      374
+    ],
+    "path": "source-notices/supplement/16-ijg.txt",
+    "sha256": "913af09f785683accdf660b85dcf27fdd567d4ad649daa95cb8771b040db79d1",
+    "size": 18711,
+    "sourcePath": "deps/juce/modules/juce_graphics/image_formats/jpglib/README",
+    "sourceSha256": "913af09f785683accdf660b85dcf27fdd567d4ad649daa95cb8771b040db79d1"
+  },
+  {
+    "lineRange": [
+      1,
+      9
+    ],
+    "path": "source-notices/supplement/17-png.txt",
+    "sha256": "a5d6fa574dfc8e766fae85e151093b4ecae0470f9ab861adb97c8a60bb802801",
+    "size": 338,
+    "sourcePath": "deps/juce/modules/juce_graphics/image_formats/pnglib/JUCE_UPSTREAM.txt",
+    "sourceSha256": "a5d6fa574dfc8e766fae85e151093b4ecae0470f9ab861adb97c8a60bb802801"
+  },
+  {
+    "lineRange": [
+      1,
+      134
+    ],
+    "path": "source-notices/supplement/18-png.txt",
+    "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+    "size": 5345,
+    "sourcePath": "deps/juce/modules/juce_graphics/image_formats/pnglib/LICENSE",
+    "sourceSha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+  },
+  {
+    "lineRange": [
+      1,
+      4
+    ],
+    "path": "source-notices/supplement/19-sheen.txt",
+    "sha256": "783e2c4a1652d07833816aded26f2da795e5cefd377510ca45b69064b5769009",
+    "size": 193,
+    "sourcePath": "deps/juce/modules/juce_graphics/unicode/sheenbidi/JUCE_UPSTREAM.txt",
+    "sourceSha256": "783e2c4a1652d07833816aded26f2da795e5cefd377510ca45b69064b5769009"
+  },
+  {
+    "lineRange": [
+      1,
+      202
+    ],
+    "path": "source-notices/supplement/20-sheen.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "size": 11358,
+    "sourcePath": "deps/juce/modules/juce_graphics/unicode/sheenbidi/LICENSE",
+    "sourceSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "lineRange": [
+      1,
+      33
+    ],
+    "path": "source-notices/supplement/21-juce.txt",
+    "sha256": "fb7b00dbf19099d32f51611c6f3c81aa1329fff4104be4094820f547527991f3",
+    "size": 1527,
+    "sourcePath": "deps/juce/modules/juce_core/juce_core.h",
+    "sourceSha256": "e00aa02c735fb23e5865d0004d6e45a9a6a920b7e19c15cb86b0d8dc0ec3f868"
+  },
+  {
+    "lineRange": [
+      1,
+      31
+    ],
+    "path": "source-notices/supplement/22-json.txt",
+    "sha256": "7ea6f0525ad288401919173c09571e82bf2eb933c97d0b7129ff22725dc613fe",
+    "size": 1386,
+    "sourcePath": "deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/json.h",
+    "sourceSha256": "098ca68126cb34f7369388d49890d0a5d5ba731b76fbae0c2790377a663e9d41"
+  },
+  {
+    "lineRange": [
+      1,
+      17
+    ],
+    "path": "source-notices/supplement/23-psl.txt",
+    "sha256": "1f466959f81496c3222475ac35cb8e1c8cfac4a3aa726da2d7318758515ed980",
+    "size": 860,
+    "sourcePath": "deps/juce/modules/juce_audio_processors_headless/format_types/pslextensions/ipslviewembedding.h",
+    "sourceSha256": "a59928ac1d352c2d8a9a00456b710bb97e5ed875925ec0f76b7d59a9dbe83113"
+  },
+  {
+    "lineRange": [
+      421,
+      444
+    ],
+    "path": "source-notices/supplement/24-hb-tan.txt",
+    "sha256": "12dffc8d88e81ef2fda9bb2142599751cced9564ec87cea683538980b1c42d75",
+    "size": 1154,
+    "sourcePath": "deps/juce/modules/juce_graphics/fonts/harfbuzz/hb-algs.hh",
+    "sourceSha256": "b57ea475a0132709ee2c6a3fee23a0acc00b9b919386059cf79910dcd8162032"
+  },
+  {
+    "lineRange": [
+      1,
+      15
+    ],
+    "path": "source-notices/supplement/25-hb-ucd.txt",
+    "sha256": "cb95728cc2b4a3502bb8e69c019e0e5f01c0a218a855168e9c19d4df51582cd5",
+    "size": 795,
+    "sourcePath": "deps/juce/modules/juce_graphics/fonts/harfbuzz/hb-ucd.cc",
+    "sourceSha256": "0bb1dc09aee15ca98a2222f7307d1a9d279646c486f8240efd50035c86554420"
+  },
+  {
+    "lineRange": [
+      1,
+      15
+    ],
+    "path": "source-notices/supplement/26-sheen.txt",
+    "sha256": "877dfe81a412251e56b51c972ceeeebc6646f45491102b298bb3c4fe73e440eb",
+    "size": 615,
+    "sourcePath": "deps/juce/modules/juce_graphics/unicode/sheenbidi/Source/SheenBidi.c",
+    "sourceSha256": "8114a80e0a02d2cd06792689046d4a3a3dde3bfb311c45a4f4a2ce52d8b8958c"
+  },
+  {
+    "lineRange": [
+      1,
+      16
+    ],
+    "path": "source-notices/supplement/27-ftl.txt",
+    "sha256": "438be3ce5b870c658d9be5e6dc701008b0065001e7f5b57cefae4b98ca6b65cd",
+    "size": 553,
+    "sourcePath": "deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/plutovg-ft-types.h",
+    "sourceSha256": "ae7e02020cf0d6fc91d630996ad7f8a0afc8c8ba9433d8578feb13188ff73c67"
+  },
+  {
+    "lineRange": [
+      5037,
+      5077
+    ],
+    "path": "source-notices/supplement/28-stb.txt",
+    "sha256": "7587efcca32db8f95bf5860dea6dfa4be410ee723e1964db3689c8ddf2a2e4a9",
+    "size": 2674,
+    "sourcePath": "deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/plutovg-stb-truetype.h",
+    "sourceSha256": "cb41ac8668608666febd1f3a5e92efb5eb3658da6f3ea88f3340d6baaf38d50f"
+  },
+  {
+    "lineRange": [
+      5037,
+      5077
+    ],
+    "path": "source-notices/supplement/29-stb.txt",
+    "sha256": "7587efcca32db8f95bf5860dea6dfa4be410ee723e1964db3689c8ddf2a2e4a9",
+    "size": 2674,
+    "sourcePath": "deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/plutovg-stb-truetype.h",
+    "sourceSha256": "cb41ac8668608666febd1f3a5e92efb5eb3658da6f3ea88f3340d6baaf38d50f"
+  },
+  {
+    "lineRange": [
+      5037,
+      5077
+    ],
+    "path": "source-notices/supplement/30-stb.txt",
+    "sha256": "7587efcca32db8f95bf5860dea6dfa4be410ee723e1964db3689c8ddf2a2e4a9",
+    "size": 2674,
+    "sourcePath": "deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/plutovg-stb-truetype.h",
+    "sourceSha256": "cb41ac8668608666febd1f3a5e92efb5eb3658da6f3ea88f3340d6baaf38d50f"
+  },
+  {
+    "lineRange": [
+      1,
+      39
+    ],
+    "path": "source-notices/supplement/31-unicode.txt",
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "size": 1995,
+    "sourcePath": "notices/Unicode-3.0.txt",
+    "sourceSha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  {
+    "lineRange": [
+      1,
+      1584
+    ],
+    "path": "source-notices/supplement/32-spdx.txt",
+    "sha256": "b0e711d2ea5e6872e83f515dae4e4322db0bee7349757461f254499135ee889e",
+    "size": 76874,
+    "sourcePath": "deps/juce/JUCE.spdx.json",
+    "sourceSha256": "b0e711d2ea5e6872e83f515dae4e4322db0bee7349757461f254499135ee889e"
+  }
+]

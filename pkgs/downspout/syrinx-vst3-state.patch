@@ -1,0 +1,387 @@
+diff --git a/plugins/syrinx/CMakeLists.txt b/plugins/syrinx/CMakeLists.txt
+index c9632ff..fd565e2 100644
+--- a/plugins/syrinx/CMakeLists.txt
++++ b/plugins/syrinx/CMakeLists.txt
+@@ -16,6 +16,7 @@ if(DOWNSPOUT_ENABLE_DPF AND DOWNSPOUT_DPF_DIR)
+             src/dpf/SyrinxUI.cpp
+     )
+     target_link_libraries(syrinx-dsp PUBLIC downspout_syrinx_core)
++    target_compile_definitions(syrinx-vst3 PRIVATE DOWNSPOUT_SYRINX_VST3_STATE)
+     target_include_directories(syrinx PUBLIC
+         "${CMAKE_CURRENT_SOURCE_DIR}/include"
+         "${CMAKE_CURRENT_SOURCE_DIR}/src/dpf"
+@@ -34,4 +35,8 @@ if(BUILD_TESTING)
+     )
+     target_link_libraries(downspout_syrinx_core_tests PRIVATE downspout_syrinx_core)
+     add_test(NAME downspout_syrinx_core_tests COMMAND downspout_syrinx_core_tests)
++
++    add_executable(downspout_syrinx_vst3_state_tests tests/syrinx_vst3_state_tests.cpp)
++    target_include_directories(downspout_syrinx_vst3_state_tests PRIVATE include)
++    add_test(NAME downspout_syrinx_vst3_state_tests COMMAND downspout_syrinx_vst3_state_tests)
+ endif()
+diff --git a/plugins/syrinx/include/syrinx_params.hpp b/plugins/syrinx/include/syrinx_params.hpp
+index 38d27fd..956d7d8 100644
+--- a/plugins/syrinx/include/syrinx_params.hpp
++++ b/plugins/syrinx/include/syrinx_params.hpp
+@@ -3,6 +3,7 @@
+ #include <array>
+ #include <cstdint>
+ #include <cmath>
++#include <string_view>
+
+ namespace downspout::syrinx {
+
+@@ -103,6 +104,32 @@ namespace detail {
+ constexpr const char* kParamNames[kParameterCount] = {};
+ constexpr const char* kParamSymbols[kParameterCount] = {};
+
++// The old VST3 writer emitted this same sequence ten times, in bank order.
++inline constexpr std::string_view kLegacyFields[kParamsPerPreset] = {
++    "_level", "_noise", "_roughness", "_timbre",
++    "_vib_rate", "_vib_depth", "_bend", "_harmonic",
++    "_am_rate", "_mute",
++    "_pitch", "_duration", "_respiration",
++    "_am_depth", "_formant1", "_formant2", "_formant_q", "_coupling",
++    "_voice_offset", "_regime", "_trachea_cm"
++};
++
++// Persistent keys use zero-based slots, never display names. Static storage:
++// getParameterSpec also runs in the engine's parameter setter.
++inline constexpr auto kBankSymbols = [] {
++    static_assert(kPresetCount == 10);
++    std::array<std::array<char, 24>, kParamDistance> keys{};
++    for (std::uint32_t i = 0; i < keys.size(); ++i) {
++        auto& key = keys[i];
++        std::string_view("bank").copy(key.data(), 4);
++        key[4] = static_cast<char>('0' + i / kParamsPerPreset);
++        const auto field = kLegacyFields[i % kParamsPerPreset];
++        field.copy(key.data() + 5, field.size());
++        key[5 + field.size()] = '\0';
++    }
++    return keys;
++}();
++
+ inline ParameterSpec makePresetSpec(std::uint32_t preset, std::uint32_t p, float defVal)
+ {
+     static const char* names[kParamsPerPreset] = {
+@@ -113,19 +140,11 @@ inline ParameterSpec makePresetSpec(std::uint32_t preset, std::uint32_t p, float
+         " AM Depth", " Formant 1", " Formant 2", " Formant Q", " Coupling",
+         " Voice Offset", " Regime", " Trachea cm"
+     };
+-    static const char* syms[kParamsPerPreset] = {
+-        "_level", "_noise", "_roughness", "_timbre",
+-        "_vib_rate", "_vib_depth", "_bend", "_harmonic",
+-        "_am_rate", "_mute",
+-        "_pitch", "_duration", "_respiration",
+-        "_am_depth", "_formant1", "_formant2", "_formant_q", "_coupling",
+-        "_voice_offset", "_regime", "_trachea_cm"
+-    };
+     static const float mins[kParamsPerPreset]  = { 0,0,0,0, 0,0,-1,0, 0,0, -1,0,0, 0,200,200,0.7f,0, 0, 0,0 };
+     static const float maxs[kParamsPerPreset]  = { 1.4f,1,1,1, 1,1,1,1, 1,1, 1,1,1, 1,8000,8000,20,1, 1, 1,10 };
+     static const bool  bools[kParamsPerPreset] = { 0,0,0,0, 0,0,0,0, 0,1,  0,0,0,  0,0,0,0,0, 0, 0,0 };
+-    (void)preset;
+-    return { names[p], syms[p], mins[p], maxs[p], defVal, bools[p], false };
++    const auto& symbol = kBankSymbols[presetParam(preset, p)];
++    return { names[p], symbol.data(), mins[p], maxs[p], defVal, bools[p], false };
+ }
+
+ } // namespace detail
+diff --git a/plugins/syrinx/include/syrinx_vst3_state.hpp b/plugins/syrinx/include/syrinx_vst3_state.hpp
+new file mode 100644
+index 0000000..12b761f
+--- /dev/null
++++ b/plugins/syrinx/include/syrinx_vst3_state.hpp
+@@ -0,0 +1,82 @@
++#pragma once
++
++#include "syrinx_params.hpp"
++
++#include <charconv>
++#include <optional>
++#include <string_view>
++
++namespace downspout::syrinx {
++
++using Vst3Values = std::array<float, kParameterCount>;
++
++// Syrinx 0.16.2 writes parameters only. Read a bounded component image, not
++// a sequence of edits: never expose a prefix to the engine or controller.
++// read(dst, capacity) returns bytes transferred, 0 at EOF, negative on error.
++template<class Read>
++std::optional<Vst3Values> readVst3State(Read read)
++{
++    using namespace std::string_view_literals;
++    static_assert(kPresetCount == 10 && kParamsPerPreset == 21 && kParameterCount == 213);
++    // Room for 213 pairs (keys < 24 bytes, %.12g or integer) and framing.
++    constexpr std::int32_t capacity = 12 * 1024;
++    char buffer[capacity];
++    std::int32_t size = 0;
++    for (;;) {
++        const auto n = read(buffer + size, capacity - size);
++        if (n < 0 || n >= capacity - size) return std::nullopt;
++        if (n == 0) break;
++        size += n;
++    }
++
++    std::string_view input(buffer, size);
++    auto token = [&]() -> std::string_view {
++        const auto end = input.find('\0');
++        if (end == std::string_view::npos) return {};
++        const auto text = input.substr(0, end);
++        input.remove_prefix(end + 1);
++        return text;
++    };
++    if (token() != "__dpf_parameters_begin__") return std::nullopt;
++
++    // Choose one grammar for the entire image. Only the exact old bank-major
++    // sequence identifies each occurrence. Current keys can arrive in any order.
++    const bool legacy = input.starts_with("_level\0"sv);
++    Vst3Values values{};
++    std::array<bool, kParameterCount> seen{};
++    for (std::uint32_t i = 0; i < kParameterCount; ++i) {
++        const auto key = token();
++        const auto text = token();
++        if (key.empty() || text.empty() || text.size() > 24) return std::nullopt;
++        std::uint32_t index = i;
++        if (legacy) {
++            const auto expected = i < kParamDistance ? detail::kLegacyFields[i % kParamsPerPreset]
++                                                     : std::string_view(getParameterSpec(i).symbol);
++            if (key != expected) return std::nullopt;
++        } else if (key != getParameterSpec(i).symbol) {
++            index = 0;
++            while (index < kParameterCount && key != getParameterSpec(index).symbol) ++index;
++            if (index == kParameterCount) return std::nullopt;
++        }
++        if (seen[index]) return std::nullopt;
++        seen[index] = true;
++
++        const auto spec = getParameterSpec(index);
++        auto& value = values[index];
++        if (spec.boolean || spec.integer) {
++            // The only discrete values are mute (0/1) and selected preset (0..9).
++            if (text.size() != 1 || text[0] < '0' || text[0] > '9') return std::nullopt;
++            value = static_cast<float>(text[0] - '0');
++        } else {
++            const auto end = text.data() + text.size();
++            const auto result = std::from_chars(text.data(), end, value);
++            if (result.ec != std::errc{} || result.ptr != end) return std::nullopt;
++        }
++        if (!std::isfinite(value) || value < spec.minimum || value > spec.maximum)
++            return std::nullopt;
++    }
++    if (input != "__dpf_parameters_end__\0\xfe\0"sv) return std::nullopt;
++    return values;
++}
++
++} // namespace downspout::syrinx
+diff --git a/plugins/syrinx/tests/syrinx_vst3_state_tests.cpp b/plugins/syrinx/tests/syrinx_vst3_state_tests.cpp
+new file mode 100644
+index 0000000..f0c7a9e
+--- /dev/null
++++ b/plugins/syrinx/tests/syrinx_vst3_state_tests.cpp
+@@ -0,0 +1,145 @@
++#include "syrinx_vst3_state.hpp"
++
++#ifdef NDEBUG
++# undef NDEBUG
++#endif
++#include <algorithm>
++#include <cassert>
++#include <cstdio>
++#include <cstring>
++#include <set>
++#include <string>
++
++using namespace downspout::syrinx;
++using namespace std::string_literals;
++
++// Independent 0.16.2 wire keys, not derived by stripping current symbols.
++static const char* legacyKey(std::uint32_t i)
++{
++    static constexpr const char* fields[] = {
++        "_level", "_noise", "_roughness", "_timbre", "_vib_rate", "_vib_depth", "_bend",
++        "_harmonic", "_am_rate", "_mute", "_pitch", "_duration", "_respiration", "_am_depth",
++        "_formant1", "_formant2", "_formant_q", "_coupling", "_voice_offset", "_regime", "_trachea_cm"
++    };
++    static constexpr const char* globals[] = {"distance", "master_gain", "selected_preset"};
++    return i < 210 ? fields[i % 21] : globals[i - 210];
++}
++
++// Model the pinned DPF getState wire format without a plugin or DSP instance.
++static std::string encode(const Vst3Values& values, bool legacy)
++{
++    std::string image = "__dpf_parameters_begin__\0"s;
++    for (std::uint32_t i = 0; i < values.size(); ++i) {
++        const auto spec = getParameterSpec(i);
++        image += legacy ? legacyKey(i) : spec.symbol;
++        image += '\0';
++        char number[32];
++        if (spec.boolean || spec.integer)
++            std::snprintf(number, sizeof(number), "%d", static_cast<int>(values[i]));
++        else
++            std::snprintf(number, sizeof(number), "%.12g", static_cast<double>(values[i]));
++        image += number;
++        image += '\0';
++    }
++    return image + "__dpf_parameters_end__\0\xfe\0"s;
++}
++
++static auto decode(std::string_view image, std::size_t chunk = 511)
++{
++    return readVst3State([&](char* dst, std::int32_t capacity) {
++        const auto n = std::min({image.size(), chunk, static_cast<std::size_t>(capacity)});
++        if (n) std::memcpy(dst, image.data(), n);
++        image.remove_prefix(n);
++        return static_cast<std::int32_t>(n);
++    });
++}
++
++static void roundTrip(const Vst3Values& values)
++{
++    const auto old = encode(values, true);
++    const auto current = encode(values, false);
++    const auto migrated = decode(old, 1);
++    assert(migrated && *migrated == values);
++    assert(encode(*migrated, false) == current);
++    const auto restored = decode(current);
++    assert(restored && *restored == values);
++    assert(encode(*restored, false) == current);
++}
++
++static void rejectDamaged(const std::string& image, bool legacy)
++{
++    auto reject = [&](const std::string& from, const std::string& to) {
++        auto copy = image;
++        copy.replace(copy.find(from), from.size(), to);
++        assert(!decode(copy));
++    };
++    reject("__dpf_parameters_begin__", "");
++    reject("__dpf_parameters_end__", "");
++    reject(legacy ? "_noise" : "bank0_noise", legacy ? "bank0_noise" : "_noise");
++    reject(legacy ? "_level" : "bank0_level", legacy ? "_noise" : "bank1_level");
++    reject("master_gain", "distance");
++    reject("selected_preset\0"s + "0\0"s, "");
++    reject("selected_preset\0"s + "0", "selected_preset\0"s + "1.5");
++    reject("_mute\0"s + "0", "_mute\0"s + "2");
++    for (const char* bad : {"", "nan", "inf", "0.5junk", "1e99", "-1", "1.01"})
++        reject("master_gain\0"s + "0.75", "master_gain\0"s + bad);
++    assert(!decode(image.substr(0, image.size() - 1)));
++    assert(!decode(image + "junk", 1));
++    assert(!decode(image + image));
++}
++
++int main()
++{
++    static_assert(kParamDistance == 210 && kParamMasterGain == 211 && kParamSelectedPreset == 212);
++    std::set<std::string> keys;
++    Vst3Values defaults{};
++    for (std::uint32_t i = 0; i < kParameterCount; ++i) {
++        const auto spec = getParameterSpec(i);
++        const std::string expected = i < 210 ? "bank" + std::to_string(i / 21) + legacyKey(i) : legacyKey(i);
++        assert(spec.symbol == expected && keys.insert(spec.symbol).second);
++        defaults[i] = spec.defaultValue;
++    }
++    auto edited = defaults;
++    edited[presetParam(0, kPresetParamLevel)] = 0.25f * 1.4f; // VST3 ID 2082
++    roundTrip(defaults);
++    roundTrip(edited);
++    const auto old = encode(edited, true);
++    const auto current = encode(edited, false);
++    assert(old.size() == 3667 && encode(defaults, true).size() == 3668);
++
++    // Negative control: DPF used the first match for each repeated key.
++    auto collapsed = defaults;
++    for (std::uint32_t i = 0; i < kParameterCount; ++i) {
++        std::uint32_t first = 0;
++        while (std::strcmp(legacyKey(first), legacyKey(i)) != 0) ++first;
++        collapsed[first] = edited[i];
++    }
++    assert(collapsed[0] == 0.80f && collapsed[1] == 0.05f && encode(collapsed, true).size() == 3645);
++    assert(decode(encode(collapsed, true)) == collapsed); // never invent a lost edit
++    const auto recall = decode(old);
++    assert(recall && (*recall)[0] == 0.35f && (*recall)[1] == 0.04f);
++    assert((*recall)[21] == 0.90f && (*recall)[189] == 0.80f && (*recall)[211] == 0.75f);
++    rejectDamaged(old, true);
++    rejectDamaged(current, false);
++
++    // Legacy order is mandatory. Complete current images resolve by key.
++    for (auto image : {old, current}) {
++        const auto first = image.find('\0') + 1;
++        const auto second = image.find('\0', image.find('\0', first) + 1) + 1;
++        const auto third = image.find('\0', image.find('\0', second) + 1) + 1;
++        std::rotate(image.begin() + first, image.begin() + second, image.begin() + third);
++        if (image[first] == '_') assert(!decode(image));
++        else assert(decode(image) == edited);
++    }
++
++    for (std::uint32_t b = 0; b < kPresetCount; ++b) {
++        edited[presetParam(b, kPresetParamLevel)] = (b + 1) * 0.1f;
++        edited[presetParam(b, kPresetParamMute)] = b % 2;
++        edited[presetParam(b, kPresetParamBend)] = -0.000001f * b;
++    }
++    edited[kParamDistance] = 0.6f;
++    edited[kParamMasterGain] = 0.5f;
++    edited[kParamSelectedPreset] = 9;
++    roundTrip(edited);
++    std::puts("Syrinx: 213 unique keys, legacy migration, current round trips and rejection checks passed");
++}
+diff --git a/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp b/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
+index 851a6ef..2e01315 100644
+--- a/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
++++ b/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
+@@ -58,6 +58,11 @@
+ #include <string>
+ #include <vector>
+
++#ifdef DOWNSPOUT_SYRINX_VST3_STATE
++# include "syrinx_vst3_state.hpp"
++#endif
++// Preserve __LINE__ in DPF assertion diagnostics for the other targets.
++#line 61
+ START_NAMESPACE_DISTRHO
+
+ // --------------------------------------------------------------------------------------------------------------------
+@@ -948,6 +953,34 @@ public:
+         const bool connectedToUI = fConnectionFromCtrlToView != nullptr && fConnectedToUI;
+        #endif
+         bool componentValuesChanged = false;
++       #ifdef DOWNSPOUT_SYRINX_VST3_STATE
++        // Only this parameter-only target needs occurrence-based legacy keys.
++        static_assert(DPF_VST3_USES_SEPARATE_CONTROLLER && !DISTRHO_PLUGIN_WANT_PROGRAMS && !DISTRHO_PLUGIN_WANT_STATE);
++        if (stream == nullptr || *stream == nullptr || fParameterCount != downspout::syrinx::kParameterCount)
++            return V3_INVALID_ARG;
++        const auto values = downspout::syrinx::readVst3State([stream](char* dst, int32_t size) -> int32_t {
++            int32_t n = -1;
++            const v3_result r = v3_cpp_obj(stream)->read(stream, dst, size, &n);
++            // A short read (including EOF) can return kResultFalse.
++            return r == V3_OK || (r == V3_FALSE && n < size) ? n : -1;
++        });
++        if (!values)
++            return V3_FALSE;
++
++        // Mirror DPF's cache and notifications only after full validation.
++        componentValuesChanged = fIsComponent;
++        for (uint32_t i=0; i < fParameterCount; ++i)
++        {
++            const uint32_t slot = kVst3InternalParameterBaseCount + i;
++            fCachedParameterValues[slot] = (*values)[i];
++            if (fIsComponent)
++                fParameterValuesChangedDuringProcessing[slot] = true;
++            if (connectedToUI)
++                fParameterValueChangesForUI[slot] = true;
++            fPlugin.setParameterValue(i, (*values)[i]);
++        }
++       #else
++       #line 951
+         String key, value;
+         bool empty = true;
+         bool hasValue = false;
+@@ -1145,6 +1178,8 @@ public:
+                 }
+             }
+         }
++       #endif
++       #line 1148
+
+         if (fComponentHandler != nullptr && componentValuesChanged)
+             v3_cpp_obj(fComponentHandler)->restart_component(fComponentHandler, V3_RESTART_PARAM_VALUES_CHANGED);

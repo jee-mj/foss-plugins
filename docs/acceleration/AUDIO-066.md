@@ -17,6 +17,6 @@ Pinned source: `e4d553a72c960ad163a34fab574a81102c52ce4e` (official GitHub commi
 
 Linux CPU route recorded as `fftconvolver-cpp`, architecture unknown rather than inferred. Integration is `not-packaged`; package attribute/runtime ID are null. Runtime pins/model refs are empty: dependency closure has not been packaged and IRs are not neural models. No NVIDIA/AMD inference or GPU-audio provider was identified in these build/runtime paths; no Wine acceleration is established.
 
-All six validation stages are `not-run`; no source was executed. No AMD GPU backend is asserted; any future AMD model/provider/host execution remains `not-run-policy` because AMD hardware execution is outside this campaign.
+All six validation stages are `not-run`; no source was executed. No AMD GPU backend is asserted; any future AMD model/provider/host execution remains `not-run-policy` because AMD hardware execution is outside the documented validation scope.
 
 Next: reconcile selected release and dependency commits before a separately authorized CPU package build. Preserve GPL/dependency notices and review optional IR collection terms separately; rights review remains informational and consumer-owned, not a technical assessment blocker.

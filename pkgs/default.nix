@@ -1,54 +1,53 @@
-{ callPackage }:
+{ callPackage, juce7SecuritySource, juce8SecuritySource, reevr, wolf-shaper, vaporizer2 }:
 
 let
   pluginArtifacts = callPackage ../lib/plugin-artifacts.nix { };
   juceRuntime = callPackage ../lib/juce-runtime.nix { };
 
-  projucer = callPackage ./rdpiano/projucer.nix { };
+  juce8Args = { inherit pluginArtifacts juceRuntime; juceSource = juce8SecuritySource; };
+  scoped = callPackage ./juce-overrides.nix {
+    inherit reevr vaporizer2;
+    juceSource = juce8SecuritySource;
+  };
 in
 rec {
-  # The free package set: clean open-source with verified licences.
+  # Independent pre-release gate; not a module option or an unfree dependency.
+  toneshifteq2 = callPackage ./toneshifteq2 { inherit pluginArtifacts; };
+
+  # Source license classification, not clearance for assets or combined outputs.
   freePackages = {
-    amsynth = callPackage ./amsynth { inherit pluginArtifacts; };
-    modal-synth = callPackage ./modal-synth { inherit pluginArtifacts juceRuntime; };
-    space-dust-synthesizer = callPackage ./space-dust-synthesizer { inherit pluginArtifacts juceRuntime; };
+    inherit wolf-shaper;
+    inherit (scoped) reevr vaporizer2;
+    instawidth = callPackage ./instawidth juce8Args;
+    sub-orbit = callPackage ./sub-orbit juce8Args;
+    amsynth = callPackage ./amsynth { inherit pluginArtifacts; juceSource = juce7SecuritySource; };
+    modal-synth = callPackage ./modal-synth juce8Args;
+    space-dust-synthesizer = callPackage ./space-dust-synthesizer juce8Args;
     squelchbox = callPackage ./squelchbox { inherit pluginArtifacts; };
     downspout = callPackage ./downspout { inherit pluginArtifacts; };
-    ultramaster-kr106 = callPackage ./ultramaster-kr106 { inherit pluginArtifacts juceRuntime; };
+    ultramaster-kr106 = callPackage ./ultramaster-kr106 juce8Args;
 
     # Phase 1 accept-source: GPL-3.0 / Apache-2.0, complete source, reviewed.
-    setekh = callPackage ./setekh { inherit pluginArtifacts juceRuntime; };
-    neuralnote = callPackage ./neuralnote { inherit pluginArtifacts juceRuntime; };
-    ripplerx = callPackage ./ripplerx { inherit pluginArtifacts juceRuntime; };
-    peakeater = callPackage ./peakeater { inherit pluginArtifacts juceRuntime; };
+    setekh = callPackage ./setekh juce8Args;
+    ripplerx = callPackage ./ripplerx juce8Args;
+    peakeater = callPackage ./peakeater (juce8Args // { juceSource = juce7SecuritySource; });
     toneshifteq = callPackage ./toneshifteq { inherit pluginArtifacts; };
-    intersect = callPackage ./intersect { inherit pluginArtifacts juceRuntime; };
-    audio-restoration-vst = callPackage ./audio-restoration-vst { inherit pluginArtifacts juceRuntime; };
+    audio-restoration-vst = callPackage ./audio-restoration-vst juce8Args;
   };
 
-  # The unfree/impure gate: experimental, missing-license, or binary-only.
+  # Explicitly selected, separately authorised local model. No bundled model
+  # or remote artifact download is permitted by the recipe's requireFile.
   unfreePackages = {
-    # Experimental GPU variants share the existing explicit conditional gate.
-    # MIGraphX is gated for validation maturity, not a non-free license claim.
-    intersect-cuda12 = freePackages.intersect.override { provider = "cuda12"; };
-    intersect-migraphx = freePackages.intersect.override { provider = "migraphx"; };
-    audio-restoration-vst-cuda = freePackages.audio-restoration-vst.override { provider = "cuda"; };
-
-    mechanodd = callPackage ./mechanodd { inherit pluginArtifacts juceRuntime; };
-    rdpiano = callPackage ./rdpiano { inherit pluginArtifacts projucer; };
-
-    # accept-experimental: requires Ollama at runtime, localhost network surface.
-    cavey = callPackage ./cavey { inherit pluginArtifacts juceRuntime; };
-
-    # blocked-pending-upstream: missing LICENSE file in repo (README claims MIT).
-    openkick = callPackage ./openkick { inherit pluginArtifacts juceRuntime; };
-
-    # blocked-pending-upstream: lumena submodule license unverified.
-    lumen = callPackage ./lumen { inherit pluginArtifacts juceRuntime; };
-
-    # binary-only-manual-approval: proprietary EULA-governed freeware.
-    mt-power-drum-kit = callPackage ./mt-power-drum-kit { inherit pluginArtifacts juceRuntime; };
+    neuralnote = callPackage ./neuralnote juce8Args;
   };
+
+  # Discovery metadata only. Neither the unfree flag nor a historical local
+  # audition establishes redistribution rights, source completeness or runtime ABI.
+  # These names are absent from runnable selectors until their individual gates clear.
+  heldPackageNames = [
+    "intersect" "intersect-cuda12" "intersect-migraphx" "audio-restoration-vst-cuda"
+    "gunk" "mechanodd" "rdpiano" "openkick" "lumen" "mt-power-drum-kit"
+  ];
 
   freePackageNames = builtins.attrNames freePackages;
   unfreePackageNames = builtins.attrNames unfreePackages;

@@ -3,6 +3,7 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   nlohmann_json,
@@ -12,13 +13,6 @@
 }:
 
 let
-  # Pin JUCE and the lumena submodule
-  juce-src = fetchFromGitHub {
-    owner = "juce-framework";
-    repo = "JUCE";
-    rev = "8.0.14";
-    hash = "sha256-oXFYfFqySW2XtM1e5/ifxAp9qSIVLzY1WAUKE3EscoQ=";
-  };
   lumena-src = fetchFromGitHub {
     owner = "pixelsncodes";
     repo = "lumena";
@@ -44,6 +38,7 @@ gccStdenv.mkDerivation {
     patchelf
   ];
 
+  passthru = { inherit juceSource; };
   buildInputs = juceRuntime.runtimeLibs ++ [ nlohmann_json ];
 
   dontPatchELF = true;
@@ -58,7 +53,7 @@ gccStdenv.mkDerivation {
         GIT_SHALLOW    TRUE
     )
     FetchContent_MakeAvailable(JUCE)' \
-      "add_subdirectory(${juce-src} juce)"
+      "add_subdirectory(${juceSource} juce)"
 
     # Inject lumena submodule (not fetched by shallow clone)
     rm -rf external/lumena
@@ -123,11 +118,13 @@ gccStdenv.mkDerivation {
     runHook postInstall
   '';
 
+  postInstall = (import ../../lib/native-notices.nix { inherit lib juceSource; }).lumen lumena-src;
+
   meta = {
     description = "Wavetable synthesiser with deterministic image-to-tone engine (Lens)";
     homepage = "https://github.com/pixelsncodes/lumen";
-    # MIT license for Lumen itself, but the lumena submodule license is unverified.
-    # Placed behind unfree gate until lumena license is confirmed compatible.
+    # Lumen and the pinned Lumena tree both contain MIT text. Keep conditional
+    # until the scope, asset rights and combined terms are independently reviewed.
     license = lib.licenses.unfree;
     platforms = lib.platforms.linux;
   };

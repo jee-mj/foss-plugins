@@ -1,0 +1,206 @@
+--- a/src/plugin/gui_plugin_bridge.cpp
++++ b/src/plugin/gui_plugin_bridge.cpp
+@@ -70,6 +70,13 @@
+ #define WGL_ACCELERATION_ARB          0x2003
+ #define WGL_FULL_ACCELERATION_ARB     0x2027
+ 
++struct MouseTransition {
++    int button;
++    bool down;
++    bool has_position;
++    short x, y;
++};
++
+ struct PluginGUI {
+     fx_engine_t    *engine;
+     fx_gui_state_t *gui_state;
+@@ -84,6 +91,13 @@
+     void           *parent_handle;
+     ImGuiContext   *imgui_ctx;
+     int             pending_theme; /* -1 = no override; else applied when gui_state exists */
++    // Window-owner thread owns native capture; ImGui consumes queued transitions.
++    CRITICAL_SECTION mouse_cs;
++    MouseTransition mouse_events[128];
++    unsigned mouse_count;
++    unsigned mouse_mask;
++    unsigned mouse_resync_mask;
++    bool mouse_resync;
+ };
+ 
+ /* Global mutex for GL/ImGui operations — serializes render frames
+@@ -91,6 +105,75 @@
+ static CRITICAL_SECTION s_gl_init_cs;
+ static bool s_gl_init_cs_ready = false;
+ 
++// The renderer may hold its global lock during a mouse release. Do not make
++// capture or delivery of button transitions depend on that lock.
++static void queue_mouse(PluginGUI *gui, MouseTransition event)
++{
++    EnterCriticalSection(&gui->mouse_cs);
++    if (gui->mouse_count == 128) {
++        // Bounded queue: repair the complete button state after overflow.
++        gui->mouse_count = 0;
++        gui->mouse_resync = true;
++        gui->mouse_resync_mask = gui->mouse_mask;
++    } else {
++        gui->mouse_events[gui->mouse_count++] = event;
++    }
++    LeaveCriticalSection(&gui->mouse_cs);
++}
++
++// Called only under the global ImGui lock, with this GUI's context current.
++static void drain_mouse(PluginGUI *gui)
++{
++    MouseTransition events[128];
++    unsigned count, mask;
++    bool resync;
++    EnterCriticalSection(&gui->mouse_cs);
++    count = gui->mouse_count;
++    memcpy(events, gui->mouse_events, count * sizeof(events[0]));
++    resync = gui->mouse_resync;
++    mask = gui->mouse_resync_mask;
++    gui->mouse_count = 0;
++    gui->mouse_resync = false;
++    LeaveCriticalSection(&gui->mouse_cs);
++
++    ImGuiIO& io = ImGui::GetIO();
++    if (resync)
++        for (int button = 0; button < 5; ++button)
++            io.AddMouseButtonEvent(button, (mask & (1u << button)) != 0);
++    for (unsigned i = 0; i < count; ++i) {
++        const MouseTransition& event = events[i];
++        if (event.has_position)
++            io.AddMousePosEvent((float)event.x, (float)event.y);
++        io.AddMouseButtonEvent(event.button, event.down);
++    }
++}
++
++static int mouse_button(UINT msg, WPARAM wp, bool& down)
++{
++    down = true;
++    switch (msg) {
++    case WM_LBUTTONUP: down = false; [[fallthrough]];
++    case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: return 0;
++    case WM_RBUTTONUP: down = false; [[fallthrough]];
++    case WM_RBUTTONDOWN: case WM_RBUTTONDBLCLK: return 1;
++    case WM_MBUTTONUP: down = false; [[fallthrough]];
++    case WM_MBUTTONDOWN: case WM_MBUTTONDBLCLK: return 2;
++    case WM_XBUTTONUP: down = false; [[fallthrough]];
++    case WM_XBUTTONDOWN: case WM_XBUTTONDBLCLK: return HIWORD(wp) == XBUTTON1 ? 3 : 4;
++    default: return -1;
++    }
++}
++
++static void cancel_mouse(PluginGUI *gui)
++{
++    // Capture transitions can synchronously re-enter this WndProc.
++    unsigned old = gui->mouse_mask;
++    gui->mouse_mask = 0;
++    for (int i = 0; i < 5; ++i)
++        if (old & (1u << i))
++            queue_mouse(gui, {i, false, false, 0, 0});
++}
++
+ /* ─── WndProc ──────────────────────────────────────────────────────────── */
+ 
+ static LRESULT CALLBACK PluginWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
+@@ -101,12 +184,38 @@
+      * We MUST NOT call ImGui functions without a valid context. */
+     PluginGUI *gui = (PluginGUI *)GetWindowLongPtrW(hwnd, GWLP_USERDATA);
+ 
+-    if (gui && gui->imgui_ctx && s_gl_init_cs_ready) {
++    if (gui) {
++        bool down;
++        int button = mouse_button(msg, wp, down);
++        if (button >= 0) {
++            unsigned old = gui->mouse_mask;
++            unsigned bit = 1u << button;
++            if (down) gui->mouse_mask |= bit;
++            else gui->mouse_mask &= ~bit;
++            queue_mouse(gui, {button, down, true, (short)LOWORD(lp), (short)HIWORD(lp)});
++            // Capture belongs to the HWND's owner, never the renderer.
++            if (down && !old && !GetCapture()) SetCapture(hwnd);
++            if (!down && !gui->mouse_mask && GetCapture() == hwnd) ReleaseCapture();
++            return (button >= 3) ? TRUE : 0;
++        }
++        if (msg == WM_CAPTURECHANGED && (HWND)lp != hwnd) {
++            cancel_mouse(gui);
++        } else if (msg == WM_CANCELMODE || msg == WM_KILLFOCUS) {
++            cancel_mouse(gui);
++            if (GetCapture() == hwnd) ReleaseCapture();
++        }
++    }
++
++    if (gui && s_gl_init_cs_ready) {
+         /* Try to acquire the render lock — if the render thread has it,
+          * skip ImGui processing (don't block the Windows message pump) */
+         if (TryEnterCriticalSection(&s_gl_init_cs)) {
+-            ImGui::SetCurrentContext(gui->imgui_ctx);
+-            LRESULT result = ImGui_ImplWin32_WndProcHandler(hwnd, msg, wp, lp);
++            LRESULT result = 0;
++            if (gui->imgui_ctx) {
++                ImGui::SetCurrentContext(gui->imgui_ctx);
++                drain_mouse(gui);
++                result = ImGui_ImplWin32_WndProcHandler(hwnd, msg, wp, lp);
++            }
+             LeaveCriticalSection(&s_gl_init_cs);
+             if (result)
+                 return 0;
+@@ -279,6 +388,7 @@
+         wglMakeCurrent(gui->hdc, gui->hglrc);
+         ImGui::SetCurrentContext(gui->imgui_ctx);
+ 
++        drain_mouse(gui);
+         ImGui_ImplOpenGL3_NewFrame();
+         ImGui_ImplWin32_NewFrame();
+         ImGui::NewFrame();
+@@ -689,6 +799,9 @@
+     gui->width  = 1200;
+     gui->height = 700;
+     gui->pending_theme = -1;
++#ifdef _WIN32
++    InitializeCriticalSection(&gui->mouse_cs);
++#endif
+     gui_dbg("gui_create done gui=%p", gui);
+     return gui;
+ }
+@@ -719,6 +832,9 @@
+     if (!gui_ptr) return;
+     PluginGUI *gui = (PluginGUI *)gui_ptr;
+     oxfx_gui_detach(gui_ptr);
++#ifdef _WIN32
++    DeleteCriticalSection(&gui->mouse_cs);
++#endif
+     delete gui;
+ }
+ 
+@@ -904,11 +1020,18 @@
+     gui_dbg("gui_detach stopping render thread...");
+ 
+ #ifdef _WIN32
++    cancel_mouse(gui);
++    if (gui->hwnd && GetCapture() == gui->hwnd) ReleaseCapture();
+     if (gui->render_thread) {
+         WaitForSingleObject(gui->render_thread, INFINITE);
+         CloseHandle(gui->render_thread);
+         gui->render_thread = NULL;
+     }
++    // The old editor's events must not leak into a later attach.
++    EnterCriticalSection(&gui->mouse_cs);
++    gui->mouse_count = gui->mouse_mask = gui->mouse_resync_mask = 0;
++    gui->mouse_resync = false;
++    LeaveCriticalSection(&gui->mouse_cs);
+     if (gui->hglrc) {
+         wglDeleteContext(gui->hglrc);
+         gui->hglrc = NULL;
+@@ -957,6 +1080,10 @@
+ 
+ #ifdef _WIN32
+     if (gui->hwnd) {
++        if (!visible) {
++            cancel_mouse(gui);
++            if (GetCapture() == gui->hwnd) ReleaseCapture();
++        }
+         ShowWindow(gui->hwnd, visible ? SW_SHOW : SW_HIDE);
+     }
+ #elif defined(__linux__)

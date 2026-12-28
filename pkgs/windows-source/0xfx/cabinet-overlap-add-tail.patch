@@ -1,0 +1,13 @@
+--- a/src/engine/internal/cab_ir.c
++++ b/src/engine/internal/cab_ir.c
+@@ -655,7 +655,9 @@
+     /* Store the tail (samples n..fft_size-1) for next block */
+     int tail_len = fft_size - n;
+     for (int i = 0; i < tail_len; i++) {
+-        cab->overlap_buf[i] = cab->time_buf[n + i] * scale;
++        // Shift and accumulate the unconsumed tail from earlier blocks.
++        // Forward traversal is safe because the source index is always higher.
++        cab->overlap_buf[i] = cab->time_buf[n + i] * scale + cab->overlap_buf[n + i];
+     }
+     /* Zero the rest of overlap in case block size changes */
+     for (int i = tail_len; i < fft_size; i++) {

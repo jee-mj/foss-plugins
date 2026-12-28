@@ -1,0 +1,106 @@
+diff --git a/src/engine/internal/studio.c b/src/engine/internal/studio.c
+index 94084da..f2c13fe 100644
+--- a/src/engine/internal/studio.c
++++ b/src/engine/internal/studio.c
+@@ -54,7 +54,8 @@ typedef struct {
+     float delay_buf[BRICK_MAX_LOOKAHEAD]; /* look-ahead delay line */
+     int   delay_len;                       /* actual delay length in samples */
+     int   delay_pos;                       /* write position */
+-    float envelope;                        /* gain reduction envelope */
++    int   peak_hold;                       /* remaining look-ahead samples */
++    float envelope;                        /* held input peak, then release */
+ } brick_wall_state_t;
+
+ /* ══════════════════════════════════════════════════════════════════
+@@ -287,6 +288,9 @@ static void reel_warmth_process(fx_studio_instance_t *p, float *buf, int n, floa
+     float bias = p->params[2];
+     float hysteresis_fb = 0.3f + (1.0f - bias) * 0.4f;  /* 0.3-0.7 feedback */
+     float saturation_drive = 1.0f + (1.0f - bias) * 1.0f;  /* more harmonics when under-biased */
++    /* Drive multiplies the return too. Limit the slope at silence, not
++     * the input drive: above unity either polarity can latch indefinitely. */
++    hysteresis_fb = fminf(hysteresis_fb, 0.99f / saturation_drive);
+
+     /* LFO rates for wow and flutter */
+     float wow_rate = 0.5f;       /* ~0.5 Hz slow wow */
+@@ -298,7 +302,7 @@ static void reel_warmth_process(fx_studio_instance_t *p, float *buf, int n, floa
+         float x = buf[i] * input_gain;
+
+         /* Simplified hysteresis tape saturation:
+-         * x_sat = tanh(x + feedback * z1)
++         * x_sat = tanh(drive * (x + feedback * z1))
+          * z1 = x_sat
+          * This creates the asymmetric, history-dependent saturation of tape */
+         float x_hyst = x + hysteresis_fb * s->hysteresis_z1;
+@@ -306,7 +310,7 @@ static void reel_warmth_process(fx_studio_instance_t *p, float *buf, int n, floa
+
+         /* Soft saturation (tape-like) */
+         float x_sat = tanhf(x_hyst);
+-        s->hysteresis_z1 = x_sat;
++        s->hysteresis_z1 = fabsf(x_sat) < 1e-15f ? 0.0f : x_sat;
+
+         /* Speed-dependent HF rolloff */
+         x_sat = fx_biquad_process(&s->hf_rolloff, x_sat);
+@@ -372,8 +376,6 @@ static void brick_wall_process(fx_studio_instance_t *p, float *buf, int n, float
+     else                 release_ms = 150.0f; /* auto: moderate default */
+
+     float release_coeff = expf(-1.0f / (release_ms * 0.001f * sr));
+-    /* Fast attack for brickwall: essentially instant */
+-    float attack_coeff = expf(-1.0f / (0.05f * 0.001f * sr));
+
+     for (int i = 0; i < n; i++) {
+         float x = buf[i];
+@@ -386,28 +388,24 @@ static void brick_wall_process(fx_studio_instance_t *p, float *buf, int n, float
+         s->delay_pos++;
+         if (s->delay_pos >= s->delay_len) s->delay_pos = 0;
+
+-        /* Peak detection on current (non-delayed) sample */
+-        float abs_x = fabsf(x);
+-
+-        /* Envelope: fast attack, variable release */
+-        if (abs_x > s->envelope) {
+-            s->envelope = attack_coeff * s->envelope + (1.0f - attack_coeff) * abs_x;
+-        } else {
+-            s->envelope = release_coeff * s->envelope;
++        /* Catch peaks immediately and hold through the sample's exit from
++         * the delay, including equal peaks and across call boundaries. */
++        if (s->peak_hold > 0) --s->peak_hold;
++        else s->envelope *= release_coeff;
++        float peak = fabsf(x);
++        if (peak >= s->envelope) {
++            s->envelope = peak;
++            s->peak_hold = s->delay_len;
+         }
+
+-        /* Compute gain reduction */
+-        float gain = 1.0f;
+-        if (s->envelope > threshold_lin) {
+-            gain = threshold_lin / (s->envelope + 1e-30f);
+-        }
++        /* A smaller peak hidden during a hold can outlive the larger one.
++         * Include the outgoing sample before applying the no-boost curve. */
++        s->envelope = fmaxf(s->envelope, fabsf(delayed));
++        float level = fmaxf(threshold_lin, s->envelope);
++        float gain = level > ceiling_lin ? ceiling_lin / level : 1.0f;
+
+-        /* Apply ceiling */
+-        gain *= ceiling_lin / threshold_lin;
+-        if (gain > 1.0f) gain = 1.0f;
+-
+-        /* Apply to delayed signal */
+-        buf[i] = delayed * gain;
++        /* Bound final float rounding at the sample ceiling. */
++        buf[i] = fminf(ceiling_lin, fmaxf(-ceiling_lin, delayed * gain));
+     }
+ }
+
+@@ -699,7 +697,9 @@ static void precision_eq_init(fx_studio_instance_t *p, float sr) {
+     fx_biquad_peak(&s->mid_bell, 1200.0f, 0.0f, 1.0f, sr);
+     fx_biquad_highshelf(&s->high_shelf, 12000.0f, 0.0f, sr);
+     memset(s->cached_params, 0, sizeof(s->cached_params));
+-    s->cached_sr = sr;
++    /* Flat coefficients do not represent all-zero knobs. Force the first
++     * active block to build the cache, even for that valid setting. */
++    s->cached_sr = 0.0f;
+
+     p->state = s;
+     p->params[0] = 0.0f;  /* HP freq (off) */

@@ -1,0 +1,476 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "306e4a82eb9e6d4c301022e4e56075708fa6fbcc",
+        "path": "CHANGELOG.md",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "CHANGELOG.md",
+      "sha256": "97f339f03b9838b4484e30e4b557906a73e41f1c56c025f2e4141d6ca987d54b",
+      "size": 3840
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "6cc5da673d1436f154d478004db4925c0baca19d",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "ff6067f16668a670b3ac47630a15f81b9b5c67d2be23c00869f4d2158bf98664",
+      "size": 3626
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "223c64bef2de69344fcd4fac6af7287478f34d22",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "README.md",
+      "sha256": "b55b3ed0a33821d603cf778b7fe665e6a2eead3a9b80646069365aa642f3904f",
+      "size": 5370
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f231bc1ffc6a0c49bd09fd3526581586614ed56a",
+        "path": "Source/Core/DelayEngine.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Core/DelayEngine.cpp",
+      "sha256": "48ce0b8e80f5ba71ac98c3367f2996dc4e696dbecfc0db12ff8ebccb16828fe2",
+      "size": 45060
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7f2eb57ce850ead30618afa263d49de49749623e",
+        "path": "Source/Core/DelayEngine.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Core/DelayEngine.h",
+      "sha256": "022a031432d98d7214f4cf1147ceacec25d8ba70ca4299ba8d0ff06abdc5f60c",
+      "size": 4863
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "508cdc89c0c4432a4b87b2ebb2007037be607346",
+        "path": "Source/Plugin/DelayLookAndFeel.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Plugin/DelayLookAndFeel.cpp",
+      "sha256": "bb9afacd70920e42a4910c443c53dec8e393badbfbcea3cfa970c67e776bc4ef",
+      "size": 12723
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3252f8498a2e088d88116fac8c5e7ec9f63ee535",
+        "path": "Source/Plugin/DelayLookAndFeel.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Plugin/DelayLookAndFeel.h",
+      "sha256": "ec3ba747a0c7eac435771c8f669bc745cb697d99fc330e192567c8fd1040db35",
+      "size": 1830
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "fee0a59b499ed1905ad12f2748aadd4beace9470",
+        "path": "Source/Plugin/Parameters.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Plugin/Parameters.cpp",
+      "sha256": "0687979b31d8fe169993d746d05fbfe91bc489372a9ee209c0cdd1eca61e58a7",
+      "size": 9655
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d85b25b5b52fba15ff32fb5c2dec4c55baf07f9d",
+        "path": "Source/Plugin/Parameters.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Plugin/Parameters.h",
+      "sha256": "963ea25a99136efd549a85c006d4e78a38c76a7bae84d4a12499c5ff39f1bcc7",
+      "size": 1123
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f59f496904bfde099f6af536ff58df6a8d26d184",
+        "path": "Source/Plugin/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Plugin/PluginEditor.cpp",
+      "sha256": "224b2f6a0f42ec4627974c987506ca8659d15caaa48925341b20b18425557889",
+      "size": 51117
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "2e915506a6d729a9ad5da1e06f7036face5dcc94",
+        "path": "Source/Plugin/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Plugin/PluginEditor.h",
+      "sha256": "e062277a4cc7f9aaf9252ccfba1aea59033032153173cdb79c9d7f91ea8bec2e",
+      "size": 2913
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "205e7fabe8ca1aa71efcfa46f72c9a29227d6a5d",
+        "path": "Source/Plugin/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Plugin/PluginProcessor.cpp",
+      "sha256": "abdedba312adde73fb4e0aad16c9fa0fcd3cedd023e67a8373d67eae771d1f57",
+      "size": 33890
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "00c653669ace3ce7226f0fa2d7658a9f8c628642",
+        "path": "Source/Plugin/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Plugin/PluginProcessor.h",
+      "sha256": "203cbd0af7045c2d307ae7772aa9220036cbcf2b3879979dfbbbfdf03edd307d",
+      "size": 4424
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "755792d4a4f49bfa2b6f03ff9be507ef2a5f58ab",
+        "path": "Source/Plugin/Theme.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/Plugin/Theme.h",
+      "sha256": "4e72c9b94e7660b05280809417fe104d20899dafa5bd16e41b167f8228c085f6",
+      "size": 659
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e0a6084032fef8b80822fa5ecf6c1614b7382575",
+        "path": "Source/suite/ABCompare.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/ABCompare.cpp",
+      "sha256": "c805d02b05627f1abbecdbec49762a189b7b836309a30bcb5ba76bc4646b248b",
+      "size": 990
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a77d8625b8e4196cab96b67fee3786520c3d070d",
+        "path": "Source/suite/ABCompare.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/ABCompare.h",
+      "sha256": "f8bb141b52f24924b07837769d7b33642d811903802d0e90e650ef8f3f6f1827",
+      "size": 696
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b82dd3c413278e35da9142b93836232c3f4c4870",
+        "path": "Source/suite/MidiCcControls.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/MidiCcControls.h",
+      "sha256": "e94890b7a2636406f473e9f7329294b0bc55575c7f009a6cb9d48c7eda1eaee0",
+      "size": 5632
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7c6a1d1511267c0e49fe7bb7cbc5aa9a4e363b08",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "eeb5ee45a24382de0eb07444be2d4af19c070e3181153d53ebfd757c5256fad3",
+      "size": 11983
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "654b58db2498f519098159f9fc90fe0e1c19b1f0",
+        "path": "Source/suite/MidiCcSpans.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/MidiCcSpans.h",
+      "sha256": "1b2671f07477d1b232d8100eb84b2c6318c188f1fcab93ee27fc83c1d84cbd64",
+      "size": 856
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d64ca25607323146daf7ced18fc6a59ae8147dc4",
+        "path": "Source/suite/ParameterUndo.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/ParameterUndo.cpp",
+      "sha256": "52a970b552737171d4b3ff286457d563d62255e777f3729cdc1c0c6ebf6da2d1",
+      "size": 4338
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ab20b215c014b7a757b0ea56212c4a368211b056",
+        "path": "Source/suite/ParameterUndo.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/ParameterUndo.h",
+      "sha256": "aa46b4adfc2818b5cab87b7f6806c4917801d04dd8da0e28145745b5cbe2b2c0",
+      "size": 1938
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bfcce35054b64747874329cc20f0ef08336b26d7",
+        "path": "Source/suite/PresetBrowser.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/PresetBrowser.cpp",
+      "sha256": "7fce4822b483a6bc5180ef8cfc294f704f818f165abe1a04c546c721d3607556",
+      "size": 11190
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "33ac1ba6d657dfd46ee184f07a732c3690bba18c",
+        "path": "Source/suite/PresetBrowser.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/PresetBrowser.h",
+      "sha256": "04e53b4e73782a84b95027f35bea4e3f02d25fc2eac47cb0a7531a6895461857",
+      "size": 2749
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8ac03fbdfa672e2dfa50fda9ec09c7825bd8325b",
+        "path": "Source/suite/PresetStore.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/PresetStore.cpp",
+      "sha256": "bc17e7b01733f0ef16aba326e9269ce98490775277624fac7529ac4eb8a4dad6",
+      "size": 4107
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "43946a5a114511f3b5ad4b93522f92940b0c8834",
+        "path": "Source/suite/PresetStore.h",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "Source/suite/PresetStore.h",
+      "sha256": "7b41bab225453d195b96eaf4481a888c1711064673056f7e3be200bde899270f",
+      "size": 1580
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "fbe34e1f18e434f3be971bea082a6ac87e8d1850",
+        "path": "THIRD_PARTY.md",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "THIRD_PARTY.md",
+      "sha256": "4082be3f439205096a6f336616a2565668c96421f797cff2b2cf6301eb34ff7d",
+      "size": 990
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "40e03ed9ccbdce9f04e54323f5e12f1b50f37c6b",
+        "path": "assets/ARTWORK.md",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "assets/ARTWORK.md",
+      "sha256": "c42e81b981dd81c01cf7d44437a1f804c2a84dd43f2c9e372a94f05fd4055dac",
+      "size": 640
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0030",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "4d4f348826e593e4de2a71a37aea000bcd65fe8e",
+        "path": "licenses/openEDMFilter-MIT.txt",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "licenses/openEDMFilter-MIT.txt",
+      "sha256": "a8147fa90373f1f4f210951f49c84779ae4177e30f1de1898e4ca904ed182986",
+      "size": 1069
+    }
+  ],
+  "fullProjectionId": "alan-effects-openEDMDelay",
+  "fullSourceNar": "sha256-LFvvR6jqHPScUrtQ1LoAwHOmzVIlExCp5zPYH1mPYt0=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "7ed76a4b1841229491a0c0732b61373af0430bd2",
+        "path": "assets/echo-reel.svg",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "assets/echo-reel.svg",
+      "sha256": "c999542f5ad03caa58f598bc870cdb9d74e6cec8c5749a1c8a8e263e59ab6c26",
+      "size": 578
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "941758f26ad31d5451e6631b15ad1911ee814635",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openEDMDelay",
+        "revision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "path": "assets/icon.png",
+      "sha256": "54aa05d24b235901c560eb22f7d83e4e478433fb42dd536816de0aeb5b10e6a4",
+      "size": 1254677
+    }
+  ],
+  "projectionId": "alan-effects-openEDMDelay-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-Onzah9HU0Rd8/hSwlEsN1zdkh7JCCSL44IJvpDZtICc="
+}

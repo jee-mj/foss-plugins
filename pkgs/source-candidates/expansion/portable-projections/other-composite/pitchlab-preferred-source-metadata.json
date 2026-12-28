@@ -1,0 +1,49 @@
+{
+  "upstream": "NicolasGoeddel/PitchLab",
+  "pin": "6d219387a2499a0f5f5de43887a642064f833b57",
+  "files": [
+    {
+      "path": "ml/src/pitchlab_ml/beatbox_export.py",
+      "gitblob": "5dd3ec52cfc54d33ff459b172cc8fb3d7c07c74d",
+      "bytes": 10753,
+      "sha256": "6bb32f85aa28761bee1e54d8c9b582731c33b05b6986938cd6f0654339e3c70d"
+    },
+    {
+      "path": "ml/src/pitchlab_ml/export_weights.py",
+      "gitblob": "1d0aa2e9f5c731e7974246e754855c44bb143c67",
+      "bytes": 12454,
+      "sha256": "194e09b3c70571d37a2e6da90a7b8e28c033461c5c719a2d3916ed921cf1849a"
+    },
+    {
+      "path": "models/README.md",
+      "gitblob": "00b6ffece99b270070f88aa0e97de97624feec2a",
+      "bytes": 1229,
+      "sha256": "55d413521c4236c550bc014630ee27a419cd411990548cc1d37f82f94ead176a"
+    },
+    {
+      "path": "models/beatbox/Nicolas.json",
+      "gitblob": "45a05ccae8f54ff3e508961ea2a09e1eb93ff339",
+      "bytes": 731807,
+      "sha256": "80262306a419f75688618d1538e6d465c0fab17c866cda5136f8df3a5503c031"
+    },
+    {
+      "path": "models/formant/Default.json",
+      "gitblob": "ae174ad7f0957bd5122fa1d3e5d636417ad9b6b6",
+      "bytes": 676952,
+      "sha256": "c34483abc6008d1c1434f2ef4069a539802d33ffb5b3525b326ccd513599b47b"
+    },
+    {
+      "path": "models/formant/Nicolas V1.json",
+      "gitblob": "9ebc2a74b3c2ee510163a4956ac6d1e3eec38092",
+      "bytes": 675731,
+      "sha256": "7a2e45c9d8c0846788940cc4d09c4615cc294c75d650ec5e635154ebbec7bfcf"
+    },
+    {
+      "path": "models/formant/Nicolas.json",
+      "gitblob": "fbe450818e1d6d6406866bbde69e460ab7550b19",
+      "bytes": 674803,
+      "sha256": "90bf6aec9938db304c24e566183df42d6cdf225554fc3c205100e5c4a671157e"
+    }
+  ],
+  "scope": "Separate already-held numerical model JSON/exporter-source receipts; no training data, recordings, demos or model payload committed. Exporter discrepancy and dependencies/historic training rights remain release gates."
+}

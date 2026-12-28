@@ -21,4 +21,4 @@ not the completion of planned delay/reverb functionality.
 
 Conventional delay DSP component; no acceleration backend, model or neural runtime
 pin. Investigate native Linux CPU packaging and circular-buffer behavior first.
-All campaign validation stages were not run; no hardware success is claimed.
+All validation stages were not run; no hardware success is claimed.

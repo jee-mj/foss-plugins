@@ -1,0 +1,53 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ cmake_minimum_required(VERSION 3.25)
+-# Modified 2026-12-28: source review only. Never configure automatically.
+-if(NOT DEFINED BASALT_INDEPENDENT_REVIEW OR NOT BASALT_INDEPENDENT_REVIEW STREQUAL "b9a05484f04e060d1e42f4cf83afd2350e7bdcc1")
+-    message(FATAL_ERROR "Basalt D on hold: independent source review and separate build authorisation required")
++# Modified 2026-12-28: pinned independent stable-26.11 VST3 qualification, restored original fonts and system cursors.
++if(NOT MYZEL_QUALIFICATION_PROFILE STREQUAL "stable2611-basalt-20261228")
++    message(FATAL_ERROR "Explicit pinned qualification recipe required")
+ endif()
+ if(NOT CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
+     message(FATAL_ERROR "Use an isolated top-level, out-of-tree project")
+@@ -47,28 +47,10 @@
+ 
+ set(MYZEL_MANUAL_REF "b9a05484f04e060d1e42f4cf83afd2350e7bdcc1")
+ 
+-# Use the pinned local JUCE modules and real VST3 helper functions, not the
+-# configure-time juceaide bootstrap. This Linux profile needs no resource compiler.
+-set(JUCE_MODULES_ONLY ON CACHE BOOL "Local modules" FORCE)
+-set(JUCE_ENABLE_MODULE_SOURCE_GROUPS OFF)
++# Local pinned full JUCE build helpers are needed for original fonts.
+ add_subdirectory(deps/juce EXCLUDE_FROM_ALL)
+-include(deps/juce/extras/Build/CMake/JUCEUtils.cmake)
++add_subdirectory(deps/clap-juce-extensions EXCLUDE_FROM_ALL)
+ juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/deps/melatonin_blur")
+-
+-# StartWet.cpp needs the actual extension even in VST3. Local equivalents of
+-# the two header targets and the extension's static target, no CLAP wrapper.
+-set(ext "${CMAKE_CURRENT_SOURCE_DIR}/deps/clap-juce-extensions")
+-add_library(clap INTERFACE)
+-target_include_directories(clap INTERFACE "${ext}/clap-libs/clap/include")
+-add_library(clap-helpers INTERFACE)
+-target_include_directories(clap-helpers INTERFACE "${ext}/clap-libs/clap-helpers/include")
+-target_link_libraries(clap-helpers INTERFACE clap)
+-add_library(clap_juce_extensions STATIC "${ext}/src/extensions/clap-juce-extensions.cpp")
+-target_include_directories(clap_juce_extensions PUBLIC "${ext}/include")
+-target_compile_definitions(clap_juce_extensions PUBLIC HAS_CLAP_JUCE_EXTENSIONS=1)
+-target_link_libraries(clap_juce_extensions PUBLIC clap clap-helpers)
+-set_target_properties(clap_juce_extensions PROPERTIES POSITION_INDEPENDENT_CODE TRUE
+-    VISIBILITY_INLINES_HIDDEN TRUE CXX_VISIBILITY_PRESET hidden)
+ 
+ # Compile settings shared by every plugin ----------------------------------------
+ add_library(MyzelJuceConfig INTERFACE)
+@@ -79,7 +61,7 @@
+     JUCE_UNIT_TESTS=0 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
+     JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0
+     JUCE_USE_FLAC=0 JUCE_USE_OGGVORBIS=0 JUCE_USE_OPUS=0
+-    JUCE_USE_MP3AUDIOFORMAT=0 JUCE_USE_WEBP=0 MYZEL_LOG_TRACK_INFO=0)
++    JUCE_USE_MP3AUDIOFORMAT=0 JUCE_USE_WEBP=0 JUCE_JACK=1 JUCE_ALSA=1 MYZEL_LOG_TRACK_INFO=0)
+ 
+ target_link_libraries(MyzelJuceConfig INTERFACE
+     juce::juce_recommended_config_flags

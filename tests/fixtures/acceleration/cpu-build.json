@@ -11,7 +11,7 @@
       "source_revision": "1111111111111111111111111111111111111111", "runtime_id": "synthetic-ort-cpu-1.24.2",
       "validation": {"evaluation": "not-run", "build": "passed", "load": "not-run", "model_execution": "not-run", "provider_execution": "not-run", "host": "not-run", "reason": null},
       "evidence": [{
-        "kind": "verification", "reference": "tests/fixtures/acceleration/cpu-build.json", "revision": "1111111111111111111111111111111111111111", "stage": "build", "summary": "Synthetic build evidence for validator tests, not a campaign result.",
+        "kind": "verification", "reference": "tests/fixtures/acceleration/cpu-build.json", "revision": "1111111111111111111111111111111111111111", "stage": "build", "summary": "Synthetic build evidence for validator tests, not a release test.",
         "subject": {"package_attribute": "synthetic-cpu", "source_revision": "1111111111111111111111111111111111111111", "artifact": "sha256:2222222222222222222222222222222222222222222222222222222222222222", "attempt": null, "runtime_id": "synthetic-ort-cpu-1.24.2", "model_id": null, "model_sha256": null,
           "environment": {"os": "linux", "architecture": "x86_64", "execution_context": "linux", "gpu_vendor": null, "gpu_model": null, "driver": null}}
       }],

@@ -1,0 +1,1552 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "5feba64446448efed2295d2c6cf84c1f6c3dc3ca",
+        "path": "CHANGELOG.md",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "CHANGELOG.md",
+      "sha256": "2a7c8244c42a79fab9b14866746ebb4eeeb9a34c7a9c388b42f1eedc667db8f5",
+      "size": 7261
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "72c0ba8a244f88c48ac4a00457990ab8f16de7e5",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "8143e6eafa97576bc7c517015d058f4f69f60843f491508bc549ade606045224",
+      "size": 6874
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "a8c4cf129f5d511224c9ca2cb2012f28c8f6fdcb",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "README.md",
+      "sha256": "1ccb9d96151d63cdcc1fe8a0445e7641c061d8044947f56324022b560d63b6c6",
+      "size": 6921
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c3a208bc1b04f484d9388a379a0c771327efc0d0",
+        "path": "Source/Editor/ChannelRack.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/ChannelRack.cpp",
+      "sha256": "85d9e5ef5b9fdf94fc81a71817279e48c763ededc93d49f752191c28480065aa",
+      "size": 10093
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e298b8852476d3290268287e0f053beeed825956",
+        "path": "Source/Editor/ChannelRack.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/ChannelRack.h",
+      "sha256": "9375cb876a28a52fa14492d159e37812fd6e1e2818874fec3d0fd9bd664e8cd7",
+      "size": 2167
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "07299f3674c089653c485ff4d58f02a3cc7a8ce4",
+        "path": "Source/Editor/EditorFactory.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/EditorFactory.cpp",
+      "sha256": "fe42405f91b719be0e834b706c0bcedd4ceac9de3c23dfd9a4c61dcea33f98e7",
+      "size": 210
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3dbab515d7b015e8392315fd437d2fcadfe174da",
+        "path": "Source/Editor/FruitLookAndFeel.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/FruitLookAndFeel.cpp",
+      "sha256": "80e8b6d08f5866e15031c36258c6984d095e611c68575f32ea29faa13c71b6b3",
+      "size": 25144
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b60107296f81f7df77e9d7a59a827529e9ce3388",
+        "path": "Source/Editor/FruitLookAndFeel.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/FruitLookAndFeel.h",
+      "sha256": "f5fb5a5720e8dbbe7aac1245fe7b86bb219162349bf60a85f5bbdb583e0f875c",
+      "size": 4220
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5bc696180c8de7b5e335495dcad39249cbf03b72",
+        "path": "Source/Editor/InspectorPanel.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/InspectorPanel.cpp",
+      "sha256": "92c47243b78feec74cef9df0ff75a235e5b5395ac16ab1dac8cef713fa354820",
+      "size": 30379
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "08f6088668b231fd199407184978593d595b40cd",
+        "path": "Source/Editor/InspectorPanel.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/InspectorPanel.h",
+      "sha256": "b74b0066f8c4abe198cb63469da6b61f7263fc9adf824adc2633a5b5e8e26773",
+      "size": 3803
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "80227e8dbd2441960905a46a4894cafafb15c54f",
+        "path": "Source/Editor/ParamBinding.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/ParamBinding.cpp",
+      "sha256": "fe98021729464826600c278517693604e31fb4d1171047071b87d5aafb3c437d",
+      "size": 23245
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "85b1faedf059c9b256251d4c8168a5cae411ec3d",
+        "path": "Source/Editor/ParamBinding.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/ParamBinding.h",
+      "sha256": "8e7a642393f0715e2f91c3561e363979ffe4e44cc83d96876ddcaed511eed6da",
+      "size": 8068
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b4757235a9c5454c44ccf23ea005f0ce77e44bd7",
+        "path": "Source/Editor/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/PluginEditor.cpp",
+      "sha256": "38b7dafe57d85bf63280273a36f9e21b094011d96494c548a4072ce416ba9631",
+      "size": 28522
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "372ea8ed51b102520a77ac69c726dc521a4a5cd1",
+        "path": "Source/Editor/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/PluginEditor.h",
+      "sha256": "6c74009c7ae7df053562a0b74529936452500f60878898acafb8d30c166adc2b",
+      "size": 2743
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5e73338be28f7135f8a78ccc128bbbb50b401689",
+        "path": "Source/Editor/SampleBrowserModal.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/SampleBrowserModal.cpp",
+      "sha256": "ca8296f3ab89adc1b4b9851c07aea999cd58a8246e69b99f1d3746ef9ebfaf65",
+      "size": 26268
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e6626cc30354a6b9a994c1cfb55caeded6ac450d",
+        "path": "Source/Editor/SampleBrowserModal.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/SampleBrowserModal.h",
+      "sha256": "e291d1c76a7c448a02c410d32619f5ae06b945e1e0cf1a653b39e46a2f3de31c",
+      "size": 3347
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8ec6f767fbbdd74da2bfb9fd4b1b9944b1844562",
+        "path": "Source/Editor/SongStrip.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/SongStrip.cpp",
+      "sha256": "c8dd1f48687509ab0fcfa297c318a62ca71534c8c276f02fe996b2e244ac2821",
+      "size": 9531
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "47c4b3ae1180d15c5afa06c7060cd3741a407019",
+        "path": "Source/Editor/SongStrip.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/SongStrip.h",
+      "sha256": "6311467326ba93b244f07020cf3d7b6abfd2c82046e2fc1d6500e549df4a2b54",
+      "size": 1527
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7970161b52b146909123464b3a9ed2d688378e42",
+        "path": "Source/Editor/StepPad.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/StepPad.cpp",
+      "sha256": "88b8ac32d1011a44d8a8b12a51508a930e7dad8ebcbaf1df9f3ca6541a2d1dfe",
+      "size": 14707
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3246a9d3c54960fa36bbe6eb3945b3d0ee21785a",
+        "path": "Source/Editor/StepPad.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/StepPad.h",
+      "sha256": "f42248d51fba3e4773989699f3505a68b754fed8729273d02ca43567a752c536",
+      "size": 2051
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3ec221bed9b2b343d1aaad8b5d7eba649cad2087",
+        "path": "Source/Editor/Theme.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/Theme.h",
+      "sha256": "1d3dc0234c784dd99d6ef0a7d36378652676661c6ae1644b7b661e7f45377736",
+      "size": 5762
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3b8b8ffaedd637478e64176fe3ac7a3b0a534b59",
+        "path": "Source/Editor/TrackRow.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/TrackRow.cpp",
+      "sha256": "3a2e163e4620677900c46d74d27d4f7c85770ae23d23ba4fec581be276d76917",
+      "size": 19434
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "115cb6b5ecb42d9d87159aca76a244bcb7c93256",
+        "path": "Source/Editor/TrackRow.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/TrackRow.h",
+      "sha256": "45de5b258d9a824edd510b80e2e5642350d8fe72cee6e468851b35b9cae7968d",
+      "size": 3873
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "82939b541160b609bebd6660deb1d0948591b387",
+        "path": "Source/Editor/TransportStrip.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/TransportStrip.cpp",
+      "sha256": "75a54ca1a9bdc85ab00d883b82e3372e06c257081be1d908b345e84560c37e6a",
+      "size": 14759
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6eb9e306b048296e0e6b0d05dc61a1b87ccf2c2a",
+        "path": "Source/Editor/TransportStrip.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/TransportStrip.h",
+      "sha256": "373951a433161bbd9c1fcc1769ea91fd5f517ba3a70bb02467ba31feea7d0f97",
+      "size": 2589
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "61288f768760037ebaffa213f9a748e80b391fc0",
+        "path": "Source/Editor/UtilityBar.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/UtilityBar.cpp",
+      "sha256": "4c0e22465a3408eb9b5b6983df2b5257f524dc752fbb39382da9ec89f60320b4",
+      "size": 12793
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "68f6275222ad2e77f332c69192aad248e3f1c2ff",
+        "path": "Source/Editor/UtilityBar.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Editor/UtilityBar.h",
+      "sha256": "5adc393c40728ac63dff36f7636e5a7d64bb65b6b48d15c02e9a328243590ea3",
+      "size": 2961
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0028",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5c99af2c9662625060b65abbc5b1bbba86fef268",
+        "path": "Source/Engine/AnalysisQueue.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/AnalysisQueue.h",
+      "sha256": "f002755645692e1b2c1d68393620aaad38ae04f9dc2359e78debd8aeeb347d0d",
+      "size": 1162
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0029",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d06ecaeb09dd041be32d04b074fc53773fa560c8",
+        "path": "Source/Engine/AudioDecoder.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/AudioDecoder.h",
+      "sha256": "a81e0a4173b70dd44235c89691b87cdceeda7d50bbbdebb9acfb589a61c23589",
+      "size": 1238
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0030",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3f4d04f0a1bcf4d897bc7f98f48c4b2f466d86fa",
+        "path": "Source/Engine/Dsp/Engine.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Engine.cpp",
+      "sha256": "ce97963882393545a36eb7b3d748f858630eb86cf2a9550cc3d9e6bb42d3713b",
+      "size": 41195
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0031",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "55914dcddba1598719a6d849660b69fef7051db4",
+        "path": "Source/Engine/Dsp/Envelope.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Envelope.h",
+      "sha256": "314ba58238d03e7e644a0a64e0480ba1c76a89fedca44452d1c2e5c1b743ef2b",
+      "size": 4682
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0032",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bef5674504a854df26b008b393772e886e82faa1",
+        "path": "Source/Engine/Dsp/Filters.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Filters.h",
+      "sha256": "651c7a75b5f43da87379d5637ff20327b4aeaf23f813520a29618a854560a107",
+      "size": 5356
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0033",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "160d813c7740b163a24c5b5d851b36f173642d82",
+        "path": "Source/Engine/Dsp/MasterBus.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/MasterBus.cpp",
+      "sha256": "9ea28204659501b5baa307d83ee0510ffd4ddb31f3a3e0b1a8bc8dc59bc0e913",
+      "size": 4487
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0034",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a827c9a60a1a9faf1a695d4555dc1d4aeea69d55",
+        "path": "Source/Engine/Dsp/MasterBus.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/MasterBus.h",
+      "sha256": "99db22b876dc62cbf50133f8f37e3243c4491bbef7150afb74f76902ad92c5ce",
+      "size": 995
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0035",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c802fd8def851e8c0b6a61c2350521d4ffbbdfdc",
+        "path": "Source/Engine/Dsp/Random.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Random.h",
+      "sha256": "187de6c0571d6940b334ba4da3c9af5e56cafe21c25e7214ccfd71a6e611b9b3",
+      "size": 1035
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0036",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "28b914751ce70542775bec5872b2313b7d62f8a3",
+        "path": "Source/Engine/Dsp/Resampler.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Resampler.cpp",
+      "sha256": "29e76003127b50a1201e8b0ee06b78c651afc85ac9f0d9c884468944944e0105",
+      "size": 10461
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0037",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b641a8071af1b3d8818f79fb00930ef2fb48be6f",
+        "path": "Source/Engine/Dsp/Resampler.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Resampler.h",
+      "sha256": "71b7b94ff134b5790548917d4177ea5237a4ca60e0c584e794b30c1f500ff7e8",
+      "size": 703
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0038",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "716bda7b85221abeba3b915cd556a17bd177ec9e",
+        "path": "Source/Engine/Dsp/Saturation.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Saturation.h",
+      "sha256": "4003a4d0cca6d4b595ecf49195980364df3dbe46655e02c67d291bb1fef4a151",
+      "size": 4034
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0039",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "272f152bd2f8f2212f74fba60dead3888df7a23e",
+        "path": "Source/Engine/Dsp/Sequencer.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Sequencer.cpp",
+      "sha256": "0df6c07989369e76410a64c546e9ec8be32c62d85548c477ffb30d5f1924fb1a",
+      "size": 7524
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0040",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4efc570fc02250dcad6621561e8886143a43eddf",
+        "path": "Source/Engine/Dsp/Sequencer.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Sequencer.h",
+      "sha256": "5598e11178528d4345701d75835d9bcc58018bc37bebe8baa5980c338c0f3902",
+      "size": 1488
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0041",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8f3eba614170f0a76915b76d75e472a7d0f6de3d",
+        "path": "Source/Engine/Dsp/Track.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Track.cpp",
+      "sha256": "2f04c9b25ba6f9867b399c0a5ffeda94c83daaa166255e25691359bae8592dc7",
+      "size": 3253
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0042",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "954e1175ab784c465835f98f3fa7e3ae2f087d78",
+        "path": "Source/Engine/Dsp/Track.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Track.h",
+      "sha256": "cbb043803de360c1cabacc5d1d165352bca6d747b1d3b53d0ed0a43e6c8deffd",
+      "size": 1117
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0043",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "34449540a44c4d616f1721b22a7206ebfd802b54",
+        "path": "Source/Engine/Dsp/Voice.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Voice.cpp",
+      "sha256": "5770ee21d6c0b97bdc411e2a634f25f18990b2ea6724a0cb963385158969dda3",
+      "size": 12319
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0044",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bd2472bb4fb05615f546920c191bb3bb64c44617",
+        "path": "Source/Engine/Dsp/Voice.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Dsp/Voice.h",
+      "sha256": "8399294c67aefcb6ec09775d2ce3d625eeb2f0dc8468a1904e92955b8aae2067",
+      "size": 2957
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0045",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5cc441bbaa5f3e6c8133880a10ad870e2531d472",
+        "path": "Source/Engine/Engine.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Engine.h",
+      "sha256": "3e29e312a570f98517da783108e0a701024d25a788592f617dff7f78e8034dee",
+      "size": 5504
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0046",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3d22ff3535ed74e05c0ce3e0b62f491af5b9fc28",
+        "path": "Source/Engine/FactoryKits.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/FactoryKits.h",
+      "sha256": "7399730c6ed58ea6d1178fd34c71882c4cd83b37502c34847539286c9f09d28a",
+      "size": 455
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0047",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "52043a3205f88706ea33e144cc0de44019902eab",
+        "path": "Source/Engine/Media/AnalysisQueue.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Media/AnalysisQueue.cpp",
+      "sha256": "970c88b98343633ebb48d208d94202252cdfdf1354a4ee863208ca0b947753a1",
+      "size": 4081
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0048",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6396d3f2004242dbabcf573dcbb4dc52f35f98c2",
+        "path": "Source/Engine/Media/AudioDecoder.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Media/AudioDecoder.cpp",
+      "sha256": "304ea0f0afc3827f866072eb427e24f805f1dffc29186aa429671d7126321e5f",
+      "size": 18281
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0049",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3e49c4b49662190ac9a3160eac4f6d59d500efd7",
+        "path": "Source/Engine/Media/FactoryKits.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Media/FactoryKits.cpp",
+      "sha256": "fd685412138b4c1e8fd21597627fe4ff87ee43663199c5c33056c0fc171d4eb9",
+      "size": 15839
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0050",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "37fb0d4474dc499adfe6ee8551735cffeb90c9ad",
+        "path": "Source/Engine/Media/PitchAnalyzer.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Media/PitchAnalyzer.cpp",
+      "sha256": "d98123eb534d2ea8b5981727968259f6eb659507c37bc9438522e188f6a5f42a",
+      "size": 25063
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0051",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "825aa458f636c4b15fdac787673fb9ed40b73370",
+        "path": "Source/Engine/Media/Sample.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Media/Sample.cpp",
+      "sha256": "8c0f4dc79d78aee7ee7077e81064d56e1ba5c16522a29dfc9334f9dad42c013e",
+      "size": 3457
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0052",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f5c4b8b6b83b31af02785f79b10649dd13e681ab",
+        "path": "Source/Engine/Media/ToneCache.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Media/ToneCache.cpp",
+      "sha256": "305168da1584e760e779dd19c102622a90fe63a8f7cb157b7498d81230196583",
+      "size": 12535
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0053",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "dae786cccbcd63111ae9fa3dd33e87fff7779ed1",
+        "path": "Source/Engine/PitchAnalyzer.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/PitchAnalyzer.h",
+      "sha256": "0ba2113dfc0c51f10c6815903f8998a8d81d9bac9200d3bbd7a4f0c77257ad3a",
+      "size": 969
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0054",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9186a30a66dbf88ce4d0a0a3e70cf5e4313df956",
+        "path": "Source/Engine/Sample.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Sample.h",
+      "sha256": "72a3e6fefd7a08f6d8e796bb18b19d6c31cd5ef954309891a5e044f4d6f90568",
+      "size": 2762
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0055",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "60ee6f0d29b13e71f7aca870cfbc027ac5d0e2c1",
+        "path": "Source/Engine/ToneCache.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/ToneCache.h",
+      "sha256": "801acc15ff250b29fa43794ab90dd1a89fe3f2dae0f06f212eaba9507beb765a",
+      "size": 1440
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0056",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c1d0e134375665ad93343581f8d8eb40116685c7",
+        "path": "Source/Engine/Types.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Engine/Types.h",
+      "sha256": "01eba7a70c859bb16e7b4a9dd54b8c6d117c96c0bdd287037022c70541bf9a10",
+      "size": 4831
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0057",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "fea9687bc8d25a03b8d40a908bb701e7a41516da",
+        "path": "Source/Processor/FactoryPresets.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/FactoryPresets.cpp",
+      "sha256": "8f90a037d587798f40d9f75e79dacd94418c4dad23f8cc54104f9d1a62ac505c",
+      "size": 3170
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0058",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "22d9d209283cb1faf0d766afb2d32a892246f759",
+        "path": "Source/Processor/FactoryPresets.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/FactoryPresets.h",
+      "sha256": "aaf8a8924425f9dea060f0ecc4ee1504b3f42ff6b1a571ba1a8257203eeb8a54",
+      "size": 553
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0059",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1df4dd21f3763c4d3fc102779585d1f5e92c074a",
+        "path": "Source/Processor/MidiInput.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/MidiInput.cpp",
+      "sha256": "f39e062482b6aa480857d9e75bd5663ffd9434efcf2d8842d1522c7426892081",
+      "size": 5976
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0060",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "532b169d3688e438d5a20859ec1b484de837d436",
+        "path": "Source/Processor/MidiInput.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/MidiInput.h",
+      "sha256": "b51f6322b5a8b9ba6ee3881a99fc27f464c0e224ee32aeb71e8ef7667a120e0a",
+      "size": 1283
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0061",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c3a2c1cec1fadfee196c9a277df92a291c95a511",
+        "path": "Source/Processor/Parameters.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/Parameters.cpp",
+      "sha256": "df1cb9b2745038b684c3c8888c85e251476dc87f006609049ac03c496ba0aceb",
+      "size": 14933
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0062",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "58896acd7840dec741b4601442faa4cc223d8d68",
+        "path": "Source/Processor/Parameters.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/Parameters.h",
+      "sha256": "49b9c01821f6c2ace6beb310a4fb12bae9bc1e6f46ef922fdb8fa4ab13a42a9a",
+      "size": 2251
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0063",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "588bfc1972a1e344a4f523029da584a867615a6b",
+        "path": "Source/Processor/PatternCodec.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/PatternCodec.cpp",
+      "sha256": "96d546848978c8927426972a6c040f38cc1e245623bf0460801242e2c70defc2",
+      "size": 3149
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0064",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e491df7354716738b6d1d80112f85e6efca6ecdc",
+        "path": "Source/Processor/PatternCodec.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/PatternCodec.h",
+      "sha256": "e1778e2d1bc38fdc6c82e2fc7744eb7d4ee680be3702fa98bd13694532f7c2a9",
+      "size": 324
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0065",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d9a4cb1c363eef4a90de745a3ead580c849b6758",
+        "path": "Source/Processor/PatternEdits.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/PatternEdits.cpp",
+      "sha256": "747a90f2ac45f301325cd914be5cabeb464b27f879dc20cd7a3c8a356b3b68bb",
+      "size": 3270
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0066",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1111e6f0ce4fa482f8e7a0de052fe9ae6773b0a1",
+        "path": "Source/Processor/PatternEdits.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/PatternEdits.h",
+      "sha256": "74bd82b8b2578a8d211c8429284457365c22f9540fef3706d7b9258f18aa3f0e",
+      "size": 1534
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0067",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "807d8576799429c83ef5705d608289c797e3dfe7",
+        "path": "Source/Processor/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/PluginProcessor.cpp",
+      "sha256": "0aeac67d8fd694ae6b46496a78fffd5f4c1968e532b79e2d797e687e4c457201",
+      "size": 53224
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0068",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4a571ca1b9beaeab7d7d5b752c09d51a9dbbecf0",
+        "path": "Source/Processor/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/PluginProcessor.h",
+      "sha256": "ea325d8010dab1db066f7aacf06f6ac586172af103ff586abc24380ff58f750c",
+      "size": 9306
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0069",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "155e332cd9d2be3ecd5e9c633793d77c8a461c33",
+        "path": "Source/Processor/SampleCodec.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/SampleCodec.cpp",
+      "sha256": "dfa349dc408cd96e57b81a32f855dabe955c772837db52b3e705e552b3fb4288",
+      "size": 10314
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0070",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6edae9caf29b0aa4721684118e728985c003226f",
+        "path": "Source/Processor/SampleCodec.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/Processor/SampleCodec.h",
+      "sha256": "22572693e408d05b5ad94c7703129d27612871efb6ef08ee890cd2c0935fb4b6",
+      "size": 770
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0071",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "fb78140aa84ed5d600ccd5c4770ad401cc85da08",
+        "path": "Source/suite/AbCompare.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/AbCompare.cpp",
+      "sha256": "1ac2598353c8a74a4c8d7388ab397668ad668d1c0bf8979d5ad3053fcb47324d",
+      "size": 1403
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0072",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d28b0a594ed1a019aa7442d6277da7acc08c156a",
+        "path": "Source/suite/AbCompare.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/AbCompare.h",
+      "sha256": "7a9dd8f793962ac38177ebdcd17ddf3cf70a01df75d908bce3964d47f7fbb5ad",
+      "size": 757
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0073",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b6ce80f69f593045ca033b85059ebc75e7662361",
+        "path": "Source/suite/ExtendedSettings.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/ExtendedSettings.h",
+      "sha256": "f89939c3b4c586a9dec08d9814d8420103c60bb2b7d2bf131324bb7f0ccb8abd",
+      "size": 35392
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0074",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ed95975c07ab0974542f79ffbf28261374d9b4dc",
+        "path": "Source/suite/ExtendedSettingsDialog.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/ExtendedSettingsDialog.h",
+      "sha256": "f823809c49300a644164aeed4884421049d79b4ed3fdbdade9c1e5ee94f4337d",
+      "size": 43422
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0075",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b11d51b9f8ee4154afea02b31f977dd567bd29b7",
+        "path": "Source/suite/LastSessionState.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/LastSessionState.h",
+      "sha256": "9dd4bf8c64bfcbd8fdbf81703b9d00dfb1c76281e92398bf28fdc658302f10a7",
+      "size": 11742
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0076",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+        "path": "Source/suite/LockFreeQueue.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "size": 3703
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0077",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f459672852494c6de21659d30562a76d7a3a4ee7",
+        "path": "Source/suite/LowLatencyStandaloneApp.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "size": 7207
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0078",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "625600213fb5cbeda64e8adee151c9a5ab9139ad",
+        "path": "Source/suite/MidiCcControls.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/MidiCcControls.h",
+      "sha256": "f07d49ef239cb1d439578a6c66e15b49938eebe3fb2010986651e92b9c947973",
+      "size": 1690
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0079",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "dfc5c8077113a0826608a95c7d29f1c893d5a7ac",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "da6a6ba1f7a5694a62d6550ec6f29f4c4e54a5e512c1d59af03e0b12201997a8",
+      "size": 29839
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0080",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "feca4e930a2e76f5d2e8ab9b80e58397114ac041",
+        "path": "Source/suite/PatchBankManager.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/PatchBankManager.h",
+      "sha256": "06d5c4d5135f1b18299240e71013fdbc59d565425d3a154150c0a40f6af07ad0",
+      "size": 28557
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0081",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0aec215d74a0ef891257bec9a5e3dc11a1eec79d",
+        "path": "Source/suite/PatchBrowserComponent.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/PatchBrowserComponent.h",
+      "sha256": "07753a609122ec3c1fe25b9f3de96f22d4f7d110681249f05428a3c7e9d0ad04",
+      "size": 29379
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0082",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "86f556023ac26d213e7addcbe78540e9a51dc4e6",
+        "path": "Source/suite/PostFxRack.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/PostFxRack.h",
+      "sha256": "7f9b64d22b991f3ecbbac6ea13b4a827f94901261a139ca7dfc2e07d30678021",
+      "size": 20343
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0083",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "040c72cc068f1921b133fac4f5473f735b8b9ccc",
+        "path": "Source/suite/PresetBrowser.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/PresetBrowser.cpp",
+      "sha256": "54c679f8de48fffd8b796c61c33ebb4570d29675e28b0ff8e60d71c12129898f",
+      "size": 10167
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0084",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e5c5b85bd21f2897aabce1ec1924babe68e4e7ab",
+        "path": "Source/suite/PresetBrowser.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/PresetBrowser.h",
+      "sha256": "b905ad464f5b0bbf1253d0aace7c61e759b2692b45f59955d1a4835b21342784",
+      "size": 3090
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0085",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6378c0514a826fd28e8649514af352fcc2a92f04",
+        "path": "Source/suite/PresetLibrary.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/PresetLibrary.cpp",
+      "sha256": "80322aa0af6418fd80cec7265a9067b4cf7ac30d8cb04e637e07fe5507c59cb6",
+      "size": 8528
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0086",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f8b43912fb2fe75166284ffc6f0ab2fbab2e77de",
+        "path": "Source/suite/PresetLibrary.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/PresetLibrary.h",
+      "sha256": "22887722e4b2b7aa6eb75aafc697d8da5c5e66bd164fd9fc0d8fd61f015e861d",
+      "size": 2000
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0087",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f1de24fa7662737efdfbb558cee9e627b0949d1c",
+        "path": "Source/suite/SafetyLimiter.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/SafetyLimiter.h",
+      "sha256": "1a55b736451e89edec991ac10e1a017a77aa8e7570b8083453b427b75dc2fac4",
+      "size": 7912
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0088",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+        "path": "Source/suite/StandaloneAudioBridge.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "size": 8962
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0089",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8812c00fab972ff6c61bda54098e1cf9f5b9264b",
+        "path": "Source/suite/SuiteBar.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/SuiteBar.cpp",
+      "sha256": "e23ca08c6c50147d371e5f2a0a00c253b2550a615d4b619c4d00231508c92a50",
+      "size": 5029
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0090",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4f1669cdda6aaa44bc43162c2502623f66b8bdee",
+        "path": "Source/suite/SuiteBar.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/SuiteBar.h",
+      "sha256": "59171617a2c118bcfe794a78e88c13d61940092a7a69030dde3fa4a51e76d823",
+      "size": 1828
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0091",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5bbadd4de904a4ceb7e837fd1bc6c4dbc6a59932",
+        "path": "Source/suite/SuiteToolbar.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/SuiteToolbar.h",
+      "sha256": "4d95297eb6955a72de8fd2de2ac8fb069b7b60d0091d4cac6cad5a342cf3416c",
+      "size": 4436
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0092",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d0be1df2e89eb7743f910d56acef461274a160b9",
+        "path": "Source/suite/UndoHistory.cpp",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/UndoHistory.cpp",
+      "sha256": "f70aa60378fd3386858b33576a5e068ed45b88b355d722928dbc5da92692e94d",
+      "size": 2589
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0093",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7512f97a6a99a86f446068b4ffd62a3f9c5ac979",
+        "path": "Source/suite/UndoHistory.h",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "Source/suite/UndoHistory.h",
+      "sha256": "82e9b187222aa1b56657ea0b1e7e475ad0a64edf09086d3f01fdb6935b876a61",
+      "size": 1374
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0099",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "821a3dac22aff15a1f1c9689a1d79c45bb58ca39",
+        "path": "assets/fonts/OFL-JetBrainsMono.txt",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "assets/fonts/OFL-JetBrainsMono.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "size": 4399
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0100",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "efaf2b10e7d631894af4b41ad053bbddc2a8b28b",
+        "path": "assets/fonts/OFL-Jost.txt",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "assets/fonts/OFL-Jost.txt",
+      "sha256": "78d701b31d17b61f6edc97e9bc4b9ca1f7514d358882f03db3d7bc574742b8bc",
+      "size": 4388
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0102",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9d0a720e7b35652381fa4a42e81f1757b120a0e1",
+        "path": "cmake/OpenAMSuite.cmake",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250",
+      "size": 4964
+    }
+  ],
+  "fullProjectionId": "alan-effects-openFruit",
+  "fullSourceNar": "sha256-ef1c+z8xrPWs5RKaMWdViwQeqiXjWcEPc3RXGGto8NI=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "0a3efbc50047000f010b8cf3d191d1096c970011",
+        "path": "assets/citrus-clock.svg",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "assets/citrus-clock.svg",
+      "sha256": "e76231fb15a61cb9e759f6c9244b31ec18af3d6042b6552032f27c14ee219cea",
+      "size": 1276
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "dc2e5d08677d603b6755dc6c34fc8ad9aa6fc8a5",
+        "path": "assets/fonts/JetBrainsMono-Medium.ttf",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "assets/fonts/JetBrainsMono-Medium.ttf",
+      "sha256": "d16e6dc99672734698d629705f617c79f6eb6040f5113efe3a145204dc988109",
+      "size": 270316
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "7b6b3903ad14fa915cd8314d25ba748dff3b066c",
+        "path": "assets/fonts/Jost-Bold.ttf",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "assets/fonts/Jost-Bold.ttf",
+      "sha256": "800a5b8d9e7047a3854f3a46c0295ed22b52dae61c399b18572dc4ac2d95cb3e",
+      "size": 61116
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "a23ec26054ede31b3b073f21baf1f8cd5321d2d9",
+        "path": "assets/fonts/Jost-Medium.ttf",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "assets/fonts/Jost-Medium.ttf",
+      "sha256": "847a629bf8bd4579d19f1779219410ef49bc6de5c98623551c64721fef54f6c0",
+      "size": 61176
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "696edcba37985cb98f96e58de7a05a81803ed84a",
+        "path": "assets/fonts/Jost-SemiBold.ttf",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "assets/fonts/Jost-SemiBold.ttf",
+      "sha256": "51e3c529fad34a2769f7d4f58312ce0d286bd162b69aee74a65c0848d9c86f94",
+      "size": 61176
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "73457f0dc8cb096d291ef33976c98f2cdd705f39",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openFruit",
+        "revision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "path": "assets/icon.png",
+      "sha256": "0e02828faa2c4b441d418ec8ae4ef1aa0026c7f3a619a736a9195cdd9e2e80ea",
+      "size": 1364976
+    }
+  ],
+  "projectionId": "alan-effects-openFruit-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-M6sRZZG19kD/Whde10QGxtU2UQfGykNyLAIJcEmo2uo="
+}

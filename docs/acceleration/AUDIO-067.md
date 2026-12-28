@@ -14,6 +14,6 @@ Pinned source: `d38cc33d482de21ecc76d9b817ec5f8dea1fb5fb`, resolved with officia
 
 Linux CPU backend `dpf-cpp-dsp`; architecture unknown. No source-supported neural or GPU-audio provider identified in the inspected callback/build route. GUI rendering does not establish GPU audio. Native Windows availability would not by itself validate Wine or a vendor GPU route.
 
-Integration `not-packaged`; package attribute/runtime ID null. Pins/models empty; no model is required by the inspected processing algorithm and no dependency artifact was acquired. All six backend validation stages are `not-run`. Future AMD GPU hardware stages must remain `not-run-policy` under campaign policy; no speculative AMD backend is added.
+Integration `not-packaged`; package attribute/runtime ID null. Pins/models empty; no model is required by the inspected processing algorithm and no dependency artifact was acquired. All six backend validation stages are `not-run`. Future AMD GPU hardware stages must remain `not-run-policy` under validation scope; no speculative AMD backend is added.
 
 Next: pin DPF and DSPFilters provenance, then separately authorize CPU build/load/host checks and inspect exact formats. Preserve existing GPL and format-SDK/dependency concerns; no rights finding here overrides consumer judgement.

@@ -1,0 +1,360 @@
+--- a/Source/Plugin/PluginEditor.cpp
++++ b/Source/Plugin/PluginEditor.cpp
+@@ -3,6 +3,7 @@
+ #include <BinaryData.h>
+ #include <algorithm>
+ #include <cmath>
++#include <tuple>
+ 
+ namespace oed {
+ namespace {
+@@ -12,6 +13,7 @@
+ constexpr float kInactiveAlpha = 0.62f;
+ const juce::Rectangle<int> kMeterBarBounds{925, 638, 235, 10};
+ const juce::Rectangle<int> kMeterPanelArea{920, 614, 246, 38};
++const juce::Rectangle<int> kMeterDirtyArea{918, 610, 250, 42};
+ 
+ void text(juce::Graphics& g, const juce::String& value, juce::Rectangle<int> bounds, float size,
+           juce::Colour colour, bool bold = false, juce::Justification align = juce::Justification::centredLeft) {
+@@ -55,8 +57,10 @@
+     const float alpha = active ? 1.0f : kInactiveAlpha;
+     control->setAlpha(alpha);
+     if (label != nullptr) label->setAlpha(alpha);
+-    if (auto* client = dynamic_cast<juce::SettableTooltipClient*>(control))
+-        client->setTooltip(active ? activeTip : (activeTip + " " + inactiveTip));
++    if (auto* client = dynamic_cast<juce::SettableTooltipClient*>(control)) {
++        const auto tip = active ? activeTip : (activeTip + " " + inactiveTip);
++        if (client->getTooltip() != tip) client->setTooltip(tip);
++    }
+ }
+ 
+ template <typename Base>
+@@ -510,6 +514,7 @@
+ 
+ void DelayEditor::setLowerPage(int page) {
+     lowerPage = juce::jlimit(0, 2, page);
++    visualValid = false;
+     pageMain.setToggleState(lowerPage == 0, juce::dontSendNotification);
+     pageGroove.setToggleState(lowerPage == 1, juce::dontSendNotification);
+     pageFx.setToggleState(lowerPage == 2, juce::dontSendNotification);
+@@ -650,7 +655,7 @@
+         meterDb = -60.0f;
+         meterPeakHoldDb = -60.0f;
+         meterPeakHoldTimer = 0.0f;
+-        content.repaint(kMeterPanelArea);
++        content.repaint(kMeterDirtyArea);
+     }
+ }
+ 
+@@ -671,7 +676,7 @@
+     g.fillAll(theme::kBackground);
+ }
+ 
+-void DelayEditor::paintContent(juce::Graphics& g) {
++void DelayEditor::paintStaticContent(juce::Graphics& g) {
+     g.fillAll(theme::kBackground);
+     g.setGradientFill(juce::ColourGradient(theme::kAccentA.withAlpha(0.12f), 0.0f, 0.0f,
+                                            theme::kAccentB.withAlpha(0.03f), 1200.0f, 850.0f, false));
+@@ -685,33 +690,12 @@
+     text(g, "openEDM", {26, 16, 163, 37}, 29.0f, theme::kText, true);
+     text(g, "Delay", {151, 16, 124, 37}, 29.0f, theme::kAccentA, true);
+ 
+-    const bool synced = owner.hostSync.load();
+-    g.setColour(synced ? theme::kAccentA : theme::kAccentB);
+-    g.fillEllipse(443.0f, 32.0f, 6.0f, 6.0f);
+-    text(g, juce::String(owner.displayedBpm.load(), 1) + " BPM / " + (synced ? "HOST" : "INTERNAL"),
+-         {458, 22, 175, 29}, 12.5f, theme::kTextDim);
+-
+     panel(g, {20, 100, 840, 274}, "TAP FIELD", theme::kAccentA);
+     text(g, "16 STEPS / 8 VOICES", {344, 114, 235, 20}, 11.5f, theme::kTextDim);
+ 
+     panel(g, {880, 100, 300, 274}, "", theme::kAccentB);
+     g.setColour(theme::kBackground);
+     g.fillRoundedRectangle(894.0f, 108.0f, 272.0f, 74.0f, 6.0f);
+-    if (reel) {
+-        const float angle = static_cast<float>(std::remainder(owner.displayedPhase.load(), 2.0)) * juce::MathConstants<float>::pi;
+-        g.setColour(theme::kAccentB.withAlpha(0.85f));
+-        juce::Path tape;
+-        tape.startNewSubPath(952.0f, 169.0f);
+-        tape.lineTo(986.0f, 177.0f);
+-        tape.lineTo(1074.0f, 177.0f);
+-        tape.lineTo(1108.0f, 169.0f);
+-        g.strokePath(tape, juce::PathStrokeType(2.0f));
+-        for (float x : {952.0f, 1108.0f}) {
+-            const auto turn = juce::AffineTransform::translation(-32.0f, -32.0f).rotated(angle).translated(x, 144.0f);
+-            reel->draw(g, 1.0f, turn);
+-        }
+-        text(g, "TAPE ECHO", {990, 131, 80, 26}, 11.0f, theme::kTextDim, true, juce::Justification::centred);
+-    }
+     text(g, "ROUTING", {899, 186, 120, 15}, 10.5f, theme::kTextDim, true);
+     text(g, "CHARACTER", {1042, 186, 120, 15}, 10.5f, theme::kTextDim, true);
+ 
+@@ -727,8 +711,6 @@
+         text(g, "R", {x + 127, 513, 15, 19}, 11.0f, theme::kText.withAlpha(0.82f));
+     }
+ 
+-    const auto s = owner.settings();
+-
+     if (lowerPage == 0) {
+         panel(g, {20, 600, 280, 230}, "TIME & REPEATS", theme::kAccentA);
+         text(g, "STEP LENGTH", {177, 642, 106, 22}, 10.0f, theme::kTextDim);
+@@ -739,14 +721,7 @@
+         text(g, "SLOPE", {460, 768, 117, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
+ 
+         panel(g, {610, 600, 280, 230}, "DUCK", theme::kAccentFx);
+-        const float duckGain = juce::jlimit(1.0e-4f, 1.0f, owner.duckMeter.load());
+-        const float grDb = 20.0f * std::log10(duckGain);
+-        const juce::String grText = (std::abs(grDb) < 0.05f) ? "GR 0.0 dB" : ("GR " + juce::String(grDb, 1) + " dB");
+-        text(g, grText, {760, 612, 116, 22}, 12.0f, theme::kAccentFx, true, juce::Justification::centredRight);
+         text(g, "SOURCE", {622, 628, 124, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
+-        const juce::String duckRateCaption = (s.duckSource == DuckSource::beat) ? "BEAT RATE" : "AUDIO RELEASE";
+-        text(g, duckRateCaption, {754, 628, 124, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
+-
+         const auto area = scopeFrame.getBounds().toFloat();
+         g.setColour(theme::kBackground.withAlpha(0.55f));
+         g.fillRoundedRectangle(area, 4.0f);
+@@ -754,6 +729,80 @@
+         g.drawRoundedRectangle(area.reduced(0.5f), 4.0f, 1.0f);
+         g.setColour(theme::kPanelEdge.withAlpha(0.45f));
+         g.drawVerticalLine(static_cast<int>(area.getCentreX()), area.getY() + 2.0f, area.getBottom() - 2.0f);
++    }
++    if (lowerPage == 1) {
++        panel(g, {20, 600, 290, 230}, "GROOVE & HOLD", theme::kAccentA);
++        panel(g, {320, 600, 570, 230}, "TAP PERFORMANCE", theme::kAccentB);
++    }
++    if (lowerPage == 2) {
++        panel(g, {20, 600, 300, 230}, "DIFFUSION & SHIMMER", theme::kAccentA);
++        panel(g, {335, 600, 555, 230}, "GLITCH & REVERSE", theme::kAccentFx);
++        text(g, "GLITCH", {352, 648, 104, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
++        text(g, "RATE", {352, 718, 104, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
++        text(g, "REVERSE LENGTH", {684, 648, 140, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
++    }
++
++    // Pinned OUTPUT panel and dBFS meter with 1 s peak hold + click-to-clear clip latch.
++    panel(g, {905, 600, 275, 230}, "OUTPUT", theme::kAccentOut);
++    text(g, "BEAT SYNC ONLY / T = triplet / D = dotted", {25, 831, 520, 18}, 11.5f, theme::kText.withAlpha(0.78f));
++    text(g, "ALAN MARCERO / openEDM / v" JucePlugin_VersionString, {850, 831, 327, 18}, 11.5f, theme::kText.withAlpha(0.72f),
++         false, juce::Justification::centredRight);
++}
++
++void DelayEditor::paintContent(juce::Graphics& g) {
++    if (!staticBackground.isValid() || staticBackgroundPage != lowerPage) {
++        // Render the invariant artwork once in an untransformed, bounded software image.
++        // The host may scale/clip the subsequent blit, but it no longer rasterises every
++        // gradient panel and rounded path again for each timer-driven dirty rectangle.
++        juce::Image image(juce::Image::RGB, kDesignWidth, kDesignHeight, true, juce::SoftwareImageType{});
++        {
++            juce::Graphics cacheGraphics(image);
++            paintStaticContent(cacheGraphics);
++        }
++        staticBackground = std::move(image);
++        staticBackgroundPage = lowerPage;
++    }
++    g.drawImageAt(staticBackground, 0, 0);
++    if (g.clipRegionIntersects({440, 20, 195, 32})) {
++        const bool synced = owner.hostSync.load();
++        g.setColour(synced ? theme::kAccentA : theme::kAccentB);
++        g.fillEllipse(443.0f, 32.0f, 6.0f, 6.0f);
++        text(g, juce::String(owner.displayedBpm.load(), 1) + " BPM / " + (synced ? "HOST" : "INTERNAL"),
++             {458, 22, 175, 29}, 12.5f, theme::kTextDim);
++
++    }
++    if (g.clipRegionIntersects({894, 108, 272, 74})) {
++        if (reel) {
++            const float angle = static_cast<float>(std::remainder(owner.displayedPhase.load(), 2.0)) * juce::MathConstants<float>::pi;
++            g.setColour(theme::kAccentB.withAlpha(0.85f));
++            juce::Path tape;
++            tape.startNewSubPath(952.0f, 169.0f);
++            tape.lineTo(986.0f, 177.0f);
++            tape.lineTo(1074.0f, 177.0f);
++            tape.lineTo(1108.0f, 169.0f);
++            g.strokePath(tape, juce::PathStrokeType(2.0f));
++            for (float x : {952.0f, 1108.0f}) {
++                const auto turn = juce::AffineTransform::translation(-32.0f, -32.0f).rotated(angle).translated(x, 144.0f);
++                reel->draw(g, 1.0f, turn);
++            }
++            text(g, "TAPE ECHO", {990, 131, 80, 26}, 11.0f, theme::kTextDim, true, juce::Justification::centred);
++        }
++    }
++    if (lowerPage == 0 && g.clipRegionIntersects({752, 610, 128, 28})) {
++        const float duckGain = juce::jlimit(1.0e-4f, 1.0f, owner.duckMeter.load());
++        const float grDb = 20.0f * std::log10(duckGain);
++        const juce::String grText = (std::abs(grDb) < 0.05f) ? "GR 0.0 dB" : ("GR " + juce::String(grDb, 1) + " dB");
++        text(g, grText, {760, 612, 116, 22}, 12.0f, theme::kAccentFx, true, juce::Justification::centredRight);
++    }
++    if (lowerPage == 0 && g.clipRegionIntersects({750, 628, 132, 18})) {
++        const auto s = owner.settings();
++        const juce::String duckRateCaption = (s.duckSource == DuckSource::beat) ? "BEAT RATE" : "AUDIO RELEASE";
++        text(g, duckRateCaption, {754, 628, 124, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
++
++    }
++    if (lowerPage == 0 && g.clipRegionIntersects(scopeFrame.getBounds())) {
++        const auto s = owner.settings();
++        const auto area = scopeFrame.getBounds().toFloat();
+         juce::Path kick, curve;
+         for (int i = 0; i < DelayProcessor::scopeBinCount; ++i) {
+             const float x = area.getX() + (static_cast<float>(i) + 0.5f) / DelayProcessor::scopeBinCount * area.getWidth();
+@@ -783,44 +832,32 @@
+             : (s.duckSource == DuckSource::input ? "INPUT DUCK" : "SIDECHAIN");
+         text(g, scopeCaption, {static_cast<int>(area.getX()) + 6, static_cast<int>(area.getBottom()) - 15, 96, 14}, 10.5f, theme::kText.withAlpha(0.78f));
+     }
+-    if (lowerPage == 1) {
+-        panel(g, {20, 600, 290, 230}, "GROOVE & HOLD", theme::kAccentA);
+-        panel(g, {320, 600, 570, 230}, "TAP PERFORMANCE", theme::kAccentB);
+-    }
+-    if (lowerPage == 2) {
+-        panel(g, {20, 600, 300, 230}, "DIFFUSION & SHIMMER", theme::kAccentA);
+-        panel(g, {335, 600, 555, 230}, "GLITCH & REVERSE", theme::kAccentFx);
++    if (lowerPage == 2 && g.clipRegionIntersects({360, 626, 270, 22})) {
++        const auto s = owner.settings();
+         if (s.glitch == Glitch::off)
+             text(g, "Pick a Glitch mode to activate", {364, 630, 260, 16}, 11.0f, theme::kTextDim.brighter(0.25f));
+-        text(g, "GLITCH", {352, 648, 104, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
+-        text(g, "RATE", {352, 718, 104, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
+-        text(g, "REVERSE LENGTH", {684, 648, 140, 14}, 10.0f, theme::kTextDim, true, juce::Justification::centred);
+     }
++    if (g.clipRegionIntersects(kMeterDirtyArea)) {
++        const juce::String meterLabel = meterClipped ? "CLIP" : (meterDb <= -59.5f ? "-inf dB" : juce::String(meterDb, 1) + " dB");
++        text(g, meterLabel, {1054, 612, 110, 22}, 12.0f, meterClipped ? juce::Colour(0xffff5544) : theme::kText.withAlpha(0.82f),
++             meterClipped, juce::Justification::centredRight);
++
++        const float meterNorm = juce::jlimit(0.0f, 1.0f, (meterDb + 60.0f) / 60.0f);
++        const float holdNorm = juce::jlimit(0.0f, 1.0f, (meterPeakHoldDb + 60.0f) / 60.0f);
++        const auto bar = kMeterBarBounds.toFloat();
++        g.setColour(theme::kPanelEdge.withAlpha(0.7f));
++        g.fillRoundedRectangle(bar, 2.5f);
++        if (meterNorm > 0.0f) {
++            g.setColour(meterClipped ? juce::Colour(0xffff5544) : theme::kAccentA);
++            g.fillRoundedRectangle(bar.withWidth(bar.getWidth() * meterNorm), 2.5f);
++        }
++        if (holdNorm > 0.01f) {
++            const float holdX = bar.getX() + bar.getWidth() * holdNorm;
++            g.setColour(meterClipped ? juce::Colour(0xffff5544) : theme::kAccentOut);
++            g.fillRect(holdX - 1.0f, bar.getY() - 1.0f, 2.0f, bar.getHeight() + 2.0f);
++        }
+ 
+-    // Pinned OUTPUT panel and dBFS meter with 1 s peak hold + click-to-clear clip latch.
+-    panel(g, {905, 600, 275, 230}, "OUTPUT", theme::kAccentOut);
+-    const juce::String meterLabel = meterClipped ? "CLIP" : (meterDb <= -59.5f ? "-inf dB" : juce::String(meterDb, 1) + " dB");
+-    text(g, meterLabel, {1054, 612, 110, 22}, 12.0f, meterClipped ? juce::Colour(0xffff5544) : theme::kText.withAlpha(0.82f),
+-         meterClipped, juce::Justification::centredRight);
+-
+-    const float meterNorm = juce::jlimit(0.0f, 1.0f, (meterDb + 60.0f) / 60.0f);
+-    const float holdNorm = juce::jlimit(0.0f, 1.0f, (meterPeakHoldDb + 60.0f) / 60.0f);
+-    const auto bar = kMeterBarBounds.toFloat();
+-    g.setColour(theme::kPanelEdge.withAlpha(0.7f));
+-    g.fillRoundedRectangle(bar, 2.5f);
+-    if (meterNorm > 0.0f) {
+-        g.setColour(meterClipped ? juce::Colour(0xffff5544) : theme::kAccentA);
+-        g.fillRoundedRectangle(bar.withWidth(bar.getWidth() * meterNorm), 2.5f);
+-    }
+-    if (holdNorm > 0.01f) {
+-        const float holdX = bar.getX() + bar.getWidth() * holdNorm;
+-        g.setColour(meterClipped ? juce::Colour(0xffff5544) : theme::kAccentOut);
+-        g.fillRect(holdX - 1.0f, bar.getY() - 1.0f, 2.0f, bar.getHeight() + 2.0f);
+     }
+-
+-    text(g, "BEAT SYNC ONLY / T = triplet / D = dotted", {25, 831, 520, 18}, 11.5f, theme::kText.withAlpha(0.78f));
+-    text(g, "ALAN MARCERO / openEDM / v" JucePlugin_VersionString, {850, 831, 327, 18}, 11.5f, theme::kText.withAlpha(0.72f),
+-         false, juce::Justification::centredRight);
+ }
+ 
+ void DelayEditor::updateControlStates(const Settings& s) {
+@@ -965,6 +1002,7 @@
+ }
+ 
+ void DelayEditor::timerCallback() {
++    if (!isShowing()) { visualValid = false; return; }
+     syncPresetDisplay();
+     const auto s = owner.settings();
+     updateControlStates(s);
+@@ -994,16 +1032,57 @@
+             meterPeakHoldDb = std::max(meterDb, meterPeakHoldDb - 18.0f * dt);
+     }
+ 
+-    grid.repaint();
+-    content.repaint(440, 20, 195, 32);
+-    content.repaint(894, 108, 272, 74);
+-    content.repaint(kMeterPanelArea);
++    const double phase = owner.displayedPhase.load();
++    const double bpm = owner.displayedBpm.load();
++    const bool synced = owner.hostSync.load();
++    const float duckGain = owner.duckMeter.load();
++    bool gridDirty = !visualValid || phase != visualPhase
++        || std::tie(s.rate, s.swing, s.morph, s.groove, s.freeze, s.feedback)
++            != std::tie(visualSettings.rate, visualSettings.swing, visualSettings.morph,
++                        visualSettings.groove, visualSettings.freeze, visualSettings.feedback);
++    for (std::size_t i = 0; i < s.taps.size() && !gridDirty; ++i) {
++        const auto& a = s.taps[i];
++        const auto& b = visualSettings.taps[i];
++        gridDirty = std::tie(a.enabled, a.step, a.level, a.probability, a.ratchets, a.morphStep)
++            != std::tie(b.enabled, b.step, b.level, b.probability, b.ratchets, b.morphStep);
++    }
++    if (gridDirty) grid.repaint();
++    if (!visualValid || bpm != visualBpm || synced != visualSynced)
++        content.repaint(440, 20, 195, 32);
++    if (!visualValid || phase != visualPhase)
++        content.repaint(894, 108, 272, 74);
++    if (!visualValid || std::tie(meterDb, meterPeakHoldDb, meterClipped)
++            != std::tie(visualMeterDb, visualHoldDb, visualClipped))
++        content.repaint(kMeterDirtyArea);
+     if (lowerPage == 0) {
+-        content.repaint(scopeFrame.getBounds());
+-        content.repaint(752, 610, 128, 34);
+-    } else if (lowerPage == 2) {
++        const int head = owner.scopePlayhead();
++        bool scopeDirty = !visualValid || head != visualScopeHead || s.duckSource != visualSettings.duckSource;
++        for (int i = 0; i < DelayProcessor::scopeBinCount; ++i) {
++            const float side = owner.scopeSidechain(i);
++            const float gain = owner.scopeDuck(i);
++            scopeDirty |= side != visualScopeSide[static_cast<std::size_t>(i)]
++                       || gain != visualScopeGain[static_cast<std::size_t>(i)];
++            visualScopeSide[static_cast<std::size_t>(i)] = side;
++            visualScopeGain[static_cast<std::size_t>(i)] = gain;
++        }
++        visualScopeHead = head;
++        if (scopeDirty) content.repaint(scopeFrame.getBounds());
++        if (!visualValid || duckGain != visualDuckGain)
++            content.repaint(752, 610, 128, 28);
++        if (!visualValid || s.duckSource != visualSettings.duckSource)
++            content.repaint(750, 628, 132, 18);
++    } else if (lowerPage == 2 && (!visualValid || s.glitch != visualSettings.glitch)) {
+         content.repaint(360, 626, 270, 22);
+     }
++    visualValid = true;
++    visualSettings = s;
++    visualPhase = phase;
++    visualBpm = bpm;
++    visualSynced = synced;
++    visualDuckGain = duckGain;
++    visualMeterDb = meterDb;
++    visualHoldDb = meterPeakHoldDb;
++    visualClipped = meterClipped;
+ }
+ 
+ void DelayEditor::addSuiteButton(juce::TextButton& button, const juce::String& id, const juce::String& tip,
+--- a/Source/Plugin/PluginEditor.h
++++ b/Source/Plugin/PluginEditor.h
+@@ -31,6 +31,7 @@
+ private:
+     void timerCallback() override;
+     void paintContent(juce::Graphics&);
++    void paintStaticContent(juce::Graphics&);
+     void showLockMenu(int paramIndex);
+     struct Content final:juce::Component {
+         explicit Content(DelayEditor& editor):owner(editor) {}
+@@ -60,6 +61,14 @@
+     std::unique_ptr<suite::PresetBrowser> browser;
+     juce::Component scopeFrame;
+     juce::TooltipWindow tooltip{this,650};
++    juce::Image staticBackground;
++    int staticBackgroundPage=-1;
++    bool visualValid=false, visualSynced=false, visualClipped=false;
++    Settings visualSettings;
++    double visualPhase=0, visualBpm=0;
++    float visualDuckGain=1, visualMeterDb=-60, visualHoldDb=-60;
++    int visualScopeHead=0;
++    std::array<float, DelayProcessor::scopeBinCount> visualScopeSide{}, visualScopeGain{};
+     int lowerPage=0;
+     int shownProgram=-1;
+     juce::String shownPresetName;

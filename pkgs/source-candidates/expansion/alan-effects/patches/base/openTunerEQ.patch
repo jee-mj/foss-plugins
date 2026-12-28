@@ -1,0 +1,37 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,15 @@
+ cmake_minimum_required(VERSION 3.22)
++# FOSS-Plugins qualification 2026-12-28: native x86_64 Linux VST3 only.
++# Preserve processor/editor/IDs/factory source; choose the existing reviewed local JUCE pin.
++if(NOT FETCHCONTENT_FULLY_DISCONNECTED OR NOT FETCHCONTENT_UPDATES_DISCONNECTED
++    OR NOT IS_ABSOLUTE "${FETCHCONTENT_SOURCE_DIR_JUCE}"
++    OR NOT EXISTS "${FETCHCONTENT_SOURCE_DIR_JUCE}/CMakeLists.txt"
++    OR NOT OTE_BUILD_PLUGIN OR NOT DEFINED OTE_BUILD_TESTS OR OTE_BUILD_TESTS OR BUILD_TESTING
++    OR OPENAM_BUILD_CLAP OR OPENAM_ENABLE_JACK OR OPENAM_ASIO_SDK_DIR
++    OR JUCE_BUILD_EXAMPLES OR JUCE_BUILD_EXTRAS OR JUCE_COPY_PLUGIN_AFTER_BUILD)
++  message(FATAL_ERROR "Require the disconnected FOSS-Plugins native VST3 qualification flags")
++endif()
++
+ project(openTunerEQ VERSION 1.9.10 LANGUAGES C CXX)
+ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+@@ -18,8 +29,7 @@
+ endif()
+ if(OTE_BUILD_PLUGIN)
+     include(FetchContent)
+-    FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.9 GIT_SHALLOW TRUE)
+-    FetchContent_MakeAvailable(juce)
++    add_subdirectory("${FETCHCONTENT_SOURCE_DIR_JUCE}" "${CMAKE_BINARY_DIR}/_alan_juce" EXCLUDE_FROM_ALL)
+     juce_add_binary_data(TunerAssets SOURCES assets/analog-cyber-faceplate.png assets/tuning-fork.svg)
+     set_target_properties(TunerAssets PROPERTIES POSITION_INDEPENDENT_CODE ON)
+     set(plugin_formats VST3 Standalone)
+@@ -29,7 +39,7 @@
+     juce_add_plugin(openTunerEQ
+         COMPANY_NAME "Alan Marcero" BUNDLE_ID "com.alanmarcero.opentunereq"
+         PRODUCT_NAME "openTunerEQ" PLUGIN_MANUFACTURER_CODE Amrc PLUGIN_CODE OtEq
+-        FORMATS ${plugin_formats} VST3_CATEGORIES Fx EQ
++        FORMATS VST3 VST3_CATEGORIES Fx EQ
+         AU_MAIN_TYPE kAudioUnitType_Effect
+         IS_SYNTH FALSE NEEDS_MIDI_INPUT TRUE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE
+         EDITOR_WANTS_KEYBOARD_FOCUS TRUE COPY_PLUGIN_AFTER_BUILD FALSE

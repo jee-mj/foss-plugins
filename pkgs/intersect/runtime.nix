@@ -1,4 +1,4 @@
-{ lib, stdenv, fetchurl, unzip, autoPatchelfHook, cudaPackages, rocmPackages
+{ lib, stdenv, fetchurl, unzip, autoPatchelfHook, cudaPackages_12_9, rocmPackages
 , provider ? "cpu"
 }:
 let
@@ -8,12 +8,17 @@ let
     migraphx = { hash = "f03788631da52c9c0aeadd58b04056d512474fcee8a8c8e8da8479cdf26adae6"; bytes = 9866383; };
   };
   bundle = bundles.${provider} or (throw "INTERSECT: supported package providers are cpu, cuda12, migraphx");
+  # ORT 1.24.2 cuda12 DSO needs CUDA 12 SONAMEs; never follow the default CUDA package set.
+  cudaPackages = cudaPackages_12_9;
   gpuLibs = if provider == "cuda12" then (with cudaPackages; map lib.getLib [
     cuda_cudart libcublas libcufft libcurand cudnn
   ]) else if provider == "migraphx" then (with rocmPackages; [
     clr migraphx
   ]) else [];
-in stdenv.mkDerivation {
+in
+assert lib.assertMsg (provider != "cuda12" || lib.versions.major cudaPackages.cuda_cudart.version == "12")
+  "INTERSECT cuda12 requires a CUDA 12 package set";
+stdenv.mkDerivation {
   pname = "intersect-ort-${provider}";
   version = "1.24.2";
   src = fetchurl {

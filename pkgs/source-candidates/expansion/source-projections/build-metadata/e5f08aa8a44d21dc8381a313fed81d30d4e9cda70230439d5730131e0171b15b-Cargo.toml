@@ -1,0 +1,28 @@
+[package]
+edition = "2021"
+name = "nih_log"
+version = "0.3.1"
+authors = [ "Robbert van der Helm <mail@robbertvanderhelm.nl>",]
+description = "An opinionated yet flexible logger catering to the needs of the NIH-plug plugin framework"
+readme = "README.md"
+keywords = [ "log", "logging", "nih-plug",]
+license = "ISC"
+repository = "https://github.com/robbert-vdh/nih-log"
+
+[dependencies.atty]
+version = "0.2.14"
+
+[dependencies.log]
+version = "0.4.17"
+
+[dependencies.once_cell]
+version = "1.17.1"
+
+[dependencies.termcolor]
+version = "1.2.0"
+
+[dependencies.time]
+version = "0.3.20"
+features = [ "formatting", "local-offset", "macros",]
+
+[target."cfg(target_os = \"windows\")".dependencies]

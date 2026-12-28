@@ -19,7 +19,7 @@ not prove the installed PyTorch build is NVIDIA rather than ROCm.
 - [BackgroundMLThread.cpp](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/plugin/Source/BackgroundMLThread.cpp): extracts features and invokes inference in worker hops; offline-hop entry point uses the same inference path.
 - [PluginProcessor.cpp](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/plugin/Source/PluginProcessor.cpp): dispatches worker processing during live audio, calls `processNextOfflineHop` for non-real-time processing.
 - [plugin/CMakeLists.txt](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/plugin/CMakeLists.txt): embeds the INT8 model and links ORT, with Linux/macOS 1.24.2 library names and Windows DLL deployment.
-- [main.yml](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/.github/workflows/main.yml): downloads CPU ORT 1.24.2 Windows/Linux x64 artifacts. Workflow text is provenance, not a campaign build result.
+- [main.yml](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/.github/workflows/main.yml): downloads CPU ORT 1.24.2 Windows/Linux x64 artifacts. Workflow text is provenance, not a local build result.
 - [train.py](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/ml_pipeline/train.py): MPS/CUDA/CPU device choice and optimizer/checkpoint training loop.
 - [export_onnx.py](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/ml_pipeline/export_onnx.py): exports and dynamically quantizes the plugin model.
 - [requirements.txt](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/ml_pipeline/requirements.txt): training framework versions/provider builds are unpinned.
@@ -43,5 +43,5 @@ GPU EP integration to package by substituting a GPU wheel/library. Establish the
 Linux CPU baseline, freeze the model/runtime artifacts and reconcile release drift
 before considering a measured inference-provider port.
 
-All six campaign stages remain `not-run`; model acquisition `not-requested`.
+All six validation stages remain `not-run`; model acquisition `not-requested`.
 No training, model execution, download script or hardware validation was run.

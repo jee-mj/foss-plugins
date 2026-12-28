@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [ "crates/suite_common", "plugins/pitch_shifter", "plugins/bells", "plugins/pad", "plugins/bass", "plugins/drums", "plugins/amp",]
+exclude = [ "deps/nih", "deps/baseview", "deps/egui-baseview", "deps/clap-sys", "deps/vst3-sys", "vendor",]
+
+[workspace.package]
+version = "0.10.0"
+edition = "2021"
+authors = [ "Rasmus Højte",]
+license = "GPL-3.0-or-later"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+[profile.test]
+opt-level = 1
+debug = "line-tables-only"
+codegen-units = 16
+lto = "off"
+
+[profile.optimised]
+inherits = "release"
+lto = "off"
+codegen-units = 16
+
+[profile.profiling]
+inherits = "release"
+debug = true
+strip = "none"
+
+[workspace.dependencies.nih_plug]
+path = "deps/nih"
+default-features = false
+features = [ "vst3",]
+
+[workspace.dependencies.nih_plug_egui]
+path = "deps/nih/nih_plug_egui"
+default-features = false
+features = [ "opengl", "default_fonts",]
+
+[workspace.dependencies.egui-baseview]
+path = "deps/egui-baseview"
+default-features = false
+features = [ "windows_keyboard_workaround", "opengl", "default_fonts",]
+
+[workspace.dependencies.suite_common]
+path = "crates/suite_common"
+
+[workspace.lints.clippy]
+excessive_precision = "allow"
+approx_constant = "allow"
+needless_range_loop = "allow"
+should_implement_trait = "allow"
+
+[profile.test.package.amp]
+opt-level = 3
+
+[profile.test.package.suite_common]
+opt-level = 3
+
+[profile.test.package."*"]
+opt-level = 3

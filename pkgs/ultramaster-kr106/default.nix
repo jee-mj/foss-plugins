@@ -3,6 +3,7 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   patchelf,
@@ -33,6 +34,14 @@ gccStdenv.mkDerivation {
 
   # JUCE loads several runtime libraries with dlopen, so fixup must not shrink them.
   dontPatchELF = true;
+
+  passthru = { inherit juceSource; };
+  postPatch = ''
+    grep -Fq 'add_subdirectory(libs/JUCE)' CMakeLists.txt
+    test -f libs/JUCE/CMakeLists.txt
+    rm -rf libs/JUCE
+    cp -r ${juceSource} libs/JUCE
+  '';
 
   configurePhase = ''
     runHook preConfigure
@@ -79,7 +88,9 @@ gccStdenv.mkDerivation {
         {
           format = "clap";
           source = "KR106_artefacts/Release/CLAP/Ultramaster KR-106.clap";
-          type = "executable";
+          # Linux CLAP is a shared object loaded via dlopen; the executable bit
+          # is incidental and not guaranteed by the JUCE/linker output.
+          type = "file";
           destination = "Ultramaster KR-106.clap";
         }
         {
@@ -93,6 +104,8 @@ gccStdenv.mkDerivation {
 
     runHook postInstall
   '';
+
+  postInstall = (import ../../lib/native-notices.nix { inherit lib juceSource; }).ultramaster-kr106;
 
   meta = {
     description = "Juno-6, Juno-60, and Juno-106 synthesizer emulation";

@@ -16,7 +16,7 @@ Pinned source: `1c56c4be304255f1c397dad725ea784f15a55ef5`; official GitHub commi
 
 ## Integration and limits
 
-Linux CPU backend `juce-fftw3f-cpp`, architecture unknown. No inference/GPU-audio provider selected by inspected build/runtime paths. CPU SIMD/FFTW and GUI OpenGL are not neural/GPU audio evidence. Integration `not-packaged` describes this campaign, independent of the catalog's existing consumer selection. Export/runtime ID null; pins/models empty pending actual packaging input reconciliation.
+Linux CPU backend `juce-fftw3f-cpp`, architecture unknown. No inference/GPU-audio provider selected by inspected build/runtime paths. CPU SIMD/FFTW and GUI OpenGL are not neural/GPU audio evidence. Integration `not-packaged` describes the documented validation scope, independent of the catalog's existing consumer selection. Export/runtime ID null; pins/models empty pending actual packaging input reconciliation.
 
 All six validation stages `not-run`. No AMD route asserted; future AMD GPU hardware model/provider/host stages remain `not-run-policy`. No Wine compatibility inferred.
 

@@ -1,0 +1,36 @@
+--- a/EQ12/Engine/Engine.h
++++ b/EQ12/Engine/Engine.h
+@@ -140,5 +140,6 @@
+     InstanceRegistry::instance().unregisterInstance(this);
+-    ana->cleanup();
+     xrworker.stop();
+     par.stop();
++    // The final processBuffer may still be writing the analyzer FIFO.
++    ana->cleanup();
+     delete[] abuffer[0];
+--- a/EQ12/Engine/ParallelThread.h
++++ b/EQ12/Engine/ParallelThread.h
+@@ -265,6 +265,11 @@
+-                set<ProcessPtr, &ProcessPtr::dummyFunc>(this);
+                 #if __cplusplus > 201703L
+                 pWorkCond.store(true);
++                #else
++                // Synchronize with the worker's run check and entry into wait.
++                // Release the mutex before joining so wait can return.
++                { std::lock_guard<std::mutex> lock(pWaitWork); }
+                 #endif
+                 pWorkCond.notify_one();
+                 pThd.join();
++                // Never replace the instance/function pair during dispatch.
++                set<ProcessPtr, &ProcessPtr::dummyFunc>(this);
+@@ -328,4 +333,5 @@
+                 isWaiting.store(false, std::memory_order_release);
++                if (!pRun.load(std::memory_order_acquire)) break;
+                 pWait.store(true, std::memory_order_release);
+                 process();
+                 pWait.store(false, std::memory_order_release);
+@@ -345,3 +351,4 @@
+                 std::this_thread::sleep_for(std::chrono::milliseconds(timeoutPeriod));
++                if (!pRun.load(std::memory_order_acquire)) break;
+                 process();
+             }

@@ -1,0 +1,13 @@
+--- a/Source/GUI/StandaloneWindow.cpp
++++ b/Source/GUI/StandaloneWindow.cpp
+@@ -2745 +2745 @@
+-                    totalWidth += g.getCurrentFont().getStringWidthFloat (arcText.substring (i, i + 1));
++                    totalWidth += juce::GlyphArrangement::getStringWidth (g.getCurrentFont(), arcText.substring (i, i + 1));
+@@ -2757 +2757 @@
+-                    float charWidth = g.getCurrentFont().getStringWidthFloat (ch);
++                    float charWidth = juce::GlyphArrangement::getStringWidth (g.getCurrentFont(), ch);
+--- a/Source/GUI/VintageLookAndFeel.h
++++ b/Source/GUI/VintageLookAndFeel.h
+@@ -108 +108 @@
+-        auto textWidth = component.getFont().getStringWidthFloat (text) + textEdgeGap * 2.0f;
++        auto textWidth = juce::GlyphArrangement::getStringWidth (component.getFont(), text) + textEdgeGap * 2.0f;

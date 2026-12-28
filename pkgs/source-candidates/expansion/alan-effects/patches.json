@@ -1,0 +1,52 @@
+{
+  "openBassSpace": [
+    "patches/base/openBassSpace.patch",
+    "patches/no-lto/openBassSpace-gcc16-no-lto.patch"
+  ],
+  "openClapper": [
+    "patches/base/openClapper.patch",
+    "patches/no-lto/openClapper-gcc16-no-lto.patch"
+  ],
+  "openDucker": [
+    "patches/base/openDucker.patch",
+    "patches/editor/openDucker/ui-dirty-refresh.patch"
+  ],
+  "openEDMDelay": [
+    "patches/base/openEDMDelay.patch",
+    "patches/editor/openEDMDelay/ui-static-dirty-refresh.patch"
+  ],
+  "openEDMFilter": [
+    "patches/base/openEDMFilter.patch",
+    "patches/no-lto/openEDMFilter-gcc16-no-lto.patch",
+    "patches/editor/openEDMFilter/ui-dirty-refresh.patch"
+  ],
+  "openFruit": [
+    "patches/base/openFruit.patch",
+    "patches/no-lto/openFruit-gcc16-no-lto.patch"
+  ],
+  "openGlitchFX": [
+    "patches/base/openGlitchFX.patch",
+    "patches/no-lto/openGlitchFX-gcc16-no-lto.patch"
+  ],
+  "openHatter": [
+    "patches/base/openHatter.patch",
+    "patches/no-lto/openHatter-gcc16-no-lto.patch"
+  ],
+  "openKicker": [
+    "patches/base/openKicker.patch",
+    "patches/no-lto/openKicker-gcc16-no-lto.patch"
+  ],
+  "openSausage": [
+    "patches/base/openSausage.patch"
+  ],
+  "openSmacker": [
+    "patches/base/openSmacker.patch",
+    "patches/no-lto/openSmacker-gcc16-no-lto.patch"
+  ],
+  "openTunerEQ": [
+    "patches/base/openTunerEQ.patch"
+  ],
+  "openWallLimiter": [
+    "patches/base/openWallLimiter.patch"
+  ]
+}

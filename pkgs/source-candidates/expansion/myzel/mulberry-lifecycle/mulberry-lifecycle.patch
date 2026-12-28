@@ -1,0 +1,161 @@
+diff -ruN orig/plugins/mulberry/src/plugin/LifecycleGate.h post/plugins/mulberry/src/plugin/LifecycleGate.h
+--- orig/plugins/mulberry/src/plugin/LifecycleGate.h	1970-01-01 10:00:00.000000000 +1000
++++ post/plugins/mulberry/src/plugin/LifecycleGate.h	2026-12-28 10:23:46.338695515 +1100
+@@ -0,0 +1,65 @@
++// Non-blocking audio access to state rebuilt on the host's lifecycle thread.
++#pragma once
++
++#include <atomic>
++#include <thread>
++
++namespace mulberry
++{
++class LifecycleGate
++{
++public:
++    class Control
++    {
++    public:
++        explicit Control (LifecycleGate& gateIn) noexcept : gate (gateIn)
++        {
++            // Only prepare/release may wait. Audio never waits for this flag.
++            while (gate.busy.test_and_set (std::memory_order_acquire))
++                std::this_thread::yield();
++
++            gate.prepared = false;
++        }
++
++        ~Control() { gate.busy.clear (std::memory_order_release); }
++        Control (const Control&) = delete;
++        Control& operator= (const Control&) = delete;
++
++        void markPrepared() noexcept { gate.prepared = true; }
++
++    private:
++        LifecycleGate& gate;
++    };
++
++    class Audio
++    {
++    public:
++        explicit Audio (LifecycleGate& gateIn) noexcept
++            : gate (gateIn), owns (! gate.busy.test_and_set (std::memory_order_acquire)) {}
++
++        ~Audio()
++        {
++            if (owns)
++                gate.busy.clear (std::memory_order_release);
++        }
++
++        Audio (const Audio&) = delete;
++        Audio& operator= (const Audio&) = delete;
++
++        explicit operator bool() const noexcept { return owns && gate.prepared; }
++
++    private:
++        LifecycleGate& gate;
++        const bool owns;
++    };
++
++    void requestReset() noexcept { resetPending.store (true, std::memory_order_release); }
++    bool takeResetRequest() noexcept { return resetPending.exchange (false, std::memory_order_acq_rel); }
++
++private:
++    // std::atomic_flag is always lock-free. prepared is only accessed under busy.
++    std::atomic_flag busy = ATOMIC_FLAG_INIT;
++    bool prepared = false;
++    std::atomic<bool> resetPending { false };
++};
++} // namespace mulberry
+diff -ruN orig/plugins/mulberry/src/plugin/PluginProcessor.cpp post/plugins/mulberry/src/plugin/PluginProcessor.cpp
+--- orig/plugins/mulberry/src/plugin/PluginProcessor.cpp	2026-12-28 10:23:46.336955905 +1100
++++ post/plugins/mulberry/src/plugin/PluginProcessor.cpp	2026-12-28 10:23:46.356780511 +1100
+@@ -100,20 +100,31 @@
+ 
+ void MulberryProcessor::prepareToPlay (double sampleRate, int maximumBlockSize)
+ {
+-    chain.prepare (sampleRate, maximumBlockSize);
+-    // A fresh start takes Machine, A and B as they are now, not as they were before.
+-    lastMachine.valid = false;
+-    machineHeldSamples = 0;
+-    machineForced = false;
+-    machineHoldLimit = std::max (1, juce::roundToInt (0.1 * sampleRate));
+-    monoScratch.assign ((size_t) std::max (maximumBlockSize, 1) * 2, 0.0f);
++    {
++        LifecycleGate::Control guard (lifecycle);
++        chain.prepare (sampleRate, maximumBlockSize);
++        // A fresh start takes Machine, A and B as they are now, not as they were before.
++        lastMachine.valid = false;
++        machineHeldSamples = 0;
++        machineForced = false;
++        machineHoldLimit = std::max (1, juce::roundToInt (0.1 * sampleRate));
++        monoScratch.assign ((size_t) std::max (maximumBlockSize, 1) * 2, 0.0f);
++        guard.markPrepared();
++    }
++
++    // Notifications can re-enter the host; keep them outside the DSP gate.
+     setLatencySamples (0);
+     startWet.prepared();
+ }
+ 
++void MulberryProcessor::releaseResources()
++{
++    LifecycleGate::Control guard (lifecycle);
++}
++
+ void MulberryProcessor::reset()
+ {
+-    chain.reset();
++    lifecycle.requestReset();
+ }
+ 
+ bool MulberryProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
+@@ -202,6 +213,20 @@
+ void MulberryProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
+ {
+     juce::ScopedNoDenormals noDenormals;
++    LifecycleGate::Audio guard (lifecycle);
++
++    // Never wait or read a partially rebuilt chain on a host audio callback.
++    if (! guard)
++    {
++        buffer.clear();
++        meters.inputRms.store (0.0f, std::memory_order_relaxed);
++        meters.wetRms.store (0.0f, std::memory_order_relaxed);
++        meters.outputRms.store (0.0f, std::memory_order_relaxed);
++        return;
++    }
++
++    if (lifecycle.takeResetRequest())
++        chain.reset();
+ 
+     const auto numSamples = buffer.getNumSamples();
+     const auto inputs = getTotalNumInputChannels();
+diff -ruN orig/plugins/mulberry/src/plugin/PluginProcessor.h post/plugins/mulberry/src/plugin/PluginProcessor.h
+--- orig/plugins/mulberry/src/plugin/PluginProcessor.h	2026-12-28 10:23:46.337000925 +1100
++++ post/plugins/mulberry/src/plugin/PluginProcessor.h	2026-12-28 10:23:46.355695517 +1100
+@@ -6,6 +6,7 @@
+ #include "common/plugin/StartWet.h"
+ #include "dsp/NoteValues.h"
+ #include "plugin/Parameters.h"
++#include "plugin/LifecycleGate.h"
+ 
+ #include <juce_audio_processors/juce_audio_processors.h>
+ 
+@@ -51,7 +52,7 @@
+ 
+     //==============================================================================
+     void prepareToPlay (double sampleRate, int maximumBlockSize) override;
+-    void releaseResources() override {}
++    void releaseResources() override;
+     void reset() override;
+ 
+     bool isBusesLayoutSupported (const BusesLayout& layouts) const override;
+@@ -193,6 +194,7 @@
+     juce::AudioProcessorValueTreeState apvts;
+     ParameterRefs params;
+     myzel::plugin::ParameterUndoRecorder undoRecorder { *this, undoManager, { params::bypass, params::hold, params::bpm, params::holdMode, params::clear } };
++    LifecycleGate lifecycle;
+     dsp::EchoChain chain;
+     std::vector<float> monoScratch;     // the second chain channel for a mono output
+     MeterValues meters;

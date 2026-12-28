@@ -23,5 +23,5 @@ by itself prove Windows/Linux portability.
 
 One non-neural dynamics component; no inference provider, runtime or model pins.
 Establish a CPU build platform and JUCE pin before selecting native or Wine route.
-Undecided licensing is not the technical gate. All campaign validation stages were
-not run; upstream comments/probes do not count as campaign results.
+Undecided licensing is not the technical gate. All validation stages were
+not run; upstream comments/probes do not count as local test results.

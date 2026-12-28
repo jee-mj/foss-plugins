@@ -38,7 +38,7 @@
           }
         ],
         "execution_mode": "not-applicable",
-        "next_action": "Inspect DPF/submodule pins and sample handling for a CPU baseline package; no inference acceleration indicated."
+        "next_action": "Link only to upstream v1.9.0. Modification and redistribution rights are unclear; no package or inference acceleration claim."
       },
       "aliases": [],
       "copyright": {
@@ -47,12 +47,12 @@
         ],
         "consumer_judgement_required": true,
         "implementation_gate": false,
-        "license_evidence": "Custom permission to download/install/use releases; no verified standard open-source license.",
+        "license_evidence": "Permission to download, install and use releases; project code, artwork and branding reserved. No verified redistribution grant.",
         "review_status": "not-audited"
       },
       "distribution": {
         "nix_attribute": null,
-        "route": "Investigate Linux download or DPF source build; beta, submodules and host behavior unverified.",
+        "route": "Official release link only. Stable Windows x86_64 CLAP/VST3 and Bitwig recall checks are upstream evidence, not package verification. No vendored artifact, Nix package or Wine wrapper.",
         "status": "catalog-only"
       },
       "formats": [
@@ -65,13 +65,14 @@
       "kind": "instrument",
       "platform_evidence": {
         "documented_source": "Linux instructions and DPF; Linux/Windows CLAP/VST3, macOS also AU.",
-        "released": "v1.9.0-beta.8 prerelease: Linux x86_64 tar.xz, Windows x86_64 ZIP, macOS universal PKG."
+        "released": "Stable v1.9.0: Windows x86_64 CLAP and VST3 (Fuimadane-DrumCloud-v1.9.0-windows-x86_64.zip)."
       },
-      "proposed_target": "native",
+      "proposed_target": "skip",
+      "target_change_reason": "Stable Windows release is link-only. Neither native packaging nor a Wine wrapper is selected.",
       "references": [
-        "https://github.com/Chmod666music/Fuimadane-DrumCloud/blob/main/README.md",
-        "https://github.com/Chmod666music/Fuimadane-DrumCloud/releases/tag/v1.9.0-beta.8",
-        "https://github.com/Chmod666music/Fuimadane-DrumCloud/blob/main/LICENSE.txt"
+        "https://github.com/Chmod666music/Fuimadane-DrumCloud/blob/1e32bd962cfd40acb498ce3cc98f8a4a803a2e0d/README.md",
+        "https://github.com/Chmod666music/Fuimadane-DrumCloud/releases/tag/v1.9.0",
+        "https://github.com/Chmod666music/Fuimadane-DrumCloud/blob/1e32bd962cfd40acb498ce3cc98f8a4a803a2e0d/LICENSE.txt"
       ],
       "repository": "Chmod666music/Fuimadane-DrumCloud",
       "summary": "Granular sample-cloud instrument.",
@@ -853,7 +854,7 @@
               "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "No Linux neural port or campaign execution; runtime/model tuple is unresolved."
+              "reason": "No Linux neural port or source review execution; runtime/model tuple is unresolved."
             },
             "vendor": "cpu"
           },
@@ -887,7 +888,7 @@
               "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "No Windows neural port or campaign execution; native Windows and Wine remain unverified."
+              "reason": "No Windows neural port or source review execution; native Windows and Wine remain unverified."
             },
             "vendor": "cpu"
           }
@@ -993,7 +994,7 @@
                 "reference": "https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/.github/workflows/main.yml",
                 "revision": "30b58b6af9affb715f2c71f5f401b87d9304e393",
                 "stage": "assessment",
-                "summary": "Linux job requests ORT 1.24.2 linux-x64 CPU artifact; upstream workflow is not campaign execution evidence."
+                "summary": "Linux job requests ORT 1.24.2 linux-x64 CPU artifact; upstream workflow is not source review execution evidence."
               }
             ],
             "integration_status": "not-packaged",
@@ -1115,7 +1116,7 @@
                 "reference": "https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/.github/workflows/main.yml",
                 "revision": "30b58b6af9affb715f2c71f5f401b87d9304e393",
                 "stage": "assessment",
-                "summary": "macos-14 build/validation jobs are upstream configuration, not campaign acceptance."
+                "summary": "macos-14 build/validation jobs are upstream configuration, not source review acceptance."
               }
             ],
             "integration_status": "not-packaged",
@@ -1226,7 +1227,7 @@
             "reference": "https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/README.md",
             "revision": "30b58b6af9affb715f2c71f5f401b87d9304e393",
             "stage": "assessment",
-            "summary": "Platform requirements explicitly name macOS M-series, Windows x64 and Linux x64. Architecture claims complement inspected build/inference code, not campaign hardware validation."
+            "summary": "Platform requirements explicitly name macOS M-series, Windows x64 and Linux x64. Architecture claims complement inspected build/inference code, not source review hardware validation."
           }
         ],
         "execution_mode": "mixed",
@@ -1297,75 +1298,10 @@
               },
               {
                 "kind": "verification",
-                "reference": "docs/acceleration/audio-restoration-vst-build.md",
-                "revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
-                "stage": "evaluation",
-                "subject": {
-                  "artifact": "/nix/store/paa4jrlzl6kdymnzv94km4cskhhxd89p-audio-restoration-vst-1.6.35",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "audio-restoration-vst",
-                  "runtime_id": "audio-restoration-vst-ort-1.24.4-official-cpu-OiEfvqJSweZikGWPG3NbdyBWFJ8oMh5xwwiULNtUt0c",
-                  "source_revision": "df7bf68c764095634b45d79f3a40839f0ff39306"
-                },
-                "summary": "Evaluated actual CPU derivation /nix/store/dqqf80smjpj7qv6q2mkn28li4a0kk88l-audio-restoration-vst-1.6.35.drv with the reviewed official ORT 1.24.4 CPU runtime; CPU metadata does not force CUDA. Subject binds the resulting built output, not the superseded nixpkgs ORT tuple."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/audio-restoration-vst-build.md",
-                "revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
-                "stage": "build",
-                "subject": {
-                  "artifact": "/nix/store/paa4jrlzl6kdymnzv94km4cskhhxd89p-audio-restoration-vst-1.6.35",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "audio-restoration-vst",
-                  "runtime_id": "audio-restoration-vst-ort-1.24.4-official-cpu-OiEfvqJSweZikGWPG3NbdyBWFJ8oMh5xwwiULNtUt0c",
-                  "source_revision": "df7bf68c764095634b45d79f3a40839f0ff39306"
-                },
-                "summary": "Source-built VST3 against official model-free CPU runtime /nix/store/i2d1z5kbmmjkdyc9jc89w51flvii8h54-audio-restoration-onnxruntime-cpu-bin-1.24.4. Artifact check /nix/store/pdxzsh03jlk6ixzp8as74ca37l1nm5il-audio-restoration-vst-artifacts passes, including transitive GPU-closure isolation and no bundled models. CPU defaults and checked CUDA registration-status patch are included; no model inference acceptance."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/audio-restoration-vst-build.md",
-                "revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
-                "stage": "load",
-                "subject": {
-                  "artifact": "/nix/store/paa4jrlzl6kdymnzv94km4cskhhxd89p-audio-restoration-vst-1.6.35",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "audio-restoration-vst",
-                  "runtime_id": "audio-restoration-vst-ort-1.24.4-official-cpu-OiEfvqJSweZikGWPG3NbdyBWFJ8oMh5xwwiULNtUt0c",
-                  "source_revision": "df7bf68c764095634b45d79f3a40839f0ff39306"
-                },
-                "summary": "Model-free RTLD_NOW of the VST3 shared object and GetPluginFactory resolution passed, including JUCE X11/OpenGL runtime sonames. This is shared-library load evidence only: no audio-processor/model-session creation, model execution, GPU placement or DAW/GUI acceptance."
+                "reference": "pkgs/audio-restoration-vst/runtime.nix",
+                "revision": null,
+                "stage": "assessment",
+                "summary": "Source recipe pins the official CPU runtime and validates archive membership and notices."
               }
             ],
             "integration_status": "packaged",
@@ -1381,39 +1317,39 @@
                 "source_url": "https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/models/rnnoise_48k.onnx"
               }
             ],
-            "next_action": "Parent exports CPU audio-restoration-vst with this exact reviewed runtime subject. Acquire and hash an authorized compatible model only in a separate campaign, then test model contract, callback behavior and DAW acceptance; build/library load alone do not validate inference.",
+            "next_action": "CPU is the default. Model contract, callback behavior and DAW acceptance require separate authorization and compatible model evidence; build/library load alone do not validate inference.",
             "package_attribute": "audio-restoration-vst",
             "platform": "linux",
             "provider": "onnxruntime-cpu",
-            "runtime_id": "audio-restoration-vst-ort-1.24.4-official-cpu-OiEfvqJSweZikGWPG3NbdyBWFJ8oMh5xwwiULNtUt0c",
+            "runtime_id": "audio-restoration-vst-ort-1.24.4-official-cpu-nixpkgs-6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
             "runtime_pins": [
               {
                 "hash": "sha256-OiEfvqJSweZikGWPG3NbdyBWFJ8oMh5xwwiULNtUt0c=",
                 "name": "onnxruntime-official-cpu-binary-and-headers",
-                "note": "Actual reviewed runtime: official 8155822-byte binary/header archive, metadata-audited with no model members; GIT_COMMIT_ID matches this revision. Plugin and JUCE are source-built; runtime binary provenance is explicit in pkgs/audio-restoration-vst/runtime.nix. Supersedes the earlier nixpkgs source-built runtime tuple; avoids transitive ORT/ONNX source test-model acquisition.",
+                "note": "Official 1.24.4 binary/header archive; separate model input and runtime notice audit; no bundled model.",
                 "revision": "2d924974ef147392ced8409d36bd6d2e7fcc8a74",
                 "source_url": "https://github.com/microsoft/onnxruntime/releases/download/v1.24.4/onnxruntime-linux-x64-1.24.4.tgz",
                 "version": "1.24.4"
               },
               {
-                "hash": "sha256-n3gKTBIV4ZA5VQpUakffBe3KGu4+mhPoA34rrqS0GkA=",
+                "hash": "sha256-HyxoX4B6qSi9OVwY6Pu7vbnonVWqjkEUvfUGelIZ3W8=",
                 "name": "nixpkgs-runtime-and-build-dependency-recipes",
-                "note": "Exact locked nixpkgs source/NAR pin for ELF runtime dependencies and build tools; version is identified by full revision, not a rolling channel. This is not an ORT source fetch.",
-                "revision": "fd1462031fdee08f65fd0b4c6b64e22239a77870",
-                "source_url": "https://github.com/NixOS/nixpkgs/tree/fd1462031fdee08f65fd0b4c6b64e22239a77870",
+                "note": "Locked stable NixOS dependency package source.",
+                "revision": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+                "source_url": "https://github.com/NixOS/nixpkgs/tree/6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
                 "version": null
               }
             ],
             "source_revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
             "upstream_status": "implemented",
             "validation": {
-              "build": "passed",
-              "evaluation": "passed",
+              "build": "not-run",
+              "evaluation": "not-run",
               "host": "not-run",
-              "load": "passed",
+              "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "Reviewed source-built CPU VST3 with official model-free ORT 1.24.4 binary runtime; evaluation/build and model-free RTLD_NOW/GetPluginFactory checks passed. No model acquired, no model/session inference or GUI/DAW host acceptance. Parent owns public CPU export integration."
+              "reason": "CPU source selector is available; exact clean-machine build, model inference and host acceptance remain release gates."
             },
             "vendor": "cpu"
           },
@@ -1435,179 +1371,35 @@
                 "revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
                 "stage": "assessment",
                 "summary": "Optional Linux CUDA ORT archive/definition path is implemented separately from non-neural CUDA DSP."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/audio-restoration-vst-build.md",
-                "revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
-                "stage": "evaluation",
-                "subject": {
-                  "artifact": "/nix/store/hghvn6jd9b4ad0ivpm58ky8xrfxvr8sw-audio-restoration-vst-cuda-1.6.35",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "audio-restoration-vst-cuda",
-                  "runtime_id": "audio-restoration-vst-ort-1.24.4-official-cuda12-xfgE-10jm0NvpZ6fL7KIo59-uVUvamNsi3HnkukaiAg-nixpkgs-fd1462031fdee08f65fd0b4c6b64e22239a77870",
-                  "source_revision": "df7bf68c764095634b45d79f3a40839f0ff39306"
-                },
-                "summary": "Evaluated actual official-ORT CUDA derivation /nix/store/zlidy382gb88mc0bnkx8hikzm177wdaw-audio-restoration-vst-cuda-1.6.35.drv and runtime derivation /nix/store/ng1c3y1b1wqag78pmsknh7f4q4yhk97s-audio-restoration-onnxruntime-cuda-bin-1.24.4.drv, now bound to the resulting built plugin output. Explicit NIXPKGS_ALLOW_UNFREE=1 --impure evaluation of parent-registered public audio-restoration-vst-cuda matches this exact derivation. Recursive acquisition graph inspected before fetch: 1884 derivations, no ORT/ONNX source fetch. Framework inputs passed cache-only realization with max-jobs 0."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/audio-restoration-vst-build.md",
-                "revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
-                "stage": "build",
-                "subject": {
-                  "artifact": "/nix/store/hghvn6jd9b4ad0ivpm58ky8xrfxvr8sw-audio-restoration-vst-cuda-1.6.35",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "audio-restoration-vst-cuda",
-                  "runtime_id": "audio-restoration-vst-ort-1.24.4-official-cuda12-xfgE-10jm0NvpZ6fL7KIo59-uVUvamNsi3HnkukaiAg-nixpkgs-fd1462031fdee08f65fd0b4c6b64e22239a77870",
-                  "source_revision": "df7bf68c764095634b45d79f3a40839f0ff39306"
-                },
-                "summary": "Actual source-built CUDA VST3 and official ORT runtime /nix/store/0ba84agrr76dhgcxl61kr9ly828lhv9k-audio-restoration-onnxruntime-cuda-bin-1.24.4 succeeded with one Nix job/four cores. autoPatchelf reports zero unsatisfied dependencies and ignore_missing empty; no driver exception or packaging workaround added. All eight vendor archive metadata audits found no model member names. CPU pure check/output unchanged."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/audio-restoration-vst-build.md",
-                "revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
-                "stage": "load",
-                "subject": {
-                  "artifact": "/nix/store/hghvn6jd9b4ad0ivpm58ky8xrfxvr8sw-audio-restoration-vst-cuda-1.6.35",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "audio-restoration-vst-cuda",
-                  "runtime_id": "audio-restoration-vst-ort-1.24.4-official-cuda12-xfgE-10jm0NvpZ6fL7KIo59-uVUvamNsi3HnkukaiAg-nixpkgs-fd1462031fdee08f65fd0b4c6b64e22239a77870",
-                  "source_revision": "df7bf68c764095634b45d79f3a40839f0ff39306"
-                },
-                "summary": "Model-free test /nix/store/m7kgj2y41sky8sscvsypgbwkk5yj8j4w-audio-restoration-vst-cuda-load passes VST3 RTLD_NOW/GetPluginFactory, ORT core export and CUDA EP RTLD_NOW/GetProvider export after the real bridge host handshake via GetCUDAProviderOptionsAsString. Initial direct-dlopen harness attempts failed (missing Provider_GetHost, then uninitialized host); corrected supported loader path passes. No factory creation, session/model/device calls or provider node execution; shared-library load is not accelerator acceptance."
               }
             ],
-            "integration_status": "packaged",
+            "integration_status": "blocked",
             "model_refs": [],
-            "next_action": "Use experimental audio-restoration-vst-cuda only with explicit per-command unfree opt-in; choose CPU or CUDA rather than co-installing their identical plugin identity. Preserve the model-free closure gate. Any later model acquisition, device/provider execution or DAW validation needs separate authorization; build/load success is not accelerator acceptance.",
-            "package_attribute": "audio-restoration-vst-cuda",
+            "next_action": "Complete archive provenance, notices and exact ABI review before activation or separately authorised model/provider execution. Do not co-install identical plugin identities.",
+            "package_attribute": null,
             "platform": "linux",
             "provider": "onnxruntime-cuda",
-            "runtime_id": "audio-restoration-vst-ort-1.24.4-official-cuda12-xfgE-10jm0NvpZ6fL7KIo59-uVUvamNsi3HnkukaiAg-nixpkgs-fd1462031fdee08f65fd0b4c6b64e22239a77870",
+            "runtime_id": null,
             "runtime_pins": [
               {
                 "hash": "sha256-xfgE/10jm0NvpZ6fL7KIo59+uVUvamNsi3HnkukaiAg=",
                 "name": "onnxruntime-official-cuda12-binary-and-headers",
-                "note": "Official 205429115-byte CUDA12 binary/header archive, metadata-audited with no model members and verified GIT_COMMIT_ID. Runtime packaging and linked source-plugin build now pass, including model-free bridge/EP library loading. TensorRT excluded. No CUDA factory, device calls, model session or inference execution was requested.",
+                "note": "Pinned archive identity only; producing workflow, runtime ABI, notices and device acceptance require verification.",
                 "revision": "2d924974ef147392ced8409d36bd6d2e7fcc8a74",
                 "source_url": "https://github.com/microsoft/onnxruntime/releases/download/v1.24.4/onnxruntime-linux-x64-gpu-1.24.4.tgz",
                 "version": "1.24.4"
-              },
-              {
-                "hash": "sha256-n3gKTBIV4ZA5VQpUakffBe3KGu4+mhPoA34rrqS0GkA=",
-                "name": "nixpkgs-cuda-dependency-recipes",
-                "note": "Locked recipe source/NAR hash, not a vendor-runtime archive hash. All eight selected NVIDIA vendor archives now have explicit fetch hashes, URLs, measured bytes and metadata-audit results below. Nixpkgs version is identified by full source revision rather than rolling channel.",
-                "revision": "fd1462031fdee08f65fd0b4c6b64e22239a77870",
-                "source_url": "https://github.com/NixOS/nixpkgs/tree/fd1462031fdee08f65fd0b4c6b64e22239a77870",
-                "version": null
-              },
-              {
-                "hash": "sha256-H2rULU9TCyS/o1iUzPa3IJ0jVPWRAf1i7EphkqGEzpk=",
-                "name": "cuda-cudart",
-                "note": "1514676-byte pinned vendor binary/header redistribution; metadata audit: 113 members, no model member names. Binary distribution has no source revision asserted. Used by the successful linked runtime/load tuple.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cudart/linux-x86_64/cuda_cudart-linux-x86_64-12.9.79-archive.tar.xz",
-                "version": "12.9.79"
-              },
-              {
-                "hash": "sha256-VGrdxKnYK48jqpupJ0trwEKaYwCKMcdZiErCSIB5YFc=",
-                "name": "cublas",
-                "note": "933611504-byte pinned vendor binary/header redistribution; metadata audit: 32 members, no model member names. Supplies libcublas.so.12/libcublasLt.so.12. No vendor source revision asserted.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/libcublas/linux-x86_64/libcublas-linux-x86_64-12.9.1.4-archive.tar.xz",
-                "version": "12.9.1.4"
-              },
-              {
-                "hash": "sha256-SCgbTKrbHPeQ1ErHayPHfQb0dMCxeZgU8xSq/sklitY=",
-                "name": "curand",
-                "note": "89582256-byte pinned vendor redistribution; metadata audit: 29 members, no model member names. Supplies libcurand.so.10; no source revision asserted.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/libcurand/linux-x86_64/libcurand-linux-x86_64-10.3.10.19-archive.tar.xz",
-                "version": "10.3.10.19"
-              },
-              {
-                "hash": "sha256-sOZa9ZsML2yO2fVVKps3WJCFW3kmriwEBNFdzyVlvaQ=",
-                "name": "cufft",
-                "note": "470942192-byte pinned vendor redistribution; metadata audit: 23 members, no model member names. Supplies libcufft.so.11; no source revision asserted.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/libcufft/linux-x86_64/libcufft-linux-x86_64-11.4.1.4-archive.tar.xz",
-                "version": "11.4.1.4"
-              },
-              {
-                "hash": "sha256-PDUGN8gg9YbCklARJP2g2K4RBPTM22iK0GqpKc8j8RI=",
-                "name": "cudnn",
-                "note": "959541460-byte pinned vendor redistribution; metadata audit: 68 members, no model member names. Supplies libcudnn.so.9. Linked library-load compatibility passed, not inference/device acceptance; no source revision asserted.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.22.0.52_cuda12-archive.tar.xz",
-                "version": "9.22.0.52"
-              },
-              {
-                "hash": "sha256-OSysMUS1K6FJALxyWepkBa5tqIqMcE6rm7vMm6SCSwc=",
-                "name": "nvjitlink",
-                "note": "54021940-byte pinned vendor redistribution; metadata audit: 13 members, no model member names. No source revision asserted.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/libnvjitlink/linux-x86_64/libnvjitlink-linux-x86_64-12.9.86-archive.tar.xz",
-                "version": "12.9.86"
-              },
-              {
-                "hash": "sha256-gpE2WDY4ktvA8mOLBwR2I0R24G4IT+1g24Yct+Fhpq8=",
-                "name": "nvrtc",
-                "note": "114231976-byte pinned vendor redistribution; metadata audit: 26 members, no model member names. Transitive runtime dependency; no source revision asserted.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_nvrtc/linux-x86_64/cuda_nvrtc-linux-x86_64-12.9.86-archive.tar.xz",
-                "version": "12.9.86"
-              },
-              {
-                "hash": "sha256-ixpQlWaelPL5r9dxVTMxTUGBeelFK+YeL95MgqPlQqo=",
-                "name": "cuda-cccl",
-                "note": "997888-byte pinned header redistribution; metadata audit: 1805 members, no model member names. Transitive package dependency; no separate source revision asserted.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cccl/linux-x86_64/cuda_cccl-linux-x86_64-12.9.27-archive.tar.xz",
-                "version": "12.9.27"
               }
             ],
             "source_revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
             "upstream_status": "implemented",
             "validation": {
-              "build": "passed",
-              "evaluation": "passed",
+              "build": "not-run",
+              "evaluation": "not-run",
               "host": "not-run",
-              "load": "passed",
+              "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "Actual linked CUDA VST3 and official ORT runtime packaging passed; autoPatchelf resolves all dependencies with no ignore list. VST3/core and CUDA EP library load passed through ORT's options-serialization host handshake, without creating a CUDA factory, model session or invoking device operations. Parent registered experimental conditional-unfree audio-restoration-vst-cuda; explicit per-command opt-in evaluation matches the tested derivation. Model/provider/host execution remains not-run."
+              "reason": "Withheld: exact runtime archive/ABI and notice closure must be verified before any package selector or provider execution."
             },
             "vendor": "nvidia"
           },
@@ -1657,7 +1449,7 @@
               "load": "not-run",
               "model_execution": "not-run-policy",
               "provider_execution": "not-run-policy",
-              "reason": "AMD hardware execution is deliberately outside this campaign. No evaluation/build/load was performed; legacy artifact/ABI remains unresolved."
+              "reason": "AMD hardware execution is deliberately not supported by the release scope. No evaluation/build/load was performed; legacy artifact/ABI remains unresolved."
             },
             "vendor": "amd"
           },
@@ -1691,7 +1483,7 @@
               "load": "not-run",
               "model_execution": "not-run-policy",
               "provider_execution": "not-run-policy",
-              "reason": "AMD hardware execution is deliberately outside this campaign. No MIGraphX source port/runtime/model tuple has been implemented or tested."
+              "reason": "AMD hardware execution is deliberately not supported by the release scope. No MIGraphX source port/runtime/model tuple has been implemented or tested."
             },
             "vendor": "amd"
           },
@@ -1745,7 +1537,7 @@
               "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "No native Windows NVIDIA execution or campaign build; DML integration is not provider acceptance."
+              "reason": "No native Windows NVIDIA execution or release build; DML integration is not provider acceptance."
             },
             "vendor": "nvidia"
           },
@@ -1799,7 +1591,7 @@
               "load": "not-run",
               "model_execution": "not-run-policy",
               "provider_execution": "not-run-policy",
-              "reason": "AMD hardware execution is deliberately outside this campaign. No Windows evaluation/build/load was performed."
+              "reason": "AMD hardware execution is deliberately not supported by the release scope. No Windows evaluation/build/load was performed."
             },
             "vendor": "amd"
           },
@@ -2037,7 +1829,7 @@
               "load": "not-run",
               "model_execution": "not-run-policy",
               "provider_execution": "not-run-policy",
-              "reason": "AMD hardware execution is deliberately outside this campaign. This is non-neural incomplete DSP; no evaluation/build/load was run."
+              "reason": "AMD hardware execution is deliberately not supported by the release scope. This is non-neural incomplete DSP; no evaluation/build/load was run."
             },
             "vendor": "amd"
           },
@@ -2165,11 +1957,11 @@
             "reference": "https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/.github/workflows/release.yml",
             "revision": "df7bf68c764095634b45d79f3a40839f0ff39306",
             "stage": "assessment",
-            "summary": "Release configuration explicitly sets macOS arm64;x86_64 with ONNX/CoreML enabled. Workflow text establishes configured architectures, not campaign build or execution success. CMake project version remains 1.6.35 despite latest release tag v1.6.36."
+            "summary": "Release configuration explicitly sets macOS arm64;x86_64 with ONNX/CoreML enabled. Workflow text establishes configured architectures, not release build or execution success. CMake project version remains 1.6.35 despite latest release tag v1.6.36."
           }
         ],
         "execution_mode": "audio-callback",
-        "next_action": "CPU and experimental CUDA packages have linked build/load evidence. Obtain explicit model-acquisition authorization and verify model contract, actual graph execution and host behavior; keep legacy ROCm/MIGraphX port work and incomplete GPU DSP distinct."
+        "next_action": "Verify CPU runtime notice, model and host scope separately. CUDA and legacy GPU alternatives require distinct archive, ABI, device and model verification."
       },
       "aliases": [],
       "copyright": {
@@ -2183,7 +1975,7 @@
       },
       "distribution": {
         "nix_attribute": "audio-restoration-vst",
-        "route": "Source-built Linux CPU-default VST3 via audio-restoration-vst; optional experimental audio-restoration-vst-cuda has linked build/load evidence. Official model-free ORT binary dependencies; models supplied separately. Choose one variant; neither implies GPU graph or DAW acceptance.",
+        "route": "Linux CPU VST3 source selector; official model-free runtime archive, model inputs supplied separately. CUDA is withheld pending exact archive and ABI/notice review.",
         "status": "packaged"
       },
       "formats": [
@@ -2205,11 +1997,7 @@
       "summary": "Vinyl click/noise restoration plugin and app.",
       "upstream_url": "https://github.com/flarkflarkflark/AudioRestorationVST",
       "verification": {
-        "build": "passed",
-        "evidence": [
-          "docs/acceleration/audio-restoration-vst-build.md",
-          "nix build --no-link .#audio-restoration-vst .#checks.x86_64-linux.audio-restoration-vst .#checks.x86_64-linux.audio-restoration-vst-provider"
-        ],
+        "build": "not-tested",
         "runtime": "not-tested"
       }
     },
@@ -2766,7 +2554,7 @@
       "aliases": [],
       "copyright": {
         "concerns": [
-          "Surge wavetable attribution and dependency terms require review."
+          "Review Surge wavetable attribution and dependencies. The separate 0.4.0 review found GPL README versus proprietary RPM metadata; factory content remains held."
         ],
         "consumer_judgement_required": true,
         "implementation_gate": false,
@@ -2775,7 +2563,7 @@
       },
       "distribution": {
         "nix_attribute": null,
-        "route": "Investigate Linux package extraction or native build; Aubio/Cycfi/JUCE dependencies and layout unverified.",
+        "route": "The v0.2.1 release is discovery evidence only. Native 0.4.0 is a held sparse-source review without factory content. Windows comparisons are held metadata only.",
         "status": "catalog-only"
       },
       "formats": [
@@ -3438,7 +3226,7 @@
       },
       "distribution": {
         "nix_attribute": null,
-        "route": "Investigate Linux download or source build; CPU/ABI and optional separate approximately 100 GB library need checking.",
+        "route": "The v2.5.0 release is discovery evidence only. Native 2.12.0 is held for source and asset review. No external library, pack or journey is approved.",
         "status": "catalog-only"
       },
       "formats": [
@@ -3495,7 +3283,7 @@
                 "reference": "https://github.com/hwangtab/valvra/blob/10bdcb6db0d0cb8f5dd243dbedce74ea73e61393/.github/workflows/build.yml",
                 "revision": "10bdcb6db0d0cb8f5dd243dbedce74ea73e61393",
                 "stage": "assessment",
-                "summary": "macOS arm64 is the plugin workflow platform; Linux/Windows DSP jobs disable plugin builds. Workflow definition is not campaign verification."
+                "summary": "macOS arm64 is the plugin workflow platform; Linux/Windows DSP jobs disable plugin builds. Workflow definition is not source review verification."
               }
             ],
             "integration_status": "not-packaged",
@@ -3535,7 +3323,7 @@
               "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "Source assessment only; no campaign execution. Optional RTNeural enablement has not been built or tested."
+              "reason": "Source assessment only; no source review execution. Optional RTNeural enablement has not been built or tested."
             },
             "vendor": "cpu"
           },
@@ -4008,7 +3796,7 @@
             "reference": "https://github.com/GareBear99/MeterMaid/blob/48f06f7f8288dca777889afc7d5a6bddf4537382/MeterMaid/CMakeLists.txt",
             "revision": "48f06f7f8288dca777889afc7d5a6bddf4537382",
             "stage": "assessment",
-            "summary": "Caller-supplied JUCE modules build AU/VST3/Standalone and optional reference-tone test; no GPU/inference dependency. Test source is not campaign validation."
+            "summary": "Caller-supplied JUCE modules build AU/VST3/Standalone and optional reference-tone test; no GPU/inference dependency. Test source is not release validation."
           }
         ],
         "execution_mode": "not-applicable",
@@ -5421,7 +5209,7 @@
               "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "No campaign builds/host tests; CMake does not fix architecture."
+              "reason": "No release builds/host tests; CMake does not fix architecture."
             },
             "vendor": "cpu"
           }
@@ -5462,8 +5250,9 @@
         "review_status": "not-audited"
       },
       "distribution": {
-        "nix_attribute": null,
-        "route": "Investigate Linux VST3/LV2 downloads or native build; binary ABI and host behavior unverified.",
+        "exact_foss_plugins_source_match": true,
+        "nix_attribute": "instawidth",
+        "route": "Later native instawidth 1.0.0-unstable recipe at the assessed source revision (VST3/LV2). See docs/release/VERIFICATION.md for earlier checks, not upstream ZIP or host qualification. Windows comparison held.",
         "status": "catalog-only"
       },
       "formats": [
@@ -5750,7 +5539,7 @@
       ],
       "repository": "conjius-dp/wet-diaper",
       "summary": "Distortion.",
-      "target_change_reason": "Windows VST3 release supplies technical route; unknown license does not gate implementation.",
+      "target_change_reason": "Windows VST3 release supplies a discovery route only; the license remains unknown.",
       "upstream_url": "https://github.com/conjius-dp/wet-diaper",
       "verification": {
         "build": "not-tested",
@@ -5833,8 +5622,9 @@
         "review_status": "not-audited"
       },
       "distribution": {
-        "nix_attribute": null,
-        "route": "Investigate canonical Linux tarball or native build; dependencies and host behavior unverified.",
+        "exact_foss_plugins_source_match": true,
+        "nix_attribute": "sub-orbit",
+        "route": "Later native sub-orbit 1.0.0-unstable recipe at the assessed source revision (VST3), not a repack of the v1.1.1 release. See docs/release/VERIFICATION.md for earlier checks, not host qualification.",
         "status": "catalog-only"
       },
       "formats": [
@@ -6663,14 +6453,14 @@
             "reference": "https://github.com/masarray/vst-enhancer/blob/9722ea02cb8bd291d4e03c945414ba0e0f0c0e65/.github/workflows/build-macos-and-publish.yml",
             "revision": "9722ea02cb8bd291d4e03c945414ba0e0f0c0e65",
             "stage": "assessment",
-            "summary": "Public workflow fetches private masarray/askp-vst via secret, validates private source/helper commits and publishes a source-free handoff; product inference path unavailable publicly."
+            "summary": "The public workflow depends on non-public product code and distributes binaries without source; the inference path is not reviewable."
           },
           {
             "kind": "upstream",
             "reference": "https://github.com/masarray/vst-enhancer/blob/9722ea02cb8bd291d4e03c945414ba0e0f0c0e65/RELEASE-PROVENANCE.md",
             "revision": "9722ea02cb8bd291d4e03c945414ba0e0f0c0e65",
             "stage": "assessment",
-            "summary": "Documents v0.5.24 private source 2c764f82b0fc99eaff04d918cef4f839db7509e5 and JUCE 8.0.14, not reviewable product source or verification of catalog v0.5.26 inference dependencies."
+            "summary": "The public v0.5.24 provenance mentions JUCE 8.0.14 but does not establish inference dependencies for catalog release v0.5.26."
           }
         ],
         "execution_mode": "unknown",
@@ -7057,7 +6847,7 @@
       "distribution": {
         "exact_foss_plugins_source_match": true,
         "nix_attribute": "peakeater",
-        "route": "Matching-source native x86_64-linux package peakeater 0.8.2 builds VST3/CLAP/LV2; source build and scoped artifact/dynamic-loading tests passed. Public export commands are for parent integration; DAW/audio/GUI behavior unverified.",
+        "route": "Native x86_64-linux peakeater 0.8.2 with JUCE 7.0.15-security and a CLAP wrapper port. VST3/CLAP/LV2 build and scoped loading checks passed, not DAW/audio/GUI testing.",
         "status": "packaged"
       },
       "formats": [
@@ -7082,13 +6872,7 @@
       "summary": "Waveshaper/clipper.",
       "upstream_url": "https://github.com/vvvar/PeakEater",
       "verification": {
-        "build": "passed",
-        "evidence": [
-          "docs/peakeater.md",
-          "Reported source build and artifact regression passed on x86_64-linux; binaries open with RTLD_NOW and expose VST3/CLAP/LV2 entrypoints; X11 dependency resolution checked. Not a DAW/audio/GUI test.",
-          "Public package command after export integration: nix build --no-link .#peakeater",
-          "Public check command after export integration: nix build --no-link .#checks.x86_64-linux.peakeater"
-        ],
+        "build": "not-tested",
         "runtime": "not-tested"
       }
     },
@@ -7115,105 +6899,9 @@
                 "revision": null,
                 "stage": "assessment",
                 "summary": "Official asset metadata supplies CPU x64 archive identity; separate local verification below records acquisition/build/load, not inference."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "evaluation",
-                "subject": {
-                  "artifact": "/nix/store/ajwhslqc4nngawklkd2jypdkshm0qr30-intersect-0.17.0.drv",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-cpu",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Git-filtered flake input and narrow callPackage evaluated the CPU source package; throwing CUDA/ROCm arguments also proved CPU runtime evaluation lazy. Parent registers this exact package as intersect; pilot commands evaluated directly before public export registration."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "build",
-                "subject": {
-                  "artifact": "/nix/store/0x7y0lmyq97yl5cqhzjydk6364n29arf-intersect-0.17.0",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-cpu",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Source VST3 built with four cores/one Nix job; artifact check /nix/store/m6d2x3cc9s5mgaqz7f2pz2bkd8saaccy-intersect-artifacts passed. Actual CPU closure has 51 paths, 126078440 NAR bytes and no CUDA/cuDNN/ROCm/MIGraphX packages. No bundled model or plugin release binary."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "load",
-                "subject": {
-                  "artifact": "/nix/store/0x7y0lmyq97yl5cqhzjydk6364n29arf-intersect-0.17.0/lib/vst3/INTERSECT.vst3/Contents/x86_64-linux/INTERSECT.so",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-cpu",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Headless dlopen(RTLD_NOW) and GetPluginFactory symbol lookup passed for the built VST3; binary SHA-256 f2cbc995fe443852fe9f249b31ac60dfa11658c9720dcf31175cfd89d7f9e9a0. This is library loading, not a DAW/GUI/audio-host or inference test."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "load",
-                "subject": {
-                  "artifact": "/nix/store/a0y00n9fwqz631lzalbzy0m7kz6amlwa-intersect-ort-cpu-1.24.2",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-cpu",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Model-free ORT dlopen/GetApi(API 24), exact version 1.24.2 and CreateEnv/ReleaseEnv passed; check /nix/store/bdgkxzpvx8blyfcnzrg8spld7f5c13i9-intersect-provider-api. No session/model run, provider append or GPU execution was attempted."
               }
             ],
-            "integration_status": "packaged",
+            "integration_status": "blocked",
             "model_refs": [
               {
                 "acquisition": "not-requested",
@@ -7226,16 +6914,16 @@
                 "source_url": "https://github.com/tucktuckg00se/intersect-stem-models/releases/download/v0.1.0/bs_roformer_sw_6stem.onnx"
               }
             ],
-            "next_action": "Parent exports CPU intersect only. Model/provider/audio-host acceptance remains not-run; any later model acquisition requires separate authorization and matching acquired-model evidence.",
-            "package_attribute": "intersect",
+            "next_action": "Complete archive provenance, notices and exact ABI review before activation or separately authorised model/provider execution. Do not co-install identical plugin identities.",
+            "package_attribute": null,
             "platform": "linux",
             "provider": "onnxruntime-cpu",
-            "runtime_id": "intersect-ort-1.24.2-linux-x64-cpu",
+            "runtime_id": null,
             "runtime_pins": [
               {
                 "hash": "935bcfe2a545ab5ce9ae528fd2a1d5076faf32decdae5ddbe815e45999fb47da",
                 "name": "onnxruntime-linux-x64-cpu",
-                "note": "Locally acquired fixed-output archive hash verified; exact recipe pkgs/intersect/runtime.nix supplies ORT 1.24.2 API 24 headers and CPU runtime. Built with locked nixpkgs fd1462031fdee08f65fd0b4c6b64e22239a77870; no GPU closure. Plugin v0.17.0 source f89e556d074ee46d88717ddfe92a84d3df824879 recursive hash sha256-dNIjasfRn6Szv+7sfwd7GKL0pW4lQWUbj0wg4h9+bDg= in pkgs/intersect/default.nix. Producing upstream bundle workflow attestation remains unresolved; fetched bytes are pinned. See docs/acceleration/intersect-build.md.",
+                "note": "Pinned archive identity only; producing workflow, runtime ABI, notices and device acceptance require verification.",
                 "revision": "058787ceead760166e3c50a0a4cba8a833a6f53f",
                 "source_url": "https://github.com/tucktuckg00se/intersect-ort-providers/releases/download/ort-1.24.2/onnxruntime-linux-x64-cpu.zip",
                 "version": "1.24.2"
@@ -7244,13 +6932,13 @@
             "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
             "upstream_status": "implemented",
             "validation": {
-              "build": "passed",
-              "evaluation": "passed",
+              "build": "not-run",
+              "evaluation": "not-run",
               "host": "not-run",
-              "load": "passed",
+              "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "Native Linux source package compiled and headless VST3/ORT library checks passed. No model was requested or downloaded; no inference, graph-node placement, audio-host or hardware execution was performed."
+              "reason": "Withheld: exact runtime archive/ABI and notice closure must be verified before any package selector or provider execution."
             },
             "vendor": "cpu"
           },
@@ -7333,136 +7021,9 @@
                 "revision": "033694837dccf898bc8195de02953f71ab8b5490",
                 "stage": "assessment",
                 "summary": "Distinct CUDA12/CUDA13 repacks originate from official Microsoft ORT 1.24.2 releases. The local evaluated candidate selects CUDA 12 only; no CUDA 13 package is implemented."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "evaluation",
-                "subject": {
-                  "artifact": "/nix/store/lv60r492c8zknb4vsiailjmf0mliafp6-intersect-cuda12-0.17.0.drv",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-cuda12",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-cuda12-cudart-12.9.79-cudnn-9.22.0.52",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Actual narrow callPackage evaluator resolved this CUDA 12 plugin derivation and runtime derivation /nix/store/nalvlm3m3fnym9jj4jw4qa0xvyrrml6v-intersect-ort-cuda12-1.24.2.drv against locked nixpkgs fd1462031fdee08f65fd0b4c6b64e22239a77870. Initial archive-only audit /nix/store/42vlavbshmn26blq034qc06k06pnxyhk-intersect-cuda12-archive-audit exercised artifact selection; that historical audit alone was not build/load acceptance. Separate subsequent linked build/load subjects follow."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "build",
-                "subject": {
-                  "artifact": "/nix/store/szph3pabdhz2di85bif496hbmp5njxql-intersect-ort-cuda12-1.24.2",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-cuda12",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-cuda12-cudart-12.9.79-cudnn-9.22.0.52",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Official model-free ORT bundle installed/patched against cache-only-realized cudart 12.9.79, cuDNN 9.22.0.52 and pinned CUDA dependency libraries. Diagnostic: auto-patchelf: 0 dependencies could not be satisfied. Provider DSO no-initializer loader-trace relocation check reported no missing libraries/undefined symbols. Runtime NAR hash sha256-xFoBda0IthRQkOPaQd9ijYIfTZW6W4KN/8l0ba3T1sw=. No TensorRT or driver bundled; no CUDA API executed."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "build",
-                "subject": {
-                  "artifact": "/nix/store/r7g2gwzig0sfj0vfzc37p6m3xnigd3n0-intersect-cuda12-0.17.0",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-cuda12",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-cuda12-cudart-12.9.79-cudnn-9.22.0.52",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Pinned source plugin variant compiled/linked at four cores/one job with the privately selected patched CUDA runtime. Artifact check /nix/store/j1qjhzdy0hrspz3gz4hbqdk51xl0f4x5-intersect-artifacts passed. Plugin NAR hash sha256-tTKz3TXrY+tr9st6kDi8IvV1id7Vvn1lZXVzQsK7qVY=. No model download or prebuilt plugin substitution."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "load",
-                "subject": {
-                  "artifact": "/nix/store/r7g2gwzig0sfj0vfzc37p6m3xnigd3n0-intersect-cuda12-0.17.0/lib/vst3/INTERSECT.vst3/Contents/x86_64-linux/INTERSECT.so",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-cuda12",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-cuda12-cudart-12.9.79-cudnn-9.22.0.52",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Headless VST3 dlopen(RTLD_NOW)/GetPluginFactory symbol check passed. Binary SHA-256 d3d570fa5a8650a2a9f549d3cffd836040ac128f19460545a06f392517a0f0ec. No host/audio/model/provider execution."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "load",
-                "subject": {
-                  "artifact": "/nix/store/szph3pabdhz2di85bif496hbmp5njxql-intersect-ort-cuda12-1.24.2",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-cuda12",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-cuda12-cudart-12.9.79-cudnn-9.22.0.52",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Core ORT dlopen/GetApi/API 24, exact version 1.24.2 and CreateEnv/ReleaseEnv passed in /nix/store/ci7m6g0n5bxbkxih1mg02993dfd6531m-intersect-provider-api. This never appended CUDA, loaded a model, constructed a session, initialized a GPU or ran graph nodes. Provider DSO trace is dependency/relocation evidence, not a provider-initializer or GPU execution result."
-              },
-              {
-                "kind": "verification",
-                "reference": "pkgs/intersect/runtime.nix",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "assessment",
-                "summary": "Exact packaged runtime recipe cites the selected official archive and lazily selected locked CUDA dependencies; upstream CUDA 13 and vendor archive metadata remain separately identified pins. Public alias registration is documented in docs/acceleration/intersect-build.md and was evaluated to the identical recorded plugin derivation."
               }
             ],
-            "integration_status": "packaged",
+            "integration_status": "blocked",
             "model_refs": [
               {
                 "acquisition": "not-requested",
@@ -7475,16 +7036,16 @@
                 "source_url": "https://github.com/tucktuckg00se/intersect-stem-models/releases/download/v0.1.0/bs_roformer_sw_6stem.onnx"
               }
             ],
-            "next_action": "Use conditional intersect-cuda12 only with explicit per-invocation opt-in and the documented cache-only dependency procedure; install one INTERSECT variant because plugin identity is shared. Model/provider/audio-host execution remains not-run; separately authorized execution must prove CUDA graph-node placement without mistaking CPU fallback for acceleration.",
-            "package_attribute": "intersect-cuda12",
+            "next_action": "Complete archive provenance, notices and exact ABI review before activation or separately authorised model/provider execution. Do not co-install identical plugin identities.",
+            "package_attribute": null,
             "platform": "linux",
             "provider": "onnxruntime-cuda",
-            "runtime_id": "intersect-ort-1.24.2-linux-x64-cuda12-cudart-12.9.79-cudnn-9.22.0.52",
+            "runtime_id": null,
             "runtime_pins": [
               {
                 "hash": "8c3bf32ec93d87085253a3ccf1ef96d93ea22c547802705b5b3addc7d3a2a988",
                 "name": "onnxruntime-cuda12-bundle",
-                "note": "Locally hash-verified 205347957-byte archive. Following initial archive-only audit, full pinned runtime and source plugin built successfully with unchanged recipe, zero missing dependencies. Direct CUDA/cuDNN libraries passed max-jobs 0 cache-only realization gate; no protected model-bearing framework source fallback. Raw vendor-archive HEAD/hash notes below are source pins, distinct from realized library outputs. Core ORT API/CreateEnv and VST3 load passed; provider DSO only received no-initializer loader-trace relocation checks, never provider execution. TensorRT removed, all consumed CUDA/cuDNN dependencies retained. Producing upstream workflow attestation unresolved.",
+                "note": "Pinned archive identity only; producing workflow, runtime ABI, notices and device acceptance require verification.",
                 "revision": "058787ceead760166e3c50a0a4cba8a833a6f53f",
                 "source_url": "https://github.com/tucktuckg00se/intersect-ort-providers/releases/download/ort-1.24.2/onnxruntime-linux-x64-cuda12.zip",
                 "version": "1.24.2"
@@ -7492,70 +7053,22 @@
               {
                 "hash": "dd585b05d71ca0c7cbb64c77acbbb228a52e3d43d706fb615055af53e85c9ae9",
                 "name": "onnxruntime-cuda13-bundle",
-                "note": "Upstream CUDA 13 alternative only; not selected by this candidate runtime_id. Official API digest only, not downloaded or evaluated as a package. No CUDA 13 override/export implemented.",
+                "note": "Pinned archive identity only; producing workflow, runtime ABI, notices and device acceptance require verification.",
                 "revision": "058787ceead760166e3c50a0a4cba8a833a6f53f",
                 "source_url": "https://github.com/tucktuckg00se/intersect-ort-providers/releases/download/ort-1.24.2/onnxruntime-linux-x64-cuda13.zip",
                 "version": "1.24.2"
-              },
-              {
-                "hash": "1f6ad42d4f530b24bfa35894ccf6b7209d2354f59101fd62ec4a6192a184ce99",
-                "name": "cuda_cudart-candidate",
-                "note": "Evaluated locked nixpkgs fd1462031fdee08f65fd0b4c6b64e22239a77870 candidate pin; 1514676 bytes from HEAD, not downloaded. Versioned vendor archive has no source commit. Driver environment is consumer-owned.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cudart/linux-x86_64/cuda_cudart-linux-x86_64-12.9.79-archive.tar.xz",
-                "version": "12.9.79"
-              },
-              {
-                "hash": "546addc4a9d82b8f23aa9ba9274b6bc0429a63008a31c759884ac24880796057",
-                "name": "libcublas-candidate",
-                "note": "Locked candidate archive pin; HEAD 933611504 bytes, not downloaded. Includes libcublasLt.so.12; no vendor source commit supplied.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/libcublas/linux-x86_64/libcublas-linux-x86_64-12.9.1.4-archive.tar.xz",
-                "version": "12.9.1.4"
-              },
-              {
-                "hash": "b0e65af59b0c2f6c8ed9f5552a9b375890855b7926ae2c0404d15dcf2565bda4",
-                "name": "libcufft-candidate",
-                "note": "Locked candidate archive pin; HEAD 470942192 bytes, not downloaded. No vendor source commit supplied.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/libcufft/linux-x86_64/libcufft-linux-x86_64-11.4.1.4-archive.tar.xz",
-                "version": "11.4.1.4"
-              },
-              {
-                "hash": "48281b4caadb1cf790d44ac76b23c77d06f474c0b1799814f314aafec9258ad6",
-                "name": "libcurand-candidate",
-                "note": "Locked candidate archive pin; HEAD 89582256 bytes, not downloaded. No vendor source commit supplied.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/libcurand/linux-x86_64/libcurand-linux-x86_64-10.3.10.19-archive.tar.xz",
-                "version": "10.3.10.19"
-              },
-              {
-                "hash": "3c350637c820f586c292501124fda0d8ae1104f4ccdb688ad06aa929cf23f112",
-                "name": "cuDNN-candidate",
-                "note": "Locked CUDA 12 candidate archive pin; HEAD 959541460 bytes, not downloaded. Locked recipe requires compute capability >=7.5; no device validated. No vendor source commit supplied.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.22.0.52_cuda12-archive.tar.xz",
-                "version": "9.22.0.52"
-              },
-              {
-                "hash": "82913658363892dbc0f2638b070476234476e06e084fed60db861cb7e161a6af",
-                "name": "cuda_nvrtc-candidate",
-                "note": "cuDNN runtime dependency from locked recipe; HEAD 114231976 bytes, not downloaded. No vendor source commit supplied. Full tuple and pkgs/intersect/runtime.nix are cited in docs/acceleration/intersect-build.md.",
-                "revision": null,
-                "source_url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_nvrtc/linux-x86_64/cuda_nvrtc-linux-x86_64-12.9.86-archive.tar.xz",
-                "version": "12.9.86"
               }
             ],
             "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
             "upstream_status": "implemented",
             "validation": {
-              "build": "passed",
-              "evaluation": "passed",
+              "build": "not-run",
+              "evaluation": "not-run",
               "host": "not-run",
-              "load": "passed",
+              "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "Parent registered conditional intersect-cuda12 after independent source-build/core-load review; its alias drvPath matches the tested derivation. Cache-only dependency gate succeeded; pinned runtime patched with zero missing dependencies, source VST3 compiled and headless-loaded, and core ORT API 24/CreateEnv passed. Provider DSO relocation trace exits before initializers; no provider append, session, model, device initialization or hardware execution. Model-free acquisition evidence is limited to the documented cache-only dependency procedure, not arbitrary cold source fallback."
+              "reason": "Withheld: exact runtime archive/ABI and notice closure must be verified before any package selector or provider execution."
             },
             "vendor": "nvidia"
           },
@@ -7577,136 +7090,9 @@
                 "revision": "033694837dccf898bc8195de02953f71ab8b5490",
                 "stage": "assessment",
                 "summary": "Current upstream ROCm 7.2.2 container workflow builds MIGraphX with tests skipped; tag workflow differed. Local evaluated 7.2.3 dependency candidate is separate, and neither implies AMD acceptance."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "evaluation",
-                "subject": {
-                  "artifact": "/nix/store/2h99b20fmm3lvf08v5kx1r85sd685qsz-intersect-migraphx-0.17.0.drv",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-migraphx",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-migraphx-rocm-7.2.3-migraphx-7.2.3",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Actual narrow callPackage evaluator resolved this experimental plugin derivation and runtime /nix/store/gkvvi36pbw0ijkj6yjhlk6qgl3dr5994-intersect-ort-migraphx-1.24.2.drv with locked ROCm/MIGraphX 7.2.3. Initial archive-only audit /nix/store/6vav7npp5gg8h9ir4r3ljc4dig02wfn7-intersect-migraphx-archive-audit established ELF observations, not acceptance. Separate subsequent linked build/core-load evidence follows; AMD hardware acceptance remains policy-skipped."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "build",
-                "subject": {
-                  "artifact": "/nix/store/ccw9dwbwkrhfx3w62njqx28l70a3vfvg-intersect-ort-migraphx-1.24.2",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-migraphx",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-migraphx-rocm-7.2.3-migraphx-7.2.3",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "ORT bundle built/patched using unchanged recipe and cache-only-realized CLR/MIGraphX 7.2.3 libraries. Diagnostic: auto-patchelf: 0 dependencies could not be satisfied. Provider DSO no-initializer relocation trace resolved libmigraphx_c.so.3/libamdhip64.so.7 with no missing libraries/undefined symbols. Runtime NAR hash sha256-VByBlbRY6quGclyZ6Ud9aB/6zOXv/8l93INcFHMbhJg=. This validates packaging/linker resolution, not provider initialization or every execution ABI path."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "build",
-                "subject": {
-                  "artifact": "/nix/store/475qi54y50wy694lfadrm7bxmpip4i02-intersect-migraphx-0.17.0",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-migraphx",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-migraphx-rocm-7.2.3-migraphx-7.2.3",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Pinned source VST3 variant compiled/linked with private patched runtime, four cores/one job. Artifact check /nix/store/i7himknan6akz6fd6vckq1jh0zf8b9nc-intersect-artifacts passed. Plugin NAR hash sha256-H1VayaR4lheiSSQGLKEiYBU/XJ+BFltjygPPYvS25wc=. Protected model-bearing framework sources were not fetched or built."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "load",
-                "subject": {
-                  "artifact": "/nix/store/475qi54y50wy694lfadrm7bxmpip4i02-intersect-migraphx-0.17.0/lib/vst3/INTERSECT.vst3/Contents/x86_64-linux/INTERSECT.so",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-migraphx",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-migraphx-rocm-7.2.3-migraphx-7.2.3",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Headless VST3 dlopen(RTLD_NOW)/GetPluginFactory symbol check passed. Binary SHA-256 5923705b7c5f22897bff529da5cc290d009aa36b2cb6690b4a1b0035dfcdd0f0. This does not open a DAW or call an AMD device/provider API."
-              },
-              {
-                "kind": "verification",
-                "reference": "docs/acceleration/intersect-build.md",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "load",
-                "subject": {
-                  "artifact": "/nix/store/ccw9dwbwkrhfx3w62njqx28l70a3vfvg-intersect-ort-migraphx-1.24.2",
-                  "attempt": null,
-                  "environment": {
-                    "architecture": "x86_64",
-                    "driver": null,
-                    "execution_context": "native-linux",
-                    "gpu_model": null,
-                    "gpu_vendor": null,
-                    "os": "linux"
-                  },
-                  "model_id": null,
-                  "model_sha256": null,
-                  "package_attribute": "intersect-migraphx",
-                  "runtime_id": "intersect-ort-1.24.2-linux-x64-migraphx-rocm-7.2.3-migraphx-7.2.3",
-                  "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879"
-                },
-                "summary": "Core ORT dlopen/GetApi/API 24/version 1.24.2 and CreateEnv/ReleaseEnv passed in /nix/store/s7sm73qkmkmghifgm3w3w3r3nhs9v7dy-intersect-provider-api. No MIGraphX append, provider initializer, HIP/device initialization, session/model or AMD hardware execution. Provider dependency/relocation tracing is distinct from this actual core-library load result."
-              },
-              {
-                "kind": "verification",
-                "reference": "pkgs/intersect/runtime.nix",
-                "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
-                "stage": "assessment",
-                "summary": "Exact packaged runtime recipe pins the official ORT archive and locked ROCm/MIGraphX 7.2.3 dependencies; unresolved upstream 7.2.2 build-provenance pins are separately identified. The parent conditional alias is an experimental-support opt-in, not a new claim about MIGraphX licensing. Public alias evaluation matched the identical recorded plugin derivation; see docs/acceleration/intersect-build.md."
               }
             ],
-            "integration_status": "packaged",
+            "integration_status": "blocked",
             "model_refs": [
               {
                 "acquisition": "not-requested",
@@ -7719,63 +7105,31 @@
                 "source_url": "https://github.com/tucktuckg00se/intersect-stem-models/releases/download/v0.1.0/bs_roformer_sw_6stem.onnx"
               }
             ],
-            "next_action": "Use conditional intersect-migraphx only with explicit experimental opt-in and the documented cache-only dependency procedure; choose one INTERSECT variant because plugin identity is shared. Full provider initialization/execution compatibility with upstream reported ROCm 7.2.2 provenance is not established by 7.2.3 relocation success. Preserve experimental status and AMD model/provider/host policy skips.",
-            "package_attribute": "intersect-migraphx",
+            "next_action": "Complete archive provenance, notices and exact ABI review before activation or separately authorised model/provider execution. Do not co-install identical plugin identities.",
+            "package_attribute": null,
             "platform": "linux",
             "provider": "onnxruntime-migraphx",
-            "runtime_id": "intersect-ort-1.24.2-linux-x64-migraphx-rocm-7.2.3-migraphx-7.2.3",
+            "runtime_id": null,
             "runtime_pins": [
               {
                 "hash": "f03788631da52c9c0aeadd58b04056d512474fcee8a8c8e8da8479cdf26adae6",
                 "name": "onnxruntime-migraphx-bundle",
-                "note": "Locally hash-verified 9866383-byte archive. After historical archive-only audit, full ORT runtime patched with zero unresolved dependencies against cached CLR/MIGraphX 7.2.3; pinned source plugin built/headless-loaded and core ORT API/CreateEnv passed. Provider DSO only received no-initializer dependency/relocation trace, not provider initialization or hardware execution. Original ROCm 7.2.2 installation RUNPATH and upstream producing-workflow attestation remain provenance evidence, not proof of execution compatibility.",
+                "note": "Pinned archive identity only; producing workflow, runtime ABI, notices and device acceptance require verification.",
                 "revision": "058787ceead760166e3c50a0a4cba8a833a6f53f",
                 "source_url": "https://github.com/tucktuckg00se/intersect-ort-providers/releases/download/ort-1.24.2/onnxruntime-linux-x64-migraphx.zip",
                 "version": "1.24.2"
-              },
-              {
-                "hash": null,
-                "name": "ROCm-builder",
-                "note": "Upstream published-bundle provenance only, not the local candidate dependency version: current workflow/comments attribute bundle to ROCm 7.2.2; tag workflow used latest. Container digest/unversioned apt dependency versions and producing workflow attestation unresolved. Local candidate below is 7.2.3, not verified interchangeable.",
-                "revision": "033694837dccf898bc8195de02953f71ab8b5490",
-                "source_url": "https://github.com/tucktuckg00se/intersect-ort-providers/blob/033694837dccf898bc8195de02953f71ab8b5490/.github/workflows/build.yml",
-                "version": "7.2.2"
-              },
-              {
-                "hash": null,
-                "name": "MIGraphX-upstream-build-runtime",
-                "note": "Unversioned upstream apt installs leave published-bundle MIGraphX/MIOpen/rocBLAS patch identities unresolved. Subsequent local dependency/relocation trace against 7.2.3 passed, but does not establish full provider-operation ABI or device compatibility.",
-                "revision": null,
-                "source_url": "https://github.com/tucktuckg00se/intersect-ort-providers/blob/033694837dccf898bc8195de02953f71ab8b5490/scripts/build_linux_migraphx_in_container.sh",
-                "version": null
-              },
-              {
-                "hash": "sha256-raYsrMZASdEIxSstk14b38q9dt5EOq3rKidoFvobnxk=",
-                "name": "MIGraphX-candidate",
-                "note": "Locked nixpkgs fd1462031fdee08f65fd0b4c6b64e22239a77870 source pin at tag rocm-7.2.3; full source commit not independently resolved. C API SONAME 3.0. Model-bearing MIGraphX source deliberately not fetched/built: binary output /nix/store/3hb7kc9yv21frdi1va44kk9nys5wkpwz-migraphx-7.2.3 realized through max-jobs 0 cache-only gate with cached transitive closure. Referenced by actual ORT provider relocation trace; no initializers or provider APIs executed. This local 7.2.3 tuple remains separate from upstream reported 7.2.2 provenance.",
-                "revision": null,
-                "source_url": "https://github.com/ROCm/AMDMIGraphX/tree/rocm-7.2.3",
-                "version": "7.2.3"
-              },
-              {
-                "hash": null,
-                "name": "ROCm-CLR-candidate",
-                "note": "Locked nixpkgs fd1462031fdee08f65fd0b4c6b64e22239a77870 rocmPackages.clr and its transitive source pins. Cached binary /nix/store/l7s2kwhd29ghx0phjwr2lcaclkqd0hk3-clr-7.2.3 realized with MIGraphX using max-jobs 0; 40-path 3.5 GiB download / 7.6 GiB unpacked closure fetched without framework source fallback. Source/model outputs for ONNX, MIGraphX and rocMLIR remained absent. No HIP/device initialization or AMD hardware execution.",
-                "revision": null,
-                "source_url": null,
-                "version": "7.2.3"
               }
             ],
             "source_revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
             "upstream_status": "experimental",
             "validation": {
-              "build": "passed",
-              "evaluation": "passed",
+              "build": "not-run",
+              "evaluation": "not-run",
               "host": "not-run-policy",
-              "load": "passed",
+              "load": "not-run",
               "model_execution": "not-run-policy",
               "provider_execution": "not-run-policy",
-              "reason": "Authorized retry supersedes size-only deferral. Cached CLR/MIGraphX 7.2.3 dependencies realized without model-bearing source fetch; pinned ORT runtime patched with zero missing dependencies, source VST3 built/headless-loaded and core ORT API 24/CreateEnv passed. Provider DSO no-initializer relocation trace passed, not provider initialization. AMD hardware execution remains deliberately outside campaign policy for model/provider/host; no HIP/device API or session was called."
+              "reason": "Withheld: exact runtime archive/ABI and notice closure must be verified before any package selector or provider execution."
             },
             "vendor": "amd"
           },
@@ -8021,7 +7375,7 @@
               "load": "not-run",
               "model_execution": "not-run-policy",
               "provider_execution": "not-run-policy",
-              "reason": "AMD hardware execution is deliberately outside this campaign, including native Windows DirectML; no build/load run."
+              "reason": "AMD hardware execution is deliberately not supported by the release scope, including native Windows DirectML; no build/load run."
             },
             "vendor": "amd"
           },
@@ -8306,7 +7660,7 @@
             "reference": "https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/StemSeparationJob.cpp",
             "revision": "f89e556d074ee46d88717ddfe92a84d3df824879",
             "stage": "assessment",
-            "summary": "Background thread constructs sessions, appends actual CUDA/MIGraphX/DML/named CoreML providers and calls Session::Run on waveform chunks. Configuration errors attempt CPU; no campaign execution occurred."
+            "summary": "Background thread constructs sessions, appends actual CUDA/MIGraphX/DML/named CoreML providers and calls Session::Run on waveform chunks. Configuration errors attempt CPU; no source review execution occurred."
           },
           {
             "kind": "upstream",
@@ -8345,7 +7699,7 @@
           }
         ],
         "execution_mode": "background-job",
-        "next_action": "CPU, CUDA12 and experimental MIGraphX packages have linked build and core-load evidence. Follow the cache-only dependency gate; acquire a model only with authorization, then validate actual provider execution and host behavior. AMD hardware stays policy-skipped; native Windows/Wine routes are separate."
+        "next_action": "Verify exact runtime provenance, notice obligations, dependency ABI, compatible device and model-free load before any provider selector. Native Windows/Wine are separate."
       },
       "aliases": [],
       "copyright": {
@@ -8358,9 +7712,9 @@
         "review_status": "not-audited"
       },
       "distribution": {
-        "nix_attribute": "intersect",
-        "route": "Source-built Linux VST3 via intersect, with experimental intersect-cuda12 and intersect-migraphx alternatives. Linked builds and VST3/core ORT loading passed; provider-DSO relocation is not initialization or GPU execution. Automatic model/runtime downloads are disabled; manual models and documented cache-only dependency realization remain required.",
-        "status": "packaged"
+        "nix_attribute": null,
+        "status": "catalog-only",
+        "route": "INTERSECT source/runtime recipe is retained for review only; all provider selectors withheld pending exact archive notice and ABI closure. Models are separate authorised inputs."
       },
       "formats": [
         "VST3",
@@ -8382,11 +7736,7 @@
       "summary": "Time-stretching sample-slicer instrument.",
       "upstream_url": "https://github.com/tucktuckg00se/INTERSECT",
       "verification": {
-        "build": "passed",
-        "evidence": [
-          "docs/acceleration/intersect-build.md",
-          "nix build --no-link .#intersect .#checks.x86_64-linux.intersect .#checks.x86_64-linux.intersect-provider"
-        ],
+        "build": "not-tested",
         "runtime": "not-tested"
       }
     },
@@ -8469,7 +7819,7 @@
       },
       "distribution": {
         "nix_attribute": "reevr",
-        "route": "Existing nixpkgs reuse candidate, independently found as 1.4.0; no new foss-plugins package. Alternatively investigate Linux download/build; packaged formats and IR content unverified.",
+        "route": "Inherited Nixpkgs route: the flake exports reevr 1.4.0 with a scoped JUCE 8.0.18-security replacement. See current source selection and release verification scope. IR rights and host behavior separate.",
         "status": "catalog-only"
       },
       "formats": [
@@ -8576,7 +7926,7 @@
       },
       "distribution": {
         "nix_attribute": "wolf-shaper",
-        "route": "Existing nixpkgs reuse candidate, independently found as 1.0.2; no new foss-plugins package. Alternatively investigate Linux download/build and DPF pins; packaged formats unverified.",
+        "route": "Inherited Nixpkgs route: the flake exports wolf-shaper 1.0.2. See current source selection and release verification scope. Native source notices remain unresolved. The held Windows VST3/CLAP recipe is a different selection.",
         "status": "catalog-only"
       },
       "formats": [
@@ -8626,7 +7976,7 @@
             ],
             "integration_status": "not-packaged",
             "model_refs": [],
-            "next_action": "Reconcile existing consumer selection with the chosen upstream release and pin JUCE/FFTW before CPU package verification.",
+            "next_action": "Reconcile the Nixpkgs recipe with the chosen upstream release and pin JUCE/FFTW before CPU package verification.",
             "package_attribute": null,
             "platform": "linux",
             "provider": "juce-fftw3f-cpp",
@@ -8692,9 +8042,8 @@
       },
       "distribution": {
         "exact_foss_plugins_source_match": false,
-        "existing_selection": true,
         "nix_attribute": "vaporizer2",
-        "route": "Existing consumer selection of nixpkgs vaporizer2, not a new foss-plugins package; reconcile that selection first. Live package metadata: 3.5.0-unstable-2024-09-14. Locked/deployed revision and formats unverified.",
+        "route": "Inherited Nixpkgs route: the flake exports vaporizer2 3.5.0-unstable-2024-09-14 with scoped JUCE 8.0.18-security and a font API patch. See current source selection and release verification scope. No deployment claim.",
         "selection_provider": "nixpkgs",
         "status": "catalog-only"
       },
@@ -9351,12 +8700,12 @@
           }
         ],
         "execution_mode": "not-applicable",
-        "next_action": "Keep six product-level CPU assessments; verify each product after dependency pinning. Suite-level missing license metadata is informational; inspect per-file grants and preserve notices without blocking technical work."
+        "next_action": "Keep six product-level CPU assessments. Resolve per-file and dependency grants, preserve notices and verify each product independently after authorization."
       },
       "aliases": [],
       "copyright": {
         "concerns": [
-          "Per-plugin license notices remain uninspected."
+          "Reconcile literal GPL-2.0 headers with zita GPL-3.0-or-later before reconsidering the held Windows comparisons."
         ],
         "consumer_judgement_required": true,
         "implementation_gate": false,
@@ -9365,7 +8714,7 @@
       },
       "distribution": {
         "nix_attribute": null,
-        "route": "Investigate Linux downloads/build; expand per-plugin identities and inspect exact formats; suite license uncertainty does not block technical work.",
+        "route": "Linux discovery only. Windows comparisons are held metadata, not build selections. Distinguish display spelling CollisonDrive from module CollisionDrive.",
         "status": "catalog-only"
       },
       "formats": [
@@ -10257,7 +9606,7 @@
           }
         ],
         "execution_mode": "not-applicable",
-        "next_action": "Reconcile Cargo.lock and thirteen product artifact identities before authorized CPU packaging; no neural GPU provider identified."
+        "next_action": "Keep the thirteen assessed products separate from the later held 16-product TRACT 0.2.0 Windows selection. Verify lock, ordered patches, Multosis stack behavior and identities per format."
       },
       "aliases": [],
       "copyright": {
@@ -10271,7 +9620,7 @@
       },
       "distribution": {
         "nix_attribute": null,
-        "route": "Investigate native Linux source workflow, Rust/git pins and per-product identities; no existing Downspout source match.",
+        "route": "Investigate the captured Linux source separately from the held Windows GNU recipe at ba9373ea582b9f97d8c60fd4c5a3ebddc0d9238a. Not Downspout.",
         "status": "catalog-only"
       },
       "formats": [
@@ -10291,7 +9640,7 @@
         "https://github.com/xxx/tract-plugin-pack/releases"
       ],
       "repository": "xxx/tract-plugin-pack",
-      "summary": "13-product effect/utility collection, including Gain Brain, GS Meter, HD26, Imagine, Miff, Multosis, Nap, Pope Scope, Satch, Six Pack, Tinylimit, Warp Zone and Wavetable Filter.",
+      "summary": "13 products at the captured revision: Gain Brain, GS Meter, HD26, Imagine, Miff, Multosis, Nap, Pope Scope, Satch, Six Pack, Tinylimit, Warp Zone and Wavetable Filter.",
       "upstream_url": "https://github.com/xxx/tract-plugin-pack",
       "verification": {
         "build": "not-tested",
@@ -10422,7 +9771,7 @@
       "aliases": [],
       "copyright": {
         "concerns": [
-          "Port license does not resolve existing package's separate Lumena dependency uncertainty."
+          "The original Lumen and pinned Lumena contain matching MIT texts. Scope, assets and combined terms remain unresolved there; the original stays conditional. This port is a different source."
         ],
         "consumer_judgement_required": true,
         "implementation_gate": false,
@@ -10614,7 +9963,7 @@
       },
       "distribution": {
         "nix_attribute": null,
-        "route": "Investigate native Linux beta downloads/builds; three products require distinct artifact identities and mapping checks.",
+        "route": "Captured Linux beta evidence only. Windows 0.5.0-beta.3 and stable 0.5.1 are held alternatives with shared product identities. Inton retuning needs a separately authorized MTS-ESP runtime and client.",
         "status": "catalog-only"
       },
       "formats": [
@@ -11155,7 +10504,7 @@
       },
       "distribution": {
         "nix_attribute": null,
-        "route": "Investigate documented Linux intent through official build/download guides; exact artifact, dependencies and organism/product mapping unresolved.",
+        "route": "Native Humus 0.7.0 remains held, including source, resources, device and model review. Linux intent is not acquisition or integration approval.",
         "status": "catalog-only"
       },
       "formats": [
@@ -11452,7 +10801,7 @@
               {
                 "hash": null,
                 "name": "NeuralAmpModelerCore",
-                "note": "Full GIT_TAG in plugin CMake; no fetched-source hash or campaign package exists.",
+                "note": "Full GIT_TAG in plugin CMake; no fetched-source hash or source review package exists.",
                 "revision": "0b3d3c97b0859a3a8c92a8628c4dd89a25eb5842",
                 "source_url": "https://github.com/sdatkinson/NeuralAmpModelerCore",
                 "version": null
@@ -11522,7 +10871,7 @@
               {
                 "hash": "5f6557d1aca6e959a4b955c55f2935261fd30de59c0c79e35bc6d5cbe1de22d1",
                 "name": "Eigen",
-                "note": "CMake archive digest, not campaign fetch verification; version unstated.",
+                "note": "CMake archive digest, not source review fetch verification; version unstated.",
                 "revision": "bc3b39870ecb690a623a3f49149a358b95c5781d",
                 "source_url": "https://gitlab.com/libeigen/eigen/-/archive/bc3b39870ecb690a623a3f49149a358b95c5781d/eigen-bc3b39870ecb690a623a3f49149a358b95c5781d.tar.gz",
                 "version": null
@@ -11537,7 +10886,7 @@
               "load": "not-run",
               "model_execution": "not-run",
               "provider_execution": "not-run",
-              "reason": "Native Windows source route only; no Windows or Wine campaign execution."
+              "reason": "Native Windows source route only; no Windows or Wine source review execution."
             },
             "vendor": "cpu"
           },
@@ -11576,7 +10925,7 @@
               {
                 "hash": null,
                 "name": "NeuralAmpModelerCore",
-                "note": "Full source GIT_TAG; fetched hash unknown with no campaign package.",
+                "note": "Full source GIT_TAG; fetched hash unknown with no source review package.",
                 "revision": "0b3d3c97b0859a3a8c92a8628c4dd89a25eb5842",
                 "source_url": "https://github.com/sdatkinson/NeuralAmpModelerCore",
                 "version": null
@@ -11623,7 +10972,7 @@
             "reference": "https://github.com/elarmuzik1993/Distortion/blob/c65f1e04efa808203d95c2c90828e173117501ca/CMakeLists.txt",
             "revision": "c65f1e04efa808203d95c2c90828e173117501ca",
             "stage": "assessment",
-            "summary": "Current HEAD pins and compiles NAM Core/Eigen; example-model test fixtures are not campaign model execution."
+            "summary": "Current HEAD pins and compiles NAM Core/Eigen; example-model test fixtures are not source review model execution."
           },
           {
             "kind": "upstream",
@@ -12171,7 +11520,7 @@
               "load": "not-run",
               "model_execution": "not-run-policy",
               "provider_execution": "not-run-policy",
-              "reason": "AMD hardware execution is deliberately outside this campaign. No ROCm port or pinned runtime/model tuple exists in this assessment."
+              "reason": "AMD hardware execution is deliberately not supported by the release scope. No ROCm port or pinned runtime/model tuple exists in this assessment."
             },
             "vendor": "amd"
           }
@@ -12249,7 +11598,7 @@
             "reference": "https://github.com/innermost47/obsidian-neural-gpu-server/blob/29ed0cdcb971ff5840243bcf43f988055b97396d/requirements.txt",
             "revision": "29ed0cdcb971ff5840243bcf43f988055b97396d",
             "stage": "assessment",
-            "summary": "Framework/library lower bounds and unpinned dependencies are not a locked runtime environment; upstream installer success is not campaign verification."
+            "summary": "Framework/library lower bounds and unpinned dependencies are not a locked runtime environment; upstream installer success is not source review verification."
           }
         ],
         "execution_mode": "mixed",
@@ -12846,7 +12195,7 @@
       "distribution": {
         "exact_foss_plugins_source_match": true,
         "nix_attribute": "toneshifteq",
-        "route": "Matching-source native x86_64-linux package toneshifteq 1.3.0 builds CLAP/VST3/LV2 via native Make, not DPF; source build and scoped artifact tests passed. Public export commands are for parent integration; GUI/audio/host behavior unverified.",
+        "route": "Native x86_64-linux toneshifteq 1.3.0 (CLAP/VST3/LV2) with downstream shutdown fix, not byte-identical to the original package. Separate prerelease toneshifteq2 requires FOSS_PLUGINS_TONESHIFTEQ2=1 and --impure; it does not replace 1.3 sessions.",
         "status": "packaged"
       },
       "formats": [
@@ -12870,13 +12219,7 @@
       "summary": "12-band parametric/dynamic EQ with upstream standalone application.",
       "upstream_url": "https://github.com/brummer10/ToneShiftEQ",
       "verification": {
-        "build": "passed",
-        "evidence": [
-          "docs/toneshifteq.md",
-          "Source build and scoped artifact test passed as reported by parent integration; documented test checks nonempty plugin binaries and LV2 metadata without launching a GUI. No host/audio acceptance asserted.",
-          "Public package command after export integration: nix build --no-link .#toneshifteq",
-          "Public check command after export integration: nix build --no-link .#checks.x86_64-linux.toneshifteq"
-        ],
+        "build": "not-tested",
         "runtime": "not-tested"
       }
     },
@@ -13690,7 +13033,7 @@
               "load": "not-run",
               "model_execution": "not-run-policy",
               "provider_execution": "not-run-policy",
-              "reason": "AMD hardware execution is deliberately outside this campaign. MIGraphX is a prospective port, with no integrated provider/runtime tuple or package."
+              "reason": "AMD hardware execution is deliberately not supported by the release scope. MIGraphX is a prospective port, with no integrated provider/runtime tuple or package."
             },
             "vendor": "amd"
           }
@@ -13780,7 +13123,7 @@
             "reference": "https://github.com/nota-daw/nota/blob/11771f8ab93b6c40e236e1c8ecf87c7f86d984eb/src/managed/Nota.Infrastructure/ModelStore/ModelStore.cs",
             "revision": "11771f8ab93b6c40e236e1c8ecf87c7f86d984eb",
             "stage": "assessment",
-            "summary": "Explicit InstallAsync verifies declared size/hash before installing runtime/model assets; no download or execution performed in campaign."
+            "summary": "Explicit InstallAsync verifies declared size/hash before installing runtime/model assets; no download or execution performed under the release scope."
           }
         ],
         "execution_mode": "background-job",
@@ -13853,7 +13196,7 @@
             "reference": "https://github.com/RobCZart82/VDX7-JUCE/blob/78a4dd752bbff1d6ca23a202c346fab854317b8a/CMakeLists.txt",
             "revision": "78a4dd752bbff1d6ca23a202c346fab854317b8a",
             "stage": "assessment",
-            "summary": "Build selects JUCE and dx7Lib from retromulator full revision d5473776a0449d60a997b91bdc888598a33265ac; ROM-free test declarations do not establish campaign compile/test success."
+            "summary": "Build selects JUCE and dx7Lib from retromulator full revision d5473776a0449d60a997b91bdc888598a33265ac; ROM-free test declarations do not establish compile/test success."
           }
         ],
         "execution_mode": "not-applicable",
@@ -14094,10 +13437,10 @@
   "notes": [
     "104 repository records in captured order; suites are not expanded into product records. Targets describe investigation routes, not installation availability or compatibility.",
     "Release names and platform claims are captured upstream metadata/documentation; archives were not inspected. Standalone applications and hosted formats are not plugin delivery formats. Format lists may include documented or configured source targets, not necessarily shipped binaries; see platform_evidence.",
-    "Four entries are source-built local packages: AUDIO-013 audio-restoration-vst, AUDIO-064 peakeater, AUDIO-065 intersect and AUDIO-097 toneshifteq; 100 remain catalog-only. The ONNX packages explicitly use pinned binary runtime dependencies without models. Other recorded nixpkgs attributes are independent reuse candidates or an existing consumer selection, not new foss-plugins outputs or deployment proof.",
-    "Copyright evidence is not audited. Missing or unclear licenses do not gate technical implementation; consumers must exercise their own judgement about use, modification and distribution. Explicit restrictions remain facts; catalog inclusion does not grant rights or override terms.",
+    "Package attributes identify available source selectors; catalogue-only covers upstream references and related or withheld routes. All ONNX models are separate authorised inputs, not included in this tree.",
+    "Copyright evidence is not audited. The implementation_gate field describes discovery classification only. Catalog inclusion does not grant rights or override pre-import, use, publication or redistribution holds.",
     "AI-assisted development, AI processing and generated content never imply copyright-free code, models, samples or outputs. Model, firmware, sample and dependency terms may differ from repository terms.",
-    "All 104 acceleration assessments have explicit outcomes: 99 complete and 5 blocked-evidence, zero pending. Four local product packages and three conditional experimental GPU variants have source-build and scoped library evidence; no model inference, GPU graph, DAW/audio or GUI acceptance is claimed. All top-level runtime fields remain not-tested. Five backend tuples are packaged; validation records their evaluation/build/load evidence and policy-skipped AMD hardware stages. INTERSECT provider relocation is distinct from initialized EP loading; protected dependency sources were avoided using cached substitutes, not an unrestricted cold-source guarantee."
+    "All 104 source assessments have explicit outcomes; package selection and backend availability are distinct from runtime, model inference, GPU placement or host/audio acceptance. AMD hardware validation is outside the release scope. No cached dependency or source assessment establishes clean-machine reproducibility."
   ],
   "schema_version": 2,
   "source_url": "https://github.com/stars/jee-mj/lists/audio"

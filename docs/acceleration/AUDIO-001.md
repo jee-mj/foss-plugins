@@ -28,5 +28,5 @@ inference/GPU provider to package. Retain the CPU/DPF source-build lead and insp
 submodule pins and sample handling before packaging. Model/runtime references are
 empty. No package attribute is proposed by this assessment.
 
-All campaign evaluation, build, load, model/provider execution and host validation
+All evaluation, build, load, model/provider execution and host validation
 were not run. No models or upstream executables were downloaded or executed.

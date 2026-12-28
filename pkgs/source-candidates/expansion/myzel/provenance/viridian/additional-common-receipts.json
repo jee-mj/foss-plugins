@@ -1,0 +1,22 @@
+[
+  [
+    "common/dsp/OpAmpClip.h",
+    "fedc8d7464c2fd7ecb7ff5b22114b9f585497d27",
+    "3a36b557c034e108587cbad08dd98424eda9ac648ea5bf5105ad3da709197eb6"
+  ],
+  [
+    "common/dsp/TransformerStage.h",
+    "dcd4a341a735e78387d1994425b8b0252ce66671",
+    "6394fbaa59178741d8c4544f492149d9d8d4c981f315716383c66fb44c090601"
+  ],
+  [
+    "common/dsp/LineAmp.h",
+    "f45bb9eab051e433b99b9e3b9201e361c885fc64",
+    "e68957e253a93470da102493ae2c8c2a87b8099b45e9aae169b694aff42bab40"
+  ],
+  [
+    "common/dsp/MagneticCore.h",
+    "fca9934632d09208208a67aa790fe9bfdf6cc858",
+    "5baf8efb798fcb892c7f3b2066fb5fcdf91d686160110bbcf18778787d03e76a"
+  ]
+]

@@ -1,0 +1,154 @@
+diff --git a/src/engine/internal/amp.c b/src/engine/internal/amp.c
+index 0547975..70080dd 100644
+--- a/src/engine/internal/amp.c
++++ b/src/engine/internal/amp.c
+@@ -355,10 +355,10 @@ static const amp_model_config_t amp_configs[FX_AMP_COUNT] = {
+  *
+  * Digitized via bilinear transform: s = (2/T) * (1 - z^-1) / (1 + z^-1)
+  */
+-static void tmb_compute_coefficients(fx_tone_stack_3rd_t *ts,
+-                                     const tmb_components_t *comp,
+-                                     float t, float m, float b,
+-                                     float sr)
++static void tmb_compute_coefficients_f32(fx_tone_stack_3rd_f32_t *ts,
++                                         const tmb_components_t *comp,
++                                         float t, float m, float b,
++                                         float sr)
+ {
+     /* Extract component values.
+      * Treble pot: CW (t=1) should give low R1 (more treble passes).
+@@ -508,7 +508,7 @@ static void tmb_compute_coefficients(fx_tone_stack_3rd_t *ts,
+
+ /* Process one sample through the 3rd-order tone stack filter.
+  * Uses transposed direct form II for numerical stability. */
+-static inline float tone_stack_3rd_process(fx_tone_stack_3rd_t *ts, float in) {
++static inline float tone_stack_3rd_process_f32(fx_tone_stack_3rd_f32_t *ts, float in) {
+     float out = ts->b0 * in + ts->z1;
+     ts->z1 = ts->b1 * in - ts->a1 * out + ts->z2;
+     ts->z2 = ts->b2 * in - ts->a2 * out + ts->z3;
+@@ -532,6 +532,64 @@ static inline float tone_stack_3rd_process(fx_tone_stack_3rd_t *ts, float in) {
+     return out;
+ }
+
++/* Fullerton's normalized denominator (1 + a1 + a2 + a3) nearly vanishes at DC.
++ * At 96 kHz, rounding them to float can move a pole outside the unit circle.
++ * Use the same R/C network and bilinear expansion as above, promoting the
++ * controls before the pot products and keeping the entire recurrence wide. */
++static void tmb_compute_coefficients(fx_tone_stack_3rd_t *ts,
++                                     const tmb_components_t *comp,
++                                     double t, double m, double b, double sr)
++{
++    const double R1 = comp->R1 * (1.0 - t) + 1.0;
++    const double R1i = comp->R1 * t;
++    const double R2 = comp->R2 * b + 1.0;
++    const double R3 = comp->R3 * (1.0 - m) + 1.0;
++    const double R4 = comp->R4;
++    const double C1 = comp->C1, C2 = comp->C2, C3 = comp->C3;
++
++    const double sb1 = C1*C3*R1*R3 + C1*C3*R3*R4 + C2*C3*R2*R4;
++    const double sb2 = C1*R1 + C1*R3 + C2*R2 + C3*R3 + C3*R4;
++    const double sa0 = C1*C2*C3*R1*R2*R4 + C1*C2*C3*R1*R2*R3 + C1*C2*C3*R2*R3*R4;
++    const double sa1 = C1*C2*R1*R2 + C1*C2*R2*R4 + C1*C3*R1*R3
++                     + C1*C3*R1*R4 + C1*C3*R3*R4 + C2*C3*R2*R3
++                     + C2*C3*R2*R4 + C2*C3*R3*R4 + C1*C2*R1i*R2;
++    const double sa2 = sb2 + C1*R1i + C2*R4;
++
++    const double c = 2.0 * sr, c2 = c*c, c3 = c2*c;
++    const double n2 = sb1*c2, n1 = sb2*c;
++    const double d3 = sa0*c3, d2 = sa1*c2, d1 = sa2*c;
++    const double inv_den0 = 1.0 / (d3 + d2 + d1 + 1.0);
++    ts->b0 = ( n2 + n1 + 1.0) * inv_den0;
++    ts->b1 = (-n2 + n1 + 3.0) * inv_den0;
++    ts->b2 = (-n2 - n1 + 3.0) * inv_den0;
++    ts->b3 = ( n2 - n1 + 1.0) * inv_den0;
++    ts->a1 = (-3.0*d3 - d2 + d1 + 3.0) * inv_den0;
++    ts->a2 = ( 3.0*d3 - d2 - d1 + 3.0) * inv_den0;
++    ts->a3 = (    -d3 + d2 - d1 + 1.0) * inv_den0;
++}
++
++static inline float tone_stack_3rd_process(fx_tone_stack_3rd_t *ts, float in) {
++    const double out = ts->b0 * in + ts->z1;
++    ts->z1 = ts->b1 * in - ts->a1 * out + ts->z2;
++    ts->z2 = ts->b2 * in - ts->a2 * out + ts->z3;
++    ts->z3 = ts->b3 * in - ts->a3 * out;
++
++    /* Retain the original protection and denormal thresholds verbatim. */
++    if (ts->z1 > 100.0f || ts->z1 < -100.0f ||
++        ts->z2 > 100.0f || ts->z2 < -100.0f ||
++        ts->z3 > 100.0f || ts->z3 < -100.0f ||
++        out != out) {  /* NaN check */
++        ts->z1 = ts->z2 = ts->z3 = 0.0f;
++        return 0.0f;
++    }
++
++    if (ts->z1 > -1e-15f && ts->z1 < 1e-15f) ts->z1 = 0.0f;
++    if (ts->z2 > -1e-15f && ts->z2 < 1e-15f) ts->z2 = 0.0f;
++    if (ts->z3 > -1e-15f && ts->z3 < 1e-15f) ts->z3 = 0.0f;
++
++    return (float)out;
++}
++
+ /* ── Vox Cut Control — 1st order lowpass ─────────────────────── */
+
+ /*
+@@ -604,7 +662,10 @@ static void amp_update_tone_stack(fx_amp_state_t *amp, float sr) {
+             if (m > 0.99f) m = 0.99f;
+             if (b > 0.99f) b = 0.99f;
+
+-            tmb_compute_coefficients(&amp->tone_stack, &cfg->tmb, t, m, b, sr);
++            if (amp->type == FX_AMP_FULLERTON_CLEAN)
++                tmb_compute_coefficients(&amp->tone_stack.fullerton, &cfg->tmb, t, m, b, sr);
++            else
++                tmb_compute_coefficients_f32(&amp->tone_stack.other, &cfg->tmb, t, m, b, sr);
+
+             /* Presence is a separate negative-feedback shelf, not part of
+              * the passive tone stack. It lives in the power amp section.
+@@ -742,7 +803,9 @@ void fx_amp_process(fx_amp_state_t *amp, float *buf, int n, float sr) {
+         /* ── Stage 2: Tone stack ─────────────────────────────── */
+         if (use_tmb) {
+             /* Circuit-modeled 3rd-order TMB filter */
+-            x = tone_stack_3rd_process(&amp->tone_stack, x);
++            x = amp->type == FX_AMP_FULLERTON_CLEAN
++                ? tone_stack_3rd_process(&amp->tone_stack.fullerton, x)
++                : tone_stack_3rd_process_f32(&amp->tone_stack.other, x);
+         } else {
+             /* Simple topology (Vox cut or tilt EQ) */
+             x = fx_biquad_process(&amp->tone_simple, x);
+diff --git a/src/engine/internal/engine_internal.h b/src/engine/internal/engine_internal.h
+index 6c849df..d6a2740 100644
+--- a/src/engine/internal/engine_internal.h
++++ b/src/engine/internal/engine_internal.h
+@@ -55,12 +55,19 @@ typedef struct {
+ #define AMP_TONE_BANDS        3  /* bass, mid, treble */
+
+ /* 3rd-order IIR filter for circuit-modeled tone stacks (TMB topology).
+- * Represents the direct digitization of the analog R/C network. */
++ * Fullerton needs double precision in both the coefficients and history. */
++typedef struct {
++    double b0, b1, b2, b3;
++    double a1, a2, a3;
++    double z1, z2, z3;
++} fx_tone_stack_3rd_t;
++
++/* Preserve the original arithmetic for the other TMB models. */
+ typedef struct {
+     float b0, b1, b2, b3;   /* numerator coefficients */
+     float a1, a2, a3;       /* denominator coefficients (a0 normalized to 1) */
+     float z1, z2, z3;       /* filter state (transposed direct form II) */
+-} fx_tone_stack_3rd_t;
++} fx_tone_stack_3rd_f32_t;
+
+ typedef struct {
+     fx_amp_type_t type;
+@@ -71,7 +78,10 @@ typedef struct {
+     int           num_stages;   /* 1-4 depending on model */
+
+     /* Tone stack — circuit-modeled 3rd-order IIR (TMB amps) or biquad (simple controls) */
+-    fx_tone_stack_3rd_t tone_stack;    /* 3rd-order TMB filter */
++    union {  /* fx_amp_init clears history on every model change. */
++        fx_tone_stack_3rd_t     fullerton;
++        fx_tone_stack_3rd_f32_t other;
++    } tone_stack;
+     fx_biquad_t   tone_simple;         /* simple 1st/2nd order (Vox cut, Terror tilt) */
+     fx_biquad_t   presence_filter;     /* presence: negative feedback shelf */
+     float         tone_sr;             /* sample rate for coefficient caching */

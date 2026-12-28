@@ -20,4 +20,4 @@ No neural runtime, model or NVIDIA/AMD GPU provider is indicated. No package exp
 
 ## Validation / next action
 
-No evaluation, build, load, model/provider execution or host checks ran. Reconcile source layout, complete a real JUCE target and select supported platforms before packaging. No GPU inference task is indicated. Future AMD hardware execution remains outside campaign policy.
+No evaluation, build, load, model/provider execution or host checks ran. Reconcile source layout, complete a real JUCE target and select supported platforms before packaging. No GPU inference task is indicated. Future AMD hardware execution remains outside validation scope.

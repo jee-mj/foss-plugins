@@ -1,0 +1,209 @@
+{
+  "embeddedMetadata": {
+    "07a190742929c92bbbfbaf4de16cbd42b42961462ee15d7980c298c9581c4df3-r": "notices/07a190742929c92bbbfbaf4de16cbd42b42961462ee15d7980c298c9581c4df3-DERIVATIVE.txt",
+    "0f5af8d471f421d3d9e3281881ae682548ce689e14f248db7f5825a843c06b14-r": "build-metadata/0f5af8d471f421d3d9e3281881ae682548ce689e14f248db7f5825a843c06b14-Cargo.toml",
+    "147e495c8fd52dc61a0ce0c4814193b33dc2f39c24464446345caeedae3597cd-r": "build-metadata/147e495c8fd52dc61a0ce0c4814193b33dc2f39c24464446345caeedae3597cd-Cargo.lock",
+    "1dea5918030d051cbbba5ff83ceed56e343459d55101c6be9422792a1b8c2dd3-r": "build-metadata/1dea5918030d051cbbba5ff83ceed56e343459d55101c6be9422792a1b8c2dd3-Cargo.toml",
+    "1e51f2e56516cc3b1a93b92a1573891da6bdf7f56d0c3f5951dd2eb71473a3ad-r": "build-metadata/1e51f2e56516cc3b1a93b92a1573891da6bdf7f56d0c3f5951dd2eb71473a3ad-Cargo.toml",
+    "2137dd151cbbb9101d0dbb97d5f4689b0668f454a63d983c71ad7f004c7c2d91-r": "build-metadata/2137dd151cbbb9101d0dbb97d5f4689b0668f454a63d983c71ad7f004c7c2d91-Cargo.toml",
+    "225df8194e30ea3172ad8418b72b850403e2f80af9d1d7b414eda6be66cd3d26-r": "build-metadata/225df8194e30ea3172ad8418b72b850403e2f80af9d1d7b414eda6be66cd3d26-Cargo.toml",
+    "275c05b930c67f9a6d30b722951f3fa43cad370eabcf3abdd7ff1b6c8e264642-r": "build-metadata/275c05b930c67f9a6d30b722951f3fa43cad370eabcf3abdd7ff1b6c8e264642-Cargo.toml",
+    "280f979ecb9de8fcdea015fb7d53ef60aa7e734e285c42ffc7f737d37efef35b-r": "build-metadata/280f979ecb9de8fcdea015fb7d53ef60aa7e734e285c42ffc7f737d37efef35b-Cargo.toml",
+    "2887747b2dcf70235866dea3d54e1f13d46384fa59ee81aa613205d7961b8353-r": "build-metadata/2887747b2dcf70235866dea3d54e1f13d46384fa59ee81aa613205d7961b8353-Cargo.toml",
+    "2947e79e5c0d5729533e8d2e4caf498a3b9a9e020560d78ad6215a8d6dc304eb-r": "build-metadata/2947e79e5c0d5729533e8d2e4caf498a3b9a9e020560d78ad6215a8d6dc304eb-Cargo.toml",
+    "29a27f38aa6a0b115ab4c895fcd0e47697a6fc7fde752377846014933efa764c-r": "build-metadata/29a27f38aa6a0b115ab4c895fcd0e47697a6fc7fde752377846014933efa764c-Cargo.toml",
+    "2c393989afe130fe21ab76cb3f09f27e1956f28640a5dc429f6432e358345f60-r": "notices/2c393989afe130fe21ab76cb3f09f27e1956f28640a5dc429f6432e358345f60-DERIVATIVE.txt",
+    "332844cac2754399d83fd9f3fa37d96403aa13f427b6bc0a33554c815b00964d-r": "build-metadata/332844cac2754399d83fd9f3fa37d96403aa13f427b6bc0a33554c815b00964d-Cargo.toml",
+    "363af4353355bfbdb3d1a256170f8e352e53560315b0608eb193a4fd310c82ac-r": "notices/363af4353355bfbdb3d1a256170f8e352e53560315b0608eb193a4fd310c82ac-CORE-NOTICES.txt",
+    "36efda5908399a0bd2d6b706c041fc1228122a47288243d97c5ad301ed470400-r": "build-metadata/36efda5908399a0bd2d6b706c041fc1228122a47288243d97c5ad301ed470400-Cargo.toml",
+    "38fe71403f95074d2c530ded3988130f709d0cd88d9e91b51fde55cc415c5b57-r": "build-metadata/38fe71403f95074d2c530ded3988130f709d0cd88d9e91b51fde55cc415c5b57-Cargo.toml",
+    "39685322164cb6b423701966a093523913365fd8cdd7e5c8f1c29a0dd40b4c92-r": "build-metadata/39685322164cb6b423701966a093523913365fd8cdd7e5c8f1c29a0dd40b4c92-Cargo.toml",
+    "39bca03947285cf986e57ec1251088db3c9ce3a8f81954fa38c74ea5244d495a-r": "notices/39bca03947285cf986e57ec1251088db3c9ce3a8f81954fa38c74ea5244d495a-COMPONENTS.md",
+    "3bb487e852b69c366044d5b6521583b16f7a9ae382c4c285b80b440a03ce1b71-r": "build-metadata/3bb487e852b69c366044d5b6521583b16f7a9ae382c4c285b80b440a03ce1b71-Cargo.toml",
+    "3cef919fd5477ef7c74d24ad7ad4668fe8eb797296cb3a87e3db20531888ddb9-r": "build-metadata/3cef919fd5477ef7c74d24ad7ad4668fe8eb797296cb3a87e3db20531888ddb9-Cargo.toml",
+    "3d32cca1c500273b135ccfc381d3ada3f01b23947b6d5a065ed1b3d7383676c5-r": "build-metadata/3d32cca1c500273b135ccfc381d3ada3f01b23947b6d5a065ed1b3d7383676c5-Cargo.toml",
+    "3d9990265bee9fab40796817edb448e63c00e44a45951de7a34c1d8bfeabbd60-r": "build-metadata/3d9990265bee9fab40796817edb448e63c00e44a45951de7a34c1d8bfeabbd60-Cargo.toml",
+    "411db52b005c2018adf01e48aaa008290a7619acb96384f899192313d1316ae7-r": "build-metadata/411db52b005c2018adf01e48aaa008290a7619acb96384f899192313d1316ae7-Cargo.toml",
+    "49d17ddcb3632d40795be3cedff450ccfd626c637ca2885d198a3a351e173cea-r": "build-metadata/49d17ddcb3632d40795be3cedff450ccfd626c637ca2885d198a3a351e173cea-Cargo.toml",
+    "4f20c03b2787808280945e1a7777610ae85e48ab480906f918c001cddf6f870c-r": "build-metadata/4f20c03b2787808280945e1a7777610ae85e48ab480906f918c001cddf6f870c-Cargo.toml",
+    "50b3f4a0280311847cc297de26dffc7369879faec2aa6df667ce8d63f03582e6-r": "build-metadata/50b3f4a0280311847cc297de26dffc7369879faec2aa6df667ce8d63f03582e6-Cargo.toml",
+    "5566cdc3847dd301cc3d83d9cdc4bffdd9246732573163a61e7ce70334e84801-r": "build-metadata/5566cdc3847dd301cc3d83d9cdc4bffdd9246732573163a61e7ce70334e84801-Cargo.toml",
+    "56be548fe062a9d530688c513d25ce4dd346b146cd7e2ab111c4d5b083fda882-r": "build-metadata/56be548fe062a9d530688c513d25ce4dd346b146cd7e2ab111c4d5b083fda882-Cargo.toml",
+    "5b4660d8fe3279ce56320cefab556a1aa6a5c63ee229c0583fbeb053cd5493f8-r": "notices/5b4660d8fe3279ce56320cefab556a1aa6a5c63ee229c0583fbeb053cd5493f8-DERIVATIVE.txt",
+    "5ccc22eee93e5525be31a18aa59c187563d6e883797c864cc59896f9ce5c44cf-r": "notices/5ccc22eee93e5525be31a18aa59c187563d6e883797c864cc59896f9ce5c44cf-MODIFICATIONS.txt",
+    "5e4265ee9487b857670efc1bd05af530e009f1c39e440296eaf995134e188a3a-r": "build-metadata/5e4265ee9487b857670efc1bd05af530e009f1c39e440296eaf995134e188a3a-Cargo.toml",
+    "5f1d1b49beeb166a0940592a268a4425a517f69f712f3636c458650a9ec6edb1-r": "build-metadata/5f1d1b49beeb166a0940592a268a4425a517f69f712f3636c458650a9ec6edb1-Cargo.toml",
+    "5fd736eee089ae58426557ffdc7f04378a7987e36a122de8a3ed45ff938c8808-r": "build-metadata/5fd736eee089ae58426557ffdc7f04378a7987e36a122de8a3ed45ff938c8808-Cargo.toml",
+    "5fe55f825aba127b315c97262fb8b24f1d6e748586026f9a0f1dc17c40a654a2-r": "build-metadata/5fe55f825aba127b315c97262fb8b24f1d6e748586026f9a0f1dc17c40a654a2-Cargo.toml",
+    "621342ce086580117da04d18d17a5d313d153402b6de7a845cb90cd771cfa2ff-r": "build-metadata/621342ce086580117da04d18d17a5d313d153402b6de7a845cb90cd771cfa2ff-Cargo.toml",
+    "642b08bd0aa6222357ba5a48850be8095d6873c354768a88f89759246f30b819-r": "build-metadata/642b08bd0aa6222357ba5a48850be8095d6873c354768a88f89759246f30b819-Cargo.toml",
+    "657699944bbf818ec7b1e2e58b758187c2f02da5b8ba760fc4f6ec4fe6f9b789-r": "build-metadata/657699944bbf818ec7b1e2e58b758187c2f02da5b8ba760fc4f6ec4fe6f9b789-Cargo.toml",
+    "687a0d28190807318ef761d2c0bfd3ba4104ad64a504336a8a483c117be7cf63-r": "build-metadata/687a0d28190807318ef761d2c0bfd3ba4104ad64a504336a8a483c117be7cf63-Cargo.toml",
+    "6a5d156b59fcc85f471a84421dd422fae6f41512fb57288ec3f53bfb6c9d7e1c-r": "build-metadata/6a5d156b59fcc85f471a84421dd422fae6f41512fb57288ec3f53bfb6c9d7e1c-Cargo.toml",
+    "72956ec7d2dc9cf468b211dedeabeaba8b3a709f50b8e00a15f319caec72f751-r": "build-metadata/72956ec7d2dc9cf468b211dedeabeaba8b3a709f50b8e00a15f319caec72f751-Cargo.toml",
+    "774408f0495e4f50ec3a05e24e41fdaa0749c9d29e8fc56ff231f5908ee42fb4-r": "notices/774408f0495e4f50ec3a05e24e41fdaa0749c9d29e8fc56ff231f5908ee42fb4-MODIFICATIONS.txt",
+    "7d0a078d6e55eea2930ae31b10ade364b5eb3c538c5a6d0a5a348c9fbe5d78e7-r": "build-metadata/7d0a078d6e55eea2930ae31b10ade364b5eb3c538c5a6d0a5a348c9fbe5d78e7-Cargo.toml",
+    "7e61d4dc5d025167706159744fbb88d95813fd2073aa31e03115fb603e640a17-r": "build-metadata/7e61d4dc5d025167706159744fbb88d95813fd2073aa31e03115fb603e640a17-Cargo.toml",
+    "808653e176642854831c4920653a042cb03527dd7db68d98118bad3c376dd4eb-r": "build-metadata/808653e176642854831c4920653a042cb03527dd7db68d98118bad3c376dd4eb-Cargo.toml",
+    "82e34752b6b038754acdce4afd312057c0f3d624bc408bd2275e26d6faad9f82-r": "build-metadata/82e34752b6b038754acdce4afd312057c0f3d624bc408bd2275e26d6faad9f82-Cargo.toml",
+    "8657e1b03e7ae0c7b906e107b77d6515e489259d6ca15ac73d7e030226d7a898-r": "build-metadata/8657e1b03e7ae0c7b906e107b77d6515e489259d6ca15ac73d7e030226d7a898-Cargo.toml",
+    "8b4e6e16ea98f0d36e5020f7cd20b0c77dc54e84f3de8dbfba93e6330b43c58b-r": "notices/8b4e6e16ea98f0d36e5020f7cd20b0c77dc54e84f3de8dbfba93e6330b43c58b-DERIVATIVE.txt",
+    "8c51fa280cc392e1d11778916a6bb47507152317f9a56609815a6bec9eed2a40-r": "build-metadata/8c51fa280cc392e1d11778916a6bb47507152317f9a56609815a6bec9eed2a40-Cargo.toml",
+    "8f87fb85696632e7d1c81747794fb7f73beb80c14f432a8a74146d84054d2776-r": "build-metadata/8f87fb85696632e7d1c81747794fb7f73beb80c14f432a8a74146d84054d2776-config.toml",
+    "9c7439d1e046a478d429958c2808ab1cbcf9cdfda0359cc8dd98d56653845cc7-r": "build-metadata/9c7439d1e046a478d429958c2808ab1cbcf9cdfda0359cc8dd98d56653845cc7-Cargo.toml",
+    "9e5c4b697ef480eac72e0e67dfc95b4ec6c8f5cd682ed6339f1ed363f17b18e6-r": "build-metadata/9e5c4b697ef480eac72e0e67dfc95b4ec6c8f5cd682ed6339f1ed363f17b18e6-Cargo.toml",
+    "9ed953823821febe254b8518863131ff3426ceef2415e7cc9ddea6fff1474e0b-r": "build-metadata/9ed953823821febe254b8518863131ff3426ceef2415e7cc9ddea6fff1474e0b-Cargo.toml",
+    "a6c5597fe6854d724da11272f4bb61fd080307e0a3b35ed8b6df7ea0468b1409-r": "notices/a6c5597fe6854d724da11272f4bb61fd080307e0a3b35ed8b6df7ea0468b1409-MODIFICATIONS.txt",
+    "a6d832b529df943604eba1fb75614120996ac456e3b8f1766c270b2688879992-r": "build-metadata/a6d832b529df943604eba1fb75614120996ac456e3b8f1766c270b2688879992-Cargo.toml",
+    "a7313d2f2fbd55a9d9790efe67d348d6d2454d6dc5c6b1bd95961248fb0794fa-r": "build-metadata/a7313d2f2fbd55a9d9790efe67d348d6d2454d6dc5c6b1bd95961248fb0794fa-Cargo.toml",
+    "a8857f2a6fca8465c400448ea7bba6c18a51380f57cccc4e65eac3bc32a84ba9-r": "build-metadata/a8857f2a6fca8465c400448ea7bba6c18a51380f57cccc4e65eac3bc32a84ba9-Cargo.toml",
+    "a9128fc2c57bcc1408b3ce63098808adfa8d9fea37e69c5db00b5d9cfff94c70-r": "build-metadata/a9128fc2c57bcc1408b3ce63098808adfa8d9fea37e69c5db00b5d9cfff94c70-Cargo.toml",
+    "a9f455f43c0a0ee4d0fd9d98431431cafc97c2ee59d1d1785065906de0c2f848-r": "build-metadata/a9f455f43c0a0ee4d0fd9d98431431cafc97c2ee59d1d1785065906de0c2f848-Cargo.toml",
+    "ac3cde2d55d434c4f9d38d4b4b7e12890f26596804c82bdfd2949b0a6b5de8d9-r": "build-metadata/ac3cde2d55d434c4f9d38d4b4b7e12890f26596804c82bdfd2949b0a6b5de8d9-Cargo.toml",
+    "ad69057f9f251fc181426a6e31dc50eab7f2e4e510f3ed720b0655a4f62f81de-r": "build-metadata/ad69057f9f251fc181426a6e31dc50eab7f2e4e510f3ed720b0655a4f62f81de-Cargo.toml",
+    "adbf5fc7d7a7524992097443de63f180bfb10257c03eaf79356a56201187a90f-r": "build-metadata/adbf5fc7d7a7524992097443de63f180bfb10257c03eaf79356a56201187a90f-Cargo.toml",
+    "c07be01aa83e98ec67738762759548043e2959d2a760400ab9bc91dbfa21b762-r": "build-metadata/c07be01aa83e98ec67738762759548043e2959d2a760400ab9bc91dbfa21b762-Cargo.toml",
+    "c1d73c42669e13457820d40ba326c50b750f803a27cfe7b7e4bb87d8d4c1687d-r": "build-metadata/c1d73c42669e13457820d40ba326c50b750f803a27cfe7b7e4bb87d8d4c1687d-Cargo.toml",
+    "c27836ac3b5034b9d8b89fc086db91591fa9a99b2116cdeca9eea423936d3826-r": "build-metadata/c27836ac3b5034b9d8b89fc086db91591fa9a99b2116cdeca9eea423936d3826-Cargo.toml",
+    "c8fc0cb6ffffc21d6870e0c1b73b034f4958de47de776aa90db8acfc05ef6a66-r": "build-metadata/c8fc0cb6ffffc21d6870e0c1b73b034f4958de47de776aa90db8acfc05ef6a66-Cargo.toml",
+    "ca10930176cda9b0b199189cdeb5350218c53024fed88bd023954146f7be514c-r": "build-metadata/ca10930176cda9b0b199189cdeb5350218c53024fed88bd023954146f7be514c-Cargo.toml",
+    "cc0d5d9830a79379d1013d86ff6787702ab734fc36e7b71bd754e632dfc8b231-r": "build-metadata/cc0d5d9830a79379d1013d86ff6787702ab734fc36e7b71bd754e632dfc8b231-Cargo.lock",
+    "cd7fdfc23a1dd9c98f42cde4ea9f8f9ed90a8f69108a01239e789b66a2703387-r": "build-metadata/cd7fdfc23a1dd9c98f42cde4ea9f8f9ed90a8f69108a01239e789b66a2703387-Cargo.toml",
+    "d4e7a6ebc1be651a6dc821a3f8916143c9e2944373e3bda04f88a0e06f9f0a30-r": "build-metadata/d4e7a6ebc1be651a6dc821a3f8916143c9e2944373e3bda04f88a0e06f9f0a30-Cargo.toml",
+    "d50574283707667e6f018f936224018467d1bfffe9733375fbb5896963492082-r": "build-metadata/d50574283707667e6f018f936224018467d1bfffe9733375fbb5896963492082-Cargo.toml",
+    "d6f05e6acc056552f518d72de031c7238a5b78e02023ac640e943418a60acbe9-r": "build-metadata/d6f05e6acc056552f518d72de031c7238a5b78e02023ac640e943418a60acbe9-Cargo.toml",
+    "d97e3951760633f3b7a382cea0c39b6ccc3102c31f1d188d3cbd827ac7555b13-r": "build-metadata/d97e3951760633f3b7a382cea0c39b6ccc3102c31f1d188d3cbd827ac7555b13-Cargo.lock",
+    "de5aa18c0d94313bbc814b63cf8b677cb6d61d8de573fdd5ff45d74da7865ca1-r": "build-metadata/de5aa18c0d94313bbc814b63cf8b677cb6d61d8de573fdd5ff45d74da7865ca1-Cargo.toml",
+    "e2cede70064ad5fc3097b3f073d3a6827f5a080fe298ad03cdd930a5ad64475c-r": "build-metadata/e2cede70064ad5fc3097b3f073d3a6827f5a080fe298ad03cdd930a5ad64475c-Cargo.toml",
+    "e5f08aa8a44d21dc8381a313fed81d30d4e9cda70230439d5730131e0171b15b-r": "build-metadata/e5f08aa8a44d21dc8381a313fed81d30d4e9cda70230439d5730131e0171b15b-Cargo.toml",
+    "e6aab27d7247aa57330b886bd5ff9385b7f1963a4548aa399379be11e535dd4e-r": "build-metadata/e6aab27d7247aa57330b886bd5ff9385b7f1963a4548aa399379be11e535dd4e-Cargo.toml",
+    "e88bff284f2c23871932d236978f14b1e0c46cf06179b23bd1a399640dbe0349-r": "build-metadata/e88bff284f2c23871932d236978f14b1e0c46cf06179b23bd1a399640dbe0349-Cargo.toml",
+    "ea9848f2fb44b564ac2bbb139bc44d43ffedb5ec4721567a3048761ad17e826e-r": "build-metadata/ea9848f2fb44b564ac2bbb139bc44d43ffedb5ec4721567a3048761ad17e826e-Cargo.toml",
+    "ea9a42df9abf15e37daf4f9e6254b1d7d99747d838bc3af8493e6f3e377da17f-r": "build-metadata/ea9a42df9abf15e37daf4f9e6254b1d7d99747d838bc3af8493e6f3e377da17f-Cargo.toml",
+    "eaa4ed3780959dcdf5daf0efff21ff3b231b721548b83bf9c569c4f1e5f03253-r": "build-metadata/eaa4ed3780959dcdf5daf0efff21ff3b231b721548b83bf9c569c4f1e5f03253-Cargo.toml",
+    "f2d838aa93186c021d4183dc8d518a399773609cd4744f211f788c4cb7156c4b-r": "build-metadata/f2d838aa93186c021d4183dc8d518a399773609cd4744f211f788c4cb7156c4b-Cargo.toml",
+    "f6a0ee15954dfdf3ee4634cb4c5c5703dbbe61cd31513917ff54ea34671cc8ed-r": "build-metadata/f6a0ee15954dfdf3ee4634cb4c5c5703dbbe61cd31513917ff54ea34671cc8ed-Cargo.toml",
+    "f73d59195f61517eff637b5acd7d14c782d0c3f4f89497a37b410af8e9064779-r": "notices/f73d59195f61517eff637b5acd7d14c782d0c3f4f89497a37b410af8e9064779-MODIFICATIONS.txt",
+    "f8d34eb41831c7be82fa8c1d4346399130a616aba7e05526c747f739372587fb-r": "build-metadata/f8d34eb41831c7be82fa8c1d4346399130a616aba7e05526c747f739372587fb-Cargo.toml",
+    "fad408a9f08d701fb8cc8fd5e4cd3bdf0d47c0405b5d22122c58779f0b9b0610-r": "build-metadata/fad408a9f08d701fb8cc8fd5e4cd3bdf0d47c0405b5d22122c58779f0b9b0610-Cargo.toml",
+    "faec6fee532659b1103c2b5c4b73befcbf99bcedd7026272837da6a3cfdd7e14-r": "build-metadata/faec6fee532659b1103c2b5c4b73befcbf99bcedd7026272837da6a3cfdd7e14-Cargo.toml",
+    "ffc5da9a1076db084964e883640510e31b599300e539ce4107f79ca88001f84c-r": "build-metadata/ffc5da9a1076db084964e883640510e31b599300e539ce4107f79ca88001f84c-Cargo.toml"
+  },
+  "projections": {
+    "acoustic-loom": {
+      "fileCount": 2182,
+      "manifestSha256": "43ac0ae2e0507d7d247c346b53048c6d35cbd3b515ee2f63af0f7948b718c3eb",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-qYv7XhJ3xQUTaFVBR4tsUsp5UglFkuivmrWd5YEwD40="
+    },
+    "am08-scalar": {
+      "fileCount": 123,
+      "manifestSha256": "05a25cadd2f57a11f57c500941c7930d44ba6c6da88ff477e7f701b4b072c355",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-UKuGVQd2i2PXza8/UXR5XIhAEjjWXricC76AWRzaMJQ="
+    },
+    "hojte-amp-notices": {
+      "fileCount": 205,
+      "manifestSha256": "a402aa6f2e7f4e316b4dbd96bb7959d64fd2ae992e6dea5b77b99af09134bb81",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-A+Dl31GgUtjx4VdOlvv2+BU6eT+kkVNScvOpw1zTzCU="
+    },
+    "hojte-amp-source": {
+      "fileCount": 4754,
+      "manifestSha256": "2997b9ea5c6a078a9b028b1b2ac4ad9a9e946d087e29e81c078333ceae5f8f65",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-a3UM0vGEhx3HdPGXV9a0GtntpCaoM9iM/Oj7hPiEw20="
+    },
+    "hojte-neutral-notices": {
+      "fileCount": 205,
+      "manifestSha256": "d1026afd273613191313debd09a458a159ee402341ee219d26ac029910209ba5",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-UjAnVQH++cSncuEYjmZcvsrKJI9QQROhl/uxCKxu3sg="
+    },
+    "hojte-neutral-source": {
+      "fileCount": 4662,
+      "manifestSha256": "270cf95cf2dc04e49b6a4fc3996ae4b4d4a255c301b131f61824109a42d16a8a",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-BoNPBMIkhQNJzzRuZMeqS+KD+KNp+Y5kyJA1/DMRq9k="
+    },
+    "hojte-rhythm-notices": {
+      "fileCount": 205,
+      "manifestSha256": "75827f8a52a5083c6d2ccea9fb73dbb2a1fa3c63d6b01f8a31a20767b87cae1d",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-B3MXiF3JYSHcUlhywPCYZKf44MZrYdY9LC0NX3coqaA="
+    },
+    "hojte-rhythm-source": {
+      "fileCount": 4682,
+      "manifestSha256": "c6c9d379ea5c97b3b618b644b6acd95600a240a7e03264d61824da9c0f2027de",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-Uiq82I66gqWTLOCPBXIzml7fgYM7pRrsJfDC9mDA4DQ="
+    },
+    "myzel-agate": {
+      "fileCount": 3276,
+      "manifestSha256": "110710663ea6a90b1600816b97f0279922c2a5ea936617cb86b333ca662313c8",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-lpeVWszGQiPGEZ9lv9H9e62Bvz5O/8aYa0YvS/iIbFA="
+    },
+    "myzel-basalt": {
+      "fileCount": 2232,
+      "manifestSha256": "3750e8527cb9591ed8ee05abd412ee709d6bed94e224e9e7f946280901682f88",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-cLTenJOWrdAPBf1wSjnLqHi13fgRBYyCwx76vKe5HcU="
+    },
+    "myzel-calcite": {
+      "fileCount": 2195,
+      "manifestSha256": "59b78a7eedb98687955d1c79811881e17b0b7366dc24598be97adbdac1387fbf",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-nnfk+995L6jxZgO4lv0LXfpzhTFo8FaKsKnh8yX5a9Y="
+    },
+    "myzel-cerulean": {
+      "fileCount": 2197,
+      "manifestSha256": "d6200f6df09465118582aace111614ef9b45f5c5625e036ef4c41eb994401c7c",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-6/bjelbjbYwFUdQFBmLOlc1RLa2ym/FN8IiFws4RXLM="
+    },
+    "myzel-galena": {
+      "fileCount": 2216,
+      "manifestSha256": "6edcb8697d6db194fe8fe9664a86870019b2991123fd13c3825d79a4aad1640f",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-sSE7kwxdDS0oW4BFp+W3d7CgkT4ptcFKSBSYt+b01E4="
+    },
+    "myzel-halite": {
+      "fileCount": 2238,
+      "manifestSha256": "9a464e25eb463a086bc9394d30d7747da121e1af1dcfd4e696e0a0ec221a78e7",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-f+cCiq/fb4po/woEVWMo15BrY8LRn5fUixupR760VOw="
+    },
+    "myzel-inkcap": {
+      "fileCount": 2255,
+      "manifestSha256": "07e2edca2abfbd80962c3a20d6e619f0ca3d15433ff9f2167eca74f747845101",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-vMcOLbYZg3o7+l/TB1bdiV8JCKxmTheupiXgq43ZSDI="
+    },
+    "myzel-mulberry": {
+      "fileCount": 2201,
+      "manifestSha256": "e610776537d57ccb5bbfcd357ad463e001e307553778e84569fce006f187cea6",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-IXbfnGj6xqKZUTVCTRapingrD2OvflNP9TD51k6eci4="
+    },
+    "myzel-umber": {
+      "fileCount": 2203,
+      "manifestSha256": "94991d4e5e4816184165a0ae9085e0430abe5149ca9d3a70c42e479f81c702a5",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-DrcQs+qDtCgQYzZevMmvxW3M3CMTFT54iMH2DtZWZPU="
+    },
+    "myzel-viridian": {
+      "fileCount": 2257,
+      "manifestSha256": "2e55dd21cbc92688cb374b6e8a48dfbd243db3af24ade00e926473eb33624194",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-p2GnjWdZ6T+CcYYmWpJNt8kwqLrqsovzXxS2XzG5HBk="
+    },
+    "pitchlab": {
+      "fileCount": 328,
+      "manifestSha256": "f7f1033e749829ff4366c63e99dc9fd1a58e6779401574ab944ae4f14fdd4c03",
+      "publicBuildVerification": "pending",
+      "sourceNar": "sha256-HbhTEhnqflcZXArX7ZZGAJXY9A+iCjjTK8UyZlbWHlc="
+    }
+  },
+  "schema": "local-source-projection/1"
+}

@@ -1,0 +1,107 @@
+PitchLab — attribution and supplementary notices
+
+Source: NicolasGoeddel/PitchLab v1.1.0, 6d219387a2499a0f5f5de43887a642064f833b57.
+Use with the original unaltered LICENSE (GNU Affero General Public License v3),
+THIRD_PARTY.md and per-file notices. The source retains the original model-enabled
+DSP scope and shipped numerical weights; complete corresponding preferred
+tensor source and exporter obligations apply. No separate permissive
+license is assumed for the DSP core.
+
+KissFFT (third_party/kissfft) — BSD-3-Clause
+
+kiss_fft.c, kiss_fft.h, _kiss_fft_guts.h:
+Copyright (c) 2003-2010, Mark Borgerding. All rights reserved.
+kiss_fftr.c, kiss_fftr.h:
+Copyright (c) 2003-2004, Mark Borgerding. All rights reserved.
+
+The vendored COPYING.txt is a pointer, not the following conditions. The
+reference text is preserved separately in LICENSES/BSD-3-Clause from
+mborgerding/kissfft 131.1.0, 8f47a67f595a6641c566087bf5277034be64f24d.
+That reference identifies the license text, not the revision of the vendored code.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+this list of conditions and the following disclaimer in the documentation
+and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+may be used to endorse or promote products derived from this software without
+specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE
+USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+SPARTA/SAF and Bernsee
+
+src/dsp/sparta_pitch_shift.c and .h (ISC):
+Copyright 2019 Leo McCormack
+
+src/dsp/pl_compat.h (ISC definitions):
+Copyright 2016-2018 Leo McCormack
+Copyright 2020 Leo McCormack
+
+These additional years are notice references from the prior review of SAF
+v1.3.4 (REPORT.md section 7: saf_utility_complex.h, saf_utilities.h,
+saf_utility_misc.h, examples/include/_common.h), not an assertion of an
+exact import revision. No SAF checkout or library is included. The ISC terms
+from the retained pitch-shift source are reproduced here:
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+src/dsp/sparta_pitch_shift.c additionally retains:
+COPYRIGHT 1999-2015 Stephan M. Bernsee <s.bernsee [AT] zynaptiq [DOT] com>
+
+                        The Wide Open License (WOL)
+
+Permission to use, copy, modify, distribute and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice and this license appear in all source copies.
+THIS SOFTWARE IS PROVIDED "AS IS" WITHOUT EXPRESS OR IMPLIED WARRANTY OF
+ANY KIND. See http://www.dspguru.com/wol.htm for more information.
+
+md_malloc — third_party/md_malloc/LICENSE
+
+MIT License
+
+Copyright (c) 2019 Leo McCormack
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

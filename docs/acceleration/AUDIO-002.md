@@ -25,5 +25,5 @@ Application/scaffold component only; no backend, runtime pin or model reference.
 Request published DSP source if assessing the full product; otherwise preserve the
 catalog's scaffold disposition. Missing license metadata is not a technical gate.
 
-All campaign evaluation/build/load/execution/host stages were not run. No
+All evaluation/build/load/execution/host stages were not run. No
 inference or hardware success is claimed.

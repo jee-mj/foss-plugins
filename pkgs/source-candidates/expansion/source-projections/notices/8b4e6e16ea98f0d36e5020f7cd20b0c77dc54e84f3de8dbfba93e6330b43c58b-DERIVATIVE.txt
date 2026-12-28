@@ -1,0 +1,11 @@
+Pulse Forge and Low Thread — independent derivative.
+Derived from Rasmus Højte's Højte DSP 0.10.0 source, copyright 2026;
+GPL-3.0-or-later. Original DSP, controls, parameter IDs and licensed fonts
+remain under their applicable terms. Original publisher branding and online
+update/support links are not included. Separate VST3/CLAP identities.
+Not endorsed by the original publisher.
+Source changes dated 2026-12-28: neutral graphical marks and independent
+plugin identities; explicit Linux local dependency graph and unused-feature
+pruning. NIH fork 7a57982e8fde97c328e757b4c097e6827d7bb6df retains the
+infinite-tail interface. See original LICENSE and NOTICE.md and complete
+applicable component attribution.

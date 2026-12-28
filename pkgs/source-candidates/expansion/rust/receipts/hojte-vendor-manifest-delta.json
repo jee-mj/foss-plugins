@@ -1,0 +1,758 @@
+[
+  {
+    "crate": [
+      "glow",
+      "0.16.0"
+    ],
+    "removed_inactive_dependencies": [
+      "js-sys",
+      "log",
+      "slotmap",
+      "wasm-bindgen",
+      "web_sys"
+    ],
+    "original_manifest_sha256": "2920df429df51f42ba1629c58d729571160b255cc46e2ea62fc9f8c0756640d1",
+    "derivative_manifest_sha256": "3d32cca1c500273b135ccfc381d3ada3f01b23947b6d5a065ed1b3d7383676c5",
+    "final_derivative_manifest_sha256": "3d32cca1c500273b135ccfc381d3ada3f01b23947b6d5a065ed1b3d7383676c5"
+  },
+  {
+    "crate": [
+      "powerfmt",
+      "0.2.0"
+    ],
+    "removed_inactive_dependencies": [
+      "powerfmt-macros"
+    ],
+    "original_manifest_sha256": "59fa10abb1a34f70e61c97022938b02ec77ea0b161524f4a2599440bd3190c3b",
+    "derivative_manifest_sha256": "c07be01aa83e98ec67738762759548043e2959d2a760400ab9bc91dbfa21b762",
+    "final_derivative_manifest_sha256": "c07be01aa83e98ec67738762759548043e2959d2a760400ab9bc91dbfa21b762"
+  },
+  {
+    "crate": [
+      "atomic_refcell",
+      "0.1.13"
+    ],
+    "removed_inactive_dependencies": [
+      "serde"
+    ],
+    "original_manifest_sha256": "b7736ee5a66cd0383ec39b9f95e1c16e41c35e12b5dfba621183fe21aadb21d2",
+    "derivative_manifest_sha256": "36efda5908399a0bd2d6b706c041fc1228122a47288243d97c5ad301ed470400",
+    "final_derivative_manifest_sha256": "36efda5908399a0bd2d6b706c041fc1228122a47288243d97c5ad301ed470400"
+  },
+  {
+    "crate": [
+      "keyboard-types",
+      "0.6.2"
+    ],
+    "removed_inactive_dependencies": [
+      "serde",
+      "unicode-segmentation"
+    ],
+    "original_manifest_sha256": "578dfd29842dafd25a329b16b6d79193eea69906aca22fdaef6c6a1a431e6e40",
+    "derivative_manifest_sha256": "8657e1b03e7ae0c7b906e107b77d6515e489259d6ca15ac73d7e030226d7a898",
+    "final_derivative_manifest_sha256": "8657e1b03e7ae0c7b906e107b77d6515e489259d6ca15ac73d7e030226d7a898"
+  },
+  {
+    "crate": [
+      "deranged",
+      "0.5.5"
+    ],
+    "removed_inactive_dependencies": [
+      "deranged-macros",
+      "num-traits",
+      "quickcheck",
+      "rand08",
+      "rand09",
+      "serde_core"
+    ],
+    "original_manifest_sha256": "ed80c260411d925d1e3704c4d84a4f7af67c50079f732a2790f2ffb4b2b42e24",
+    "derivative_manifest_sha256": "5fd736eee089ae58426557ffdc7f04378a7987e36a122de8a3ed45ff938c8808",
+    "final_derivative_manifest_sha256": "5fd736eee089ae58426557ffdc7f04378a7987e36a122de8a3ed45ff938c8808"
+  },
+  {
+    "crate": [
+      "nih_log",
+      "0.3.1"
+    ],
+    "removed_inactive_dependencies": [
+      "windows"
+    ],
+    "original_manifest_sha256": "35aedbce859113abb67f93e2fd6cd3d07ffe529cbcdf99d074dd699fdede924e",
+    "derivative_manifest_sha256": "df8e002d78d2949a0f65322444efd9d104f76b98b28013df2723799ebbb44965",
+    "final_derivative_manifest_sha256": "e5f08aa8a44d21dc8381a313fed81d30d4e9cda70230439d5730131e0171b15b"
+  },
+  {
+    "crate": [
+      "num-complex",
+      "0.4.6"
+    ],
+    "removed_inactive_dependencies": [
+      "bytecheck",
+      "bytemuck",
+      "rand",
+      "rkyv",
+      "serde"
+    ],
+    "original_manifest_sha256": "c3eb0628759922920b1ad0c233f2977ac6fd609876e27d88f6088400887aa937",
+    "derivative_manifest_sha256": "2137dd151cbbb9101d0dbb97d5f4689b0668f454a63d983c71ad7f004c7c2d91",
+    "final_derivative_manifest_sha256": "2137dd151cbbb9101d0dbb97d5f4689b0668f454a63d983c71ad7f004c7c2d91"
+  },
+  {
+    "crate": [
+      "gethostname",
+      "1.1.0"
+    ],
+    "removed_inactive_dependencies": [
+      "windows-link"
+    ],
+    "original_manifest_sha256": "ba6afa95445a0e7ad1d0f8e2d79829574b241dea77581bed9128fe1f0fb2ae3d",
+    "derivative_manifest_sha256": "7e61d4dc5d025167706159744fbb88d95813fd2073aa31e03115fb603e640a17",
+    "final_derivative_manifest_sha256": "7e61d4dc5d025167706159744fbb88d95813fd2073aa31e03115fb603e640a17"
+  },
+  {
+    "crate": [
+      "lock_api",
+      "0.4.14"
+    ],
+    "removed_inactive_dependencies": [
+      "owning_ref",
+      "serde"
+    ],
+    "original_manifest_sha256": "dd67edbeff9cee46c3ea6411098aeec7363cb4fe865006c8eca321d321332484",
+    "derivative_manifest_sha256": "621342ce086580117da04d18d17a5d313d153402b6de7a845cb90cd771cfa2ff",
+    "final_derivative_manifest_sha256": "621342ce086580117da04d18d17a5d313d153402b6de7a845cb90cd771cfa2ff"
+  },
+  {
+    "crate": [
+      "termcolor",
+      "1.4.1"
+    ],
+    "removed_inactive_dependencies": [
+      "winapi-util"
+    ],
+    "original_manifest_sha256": "572fae34cf0bee9ca39a1398501c17fed5e98a2de908136cabbaba98cf97208e",
+    "derivative_manifest_sha256": "411db52b005c2018adf01e48aaa008290a7619acb96384f899192313d1316ae7",
+    "final_derivative_manifest_sha256": "411db52b005c2018adf01e48aaa008290a7619acb96384f899192313d1316ae7"
+  },
+  {
+    "crate": [
+      "itoa",
+      "1.0.17"
+    ],
+    "removed_inactive_dependencies": [
+      "no-panic"
+    ],
+    "original_manifest_sha256": "295c7cd7408d4fa1fade75fef292392f5e2532578ec6d1ee96b6ea1c7a3dd2be",
+    "derivative_manifest_sha256": "d6f05e6acc056552f518d72de031c7238a5b78e02023ac640e943418a60acbe9",
+    "final_derivative_manifest_sha256": "d6f05e6acc056552f518d72de031c7238a5b78e02023ac640e943418a60acbe9"
+  },
+  {
+    "crate": [
+      "egui_glow",
+      "0.31.1"
+    ],
+    "removed_inactive_dependencies": [
+      "document-features",
+      "egui-winit",
+      "wasm-bindgen",
+      "web-sys",
+      "winit"
+    ],
+    "original_manifest_sha256": "be7954502651bcc916dff13855051f1deac7d140a5326d288f64068d211923e3",
+    "derivative_manifest_sha256": "5fe55f825aba127b315c97262fb8b24f1d6e748586026f9a0f1dc17c40a654a2",
+    "final_derivative_manifest_sha256": "5fe55f825aba127b315c97262fb8b24f1d6e748586026f9a0f1dc17c40a654a2"
+  },
+  {
+    "crate": [
+      "linux-raw-sys",
+      "0.11.0"
+    ],
+    "removed_inactive_dependencies": [
+      "core"
+    ],
+    "original_manifest_sha256": "51e6bd0ae0d985a0ab0143e78690ebaa0e368d7ea387b8c934e096f96c2aae0c",
+    "derivative_manifest_sha256": "280f979ecb9de8fcdea015fb7d53ef60aa7e734e285c42ffc7f737d37efef35b",
+    "final_derivative_manifest_sha256": "280f979ecb9de8fcdea015fb7d53ef60aa7e734e285c42ffc7f737d37efef35b"
+  },
+  {
+    "crate": [
+      "anymap3",
+      "1.0.1"
+    ],
+    "removed_inactive_dependencies": [
+      "hashbrown"
+    ],
+    "original_manifest_sha256": "1c40a780e9a59cfaefd18db4c6951090c90387fc6e0f7a73266a4ab0b8ac946d",
+    "derivative_manifest_sha256": "687a0d28190807318ef761d2c0bfd3ba4104ad64a504336a8a483c117be7cf63",
+    "final_derivative_manifest_sha256": "687a0d28190807318ef761d2c0bfd3ba4104ad64a504336a8a483c117be7cf63"
+  },
+  {
+    "crate": [
+      "addr2line",
+      "0.25.1"
+    ],
+    "removed_inactive_dependencies": [
+      "alloc",
+      "clap",
+      "core",
+      "cpp_demangle",
+      "fallible-iterator",
+      "memmap2",
+      "object",
+      "rustc-demangle",
+      "smallvec",
+      "typed-arena"
+    ],
+    "original_manifest_sha256": "6c371cb14bed07740324acb5b126bd58cf87771be72d4d88366b000f138b8001",
+    "derivative_manifest_sha256": "9e5c4b697ef480eac72e0e67dfc95b4ec6c8f5cd682ed6339f1ed363f17b18e6",
+    "final_derivative_manifest_sha256": "9e5c4b697ef480eac72e0e67dfc95b4ec6c8f5cd682ed6339f1ed363f17b18e6"
+  },
+  {
+    "crate": [
+      "num_threads",
+      "0.1.7"
+    ],
+    "removed_inactive_dependencies": [
+      "libc"
+    ],
+    "original_manifest_sha256": "e186d21c906422467056c0bbdf9c306b18392b4f070967127bf78b4fea31ac4c",
+    "derivative_manifest_sha256": "1ad271d81c65a8fdccec538d6e632850717b4817b23784efa350b3c601194920",
+    "final_derivative_manifest_sha256": "2947e79e5c0d5729533e8d2e4caf498a3b9a9e020560d78ad6215a8d6dc304eb"
+  },
+  {
+    "crate": [
+      "bytemuck",
+      "1.25.0"
+    ],
+    "removed_inactive_dependencies": [
+      "rustversion"
+    ],
+    "original_manifest_sha256": "eab3420a7e2d065b0720796c2334d4effa38d85671a89db4e431853cdd2b56a9",
+    "derivative_manifest_sha256": "49d17ddcb3632d40795be3cedff450ccfd626c637ca2885d198a3a351e173cea",
+    "final_derivative_manifest_sha256": "49d17ddcb3632d40795be3cedff450ccfd626c637ca2885d198a3a351e173cea"
+  },
+  {
+    "crate": [
+      "bitflags",
+      "2.10.0"
+    ],
+    "removed_inactive_dependencies": [
+      "arbitrary",
+      "bytemuck",
+      "serde_core"
+    ],
+    "original_manifest_sha256": "1d496ea35bdd5b8e3ee00cfa6fd515d89842c793c3e86f450f8c963b5b3a84eb",
+    "derivative_manifest_sha256": "f2d838aa93186c021d4183dc8d518a399773609cd4744f211f788c4cb7156c4b",
+    "final_derivative_manifest_sha256": "f2d838aa93186c021d4183dc8d518a399773609cd4744f211f788c4cb7156c4b"
+  },
+  {
+    "crate": [
+      "nix",
+      "0.22.3"
+    ],
+    "removed_inactive_dependencies": [
+      "cc"
+    ],
+    "original_manifest_sha256": "4c08cdfd4d9667b83711c15c9e21fecf76d3ce737711fb87f9e313160dad6839",
+    "derivative_manifest_sha256": "ec60fc26d5c822028bc09f6cb5e2ef7f8baffa67a59ddae8554dbc9a3d0f4df0",
+    "final_derivative_manifest_sha256": "e2cede70064ad5fc3097b3f073d3a6827f5a080fe298ad03cdd930a5ad64475c"
+  },
+  {
+    "crate": [
+      "miniz_oxide",
+      "0.8.9"
+    ],
+    "removed_inactive_dependencies": [
+      "alloc",
+      "core",
+      "serde",
+      "simd-adler32"
+    ],
+    "original_manifest_sha256": "f0d2683434f1c0d3cd9b8080031e82aa5089c9be1779cc5101e065883258d77d",
+    "derivative_manifest_sha256": "642b08bd0aa6222357ba5a48850be8095d6873c354768a88f89759246f30b819",
+    "final_derivative_manifest_sha256": "642b08bd0aa6222357ba5a48850be8095d6873c354768a88f89759246f30b819"
+  },
+  {
+    "crate": [
+      "egui",
+      "0.31.1"
+    ],
+    "removed_inactive_dependencies": [
+      "accesskit",
+      "backtrace",
+      "document-features",
+      "log",
+      "ron",
+      "serde"
+    ],
+    "original_manifest_sha256": "2ba0def3fff2b35a72cd9f02939afe308c29bc6b02978d8085764bb59e66eae1",
+    "derivative_manifest_sha256": "1dea5918030d051cbbba5ff83ceed56e343459d55101c6be9422792a1b8c2dd3",
+    "final_derivative_manifest_sha256": "1dea5918030d051cbbba5ff83ceed56e343459d55101c6be9422792a1b8c2dd3"
+  },
+  {
+    "crate": [
+      "backtrace",
+      "0.3.76"
+    ],
+    "removed_inactive_dependencies": [
+      "cpp_demangle",
+      "ruzstd",
+      "serde",
+      "windows-link"
+    ],
+    "original_manifest_sha256": "cf97b237546e047f7de052801c81707ff083951d697e1781b31c4356ff7ae0bf",
+    "derivative_manifest_sha256": "2887747b2dcf70235866dea3d54e1f13d46384fa59ee81aa613205d7961b8353",
+    "final_derivative_manifest_sha256": "2887747b2dcf70235866dea3d54e1f13d46384fa59ee81aa613205d7961b8353"
+  },
+  {
+    "crate": [
+      "cfg-if",
+      "1.0.4"
+    ],
+    "removed_inactive_dependencies": [
+      "core"
+    ],
+    "original_manifest_sha256": "281d508beb1fe3927cf03d3f2f8c9a5117b1e4fe97ae21b9026cf318e8c35273",
+    "derivative_manifest_sha256": "ac3cde2d55d434c4f9d38d4b4b7e12890f26596804c82bdfd2949b0a6b5de8d9",
+    "final_derivative_manifest_sha256": "ac3cde2d55d434c4f9d38d4b4b7e12890f26596804c82bdfd2949b0a6b5de8d9"
+  },
+  {
+    "crate": [
+      "adler2",
+      "2.0.1"
+    ],
+    "removed_inactive_dependencies": [
+      "core"
+    ],
+    "original_manifest_sha256": "8f30dbd092f3acc475b9d339736cd7b64c6489bc47cd234a7f2232fc52e2d490",
+    "derivative_manifest_sha256": "72956ec7d2dc9cf468b211dedeabeaba8b3a709f50b8e00a15f319caec72f751",
+    "final_derivative_manifest_sha256": "72956ec7d2dc9cf468b211dedeabeaba8b3a709f50b8e00a15f319caec72f751"
+  },
+  {
+    "crate": [
+      "num-traits",
+      "0.2.19"
+    ],
+    "removed_inactive_dependencies": [
+      "libm"
+    ],
+    "original_manifest_sha256": "dd701a0da6cce7e6e047cc944b2330f3c5e48cd64329e10942ea7d9299d435be",
+    "derivative_manifest_sha256": "f8d34eb41831c7be82fa8c1d4346399130a616aba7e05526c747f739372587fb",
+    "final_derivative_manifest_sha256": "f8d34eb41831c7be82fa8c1d4346399130a616aba7e05526c747f739372587fb"
+  },
+  {
+    "crate": [
+      "x11rb",
+      "0.13.2"
+    ],
+    "removed_inactive_dependencies": [
+      "libloading",
+      "once_cell",
+      "raw-window-handle",
+      "tracing"
+    ],
+    "original_manifest_sha256": "7fb1b2b413a498a799a9cc25038a62efb37d36a8765c38de28a4c004b6b795bb",
+    "derivative_manifest_sha256": "82e34752b6b038754acdce4afd312057c0f3d624bc408bd2275e26d6faad9f82",
+    "final_derivative_manifest_sha256": "82e34752b6b038754acdce4afd312057c0f3d624bc408bd2275e26d6faad9f82"
+  },
+  {
+    "crate": [
+      "ecolor",
+      "0.31.1"
+    ],
+    "removed_inactive_dependencies": [
+      "cint",
+      "color-hex",
+      "document-features",
+      "serde"
+    ],
+    "original_manifest_sha256": "c91fa46a0b76cefe129d57bb1fa8d853005bfdbcec649934092eb35302aa691a",
+    "derivative_manifest_sha256": "808653e176642854831c4920653a042cb03527dd7db68d98118bad3c376dd4eb",
+    "final_derivative_manifest_sha256": "808653e176642854831c4920653a042cb03527dd7db68d98118bad3c376dd4eb"
+  },
+  {
+    "crate": [
+      "gimli",
+      "0.32.3"
+    ],
+    "removed_inactive_dependencies": [
+      "alloc",
+      "core",
+      "fallible-iterator",
+      "indexmap",
+      "stable_deref_trait"
+    ],
+    "original_manifest_sha256": "2b0d60ffc8705bf1de535e36ffa090511284747388d84056d5d96a5acbb0704a",
+    "derivative_manifest_sha256": "faec6fee532659b1103c2b5c4b73befcbf99bcedd7026272837da6a3cfdd7e14",
+    "final_derivative_manifest_sha256": "faec6fee532659b1103c2b5c4b73befcbf99bcedd7026272837da6a3cfdd7e14"
+  },
+  {
+    "crate": [
+      "memchr",
+      "2.7.6"
+    ],
+    "removed_inactive_dependencies": [
+      "core",
+      "log"
+    ],
+    "original_manifest_sha256": "5750ca97e8b2643f2ba1d7e98f54dcf54518c0176899e547876a59eb736198a5",
+    "derivative_manifest_sha256": "a8857f2a6fca8465c400448ea7bba6c18a51380f57cccc4e65eac3bc32a84ba9",
+    "final_derivative_manifest_sha256": "a8857f2a6fca8465c400448ea7bba6c18a51380f57cccc4e65eac3bc32a84ba9"
+  },
+  {
+    "crate": [
+      "anyhow",
+      "1.0.100"
+    ],
+    "removed_inactive_dependencies": [
+      "backtrace"
+    ],
+    "original_manifest_sha256": "823e6f663811c68c45a963e2ff119dc90a6ef09c71034fefc36b86b3ffc315e2",
+    "derivative_manifest_sha256": "4f20c03b2787808280945e1a7777610ae85e48ab480906f918c001cddf6f870c",
+    "final_derivative_manifest_sha256": "4f20c03b2787808280945e1a7777610ae85e48ab480906f918c001cddf6f870c"
+  },
+  {
+    "crate": [
+      "ab_glyph",
+      "0.2.32"
+    ],
+    "removed_inactive_dependencies": [
+      "libm"
+    ],
+    "original_manifest_sha256": "57c5cd0f50fb3a5db53511c26a2c47b35597a059643057929430b12994e9f8d0",
+    "derivative_manifest_sha256": "ea9a42df9abf15e37daf4f9e6254b1d7d99747d838bc3af8493e6f3e377da17f",
+    "final_derivative_manifest_sha256": "ea9a42df9abf15e37daf4f9e6254b1d7d99747d838bc3af8493e6f3e377da17f"
+  },
+  {
+    "crate": [
+      "once_cell",
+      "1.21.3"
+    ],
+    "removed_inactive_dependencies": [
+      "critical-section",
+      "parking_lot_core",
+      "portable-atomic"
+    ],
+    "original_manifest_sha256": "596b44254327ebe6a182fc70132e544ec437630f8910024ac2bd86187de6fff9",
+    "derivative_manifest_sha256": "c27836ac3b5034b9d8b89fc086db91591fa9a99b2116cdeca9eea423936d3826",
+    "final_derivative_manifest_sha256": "c27836ac3b5034b9d8b89fc086db91591fa9a99b2116cdeca9eea423936d3826"
+  },
+  {
+    "crate": [
+      "zmij",
+      "1.0.17"
+    ],
+    "removed_inactive_dependencies": [
+      "no-panic"
+    ],
+    "original_manifest_sha256": "eef7de4eba70aa061a4057cc8f069a7bc1d44919a4d166a662af1496eaa26920",
+    "derivative_manifest_sha256": "de5aa18c0d94313bbc814b63cf8b677cb6d61d8de573fdd5ff45d74da7865ca1",
+    "final_derivative_manifest_sha256": "de5aa18c0d94313bbc814b63cf8b677cb6d61d8de573fdd5ff45d74da7865ca1"
+  },
+  {
+    "crate": [
+      "object",
+      "0.37.3"
+    ],
+    "removed_inactive_dependencies": [
+      "alloc",
+      "core",
+      "crc32fast",
+      "flate2",
+      "hashbrown",
+      "indexmap",
+      "ruzstd",
+      "wasmparser"
+    ],
+    "original_manifest_sha256": "9373632c541767e8e6575ee1809ac4397a9e0bc6091691620ef7cefc11454a73",
+    "derivative_manifest_sha256": "ea9848f2fb44b564ac2bbb139bc44d43ffedb5ec4721567a3048761ad17e826e",
+    "final_derivative_manifest_sha256": "ea9848f2fb44b564ac2bbb139bc44d43ffedb5ec4721567a3048761ad17e826e"
+  },
+  {
+    "crate": [
+      "rustc-demangle",
+      "0.1.27"
+    ],
+    "removed_inactive_dependencies": [
+      "core"
+    ],
+    "original_manifest_sha256": "ec462e775f134cf7646d9dda346c43bbc2c0cd44def02e3af5b678bb6a9d879c",
+    "derivative_manifest_sha256": "ca10930176cda9b0b199189cdeb5350218c53024fed88bd023954146f7be514c",
+    "final_derivative_manifest_sha256": "ca10930176cda9b0b199189cdeb5350218c53024fed88bd023954146f7be514c"
+  },
+  {
+    "crate": [
+      "crossbeam-epoch",
+      "0.9.18"
+    ],
+    "removed_inactive_dependencies": [
+      "loom-crate"
+    ],
+    "original_manifest_sha256": "cfbceb820c7a1519351826839decd3ff1b1ad54ef2c4dfc4d2c9f173e4726046",
+    "derivative_manifest_sha256": "5f1d1b49beeb166a0940592a268a4425a517f69f712f3636c458650a9ec6edb1",
+    "final_derivative_manifest_sha256": "5f1d1b49beeb166a0940592a268a4425a517f69f712f3636c458650a9ec6edb1"
+  },
+  {
+    "crate": [
+      "profiling",
+      "1.0.17"
+    ],
+    "removed_inactive_dependencies": [
+      "optick",
+      "profiling-procmacros",
+      "puffin",
+      "superluminal-perf",
+      "tracing",
+      "tracy-client"
+    ],
+    "original_manifest_sha256": "f0aa8099638ae52d2d33a774c546af0342b0ba7585a5af2f5deef9a2c5564a3a",
+    "derivative_manifest_sha256": "a9128fc2c57bcc1408b3ce63098808adfa8d9fea37e69c5db00b5d9cfff94c70",
+    "final_derivative_manifest_sha256": "a9128fc2c57bcc1408b3ce63098808adfa8d9fea37e69c5db00b5d9cfff94c70"
+  },
+  {
+    "crate": [
+      "ttf-parser",
+      "0.25.1"
+    ],
+    "removed_inactive_dependencies": [
+      "core_maths"
+    ],
+    "original_manifest_sha256": "6f2984ea56c0ccc30a5432cce5189d4e4a615a9c1527f82c66d517a5e56c25df",
+    "derivative_manifest_sha256": "0f5af8d471f421d3d9e3281881ae682548ce689e14f248db7f5825a843c06b14",
+    "final_derivative_manifest_sha256": "0f5af8d471f421d3d9e3281881ae682548ce689e14f248db7f5825a843c06b14"
+  },
+  {
+    "crate": [
+      "rustix",
+      "1.1.3"
+    ],
+    "removed_inactive_dependencies": [
+      "core",
+      "libc",
+      "libc_errno",
+      "rustc-std-workspace-alloc",
+      "windows-sys"
+    ],
+    "original_manifest_sha256": "81eed200ba35ab086ccadb8751c0010c15650ab17213f07c26a67ff221c8cc73",
+    "derivative_manifest_sha256": "175d0f50bf6b29438d05c893126dac07c4dea10eefab0aa10788b148d7b875af",
+    "final_derivative_manifest_sha256": "175d0f50bf6b29438d05c893126dac07c4dea10eefab0aa10788b148d7b875af"
+  },
+  {
+    "crate": [
+      "libc",
+      "0.2.180"
+    ],
+    "removed_inactive_dependencies": [
+      "rustc-std-workspace-core"
+    ],
+    "original_manifest_sha256": "4e8b13e8951980a624ad84ab33c2b012c41aee03eb6aadb3c69c3bc719fc58f9",
+    "derivative_manifest_sha256": "275c05b930c67f9a6d30b722951f3fa43cad370eabcf3abdd7ff1b6c8e264642",
+    "final_derivative_manifest_sha256": "275c05b930c67f9a6d30b722951f3fa43cad370eabcf3abdd7ff1b6c8e264642"
+  },
+  {
+    "crate": [
+      "zerocopy",
+      "0.8.37"
+    ],
+    "removed_inactive_dependencies": [
+      "zerocopy-derive"
+    ],
+    "original_manifest_sha256": "c087cc056f50d571e3eaaff5a95c78419da96b31bac6e37e4b175109e0fe869c",
+    "derivative_manifest_sha256": "38fe71403f95074d2c530ded3988130f709d0cd88d9e91b51fde55cc415c5b57",
+    "final_derivative_manifest_sha256": "38fe71403f95074d2c530ded3988130f709d0cd88d9e91b51fde55cc415c5b57"
+  },
+  {
+    "crate": [
+      "serde_core",
+      "1.0.228"
+    ],
+    "removed_inactive_dependencies": [
+      "serde_derive"
+    ],
+    "original_manifest_sha256": "b1c07acb994f88418a0bbb0d393f76c4ca4276d9f4497ca734eb182286169ea8",
+    "derivative_manifest_sha256": "7d0a078d6e55eea2930ae31b10ade364b5eb3c538c5a6d0a5a348c9fbe5d78e7",
+    "final_derivative_manifest_sha256": "7d0a078d6e55eea2930ae31b10ade364b5eb3c538c5a6d0a5a348c9fbe5d78e7"
+  },
+  {
+    "crate": [
+      "parking_lot_core",
+      "0.9.12"
+    ],
+    "removed_inactive_dependencies": [
+      "backtrace",
+      "petgraph",
+      "redox_syscall",
+      "windows-link"
+    ],
+    "original_manifest_sha256": "617b6fd7c1133961c993fd5baa560180d688f6d42f59b73da11fb90089a93ca7",
+    "derivative_manifest_sha256": "3cef919fd5477ef7c74d24ad7ad4668fe8eb797296cb3a87e3db20531888ddb9",
+    "final_derivative_manifest_sha256": "3cef919fd5477ef7c74d24ad7ad4668fe8eb797296cb3a87e3db20531888ddb9"
+  },
+  {
+    "crate": [
+      "smallvec",
+      "1.15.1"
+    ],
+    "removed_inactive_dependencies": [
+      "arbitrary",
+      "bincode",
+      "malloc_size_of",
+      "serde",
+      "unty"
+    ],
+    "original_manifest_sha256": "23b775d343d15c7c212134c69a791d75fcdfb4527224b20daf401b494dd4f0c9",
+    "derivative_manifest_sha256": "39685322164cb6b423701966a093523913365fd8cdd7e5c8f1c29a0dd40b4c92",
+    "final_derivative_manifest_sha256": "39685322164cb6b423701966a093523913365fd8cdd7e5c8f1c29a0dd40b4c92"
+  },
+  {
+    "crate": [
+      "crossbeam-utils",
+      "0.8.21"
+    ],
+    "removed_inactive_dependencies": [
+      "loom"
+    ],
+    "original_manifest_sha256": "961aa297754d8fdbae9e23d15bbbcfdcd2b50b2db56becddb84e8cba4f730713",
+    "derivative_manifest_sha256": "d50574283707667e6f018f936224018467d1bfffe9733375fbb5896963492082",
+    "final_derivative_manifest_sha256": "d50574283707667e6f018f936224018467d1bfffe9733375fbb5896963492082"
+  },
+  {
+    "crate": [
+      "atty",
+      "0.2.14"
+    ],
+    "removed_inactive_dependencies": [
+      "hermit-abi",
+      "winapi"
+    ],
+    "original_manifest_sha256": "3af88a07af6a4adb84373fc3cd4920884b0b12b338cdb55ef598fd512ee1a790",
+    "derivative_manifest_sha256": "27a2e67de5d6dec0024784b8c8e6c13c692688e88a3e385ff515a7ea49e26bd2",
+    "final_derivative_manifest_sha256": "50b3f4a0280311847cc297de26dffc7369879faec2aa6df667ce8d63f03582e6"
+  },
+  {
+    "crate": [
+      "bitflags",
+      "1.3.2"
+    ],
+    "removed_inactive_dependencies": [
+      "compiler_builtins",
+      "core"
+    ],
+    "original_manifest_sha256": "87aced7532a7974eb37ab5fe6037f0abafc36d6b2d74891ecd2bf2f14f50d11e",
+    "derivative_manifest_sha256": "fad408a9f08d701fb8cc8fd5e4cd3bdf0d47c0405b5d22122c58779f0b9b0610",
+    "final_derivative_manifest_sha256": "fad408a9f08d701fb8cc8fd5e4cd3bdf0d47c0405b5d22122c58779f0b9b0610"
+  },
+  {
+    "crate": [
+      "serde_json",
+      "1.0.149"
+    ],
+    "removed_inactive_dependencies": [
+      "indexmap",
+      "serde"
+    ],
+    "original_manifest_sha256": "65dabeea0112c066ff16c6d93142c4a08c01396f4e99a27d9255d19974eaeb73",
+    "derivative_manifest_sha256": "ad69057f9f251fc181426a6e31dc50eab7f2e4e510f3ed720b0655a4f62f81de",
+    "final_derivative_manifest_sha256": "ad69057f9f251fc181426a6e31dc50eab7f2e4e510f3ed720b0655a4f62f81de"
+  },
+  {
+    "crate": [
+      "epaint",
+      "0.31.1"
+    ],
+    "removed_inactive_dependencies": [
+      "backtrace",
+      "document-features",
+      "log",
+      "rayon",
+      "serde"
+    ],
+    "original_manifest_sha256": "79e1ad720a0fc738193d60c970409c678fe6a78babd9ceac660e865dac8f74ab",
+    "derivative_manifest_sha256": "9ed953823821febe254b8518863131ff3426ceef2415e7cc9ddea6fff1474e0b",
+    "final_derivative_manifest_sha256": "9ed953823821febe254b8518863131ff3426ceef2415e7cc9ddea6fff1474e0b"
+  },
+  {
+    "crate": [
+      "x11rb-protocol",
+      "0.13.2"
+    ],
+    "removed_inactive_dependencies": [
+      "serde"
+    ],
+    "original_manifest_sha256": "89bc37314b825a5cd4df3f2a9d8815b73b6047ecd00a2dd9d059ec11afc97a39",
+    "derivative_manifest_sha256": "225df8194e30ea3172ad8418b72b850403e2f80af9d1d7b414eda6be66cd3d26",
+    "final_derivative_manifest_sha256": "225df8194e30ea3172ad8418b72b850403e2f80af9d1d7b414eda6be66cd3d26"
+  },
+  {
+    "crate": [
+      "log",
+      "0.4.29"
+    ],
+    "removed_inactive_dependencies": [
+      "serde_core",
+      "sval",
+      "sval_ref",
+      "value-bag"
+    ],
+    "original_manifest_sha256": "1471858c37a27ccb84d7274816ead00082c0e4acbbb28acc547a6329e3bdaf22",
+    "derivative_manifest_sha256": "3d9990265bee9fab40796817edb448e63c00e44a45951de7a34c1d8bfeabbd60",
+    "final_derivative_manifest_sha256": "3d9990265bee9fab40796817edb448e63c00e44a45951de7a34c1d8bfeabbd60"
+  },
+  {
+    "crate": [
+      "ahash",
+      "0.8.12"
+    ],
+    "removed_inactive_dependencies": [
+      "const-random",
+      "getrandom",
+      "portable-atomic",
+      "serde"
+    ],
+    "original_manifest_sha256": "4ddbacdfae8fa9049a0f47b8f479a5e09536687917415f5c993c9c5438cbdbcd",
+    "derivative_manifest_sha256": "1e51f2e56516cc3b1a93b92a1573891da6bdf7f56d0c3f5951dd2eb71473a3ad",
+    "final_derivative_manifest_sha256": "1e51f2e56516cc3b1a93b92a1573891da6bdf7f56d0c3f5951dd2eb71473a3ad"
+  },
+  {
+    "crate": [
+      "ab_glyph_rasterizer",
+      "0.1.10"
+    ],
+    "removed_inactive_dependencies": [
+      "libm"
+    ],
+    "original_manifest_sha256": "054c566cef83c7c0611c8b5ef89ccde66e37455ea160a0c6a633c8a62ecf7ea5",
+    "derivative_manifest_sha256": "56be548fe062a9d530688c513d25ce4dd346b146cd7e2ab111c4d5b083fda882",
+    "final_derivative_manifest_sha256": "56be548fe062a9d530688c513d25ce4dd346b146cd7e2ab111c4d5b083fda882"
+  },
+  {
+    "crate": [
+      "time",
+      "0.3.46"
+    ],
+    "removed_inactive_dependencies": [
+      "js-sys",
+      "quickcheck",
+      "rand08",
+      "rand09",
+      "serde_core"
+    ],
+    "original_manifest_sha256": "16a6d7ba2ee17e0740df158fac4d6e5a4a6fa5ea1496bb48b165d637488bc846",
+    "derivative_manifest_sha256": "e6aab27d7247aa57330b886bd5ff9385b7f1963a4548aa399379be11e535dd4e",
+    "final_derivative_manifest_sha256": "e6aab27d7247aa57330b886bd5ff9385b7f1963a4548aa399379be11e535dd4e"
+  },
+  {
+    "crate": [
+      "emath",
+      "0.31.1"
+    ],
+    "removed_inactive_dependencies": [
+      "document-features",
+      "mint",
+      "serde"
+    ],
+    "original_manifest_sha256": "0bd23525ae606c149432826becf3b324a87ec296e5d7c5269228f69a42b26469",
+    "derivative_manifest_sha256": "c8fc0cb6ffffc21d6870e0c1b73b034f4958de47de776aa90db8acfc05ef6a66",
+    "final_derivative_manifest_sha256": "c8fc0cb6ffffc21d6870e0c1b73b034f4958de47de776aa90db8acfc05ef6a66"
+  }
+]

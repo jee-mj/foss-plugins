@@ -1,0 +1,1207 @@
+{
+  "schema": 1,
+  "target": "x86_64-linux, NixOS 26.11",
+  "sourceBaselineNixpkgs": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+  "publicPackagesAdded": 0,
+  "products": [
+    {
+      "product": "Acoustic Loom",
+      "lane": "other",
+      "sourceLicense": "AGPL-3.0",
+      "upstream": null,
+      "sourcePins": {
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd",
+        "ST AG": "8e561e7a9ad7d5b660a9dfaf9b2dcaa98d743f5e",
+        "ST Shell": "6d142841d49cce56e9360cbc46474ef63e7965b7"
+      },
+      "version": null,
+      "scope": "Independent neutral derivative, no updater, projected JUCE9.0.5, VST3 only.",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB46614C6241634C6D",
+          "bundle": "Acoustic Loom.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "neutral mark/offline updater-free projection; JUCE9.0.5 exact corresponding source and notice closure",
+        "product-specific corresponding source/rights/notice closure pending, not blanket rights-held status",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "agate",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "b9a05484f04e060d1e42f4cf83afd2350e7bdcc1",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C41677465",
+          "bundle": "Agate.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding; development commit, generator/calibration or codec/data source completeness and name screen",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "AM08 Scalar",
+      "lane": "alan-synths",
+      "sourceLicense": "MPL-2.0",
+      "upstream": "https://github.com/alanmarcero/OpenAM-08",
+      "sourcePins": {
+        "product": "1fe0517abf00269a1ad082cd64ad945a011e9b46"
+      },
+      "version": "0.5.10",
+      "scope": "64 exact scalar timbres, 8 part memories; 16 blank sequencer slots",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only; missing complete MIT attribution; public hold",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4A6D467341385331",
+          "bundle": "FOSS AM08 Scalar.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Missing complete Emil Norrmann MIT copyright/permission notice for bq_jp08_tables.h; no public redistribution.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "asd.4op",
+      "lane": "stock-original",
+      "sourceLicense": "GPL-3.0-or-later",
+      "upstream": "https://github.com/asd-303/asd.4op",
+      "sourcePins": {
+        "product": "b1b0fc06222b098cb016a1696606cc47c85c903f"
+      },
+      "version": "0.1.0",
+      "scope": "original stock; native plugin formats only",
+      "factoryEvidence": "63 factory OPAL parameter/harmonic records",
+      "publicAdmission": false,
+      "status": "original stock local-source opt-in; public distribution gates separate",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "dev.asd303.4op",
+          "bundle": "asd.4op.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "83DB10F63B975A92863C08AAE6D60678",
+          "bundle": "asd.4op.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Original name/logo explicitly excluded from source code license; no distribution clearance inferred.",
+        "Complete exact Rust/C++ bridge, build-script, dependency notice and preferred-source replay.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": true
+    },
+    {
+      "product": "basalt",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "b9a05484f04e060d1e42f4cf83afd2350e7bdcc1",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C42736C74",
+          "bundle": "Basalt.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding; development commit, generator/calibration or codec/data source completeness and name screen",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "calcite-switch",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "e91fe92432abbe03ef66d550f471120b9c151c47",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C436C5377",
+          "bundle": "CalciteSwitch.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding; paired package, Match/offline/reopen follow-up",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "calcite-tap",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "e91fe92432abbe03ef66d550f471120b9c151c47",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C436C5470",
+          "bundle": "CalciteTap.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding; paired package, Match/offline/reopen follow-up",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "cerulean",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "e91fe92432abbe03ef66d550f471120b9c151c47",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C43726C6E",
+          "bundle": "Cerulean.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding; specific calibration/generator preferred source unresolved",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "Cloud Weave",
+      "lane": "rust",
+      "sourceLicense": "GPL-3.0-or-later",
+      "upstream": "https://github.com/FrankDrebin893/hojte-audio",
+      "sourcePins": {
+        "product": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+      },
+      "version": "0.10.0",
+      "scope": "distinct offline derivative, not stock",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "org.fossaudiolab.cloud-weave",
+          "bundle": "Cloud Weave.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "466F414C436C6F756450616430303031",
+          "bundle": "Cloud Weave.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "galena",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "e91fe92432abbe03ef66d550f471120b9c151c47",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C476C6E61",
+          "bundle": "Galena.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "halite",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "e91fe92432abbe03ef66d550f471120b9c151c47",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C486C7465",
+          "bundle": "Halite.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "inkcap",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "b9a05484f04e060d1e42f4cf83afd2350e7bdcc1",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C496E6B63",
+          "bundle": "Inkcap.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding; development commit, generator/calibration or codec/data source completeness and name screen",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "LovelySix",
+      "lane": "stock-original",
+      "sourceLicense": "GPL-3.0-or-later",
+      "upstream": "https://github.com/code-alt/LovelySix",
+      "sourcePins": {
+        "product": "152351af8cfb9db05add1f3e194b35d7a30403d3"
+      },
+      "version": "0.2.0",
+      "scope": "original stock; native plugin formats only",
+      "factoryEvidence": "96 publisher-authored factory JSON records",
+      "publicAdmission": false,
+      "status": "original stock local-source opt-in; public distribution gates separate",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "org.lovelysix.lovelysix",
+          "bundle": "LovelySix.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "4C6F76656C7953697853796E74683031",
+          "bundle": "LovelySix.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete exact hosted Linux Cargo graph replay and linked notice/corresponding-source closure.",
+        "Verify distribution scope of publisher-authored sequence/control presets; no external protected music or firmware acquisition.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": true
+    },
+    {
+      "product": "Low Thread",
+      "lane": "rust",
+      "sourceLicense": "GPL-3.0-or-later",
+      "upstream": "https://github.com/FrankDrebin893/hojte-audio",
+      "sourcePins": {
+        "product": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+      },
+      "version": "0.10.0",
+      "scope": "distinct offline derivative, not stock",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "org.fossaudiolab.low-thread",
+          "bundle": "Low Thread.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "466F414C4C6F77546872656164303031",
+          "bundle": "Low Thread.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "mulberry",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "e91fe92432abbe03ef66d550f471120b9c151c47",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C4D6C6279",
+          "bundle": "Mulberry.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding; specific calibration/generator preferred source unresolved",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "OpenAM-01",
+      "lane": "alan-synths",
+      "sourceLicense": "MPL-2.0",
+      "upstream": "https://github.com/alanmarcero/OpenAM-01",
+      "sourcePins": {
+        "product": "545539333afffc9a8f959064b8dbef88bc3827c5"
+      },
+      "version": "0.7.8",
+      "scope": "64 exact original scalar factory timbres",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F616D31",
+          "bundle": "OpenAM-01.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Public security framework migration/retest, complete corresponding-source and linked notice audit pending.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "OpenAM-CZ1",
+      "lane": "stock-original",
+      "sourceLicense": "MPL-2.0",
+      "upstream": "https://github.com/alanmarcero/OpenAM-CZ1",
+      "sourcePins": {
+        "product": "3fe322d20dda904a2009ff2b3e67ead7bdd44085",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "1.0.1",
+      "scope": "original stock; native plugin formats only",
+      "factoryEvidence": "64 embedded and 64 original scalar Studio Classics",
+      "publicAdmission": false,
+      "status": "original stock local-source opt-in; public distribution gates separate",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F637A31",
+          "bundle": "OpenAM-CZ1.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "No firmware or ROM supplied or needed for native software synthesis; do not distribute hardware content.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": true
+    },
+    {
+      "product": "OpenAM-K3",
+      "lane": "stock-original",
+      "sourceLicense": "MPL-2.0",
+      "upstream": "https://github.com/alanmarcero/OpenAM-K3",
+      "sourcePins": {
+        "product": "36e73422a21dc86660920a9b1a3227f5fa8446ee",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "1.0.1",
+      "scope": "original stock; native plugin formats only",
+      "factoryEvidence": "100 scalar timbres plus additive harmonic waves",
+      "publicAdmission": false,
+      "status": "original stock local-source opt-in; public distribution gates separate",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F6B336D",
+          "bundle": "OpenAM-K3.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "No firmware or ROM supplied or needed for native software synthesis; do not distribute hardware content.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": true
+    },
+    {
+      "product": "OpenAM-NL3",
+      "lane": "stock-original",
+      "sourceLicense": "MPL-2.0",
+      "upstream": "https://github.com/alanmarcero/OpenAM-NL3",
+      "sourcePins": {
+        "product": "10c2370e485d8409316ef56c9e94fa3c174b50f0",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "0.3.8",
+      "scope": "original stock; native plugin formats only",
+      "factoryEvidence": "256 fixed SysEx tone parameter records",
+      "publicAdmission": false,
+      "status": "original stock local-source opt-in; public distribution gates separate",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F6E6C33",
+          "bundle": "OpenAM-NL3.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "Explicit v0.3.8 re-pin; do not silently replace former v0.3.6.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": true
+    },
+    {
+      "product": "OpenAM-R2",
+      "lane": "stock-original",
+      "sourceLicense": "MPL-2.0",
+      "upstream": "https://github.com/alanmarcero/OpenAM-R2",
+      "sourcePins": {
+        "product": "739db9b940dbbd9efba60bcdca651796b39433ae",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "0.3.7",
+      "scope": "original stock; native plugin formats only",
+      "factoryEvidence": "128 publisher program parameter records",
+      "publicAdmission": false,
+      "status": "original stock local-source opt-in; public distribution gates separate",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F617232",
+          "bundle": "OpenAM-R2.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": true
+    },
+    {
+      "product": "OpenAM-SP",
+      "lane": "alan-synths",
+      "sourceLicense": "MPL-2.0",
+      "upstream": "https://github.com/alanmarcero/OpenAM-SP",
+      "sourcePins": {
+        "product": "6ba5a185a5e0f0383d1d1f78c3c9e33608bb74b4"
+      },
+      "version": "0.3.10",
+      "scope": "100 exact original scalar factory presets + 101st device calibration record",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F617370",
+          "bundle": "OpenAM-SP.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Public security framework migration/retest, complete corresponding-source and linked notice audit pending.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openBassSpace",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only plus applicable component terms",
+      "upstream": "https://github.com/alanmarcero/openBassSpace",
+      "sourcePins": {
+        "product": "bb7fb6e22927970ef8ed7a131de7bdc9ce11b63a"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "9 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F627370",
+          "bundle": "openBassSpace.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openClapper",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only and MPL-2.0 components",
+      "upstream": "https://github.com/alanmarcero/openClapper",
+      "sourcePins": {
+        "product": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "48 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F636C70",
+          "bundle": "openClapper.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openDucker",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only plus applicable component terms",
+      "upstream": "https://github.com/alanmarcero/openDucker",
+      "sourcePins": {
+        "product": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "16 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F64756B",
+          "bundle": "openDucker.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openEDMDelay",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only plus applicable component terms",
+      "upstream": "https://github.com/alanmarcero/openEDMDelay",
+      "sourcePins": {
+        "product": "73262be58c4d68cd0cf7407759ddb783004394fb"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "72 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F65646C",
+          "bundle": "openEDMDelay.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input; live high CPU cost review",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openEDMFilter",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only plus applicable component terms",
+      "upstream": "https://github.com/alanmarcero/openEDMFilter",
+      "sourcePins": {
+        "product": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "96 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F656466",
+          "bundle": "openEDMFilter.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openFruit",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only and MPL-2.0 components",
+      "upstream": "https://github.com/alanmarcero/openFruit",
+      "sourcePins": {
+        "product": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "5 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F667274",
+          "bundle": "openFruit.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openGlitchFX",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only plus applicable component terms",
+      "upstream": "https://github.com/alanmarcero/openGlitchFX",
+      "sourcePins": {
+        "product": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "36 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F676678",
+          "bundle": "openGlitchFX.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openHatter",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only and MPL-2.0 components",
+      "upstream": "https://github.com/alanmarcero/openHatter",
+      "sourcePins": {
+        "product": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "112 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F686174",
+          "bundle": "openHatter.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openKicker",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only and MPL-2.0 components",
+      "upstream": "https://github.com/alanmarcero/openKicker",
+      "sourcePins": {
+        "product": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "112 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F65646B",
+          "bundle": "openKicker.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openSausage",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only plus applicable component terms",
+      "upstream": "https://github.com/alanmarcero/openSausage",
+      "sourcePins": {
+        "product": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "48 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F736167",
+          "bundle": "openSausage.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openSmacker",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only and MPL-2.0 components",
+      "upstream": "https://github.com/alanmarcero/openSmacker",
+      "sourcePins": {
+        "product": "331c289de57148f9ef985634c3dbb8f3acd762bc"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "56 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F736D6B",
+          "bundle": "openSmacker.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openTunerEQ",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only plus applicable component terms",
+      "upstream": "https://github.com/alanmarcero/openTunerEQ",
+      "sourcePins": {
+        "product": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "11 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F744571",
+          "bundle": "openTunerEQ.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openVanguard",
+      "lane": "stock-original",
+      "sourceLicense": "MPL-2.0",
+      "upstream": "https://github.com/alanmarcero/openVanguard",
+      "sourcePins": {
+        "product": "d595783aa5a3a52aacde85e7522d060bc7c3bd67",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "1.0.1",
+      "scope": "original stock; native plugin formats only",
+      "factoryEvidence": "128 fixed 96-float factory parameter records",
+      "publicAdmission": false,
+      "status": "original stock local-source opt-in; public distribution gates separate",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F766764",
+          "bundle": "openVanguard.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": true
+    },
+    {
+      "product": "openWallLimiter",
+      "lane": "alan-effects",
+      "sourceLicense": "AGPL-3.0-only plus applicable component terms",
+      "upstream": "https://github.com/alanmarcero/openWallLimiter",
+      "sourcePins": {
+        "product": "eca9002effe73e67bb70bd763c0f12864cb7a276"
+      },
+      "version": null,
+      "scope": "explicit local-source recipe; release gates pending",
+      "factoryEvidence": "48 original factory programs",
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F776C69",
+          "bundle": "openWallLimiter.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "openZeta",
+      "lane": "stock-original",
+      "sourceLicense": "MPL-2.0",
+      "upstream": "https://github.com/alanmarcero/openZeta",
+      "sourcePins": {
+        "product": "008df62996b1f82d4865f2141c9abea1a9f406d0",
+        "JUCE": "f72bad64d29715216226685810c5196bd0d79d77"
+      },
+      "version": "1.0.1",
+      "scope": "original stock; native plugin formats only",
+      "factoryEvidence": "128 active parameter presets; 640 padding records",
+      "publicAdmission": false,
+      "status": "original stock local-source opt-in; public distribution gates separate",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB416D72634F7A6574",
+          "bundle": "openZeta.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete preferred corresponding source, linked JUCE notices and source projection acquisition; migrate/retest security-supported framework before public build admission.",
+        "Document applicable original asset/branding terms before distribution.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": true
+    },
+    {
+      "product": "PitchLab",
+      "lane": "other",
+      "sourceLicense": "AGPL-3.0-or-later",
+      "upstream": null,
+      "sourcePins": {
+        "DPF": "0d33000444d8a09268fc2c4c8360db81c732f293",
+        "ImGui": "97428e8ac99e339ce05eee531cf55b77b29ea709",
+        "PitchLab": "6d219387a2499a0f5f5de43887a642064f833b57",
+        "Pugl": "0d2d0342b9921f1bbd988d53ed5e65bc1cb95213"
+      },
+      "version": null,
+      "scope": "Original local model-enabled CLAP/VST3; no training datasets, demonstrations or excluded assets.",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "net.goeddel.pitchlab",
+          "bundle": "PitchLab.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "2046504473616C634C74695062616C50",
+          "bundle": "PitchLab.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "supply exact numeric model JSON/exporter corresponding source & dependencies; independent historic training-data rights unresolved; retain both IDs",
+        "product-specific corresponding source/rights/notice closure pending, not blanket rights-held status",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "Prism Bend",
+      "lane": "rust",
+      "sourceLicense": "GPL-3.0-or-later",
+      "upstream": "https://github.com/FrankDrebin893/hojte-audio",
+      "sourcePins": {
+        "product": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+      },
+      "version": "0.10.0",
+      "scope": "distinct offline derivative, not stock",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "org.fossaudiolab.prism-bend",
+          "bundle": "Prism Bend.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "466F414C507269736D42656E64303031",
+          "bundle": "Prism Bend.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "Pulse Forge",
+      "lane": "rust",
+      "sourceLicense": "GPL-3.0-or-later",
+      "upstream": "https://github.com/FrankDrebin893/hojte-audio",
+      "sourcePins": {
+        "product": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+      },
+      "version": "0.10.0",
+      "scope": "distinct offline derivative, not stock",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "org.fossaudiolab.pulse-forge",
+          "bundle": "Pulse Forge.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "466F414C50756C73654472756D303031",
+          "bundle": "Pulse Forge.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "Signal Kiln",
+      "lane": "rust",
+      "sourceLicense": "GPL-3.0-or-later",
+      "upstream": "https://github.com/FrankDrebin893/hojte-audio",
+      "sourcePins": {
+        "product": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+      },
+      "version": "0.10.0",
+      "scope": "distinct offline derivative, not stock",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "org.fossaudiolab.signal-kiln",
+          "bundle": "Signal Kiln.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "466F414C5369676E616C4B696C6E3031",
+          "bundle": "Signal Kiln.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "Silica Chime",
+      "lane": "rust",
+      "sourceLicense": "GPL-3.0-or-later",
+      "upstream": "https://github.com/FrankDrebin893/hojte-audio",
+      "sourcePins": {
+        "product": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+      },
+      "version": "0.10.0",
+      "scope": "distinct offline derivative, not stock",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "clap",
+          "identity": "org.fossaudiolab.silica-chime",
+          "bundle": "Silica Chime.clap"
+        },
+        {
+          "format": "vst3",
+          "identity": "466F414C53696C69636142656C6C3031",
+          "bundle": "Silica Chime.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "umber",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "e91fe92432abbe03ef66d550f471120b9c151c47",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C556D6272",
+          "bundle": "Umber.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding; specific calibration/generator preferred source unresolved",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    },
+    {
+      "product": "viridian",
+      "lane": "myzel",
+      "sourceLicense": "AGPL-3.0-only (plus component terms)",
+      "upstream": null,
+      "sourcePins": {
+        "product": "b9a05484f04e060d1e42f4cf83afd2350e7bdcc1",
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+      },
+      "version": null,
+      "scope": "system-cursor source derivative",
+      "factoryEvidence": null,
+      "publicAdmission": false,
+      "status": "source-only pending public acquisition, notice and applicable live validation gates",
+      "formats": [
+        {
+          "format": "vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C5672646E",
+          "bundle": "Viridian.vst3"
+        }
+      ],
+      "releaseIssues": [
+        "retain exact system-cursor derivative; preferred corresponding source/actual dependency notices, branding; development commit, generator/calibration or codec/data source completeness and name screen",
+        "No public binary export or default installation."
+      ],
+      "wholeProductUnfreeOptIn": null
+    }
+  ],
+  "scope": "source-only FOSS-Plugins expansion; conditional local source replay, no new public binary exports"
+}

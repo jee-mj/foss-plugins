@@ -1,44 +1,15 @@
-# Windows plugin acquisition manifest
+# Windows plugin upstream references
 
-Research snapshot: **2026-10-17**. This portable manifest records **24 unique
-acquisition candidates** for eventual Windows DAW use under Wine. No artifact
-was downloaded, installed or tested by this documentation task.
+This catalogue records upstream Windows version, asset name, size and
+publisher-reported digest where available. It is discovery evidence, not an
+installable package list or proof of local artifact contents. The exact
+references may differ from newer upstream releases. No local binary
+distribution or native Windows/Wine compatibility is implied.
 
-See the [catalog guide](audio-catalog.md) for the distinction between cataloged,
-packaged, selected, acquired, built and runtime-tested software, and the
-[104-repository catalog](../catalog/audio-104.json) for wider discovery.
+See the [catalogue guide](audio-catalog.md), [compatibility](release/COMPATIBILITY.md)
+and [verification](release/VERIFICATION.md).
 
-## Finite scope and evidence
-
-This batch is the **original 13 Basilica products**, plus the **original 14
-Wine/both catalog proposals**, minus three shared identities:
-**13 + 14 − 3 = 24**. The catalog's later target changes do not silently add
-candidates to this dated acquisition batch. The ten Basilica products outside
-the 104 captured repositories receive no invented AUDIO IDs.
-
-- **22 candidates** have selected official GitHub release assets: **20
-  non-installer ZIP candidates**, **1 installer ZIP** (Caravan) and **1 EXE
-  installer** (OpenVoxTuner).
-- **21 selected assets** have an upstream GitHub SHA-256 digest. Caravan's
-  digest is explicitly **null**.
-- **2 candidates** have unresolved manual/external acquisition routes:
-  Giannitune and TimeLagFilter. No release version, asset filename, download
-  URL, size or digest is fabricated for either.
-
-The selected URLs below are the literal official `browser_download_url` values
-in the supplied research, not guessed paths, mirrors or moving `latest` links.
-All 22 selected releases were non-prereleases. Sizes are exact API byte counts.
-Digests are upstream GitHub API values, shown with the `sha256:` algorithm
-prefix; **they are not locally computed hashes or detached signatures**.
-
-Archive names, README descriptions, release notes and installer source are
-upstream evidence. A non-installer ZIP is a manual-copy **candidate**, not
-proof of portability, inspected contents or compatibility. All 24 candidates
-remain **not acquired by this manifest**, integration **not-started**, build
-and runtime verification **not-tested**, and Wine compatibility **unknown**.
-No prior local files, installed state or deployment are asserted.
-
-## Original Basilica suite — 13 selected archives
+## Basilica suite — upstream Windows archives
 
 Upstream documentation reports Windows x64 VST3/standalone distribution with
 no established Linux release route. These selected Windows ZIPs have not been
@@ -66,11 +37,9 @@ Crypta `v0.4.1` has its Windows ZIP and checksum sidecar; there is no need to
 substitute `v0.4.0` for this Windows selection. The sidecar was not fetched and
 its own asset digest must not be confused with the ZIP digest.
 
-## Additional catalog proposals — 9 selected assets
+## Additional catalogue upstream assets
 
-These AUDIO IDs have no BA alias. Caravan preserves the original `both`
-proposal: native Linux source comparison plus Windows fallback. The remaining
-eight preserve their original `wine` proposal.
+The AUDIO IDs identify upstream repositories. Native and Windows-format routes require separate evidence.
 
 | ID / product | Exact release tag | Official asset URL / exact filename | Bytes | Upstream digest |
 | --- | --- | --- | ---: | --- |
@@ -151,48 +120,25 @@ For an eventual acquisition:
 3. **Windows host under Wine:** investigate installation/manual copying into
    the Wine environment used by a Windows x64 DAW, using that host's supported
    plugin locations. Validate scanning, GUI, audio/MIDI, sidechain where
-   relevant, latency, automation and save/reopen. Wine support is untested for
-   every candidate here.
+   relevant, latency, automation and save/reopen. Wine support must be checked for the exact version and host.
 4. **Native Linux host with a bridge:** use a suitable Windows-plugin bridge
    and separately validate its Wine/architecture/format/host requirements.
    Windows-DAW-under-Wine success does not establish bridged native-host
    compatibility, or vice versa. Acquisition does not itself require bridge
-   synchronization or any private runtime CLI.
+   synchronization or host-specific launch configuration.
 
-These are future workflow descriptions, not operations performed by this
-documentation. An archive or installer removes no CPU, IR, MIDI-routing or ROM
+These are distinct compatibility workflows, not guarantees of operation. An archive or installer removes no CPU, IR, MIDI-routing or ROM
 prerequisite. Native Linux alternatives, when evidenced, remain independent
 download/source routes described by the catalog.
 
-## Copyright and consumer judgement
+## Licensing and compatibility
 
-Missing or unclear license evidence is **informational, not an automatic
-technical implementation or acquisition gate** under this catalog's user
-policy. Consumers are encouraged to review evidence and exercise their own
-judgement about use, modification and distribution. Unknown is not a grant,
-and explicit EULA, redistribution, activation, dependency and firmware terms
-remain facts; catalog inclusion does not override them.
+Upstream references do not authorise acquisition or redistribution.
+Check exact licence/EULA, dependency, asset, model, firmware and runtime
+terms independently. An absent or ambiguous licence is not a grant.
+AI-assisted development does not establish copyright-free code or content.
 
-**AI-assisted development, AI processing and generated material never imply a
-copyright exemption or copyright-free code, models, samples or outputs.**
-Repository licenses and model/content/dependency terms can differ. The catalog
-tracks copyright as `not-audited`, with consumer judgement required and no
-automatic implementation gate.
-
-## Accounting
-
-| Category | Count |
-| --- | ---: |
-| Original Basilica records | 13 |
-| Original catalog Wine/both records represented | 14 |
-| Shared BA/AUDIO identities, counted once | 3 |
-| Unique candidates | **24** |
-| Selected release assets | **22** |
-| Selected assets with upstream digests | **21** |
-| Selected assets with null upstream digest | **1** |
-| Unresolved manual/external records | **2** |
-| Artifacts acquired by this documentation task | **0** |
-
-The selected URLs, tags, sizes and upstream digests reproduce the supplied
-2026-10-17 acquisition research. No fresh upstream release search or binary
-inspection is implied.
+A Windows release file name is not proof of an exact bundle layout or
+successful load. Native Windows, Windows DAWs under Wine and native Linux
+bridged hosts require separate testing. No installer or firmware is
+distributed by these references.

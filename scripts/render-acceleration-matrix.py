@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from lib.catalog_acceleration import validation_errors
+from lib.catalog_acceleration import portable_catalog_errors, validation_errors
 
 
 def cell(value):
@@ -36,6 +36,9 @@ def evidence_lines(evidence):
 
 
 def render(catalog, identities):
+    errors = portable_catalog_errors(catalog)
+    if errors:
+        raise ValueError(errors[0])
     entries = catalog["entries"]
     actual = [(entry["id"], entry["repository"]) for entry in entries]
     if actual != list(identities.items()):
@@ -59,20 +62,21 @@ def render(catalog, identities):
         f"**{len(entries)}** canonical repositories; **{assessments['complete']}** complete assessments; "
         f"**{assessments['blocked-evidence']}** blocked-evidence; **{assessments['pending']}** pending; "
         f"**{len(backends)}** backend records; **{distributions['packaged']}** packaged and "
-        f"**{distributions['catalog-only']}** catalog-only repositories.", "",
+        f"**{distributions['catalog-only']}** catalog-only repository records in the release catalogue.", "",
         "AI roles (computed from the authoritative catalog, not inferred from product names): "
         + "; ".join(f"`{role}`: {count}" for role, count in sorted(roles.items())) + ".", "",
         "Backend records are component/platform/architecture/vendor/provider assessments, not delivered "
         "accelerated packages and not all neural inference. They also cover non-neural GPU DSP, "
         "unsupported routes and port work. Repository-level catalog-only counts must not be read as "
         "a count of neural plugins awaiting acceleration.", "",
-        "Published package attributes and backend package attributes are separate. A `null` backend "
-        "attribute does not publish a GPU alias, even when a private recipe override evaluated. "
+        "Repository attributes also include native recipes and inherited Nixpkgs selections. "
+        "See the [current inventory](release/INVENTORY.md). A `null` backend attribute names no package. "
+        "Stage results do not constitute release qualification or redistribution approval. "
         "Evaluation, linked build and shared-library load do not establish model execution, provider "
-        "placement or host/audio acceptance. AMD hardware stages are policy-skipped. See "
+        "placement or host/audio acceptance. AMD hardware stages are outside the release validation scope. See "
         "[validation and limitations](acceleration-validation.md).", "",
         "## Canonical repository rows", "",
-        "| ID | Repository | Assessment | AI role / execution | Distribution | Published package attribute | Build / runtime | Source note |",
+        "| ID | Repository | Assessment | AI role / execution | Distribution | Catalog package attribute | Build / runtime | Source note |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for entry in entries:
@@ -80,7 +84,7 @@ def render(catalog, identities):
         lines.append("| " + " | ".join([
             entry["id"], "`" + cell(entry["repository"]) + "`", a["assessment"],
             cell(a["ai_role"] + " / " + a["execution_mode"]), d["status"],
-            attribute(d["nix_attribute"], local=d["status"] == "packaged"),
+            attribute(d["nix_attribute"], local=True),
             cell(entry["verification"]["build"] + " / " + entry["verification"]["runtime"]),
             f"[source assessment](acceleration/{entry['id']}.md)",
         ]) + " |")
@@ -103,8 +107,9 @@ def render(catalog, identities):
             cell(backend["cpu_fallback"]),
         ]) + " |")
     lines += ["", "## Rights, evidence and next actions", "",
-              "Rights metadata is informational and not a technical implementation gate. "
-              "Consumers own use/distribution decisions; AI labels grant no copyright exemption. "
+              "Implementation gate fields describe discovery only. They never override the "
+              "[pre-import holds](release/INVENTORY.md#held-candidates) or [notice ledger](release/NOTICE-LEDGER.md). "
+              "All Windows selections are held. AI labels grant no copyright exemption. "
               "Models and drivers are user-owned: no automatic model downloads or driver activation "
               "are implied. Native packaging is independent of any custom Wine/installer framework.", ""]
     for entry in entries:

@@ -1,0 +1,49 @@
+[[test]]
+name = "exhaustive"
+path = "tests/exhaustive.rs"
+
+[[test]]
+name = "ryu_comparison"
+path = "tests/ryu_comparison.rs"
+
+[[test]]
+name = "test"
+path = "tests/test.rs"
+
+[[bench]]
+name = "bench"
+path = "benches/bench.rs"
+harness = false
+
+[package]
+edition = "2021"
+rust-version = "1.68"
+name = "zmij"
+version = "1.0.17"
+authors = [ "David Tolnay <dtolnay@gmail.com>",]
+build = "build.rs"
+exclude = [ "*.png",]
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "A double-to-string conversion algorithm based on Schubfach and yy"
+documentation = "https://docs.rs/zmij"
+readme = "README.md"
+keywords = [ "float",]
+categories = [ "value-formatting", "no-std", "no-std::no-alloc",]
+license = "MIT"
+repository = "https://github.com/dtolnay/zmij"
+
+[lib]
+name = "zmij"
+path = "src/lib.rs"
+
+[dependencies]
+
+[target."cfg(not(miri))"]
+
+[package.metadata.docs.rs]
+targets = [ "x86_64-unknown-linux-gnu",]
+rustdoc-args = [ "--generate-link-to-definition", "--generate-macro-expansion", "--extern-html-root-url=core=https://doc.rust-lang.org",]

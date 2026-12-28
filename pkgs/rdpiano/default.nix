@@ -31,6 +31,7 @@ gccStdenv.mkDerivation {
     hash = "sha256-nBJ3NInwuT4KMGY5HpycfbZ4GjuEGQIqMqpoyUGT/TA=";
   };
 
+  passthru = { inherit (projucer) juceSource; };
   nativeBuildInputs = [ projucer pkg-config ];
 
   buildInputs = [

@@ -1,0 +1,11 @@
+DrumGen factory template provenance (Downspout 0.16.2)
+Source pin: 0514385b0adc55ef9a4f592a5d6b412e0758809f
+Source licence: Downspout root MIT, Copyright (c) 2026 Danny Ayers.
+See the accompanying Downspout-MIT.txt in share/licenses/downspout.
+The 50 templates retain their exact publisher-supplied source-credit fields.
+12 cite Classic Drum Machine Reference; 10 cite Latin Rhythm Reference;
+28 cite Doumbek Rhythm Cheat Sheet, credited to Carmine T. Guida in the
+upstream documentation/reference material.
+No reference sheet PDF or additional third-party download is installed.
+The project MIT notice does not independently establish a grant from the
+credited reference author. Attribution does not establish infringement.

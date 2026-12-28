@@ -1,0 +1,755 @@
+{
+  "lane": "alan-effects",
+  "products": [
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F627370",
+      "factoryPrograms": 9,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openbassspace",
+      "license": "AGPL-3.0-only plus applicable component terms",
+      "noticeProjection": "alan-effects-openBassSpace-notices",
+      "package": "openBassSpace",
+      "projection": "alan-effects-openBassSpace",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 11,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "bb7fb6e22927970ef8ed7a131de7bdc9ce11b63a"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F636C70",
+      "factoryPrograms": 48,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openclapper",
+      "license": "AGPL-3.0-only and MPL-2.0 components",
+      "noticeProjection": "alan-effects-openClapper-notices",
+      "package": "openClapper",
+      "projection": "alan-effects-openClapper",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 83,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F64756B",
+      "factoryPrograms": 16,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openducker",
+      "license": "AGPL-3.0-only plus applicable component terms",
+      "noticeProjection": "alan-effects-openDucker-notices",
+      "package": "openDucker",
+      "projection": "alan-effects-openDucker",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 41,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F65646C",
+      "factoryPrograms": 72,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openedmdelay",
+      "license": "AGPL-3.0-only plus applicable component terms",
+      "noticeProjection": "alan-effects-openEDMDelay-notices",
+      "package": "openEDMDelay",
+      "projection": "alan-effects-openEDMDelay",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input; live high CPU cost review",
+      "sourceParameterCount": 131,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F656466",
+      "factoryPrograms": 96,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openedmfilter",
+      "license": "AGPL-3.0-only plus applicable component terms",
+      "noticeProjection": "alan-effects-openEDMFilter-notices",
+      "package": "openEDMFilter",
+      "projection": "alan-effects-openEDMFilter",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 186,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F667274",
+      "factoryPrograms": 5,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openfruit",
+      "license": "AGPL-3.0-only and MPL-2.0 components",
+      "noticeProjection": "alan-effects-openFruit-notices",
+      "package": "openFruit",
+      "projection": "alan-effects-openFruit",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 310,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F676678",
+      "factoryPrograms": 36,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openglitchfx",
+      "license": "AGPL-3.0-only plus applicable component terms",
+      "noticeProjection": "alan-effects-openGlitchFX-notices",
+      "package": "openGlitchFX",
+      "projection": "alan-effects-openGlitchFX",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 167,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F686174",
+      "factoryPrograms": 112,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openhatter",
+      "license": "AGPL-3.0-only and MPL-2.0 components",
+      "noticeProjection": "alan-effects-openHatter-notices",
+      "package": "openHatter",
+      "projection": "alan-effects-openHatter",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 63,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F65646B",
+      "factoryPrograms": 112,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openkicker",
+      "license": "AGPL-3.0-only and MPL-2.0 components",
+      "noticeProjection": "alan-effects-openKicker-notices",
+      "package": "openKicker",
+      "projection": "alan-effects-openKicker",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 80,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F736167",
+      "factoryPrograms": 48,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-opensausage",
+      "license": "AGPL-3.0-only plus applicable component terms",
+      "noticeProjection": "alan-effects-openSausage-notices",
+      "package": "openSausage",
+      "projection": "alan-effects-openSausage",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 22,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F736D6B",
+      "factoryPrograms": 56,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-opensmacker",
+      "license": "AGPL-3.0-only and MPL-2.0 components",
+      "noticeProjection": "alan-effects-openSmacker-notices",
+      "package": "openSmacker",
+      "projection": "alan-effects-openSmacker",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 91,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "331c289de57148f9ef985634c3dbb8f3acd762bc"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F744571",
+      "factoryPrograms": 11,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-opentunereq",
+      "license": "AGPL-3.0-only plus applicable component terms",
+      "noticeProjection": "alan-effects-openTunerEQ-notices",
+      "package": "openTunerEQ",
+      "projection": "alan-effects-openTunerEQ",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 62,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+    },
+    {
+      "componentId": "ABCDEF019182FAEB416D72634F776C69",
+      "factoryPrograms": 48,
+      "format": "vst3",
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "id": "alan-effects-openwalllimiter",
+      "license": "AGPL-3.0-only plus applicable component terms",
+      "noticeProjection": "alan-effects-openWallLimiter-notices",
+      "package": "openWallLimiter",
+      "projection": "alan-effects-openWallLimiter",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "sourceParameterCount": 26,
+      "status": "source-candidate-public-held",
+      "upstreamRevision": "eca9002effe73e67bb70bd763c0f12864cb7a276"
+    }
+  ],
+  "projections": {
+    "alan-effects-juce8-security-8.0.18": {
+      "buildPatches": [],
+      "kind": "exact reviewed security JUCE8.0.18 framework source; explicit caller-supplied immutable tree",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "2633539bb26d244f0966fbc4df59400ea99bdf575fa96291851c1c3ff3456146"
+        },
+        {
+          "path": "modules/juce_audio_processors_headless/format_types/VST3_SDK/LICENSE.txt",
+          "sha256": "d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca"
+        },
+        {
+          "path": "modules/juce_graphics/image_formats/pnglib/LICENSE",
+          "sha256": "bf5e22b9dce8464064ae17a48ea1133c3369ac9e1d80ef9e320e5219aa14ea9b"
+        },
+        {
+          "path": "modules/juce_graphics/image_formats/jpglib/README",
+          "sha256": "8802105e93b079f950844e412daab05156b5ef30acc6cbd0a59a287e6cd6cb7d"
+        },
+        {
+          "path": "modules/juce_graphics/fonts/harfbuzz/COPYING",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+        },
+        {
+          "path": "modules/juce_graphics/unicode/sheenbidi/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "modules/juce_core/zip/zlib/LICENSE",
+          "sha256": "8545e90fe8d2bc6b8b8e9f4caecd2d9215727dbd1c153c7adeedfbaaea51f38b"
+        },
+        {
+          "path": "modules/juce_audio_formats/codecs/flac/Flac Licence.txt",
+          "sha256": "123926094aa97c30e346c23a12a453b7063c56e6c414e342dd5ae0fea13bd77d"
+        },
+        {
+          "path": "modules/juce_audio_formats/codecs/oggvorbis/Ogg Vorbis Licence.txt",
+          "sha256": "62d5ce5c59484dc99e462ec8f815bfc76f64a2e4759500c14beaf3772a7d1181"
+        }
+      ],
+      "sourceNar": "sha256-9poRD07exoFppXVfgEmgsAUtOHOneCyMlQjynlwHNo4=",
+      "upstreamRevision": "e929d107f59a7d14d826236bbe66fcc4ee46fdc8"
+    },
+    "alan-effects-openBassSpace": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openBassSpace.patch",
+          "sha256": "984f236fd5ee2734accb740c73594891619cec92b837eda4c5ddfc4d57d79d18"
+        },
+        {
+          "path": "patches/no-lto/openBassSpace-gcc16-no-lto.patch",
+          "sha256": "ed14f2e0a230391597d43af955a3bc32f30c322625a64a2de8dac336e5390fa5"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        },
+        {
+          "path": "assets/ANALOG-CYBER.md",
+          "sha256": "4a972382c0f34e09fa381165f0153ee651ffce62e2cc8593af0e9be287f3c9ff"
+        },
+        {
+          "path": "third_party/notices/libebur128.txt",
+          "sha256": "d6b4754bb67bdd08b97d5d11b2d7434997a371585a78fe77007149df3af8d09c"
+        }
+      ],
+      "sourceNar": "sha256-EmoeHSjBDTmVvOgLTvLo31DP27H8PhI62UF22kcNp8I=",
+      "supplementalNoticeProjection": "alan-effects-openBassSpace-notices",
+      "upstreamRevision": "bb7fb6e22927970ef8ed7a131de7bdc9ce11b63a"
+    },
+    "alan-effects-openBassSpace-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [],
+      "sourceNar": "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="
+    },
+    "alan-effects-openClapper": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openClapper.patch",
+          "sha256": "2e0560df1025cb3c1280973495e573d289704c9fbc2bedc021192e1b5fb5558e"
+        },
+        {
+          "path": "patches/no-lto/openClapper-gcc16-no-lto.patch",
+          "sha256": "597732b81e18f9857134d0593632cc4638d90bf5f74d804b52fd43463188dc21"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        }
+      ],
+      "sourceNar": "sha256-w42JX0BmmLjpJsIOPPrI+jLYAFSW0GVK/zU7k/ECAmE=",
+      "supplementalNoticeProjection": "alan-effects-openClapper-notices",
+      "upstreamRevision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+    },
+    "alan-effects-openClapper-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "MPL-2.0.txt",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        }
+      ],
+      "sourceNar": "sha256-GMkecCyomXT/GxjBibDX/El7KipXKghahovhgyjTroc="
+    },
+    "alan-effects-openDucker": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openDucker.patch",
+          "sha256": "4b1f17fb3e7bd623eebb7c7e78b69aa51db1d7cd2d11ed126474c44097214b7d"
+        },
+        {
+          "path": "patches/editor/openDucker/ui-dirty-refresh.patch",
+          "sha256": "b044494964c79399c5763492e8a5a2bf377c130ab829324fe645604b3458f7e2"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "THIRD_PARTY.md",
+          "sha256": "733d234f5775c82cd3c316f09cf575a84498690bfdbd064b98215707d00d73ad"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        },
+        {
+          "path": "assets/ARTWORK.md",
+          "sha256": "5ca9dc98218bf17bd64e3be4460e06c9cf1ed078a6915339453c031cbd07cd43"
+        },
+        {
+          "path": "assets/ANALOG-CYBER.md",
+          "sha256": "0a38269daee75ccf65b30031993f88bb25e298b5893d1018161508111c243f9d"
+        }
+      ],
+      "sourceNar": "sha256-GZ03B+3LA5D4CzN3LWnTGBNMd7jSUxnBtL3oMtqF8Zk=",
+      "supplementalNoticeProjection": "alan-effects-openDucker-notices",
+      "upstreamRevision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+    },
+    "alan-effects-openDucker-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [],
+      "sourceNar": "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="
+    },
+    "alan-effects-openEDMDelay": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openEDMDelay.patch",
+          "sha256": "3e6d88a64bd0661e8499d8bf578a4f7f9d4312256ca461a5154c5937e17efe9b"
+        },
+        {
+          "path": "patches/editor/openEDMDelay/ui-static-dirty-refresh.patch",
+          "sha256": "73360c512906f998bf07d7a873c48e56473044a7937913cfd6047ac15e446c43"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input; live high CPU cost review",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "THIRD_PARTY.md",
+          "sha256": "4082be3f439205096a6f336616a2565668c96421f797cff2b2cf6301eb34ff7d"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        },
+        {
+          "path": "assets/ARTWORK.md",
+          "sha256": "c42e81b981dd81c01cf7d44437a1f804c2a84dd43f2c9e372a94f05fd4055dac"
+        },
+        {
+          "path": "licenses/openEDMFilter-MIT.txt",
+          "sha256": "a8147fa90373f1f4f210951f49c84779ae4177e30f1de1898e4ca904ed182986"
+        }
+      ],
+      "sourceNar": "sha256-LFvvR6jqHPScUrtQ1LoAwHOmzVIlExCp5zPYH1mPYt0=",
+      "supplementalNoticeProjection": "alan-effects-openEDMDelay-notices",
+      "upstreamRevision": "73262be58c4d68cd0cf7407759ddb783004394fb"
+    },
+    "alan-effects-openEDMDelay-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [],
+      "sourceNar": "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="
+    },
+    "alan-effects-openEDMFilter": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openEDMFilter.patch",
+          "sha256": "f5873e00b38be85566ba402076c0fdc18114ed6038e2fb724d15ef540aad1f07"
+        },
+        {
+          "path": "patches/no-lto/openEDMFilter-gcc16-no-lto.patch",
+          "sha256": "bb9527388eab753415a6dcd2e64dec7227821093c69db52dfe04c31900ed953e"
+        },
+        {
+          "path": "patches/editor/openEDMFilter/ui-dirty-refresh.patch",
+          "sha256": "8a6e46d5d2dcdaea4f344b450b99f597dbf30f30e8628dc0e60671355fa96f66"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        },
+        {
+          "path": "assets/ANALOG-CYBER.md",
+          "sha256": "7d6f5c15e4adf6203fbd560333925cd1ae88475576b90679dede86690950373e"
+        }
+      ],
+      "sourceNar": "sha256-M1eOtV/6Lyd++hhx10jdauPyBshvOUHPuEvLFL11Rls=",
+      "supplementalNoticeProjection": "alan-effects-openEDMFilter-notices",
+      "upstreamRevision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+    },
+    "alan-effects-openEDMFilter-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [],
+      "sourceNar": "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="
+    },
+    "alan-effects-openFruit": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openFruit.patch",
+          "sha256": "14668db258d7e3c2d02a32a7bb00be38b62366b075535e1711a3e27b228d8ff7"
+        },
+        {
+          "path": "patches/no-lto/openFruit-gcc16-no-lto.patch",
+          "sha256": "a8c947c4111d9d0cb2a3ff8bd7bc33ea3f118c0d92b9bc827ebb2529524f5665"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        },
+        {
+          "path": "assets/fonts/OFL-Jost.txt",
+          "sha256": "78d701b31d17b61f6edc97e9bc4b9ca1f7514d358882f03db3d7bc574742b8bc"
+        },
+        {
+          "path": "assets/fonts/OFL-JetBrainsMono.txt",
+          "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+        }
+      ],
+      "sourceNar": "sha256-ef1c+z8xrPWs5RKaMWdViwQeqiXjWcEPc3RXGGto8NI=",
+      "supplementalNoticeProjection": "alan-effects-openFruit-notices",
+      "upstreamRevision": "25f10dd96e95959b3f12792d82c43c02f1a17ece"
+    },
+    "alan-effects-openFruit-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "MPL-2.0.txt",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        }
+      ],
+      "sourceNar": "sha256-GMkecCyomXT/GxjBibDX/El7KipXKghahovhgyjTroc="
+    },
+    "alan-effects-openGlitchFX": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openGlitchFX.patch",
+          "sha256": "869cfe1fac17cc7689ab7fc7eb4f1fd2bc5765e944d22f1d950497feeecb2915"
+        },
+        {
+          "path": "patches/no-lto/openGlitchFX-gcc16-no-lto.patch",
+          "sha256": "f1ca5359f20ecc45da4177f439b2fee0637f171058ef644fee374676a85bf7e9"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        },
+        {
+          "path": "assets/ANALOG-CYBER.md",
+          "sha256": "de7622a26a67772640ba550546bfe8825c82ae3cfe2163bf744f2902b300d4d6"
+        }
+      ],
+      "sourceNar": "sha256-L3FEW6tj7hHzvKYc7wSyxSD6PSBNrAKmPHewe2n6PDg=",
+      "supplementalNoticeProjection": "alan-effects-openGlitchFX-notices",
+      "upstreamRevision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+    },
+    "alan-effects-openGlitchFX-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [],
+      "sourceNar": "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="
+    },
+    "alan-effects-openHatter": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openHatter.patch",
+          "sha256": "208744e3cbc5e6319c34e26a2c08ad6019fbdb41710f951cd40b62fae7899fef"
+        },
+        {
+          "path": "patches/no-lto/openHatter-gcc16-no-lto.patch",
+          "sha256": "6d4b2339ed54e8b0173c1ec1cdf15bf09605c023f278daa23ed760929558facf"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        }
+      ],
+      "sourceNar": "sha256-/M9Z5zpOccb0ZFG5OPHPHj+AWJ3iP8/D7+tSHTIDdZ4=",
+      "supplementalNoticeProjection": "alan-effects-openHatter-notices",
+      "upstreamRevision": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49"
+    },
+    "alan-effects-openHatter-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "MPL-2.0.txt",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        }
+      ],
+      "sourceNar": "sha256-GMkecCyomXT/GxjBibDX/El7KipXKghahovhgyjTroc="
+    },
+    "alan-effects-openKicker": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openKicker.patch",
+          "sha256": "c731ff04f4dbad5ea70ef88923fe2d36107b2ccd6d2c071698d42618d56cb551"
+        },
+        {
+          "path": "patches/no-lto/openKicker-gcc16-no-lto.patch",
+          "sha256": "259411f14c8a48c6d422a87adcfcd44fb9ed6d83582e4302d016cbafcb47b380"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        }
+      ],
+      "sourceNar": "sha256-MergI8DJHPwg1nWQQOUXTrQTdVzPWzgMelrKD2on67o=",
+      "supplementalNoticeProjection": "alan-effects-openKicker-notices",
+      "upstreamRevision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+    },
+    "alan-effects-openKicker-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "MPL-2.0.txt",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        }
+      ],
+      "sourceNar": "sha256-GMkecCyomXT/GxjBibDX/El7KipXKghahovhgyjTroc="
+    },
+    "alan-effects-openSausage": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openSausage.patch",
+          "sha256": "80559e030499712922dc4cf2e85bf2878efa2bc48b6da35d954224ba3308d7be"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "THIRD_PARTY.md",
+          "sha256": "89cc20435c90310859bc24c89766220911f3551b3a2ea22c1fd46a6737216ee2"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        },
+        {
+          "path": "assets/PROMPTS.md",
+          "sha256": "947aa056ad02d78f032246522b7ebac30551e211de6ccd7d4598baf30656edb9"
+        },
+        {
+          "path": "assets/ANALOG-CYBER.md",
+          "sha256": "4b940569189f17e2bd9dd8b5e6728faf71dfc3cba450a5620e1b86a4a927e286"
+        },
+        {
+          "path": "assets/EXPRESSION-PROMPT.md",
+          "sha256": "437d4e3286490df72364b840d2202a2763180fd031fdcea8f4928c6b1c49e6d6"
+        }
+      ],
+      "sourceNar": "sha256-7j3MtgHDfRdk5BHyUUIxLI5NA+A9Pu9ajopwCk+LAQQ=",
+      "supplementalNoticeProjection": "alan-effects-openSausage-notices",
+      "upstreamRevision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+    },
+    "alan-effects-openSausage-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [],
+      "sourceNar": "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="
+    },
+    "alan-effects-openSmacker": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openSmacker.patch",
+          "sha256": "8b11317b2715a421a150294aecc00ae13b9c3c8a0cd52f0f949e6075a0c1ca6c"
+        },
+        {
+          "path": "patches/no-lto/openSmacker-gcc16-no-lto.patch",
+          "sha256": "23d4fa3afd832df032ecf9ac7cfd40913ee11883531fa5d6a427dd04c2ff34fb"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        }
+      ],
+      "sourceNar": "sha256-0wKaoj6HV5trGAxAdj+bX91mJTy9VrSWT83iljKXmlo=",
+      "supplementalNoticeProjection": "alan-effects-openSmacker-notices",
+      "upstreamRevision": "331c289de57148f9ef985634c3dbb8f3acd762bc"
+    },
+    "alan-effects-openSmacker-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "MPL-2.0.txt",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        },
+        {
+          "path": "openSmacker-historical-MIT.txt",
+          "sha256": "a8147fa90373f1f4f210951f49c84779ae4177e30f1de1898e4ca904ed182986"
+        }
+      ],
+      "sourceNar": "sha256-dDZng73SBu+kLPtbHvyeRE1GUbn3nhjAUD65cVnU2wE="
+    },
+    "alan-effects-openTunerEQ": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openTunerEQ.patch",
+          "sha256": "39955f2d1352bbe2cb08c118f54ce388b9a8507e781c84af3b3a595943ec8c07"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        },
+        {
+          "path": "assets/ANALOG-CYBER.md",
+          "sha256": "09f5bf20d430096dba35e5cad09720ff5197274d8a2c743a300b3412e1729098"
+        }
+      ],
+      "sourceNar": "sha256-tjOh+sBNmWsK6znoBpU7yIBNHuvifq7byWc9B+EmKSI=",
+      "supplementalNoticeProjection": "alan-effects-openTunerEQ-notices",
+      "upstreamRevision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+    },
+    "alan-effects-openTunerEQ-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [],
+      "sourceNar": "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo="
+    },
+    "alan-effects-openWallLimiter": {
+      "buildPatches": [
+        {
+          "path": "patches/base/openWallLimiter.patch",
+          "sha256": "d169173f3ef935dedff8df3c18f6f3fda3299934f877cda0966a340f1bbdba5c"
+        }
+      ],
+      "frameworkProjection": "alan-effects-juce8-security-8.0.18",
+      "kind": "reviewed immutable source tree",
+      "publicGate": "durable per-leaf source acquisition/immutable projection; original asset grants and exact complete notices; reviewed JUCE8.0.18-security input",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "THIRD_PARTY.md",
+          "sha256": "0d2662a306858bacb79debf763c1e9dfbb89af0e231dfcc1f313438f59bb5441"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+        },
+        {
+          "path": "assets/ARTWORK.md",
+          "sha256": "098fd392fbad8dd65201a752548bebb8d53e9b06b4ed060c381ffd9f3dbecfd5"
+        },
+        {
+          "path": "third_party/openMaster-LICENSE.txt",
+          "sha256": "a8147fa90373f1f4f210951f49c84779ae4177e30f1de1898e4ca904ed182986"
+        }
+      ],
+      "sourceNar": "sha256-dEVoDOYUB/Q5/MWnnaCiVzejLwNg+g5gAM68bUKRnt4=",
+      "supplementalNoticeProjection": "alan-effects-openWallLimiter-notices",
+      "upstreamRevision": "eca9002effe73e67bb70bd763c0f12864cb7a276"
+    },
+    "alan-effects-openWallLimiter-notices": {
+      "buildPatches": [],
+      "kind": "reviewed supplemental notices only (may be empty)",
+      "qualificationNoticeReceipts": [
+        {
+          "path": "libebur128-MIT.txt",
+          "sha256": "d6b4754bb67bdd08b97d5d11b2d7434997a371585a78fe77007149df3af8d09c"
+        }
+      ],
+      "sourceNar": "sha256-KLNKOmWQH/zs38UDZuPZKAEsuImRhvTG+sEQtScC2tM="
+    }
+  },
+  "provenance": [
+    {
+      "path": "provenance/source-leaf-receipts.tsv",
+      "sha256": "410a8ba5e60a7765846f695e0a5dcba191ec588bbb133fe678f121a404f6004a"
+    },
+    {
+      "path": "provenance/qualified-notice-receipts.tsv",
+      "sha256": "7b5d971a73be3082da21639b0d114878b4106e1b6dac9f7307fbe81ac3a0584c"
+    }
+  ],
+  "schema": 1,
+  "stableNixpkgsRevision": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+  "status": "source-candidate-public-held"
+}

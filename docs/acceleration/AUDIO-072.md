@@ -24,6 +24,6 @@ Each real callback directly calls `compute` on audio buffers. Inspected implemen
 
 Six Linux CPU backend records (`dpf-faust-cpp`, except `tube-screamer` uses `dpf-cpp-dsp`), architecture unknown. All `not-packaged`; exports/runtime IDs null; pins/model refs empty. Generated DSP is compiled C++, not proof of a fetched Faust runtime. No neural or GPU-audio provider identified in these processing/build paths; Windows/macOS format targets do not establish Wine acceleration.
 
-All six validation stages per backend are `not-run`. No AMD GPU route is asserted; future AMD GPU model/provider/host execution must remain `not-run-policy` because campaign hardware policy excludes it.
+All six validation stages per backend are `not-run`. No AMD GPU route is asserted; future AMD GPU model/provider/host execution must remain `not-run-policy` because validation scope excludes it.
 
 Next: pin DPF/resampler inputs and verify all six products/formats independently, including BoobTube voltage and ValveCaster booster switching. Root license metadata remains informational: inspect individual file/dependency grants and preserve notices and consumer judgement; no blanket suite relicense or technical block is introduced.

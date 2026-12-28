@@ -1,0 +1,2360 @@
+{
+  "k3": [
+    {
+      "path": "README.md",
+      "sha256": "a1b1d74607606169c1cccef53288a9c46121057a448cef31cc86e9e268e5b866",
+      "git_blob": "5b3b65f755d539cad0249c16e747d93b902a65a8",
+      "bytes": 4365
+    },
+    {
+      "path": "VERSION",
+      "sha256": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+      "git_blob": "7dea76edb3dc51b6e5e8223e9f941a35c1e364d6",
+      "bytes": 6
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "bytes": 16726
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "683dfbd062949a2015b97487eec5c8726bb569dba55ec9eb00a69a77a00bc259",
+      "git_blob": "c0d36eea585ed54bf4951d3bb1287c301c0bc0a1",
+      "bytes": 9277
+    },
+    {
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "5e170bfa97472d33822c3fd8cd3af2d7de0c10c51a7bd6eb04c4111cabb94f0c",
+      "git_blob": "739aeaf16e7503e80384a3669e143778ef52e318",
+      "bytes": 4954
+    },
+    {
+      "path": "assets/icon.png",
+      "sha256": "fc489085b37e3d45673f8f1e0de8628c4613cdc97146dd23b7968cea74b2417a",
+      "git_blob": "a06e0b6c87a05263a4abb2acb2cad2a048fe634e",
+      "bytes": 3292
+    },
+    {
+      "path": "fonts/Archivo-BoldItalic.ttf",
+      "sha256": "2a6a93a878804257237ce188ab31245fa4b8a0fb1c29a4b34588e8e1ed642b1d",
+      "git_blob": "47b9a9d61d521253ded3a9213cf4af56e803888c",
+      "bytes": 205336
+    },
+    {
+      "path": "fonts/Jost-Bold.ttf",
+      "sha256": "800a5b8d9e7047a3854f3a46c0295ed22b52dae61c399b18572dc4ac2d95cb3e",
+      "git_blob": "7b6b3903ad14fa915cd8314d25ba748dff3b066c",
+      "bytes": 61116
+    },
+    {
+      "path": "fonts/OFL-Archivo.txt",
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "git_blob": "8597481ebc941863ab228e79ea4305507cd73cc6",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/ArchivoCondensed-Bold.ttf",
+      "sha256": "8e2e9499adb31d79a5f50079c4a350dc4083f16a9b4826a3f464eebbfdcf7fc3",
+      "git_blob": "d48a5fa02c5a6185a1dac63a0a1f5421eb136be4",
+      "bytes": 186648
+    },
+    {
+      "path": "fonts/Archivo-SemiBoldItalic.ttf",
+      "sha256": "77eee24151e8e6f6f4d8b91a1219efb8cf6f46f4a8f591afbdc6a50becd16ef5",
+      "git_blob": "3546ae07902d48cd1eef1786dd6a99d18f1ca97a",
+      "bytes": 206492
+    },
+    {
+      "path": "fonts/OFL-Jost.txt",
+      "sha256": "78d701b31d17b61f6edc97e9bc4b9ca1f7514d358882f03db3d7bc574742b8bc",
+      "git_blob": "efaf2b10e7d631894af4b41ad053bbddc2a8b28b",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/ArchivoSemiCondensed-Bold.ttf",
+      "sha256": "ed002e0a86cfd2fb1d04c9e204b412b5056ec62a9dc8b86e03325ad2fbfe6219",
+      "git_blob": "bd8ad806d422b4db26aee40a4481e5aafd0c99f0",
+      "bytes": 190508
+    },
+    {
+      "path": "fonts/JetBrainsMono-Medium.ttf",
+      "sha256": "d16e6dc99672734698d629705f617c79f6eb6040f5113efe3a145204dc988109",
+      "git_blob": "dc2e5d08677d603b6755dc6c34fc8ad9aa6fc8a5",
+      "bytes": 270316
+    },
+    {
+      "path": "fonts/Jost-SemiBold.ttf",
+      "sha256": "51e3c529fad34a2769f7d4f58312ce0d286bd162b69aee74a65c0848d9c86f94",
+      "git_blob": "696edcba37985cb98f96e58de7a05a81803ed84a",
+      "bytes": 61176
+    },
+    {
+      "path": "fonts/ArchivoCondensed-BoldItalic.ttf",
+      "sha256": "dc685afb8ad8aac6cf4cd4fd541d77c6ed73aabcd27fbe53fa0ac638917baa1a",
+      "git_blob": "1eb019187234e7156e16491bce0c1f87c6bc227e",
+      "bytes": 199304
+    },
+    {
+      "path": "fonts/OFL-JetBrainsMono.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "git_blob": "821a3dac22aff15a1f1c9689a1d79c45bb58ca39",
+      "bytes": 4399
+    },
+    {
+      "path": "fonts/Jost-Medium.ttf",
+      "sha256": "847a629bf8bd4579d19f1779219410ef49bc6de5c98623551c64721fef54f6c0",
+      "git_blob": "a23ec26054ede31b3b073f21baf1f8cd5321d2d9",
+      "bytes": 61176
+    },
+    {
+      "path": "presets/README.md",
+      "sha256": "50e6f067aac6a3121e2cd234bec63af1116ff40df782b7fa5f5cfc34181f65f0",
+      "git_blob": "18a8258002a232212a443aac2fd1698f1bc47078",
+      "bytes": 860
+    },
+    {
+      "path": "presets/Alan_M_K3_Bank_A.syx",
+      "sha256": "fa59d2fa82be5a45cf5f8645f56ce5b3511941afa39fe393c376e3b765556a48",
+      "git_blob": "196ffcc625c9e94da7eac86064e865f00c7347eb",
+      "bytes": 3646
+    },
+    {
+      "path": "presets/Alan_M_K3_Bank_B.syx",
+      "sha256": "508bc54ea0d8ff35331d228f0ddfb488e0a651277c287eaf41bf157ea35d1480",
+      "git_blob": "9926159c7f1be35138a165a3bf7f5ace4407c007",
+      "bytes": 3646
+    },
+    {
+      "path": "src/hw/Cpu8051.cpp",
+      "sha256": "1a6ed6694d6fe4978783146b59b85053070e0d16987db31f4fabc669ae493cca",
+      "git_blob": "8e37188f69589c811b267fe4a46e5184798c1476",
+      "bytes": 29211
+    },
+    {
+      "path": "src/hw/K3Board.h",
+      "sha256": "976659d9112a0790f452cd26561b0f18da15cd200a1214d3eb101226334c982b",
+      "git_blob": "1e40f98b6c4503d57f551de9ad4f36fdf1d96664",
+      "bytes": 7415
+    },
+    {
+      "path": "src/hw/K3Board.cpp",
+      "sha256": "53c39378ec8980cb13ebe0977da370704a1c3070605e4eb4e43d2580e5d7d765",
+      "git_blob": "48db826dd3e5615359f24a3a58ca389b61904d7d",
+      "bytes": 24769
+    },
+    {
+      "path": "src/hw/Cpu8051.h",
+      "sha256": "3e6daa4c8bf61d7c8517d3b62ce94bfe00f022be8061992a40c3155401363f21",
+      "git_blob": "1b56deb9905e3d62407f5ead0d81b0b19ace3721",
+      "bytes": 4123
+    },
+    {
+      "path": "src/hw/K3Rom.h",
+      "sha256": "691f5c81b71bb8fad05e421de8f589021623dcaf124665bc24bccfe508793a34",
+      "git_blob": "8d15d7156802d9e31179923eba1ac7a444679927",
+      "bytes": 2852
+    },
+    {
+      "path": "src/hw/K3WaveOsc.h",
+      "sha256": "44024a1645664f1c0b164604952b49d4205c40650b5a141d789557d31ec0ab91",
+      "git_blob": "90333136266bc4b126d6ca0d4053b4439f8c8b61",
+      "bytes": 4970
+    },
+    {
+      "path": "src/hw/K3Rom.cpp",
+      "sha256": "168d6e48959b35a276f55f1eb17e0f7fafa082c2408312b6f9139922a1454ee8",
+      "git_blob": "4116b2922053b6d2c29beb019d314ed3bb399683",
+      "bytes": 25388
+    },
+    {
+      "path": "src/sysex/K3Patch.cpp",
+      "sha256": "10999a0ffd7be58b82c8910a173adbb1e83fbecfb1302c78ab251f8f9519c10d",
+      "git_blob": "8174f31b70fa42e38fbefa893095039d4c392ffb",
+      "bytes": 34081
+    },
+    {
+      "path": "src/sysex/K3Patch.h",
+      "sha256": "818413c4ba9f698902a5b81c10e6c46820995207690918938fcdd91b82edceec",
+      "git_blob": "d33c424f9e73e848c26c82abdcfaf1672ff8fe80",
+      "bytes": 7151
+    },
+    {
+      "path": "src/ui/K3LedDisplay.cpp",
+      "sha256": "3d5bb3edf4aac08989a8f1ddf017f93b9ac7b2aebf44a14a6fb4c9c37e98654e",
+      "git_blob": "144e86e440d02818b8e658c01518132a1f33cd67",
+      "bytes": 11826
+    },
+    {
+      "path": "src/ui/K3Fonts.h",
+      "sha256": "999977f7f95d608263dc74c602acbfcea5071a442ac549d029bac6dcdd3dc342",
+      "git_blob": "3fffa129d87803c8a1c4e8c92bdbe840e83f5830",
+      "bytes": 3381
+    },
+    {
+      "path": "src/ui/K3StudioDeck.cpp",
+      "sha256": "b0ec82a44e790e7c4c87b60401e8f705d502d28ffd714c10d76fdd92d3a1898d",
+      "git_blob": "268149b888b39d2f6421d0ecfc0fa1610db5e87e",
+      "bytes": 35985
+    },
+    {
+      "path": "src/ui/K3HardwarePanel.cpp",
+      "sha256": "e5b6e35a3972ca28dcf3d06fbc2f327dd680d986e5ab076297a1bd456993b124",
+      "git_blob": "a1dc5819a7a92f5a78ed233990a67b53fbd7abd4",
+      "bytes": 30722
+    },
+    {
+      "path": "src/ui/K3Keybed.cpp",
+      "sha256": "67bf948d08c2e0afd2ceea12d100cd834db7ddb247c9abec0e4d6607660818d4",
+      "git_blob": "98d2b4eb68258923df6d00b29ff9e416975dfdaa",
+      "bytes": 13253
+    },
+    {
+      "path": "src/ui/K3Keybed.h",
+      "sha256": "de44829f69f72cc621ee4a69c5083f32bf00e6b9effc3318d556a184aaefbdb6",
+      "git_blob": "2b54341a19366b378e1dcf81d0c0e10eb290af05",
+      "bytes": 2893
+    },
+    {
+      "path": "src/ui/K3HardwarePanel.h",
+      "sha256": "1de235eba0f139d8c521fcba355aa1d37df36778db447fa1cd61bd323fe5d3bd",
+      "git_blob": "87a58203179addd09bec561f4c25cf0f26b12512",
+      "bytes": 6165
+    },
+    {
+      "path": "src/ui/K3StudioDeck.h",
+      "sha256": "81dd527bd30d3628833b3b0ecb852ad4e7fa934641233aa349a82c5464ca35e2",
+      "git_blob": "120dcb3cf4a39047b14ace42d73811c3dfcee121",
+      "bytes": 5916
+    },
+    {
+      "path": "src/ui/K3LedDisplay.h",
+      "sha256": "3abf3dc8f1c150721eb3befe1c4c48475378d4b25f5ba454a9bd6bf0bd57198e",
+      "git_blob": "392b37fc33b81a501aabdd8feb0e831ef1442a34",
+      "bytes": 1757
+    },
+    {
+      "path": "src/suite/PatchBrowserComponent.h",
+      "sha256": "fd55f26725f5022097fdb86977c88bedf354d801fcfdecac11688e2319893b45",
+      "git_blob": "42b81b914ca283883d81cbf76c7b2c943860b62e",
+      "bytes": 68154
+    },
+    {
+      "path": "src/suite/PostFxRack.h",
+      "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907",
+      "git_blob": "0847b3003ad7d47912af2da54a194bef3a6f3fff",
+      "bytes": 22711
+    },
+    {
+      "path": "src/suite/AbSlots.h",
+      "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c",
+      "git_blob": "3a6464af65641aeb49b004edb82533d2a714d20e",
+      "bytes": 3444
+    },
+    {
+      "path": "src/suite/AnalogUnisonStrip.h",
+      "sha256": "e053f17f0531a3bf13025a5e2fb13ff045104f395e0102c859962b805e03c653",
+      "git_blob": "a6afc76020c3e33fc64798c11d76260290c3f6c2",
+      "bytes": 37240
+    },
+    {
+      "path": "src/suite/MidiOutFramer.h",
+      "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a",
+      "git_blob": "ff953dbff96bdcaed95fef9608277c67cc2384e9",
+      "bytes": 6293
+    },
+    {
+      "path": "src/suite/SafetyLimiter.h",
+      "sha256": "c10501efd31744c3e43f226ae58fc20c96ca3aab411742fe19018b7099eeccc2",
+      "git_blob": "9b76975a9b7a796c3175dd76a799b6a0ec657331",
+      "bytes": 10851
+    },
+    {
+      "path": "src/suite/SuiteToolbar.h",
+      "sha256": "67a9ec06a9e2f37c9a9ed1baa83be90934e9b0ababfa8c16ce22c0b0e6cf825b",
+      "git_blob": "785dd6ea31853fa016841bbfcb3c7f1ab540bdc7",
+      "bytes": 23953
+    },
+    {
+      "path": "src/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "git_blob": "f459672852494c6de21659d30562a76d7a3a4ee7",
+      "bytes": 7207
+    },
+    {
+      "path": "src/suite/AnalogUnisonEnsemble.h",
+      "sha256": "2d2f188459a62d31fd888c7d05cb334fc805791f1c670df64ba66022ab1298f7",
+      "git_blob": "b51019d4bac1248392c5920df6f94ecd5df3eab9",
+      "bytes": 13365
+    },
+    {
+      "path": "src/suite/WavDragButton.h",
+      "sha256": "115e65506fafa83aee27c5015b811e01da8458ce82b2d29b70c252b4763822d3",
+      "git_blob": "4499cbe4652d77e4d58558f1d5d29c67c9231df2",
+      "bytes": 6557
+    },
+    {
+      "path": "src/suite/ExtendedSettings.h",
+      "sha256": "54068df2de66a0d532ae07047937327d4923ec541660fe9c87b76720ed9a5d08",
+      "git_blob": "2d6feccfb79f7f0ac9449ae7e2224d1b24e2c644",
+      "bytes": 37331
+    },
+    {
+      "path": "src/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "git_blob": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+      "bytes": 3703
+    },
+    {
+      "path": "src/suite/MidiCcMapping.h",
+      "sha256": "8964ec69a2bf2d463f657a89bd8c526edaeed14f51c95565a86b5425e9a5b476",
+      "git_blob": "445699c7da3ec03509107991056ca79f71432ead",
+      "bytes": 33711
+    },
+    {
+      "path": "src/suite/PatchBankManager.h",
+      "sha256": "6e140fd591d77fa692e2aa39ddaf737cc71c35299f2434c28549b4e43fc8df02",
+      "git_blob": "5e08a9dbe1db3ce8b9413b0c9537767b053ccdba",
+      "bytes": 52923
+    },
+    {
+      "path": "src/suite/SectionZoom.h",
+      "sha256": "3fa7bd0f90a5113e550d99e799fb530a033ce9e594f572a7342ea91db5fb99fb",
+      "git_blob": "0a006c3bfce9ed488fb36031bc53721855edce75",
+      "bytes": 16726
+    },
+    {
+      "path": "src/suite/LastSessionState.h",
+      "sha256": "7d4fec8b8ac1b4dcc71a9d0362d87d6afac2af1e07ad8f09dee79cb8f635c4e7",
+      "git_blob": "d9d263c1357e9f603f4469012ad292fb576b5015",
+      "bytes": 12736
+    },
+    {
+      "path": "src/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "git_blob": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+      "bytes": 8962
+    },
+    {
+      "path": "src/suite/ParameterUndo.h",
+      "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc",
+      "git_blob": "a25e89bb99a26f3430d821c17035b202b4980550",
+      "bytes": 2928
+    },
+    {
+      "path": "src/suite/ExtendedSettingsDialog.h",
+      "sha256": "bb8e6fb186a425de91de7e33ebb8053fd79071ee3916ce5ab915f03a3c6d59c3",
+      "git_blob": "3b419a39a04efa48677c46f9c3b280500691e24f",
+      "bytes": 39361
+    },
+    {
+      "path": "src/plugin/PluginEditor.cpp",
+      "sha256": "fc614fd6f3bb0ad5630238d2f67a0679005ccd2a198f6f97ae351f2204883af3",
+      "git_blob": "f23178d27ea7673e2aee3177d5909aa0434e14e4",
+      "bytes": 45531
+    },
+    {
+      "path": "src/plugin/PluginProcessor.h",
+      "sha256": "921e542b8cb5ae062a4e93b9eca7be33f7375f92862af5c7b57c988863580c96",
+      "git_blob": "bcbdbbd0eb0667a0bc920369368eae6dc2c9293d",
+      "bytes": 16321
+    },
+    {
+      "path": "src/plugin/PluginProcessor.cpp",
+      "sha256": "4251c73f2847aaa0792e994473e1ab36f8dfeb9a0ae632b37497f6f247326498",
+      "git_blob": "01ce0d874e7e6b1ae9b484b179ba573a1b3b9bae",
+      "bytes": 120024
+    },
+    {
+      "path": "src/plugin/K3Params.h",
+      "sha256": "99b2278eed39979d17a02b1804c1d4d303a7aad136d5bee78960de86422bb7c0",
+      "git_blob": "0e0305b316f80659ace9beeaf77571f3acc9ef1e",
+      "bytes": 13850
+    },
+    {
+      "path": "src/plugin/PluginEditor.h",
+      "sha256": "0143575aaba0e0a76acc2b2fbabbbf1bcc9ef87753af086993f9ab962e385293",
+      "git_blob": "1109f9ba308dfd076551cf43784e9f621e9433be",
+      "bytes": 6326
+    },
+    {
+      "path": "src/dsp/Ssm2044Filter.h",
+      "sha256": "7c56b547a86187e8ac80712e92e7e1d17be44e4dc7824fdf058500b08f63dc74",
+      "git_blob": "298cb621197b072e1be2021dd9408c0b14a083f3",
+      "bytes": 12604
+    },
+    {
+      "path": "src/dsp/K3BbdChorus.h",
+      "sha256": "9ca8ca35d63bf1561a51a8bd623774a6a9037faa0d3ed2b5f219695e24581f27",
+      "git_blob": "0b7ff29f9153312eb134ad8bab9e4aa315a0dacf",
+      "bytes": 10771
+    },
+    {
+      "path": "src/dsp/K3StandaloneEngine.h",
+      "sha256": "0fbe368b26eb0f21d1e2bbdc909c450e7b3e481aee61c7f1a0349e8b4983a419",
+      "git_blob": "46708fcc97f60db2dc4baf77f7728e044ab580a5",
+      "bytes": 5997
+    },
+    {
+      "path": "src/dsp/K3StandaloneEngine.cpp",
+      "sha256": "3b20375547bec30245f4e8bac8014a92324d4a6b72ab0c94dc6df6e0290cdfe8",
+      "git_blob": "b7c7de5d91601724671d13538585eb21cfb22bf0",
+      "bytes": 31944
+    }
+  ],
+  "cz1": [
+    {
+      "path": "README.md",
+      "sha256": "ea061abc0a88b055c4a0a51f91b55c071af3b638141362d5dbf685b6d736617a",
+      "git_blob": "39f944e90252eef604d4967fb2939f2ff1fb83b5",
+      "bytes": 3402
+    },
+    {
+      "path": "VERSION",
+      "sha256": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+      "git_blob": "7dea76edb3dc51b6e5e8223e9f941a35c1e364d6",
+      "bytes": 6
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "bytes": 16726
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "74f4624f152da258306dd5ea4ca12cf4ab4cbadf7bc79ec2df9df399a782214d",
+      "git_blob": "52c5a65e3eac683b865f0a5b23ce0c7386f9f320",
+      "bytes": 9538
+    },
+    {
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "5e170bfa97472d33822c3fd8cd3af2d7de0c10c51a7bd6eb04c4111cabb94f0c",
+      "git_blob": "739aeaf16e7503e80384a3669e143778ef52e318",
+      "bytes": 4954
+    },
+    {
+      "path": "assets/icon.png",
+      "sha256": "000a274842c1b511d51490bc5538af8eabf6c9e9db2ec438594342ef6fa9b543",
+      "git_blob": "6d154bed86cf14af73ef6a620e89cf0e3cd5354c",
+      "bytes": 40975
+    },
+    {
+      "path": "fonts/Archivo-BoldItalic.ttf",
+      "sha256": "2a6a93a878804257237ce188ab31245fa4b8a0fb1c29a4b34588e8e1ed642b1d",
+      "git_blob": "47b9a9d61d521253ded3a9213cf4af56e803888c",
+      "bytes": 205336
+    },
+    {
+      "path": "fonts/Jost-Bold.ttf",
+      "sha256": "800a5b8d9e7047a3854f3a46c0295ed22b52dae61c399b18572dc4ac2d95cb3e",
+      "git_blob": "7b6b3903ad14fa915cd8314d25ba748dff3b066c",
+      "bytes": 61116
+    },
+    {
+      "path": "fonts/OFL-Archivo.txt",
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "git_blob": "8597481ebc941863ab228e79ea4305507cd73cc6",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/ArchivoCondensed-Bold.ttf",
+      "sha256": "8e2e9499adb31d79a5f50079c4a350dc4083f16a9b4826a3f464eebbfdcf7fc3",
+      "git_blob": "d48a5fa02c5a6185a1dac63a0a1f5421eb136be4",
+      "bytes": 186648
+    },
+    {
+      "path": "fonts/Archivo-SemiBoldItalic.ttf",
+      "sha256": "77eee24151e8e6f6f4d8b91a1219efb8cf6f46f4a8f591afbdc6a50becd16ef5",
+      "git_blob": "3546ae07902d48cd1eef1786dd6a99d18f1ca97a",
+      "bytes": 206492
+    },
+    {
+      "path": "fonts/OFL-Jost.txt",
+      "sha256": "78d701b31d17b61f6edc97e9bc4b9ca1f7514d358882f03db3d7bc574742b8bc",
+      "git_blob": "efaf2b10e7d631894af4b41ad053bbddc2a8b28b",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/ArchivoSemiCondensed-Bold.ttf",
+      "sha256": "ed002e0a86cfd2fb1d04c9e204b412b5056ec62a9dc8b86e03325ad2fbfe6219",
+      "git_blob": "bd8ad806d422b4db26aee40a4481e5aafd0c99f0",
+      "bytes": 190508
+    },
+    {
+      "path": "fonts/JetBrainsMono-Medium.ttf",
+      "sha256": "d16e6dc99672734698d629705f617c79f6eb6040f5113efe3a145204dc988109",
+      "git_blob": "dc2e5d08677d603b6755dc6c34fc8ad9aa6fc8a5",
+      "bytes": 270316
+    },
+    {
+      "path": "fonts/Jost-SemiBold.ttf",
+      "sha256": "51e3c529fad34a2769f7d4f58312ce0d286bd162b69aee74a65c0848d9c86f94",
+      "git_blob": "696edcba37985cb98f96e58de7a05a81803ed84a",
+      "bytes": 61176
+    },
+    {
+      "path": "fonts/ArchivoCondensed-BoldItalic.ttf",
+      "sha256": "dc685afb8ad8aac6cf4cd4fd541d77c6ed73aabcd27fbe53fa0ac638917baa1a",
+      "git_blob": "1eb019187234e7156e16491bce0c1f87c6bc227e",
+      "bytes": 199304
+    },
+    {
+      "path": "fonts/OFL-JetBrainsMono.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "git_blob": "821a3dac22aff15a1f1c9689a1d79c45bb58ca39",
+      "bytes": 4399
+    },
+    {
+      "path": "fonts/Jost-Medium.ttf",
+      "sha256": "847a629bf8bd4579d19f1779219410ef49bc6de5c98623551c64721fef54f6c0",
+      "git_blob": "a23ec26054ede31b3b073f21baf1f8cd5321d2d9",
+      "bytes": 61176
+    },
+    {
+      "path": "presets/README.md",
+      "sha256": "b101e5c711026767e5020fcc1247432c0edee214e2ff29ce3f091a4442967899",
+      "git_blob": "a996413d8cde2fd084a9d1e9e07c18e6b78cfc96",
+      "bytes": 806
+    },
+    {
+      "path": "presets/Alan_M_CZ1_Bank_A.syx",
+      "sha256": "293de0b6f66fc39a0ccde494e5f427ed737525ae3bebea20a6aaade0bb2c7a91",
+      "git_blob": "0b2ed3e28a1bbf2e985c321829ffac848d291c07",
+      "bytes": 18944
+    },
+    {
+      "path": "src/hw/Hd44780Lcd.h",
+      "sha256": "af6624eb5272d464620311fc6d163a8cef0d448360888a772c88362f9a73b27a",
+      "git_blob": "9e2d81883440a6fb04befdb0b5668f99a52647b3",
+      "bytes": 1861
+    },
+    {
+      "path": "src/hw/Cz1Chorus.h",
+      "sha256": "59a9c3b16d140bf27b9a6d1b198167381b84a731b54b63a85a2cc10d698a5979",
+      "git_blob": "9a5915a6c47e65c912d5eb6a5ace7955d36e0d8c",
+      "bytes": 1513
+    },
+    {
+      "path": "src/hw/CpuUpd7810.cpp",
+      "sha256": "4c8ccad18f770ff5bf3bdb8e0ac071642ae2f365c3271d85da0ae86b2dd9938b",
+      "git_blob": "f10cad7e239ae8a79cab20f1a8500beec8837234",
+      "bytes": 69546
+    },
+    {
+      "path": "src/hw/Cz1Chorus.cpp",
+      "sha256": "484a99150ef3a34f30abd757c4dbf004b997686e12488a0a37ceaf698816f0d0",
+      "git_blob": "d83505052b1cf1658bc09da5af54c5c767b9aba7",
+      "bytes": 4099
+    },
+    {
+      "path": "src/hw/Hd44780Lcd.cpp",
+      "sha256": "12e5f8b107cc183bfc2441a84fcab91743d6c02bdc678770619f2a13cad35349",
+      "git_blob": "e65b2564bfb26d80fe3367032f238a38f140c8ef",
+      "bytes": 4478
+    },
+    {
+      "path": "src/hw/Upd933.h",
+      "sha256": "df58afdbb279f087327c239cfd8f1884488d3547daad4f4c054e52ea8f8aaae6",
+      "git_blob": "e29a2183cb47fe672d4b66e7b85429fb98fed4ca",
+      "bytes": 4198
+    },
+    {
+      "path": "src/hw/Upd933.cpp",
+      "sha256": "704288cce8dd58cf1b13255973a2caf3e91cd848d0161aa35b50eb4f49149c19",
+      "git_blob": "46c8c46bedc1f04a5598ae86a51ff33f10d88d23",
+      "bytes": 13758
+    },
+    {
+      "path": "src/hw/Cz1Rom.cpp",
+      "sha256": "829628e03509dbfde6bfa367184ee170f42ff99be6391d945213b95551b33d64",
+      "git_blob": "db884f7dddb8b08fdd870e4242447c123f5fa89a",
+      "bytes": 20829
+    },
+    {
+      "path": "src/hw/Cz1Board.h",
+      "sha256": "d4b9a66366a3ea548dbbc16bbb1c8be2322939aea69ea9864ee353b80555325f",
+      "git_blob": "7e581fc70ab685ca4263775028920aaa8ac8df70",
+      "bytes": 11616
+    },
+    {
+      "path": "src/hw/Cz1Rom.h",
+      "sha256": "a31c17d6166f0d28146f2c681b46dedae60def854d081efccdad979c0150ad0f",
+      "git_blob": "dec6668704ac37309cdea7a255d6353c7acb42c7",
+      "bytes": 1961
+    },
+    {
+      "path": "src/hw/CpuUpd7810.h",
+      "sha256": "91e40dc48d9d7d5131d07f3a53bf600ad3df26ddd4b1b098f89f9f74ea837d83",
+      "git_blob": "e1940c1b328285decf1e4ac2cc87bf8e008f5cfe",
+      "bytes": 8604
+    },
+    {
+      "path": "src/hw/Cz1Board.cpp",
+      "sha256": "c4f16a3cd39c80f44c9e2823556e45e28a273093cbfe304f0fb6d8d81d7a9c62",
+      "git_blob": "7a0fa1c570d1abfb178e84de2b9d51f7f9b1a449",
+      "bytes": 40103
+    },
+    {
+      "path": "src/sysex/Cz1Patch.h",
+      "sha256": "a876aa0a5f3b308c9f991786635bc702bc68969eccdbb9c8f2a2b867104955bd",
+      "git_blob": "06af4ec52ab1b365ceef2ff42eb8ad8e9d0c9d01",
+      "bytes": 5143
+    },
+    {
+      "path": "src/sysex/Cz1Patch.cpp",
+      "sha256": "dc19dd9830a440f58b148d82f28a7a1c14780347f4fc2162ea966852ff1bba52",
+      "git_blob": "d53f32193da351db1eaf8bfd927de8315394013e",
+      "bytes": 37258
+    },
+    {
+      "path": "src/ui/Cz1StudioDeck.cpp",
+      "sha256": "5f31e6c05f9a26fdd76e7922bd624693091f4bdcd129cbc2763873e738d43274",
+      "git_blob": "93638c63719ac7ea9642fa615d4a1d6168649518",
+      "bytes": 10131
+    },
+    {
+      "path": "src/ui/Cz1Keybed.h",
+      "sha256": "831e6743aabc27d049ad50530e37f8b538877da40fdfbb0d02dac7bb31bf4ab5",
+      "git_blob": "03cda916fd8aa9c4945a76f5c69791ab85672f5c",
+      "bytes": 2821
+    },
+    {
+      "path": "src/ui/Cz1StudioDeck.h",
+      "sha256": "e175a29da5840b955b72b87fa94140f4b872ed74fc4400b8b8fa007dcae08944",
+      "git_blob": "858d19d856420f201ec7bb0dbbdcccd0bbcb6be7",
+      "bytes": 1816
+    },
+    {
+      "path": "src/ui/Cz1EnvelopeEditor.h",
+      "sha256": "f3692c9af9248ec901a918b2a33a0ab910285c390a77b4ea86e5a2b0280624bc",
+      "git_blob": "817ac80432a928e80eae5c78f5fc3f8e421326b6",
+      "bytes": 5553
+    },
+    {
+      "path": "src/ui/Cz1EnvelopeEditor.cpp",
+      "sha256": "875cf1a3fd855af614f015dec97a4e72ff23b7aa62cb723b6d50f2f326ff4c33",
+      "git_blob": "f9e16fd5675ac2f1fa00da472bf5626809fc4459",
+      "bytes": 29977
+    },
+    {
+      "path": "src/ui/Cz1Theme.h",
+      "sha256": "599fba7c3525f00a913290c3778f3a62064ede6064721e34b3d99ec94eed8d1a",
+      "git_blob": "ef8bb12940b24c73927985b1686f66e9134af8d7",
+      "bytes": 30011
+    },
+    {
+      "path": "src/ui/Cz1Keybed.cpp",
+      "sha256": "5beb33f7503122c2d9fd4dbd2737e9ec2ee5759813752cab597b3ff53daf1060",
+      "git_blob": "4862ce96e3ef27b4f0ebddbf6901af1d7dd6a345",
+      "bytes": 13227
+    },
+    {
+      "path": "src/ui/Cz1FasciaPanel.cpp",
+      "sha256": "37613702ebe2e3ff26c8364ce5d9bcb9bbd6256873b141d8051871e16187b4e2",
+      "git_blob": "13738b4d0548a68d54ff8a6a5414327cf58dad96",
+      "bytes": 20387
+    },
+    {
+      "path": "src/ui/Cz1PdScope.h",
+      "sha256": "b6fd1f7da9d7956ae53d05b6bd223125144075f50fa49b4e00eb575c43d180d4",
+      "git_blob": "683c125ce34049c9b7f2c008b25995ca3209af16",
+      "bytes": 779
+    },
+    {
+      "path": "src/ui/Cz1PdScope.cpp",
+      "sha256": "6ff9cb33237c761c7b8ad0dc64e9b3a550c6fb1ff646529d4a530fa5d39cffa3",
+      "git_blob": "f964a79b36e16b820984c79d5f8eb8850765ffae",
+      "bytes": 14014
+    },
+    {
+      "path": "src/ui/Cz1FasciaPanel.h",
+      "sha256": "282a4657935284f4b698c378214fa51e0fc855f128be318118a3045ad3d30b3b",
+      "git_blob": "08953b771008ac5c8ed815951ef96e14d74c924b",
+      "bytes": 4418
+    },
+    {
+      "path": "src/suite/PatchBrowserComponent.h",
+      "sha256": "fd55f26725f5022097fdb86977c88bedf354d801fcfdecac11688e2319893b45",
+      "git_blob": "42b81b914ca283883d81cbf76c7b2c943860b62e",
+      "bytes": 68154
+    },
+    {
+      "path": "src/suite/PostFxRack.h",
+      "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907",
+      "git_blob": "0847b3003ad7d47912af2da54a194bef3a6f3fff",
+      "bytes": 22711
+    },
+    {
+      "path": "src/suite/AbSlots.h",
+      "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c",
+      "git_blob": "3a6464af65641aeb49b004edb82533d2a714d20e",
+      "bytes": 3444
+    },
+    {
+      "path": "src/suite/AnalogUnisonStrip.h",
+      "sha256": "e053f17f0531a3bf13025a5e2fb13ff045104f395e0102c859962b805e03c653",
+      "git_blob": "a6afc76020c3e33fc64798c11d76260290c3f6c2",
+      "bytes": 37240
+    },
+    {
+      "path": "src/suite/MidiOutFramer.h",
+      "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a",
+      "git_blob": "ff953dbff96bdcaed95fef9608277c67cc2384e9",
+      "bytes": 6293
+    },
+    {
+      "path": "src/suite/SafetyLimiter.h",
+      "sha256": "c10501efd31744c3e43f226ae58fc20c96ca3aab411742fe19018b7099eeccc2",
+      "git_blob": "9b76975a9b7a796c3175dd76a799b6a0ec657331",
+      "bytes": 10851
+    },
+    {
+      "path": "src/suite/SuiteToolbar.h",
+      "sha256": "67a9ec06a9e2f37c9a9ed1baa83be90934e9b0ababfa8c16ce22c0b0e6cf825b",
+      "git_blob": "785dd6ea31853fa016841bbfcb3c7f1ab540bdc7",
+      "bytes": 23953
+    },
+    {
+      "path": "src/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "git_blob": "f459672852494c6de21659d30562a76d7a3a4ee7",
+      "bytes": 7207
+    },
+    {
+      "path": "src/suite/AnalogUnisonEnsemble.h",
+      "sha256": "2d2f188459a62d31fd888c7d05cb334fc805791f1c670df64ba66022ab1298f7",
+      "git_blob": "b51019d4bac1248392c5920df6f94ecd5df3eab9",
+      "bytes": 13365
+    },
+    {
+      "path": "src/suite/WavDragButton.h",
+      "sha256": "115e65506fafa83aee27c5015b811e01da8458ce82b2d29b70c252b4763822d3",
+      "git_blob": "4499cbe4652d77e4d58558f1d5d29c67c9231df2",
+      "bytes": 6557
+    },
+    {
+      "path": "src/suite/ExtendedSettings.h",
+      "sha256": "33f6467aa8ec50a36837e6cfb6d0f456d644590cbd1ea30d5b60b603bed5fdca",
+      "git_blob": "0ae5dc96f600ee805bcd75bac7dc68390f39cde4",
+      "bytes": 37325
+    },
+    {
+      "path": "src/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "git_blob": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+      "bytes": 3703
+    },
+    {
+      "path": "src/suite/MidiCcMapping.h",
+      "sha256": "8964ec69a2bf2d463f657a89bd8c526edaeed14f51c95565a86b5425e9a5b476",
+      "git_blob": "445699c7da3ec03509107991056ca79f71432ead",
+      "bytes": 33711
+    },
+    {
+      "path": "src/suite/PatchBankManager.h",
+      "sha256": "6e140fd591d77fa692e2aa39ddaf737cc71c35299f2434c28549b4e43fc8df02",
+      "git_blob": "5e08a9dbe1db3ce8b9413b0c9537767b053ccdba",
+      "bytes": 52923
+    },
+    {
+      "path": "src/suite/SectionZoom.h",
+      "sha256": "3fa7bd0f90a5113e550d99e799fb530a033ce9e594f572a7342ea91db5fb99fb",
+      "git_blob": "0a006c3bfce9ed488fb36031bc53721855edce75",
+      "bytes": 16726
+    },
+    {
+      "path": "src/suite/LastSessionState.h",
+      "sha256": "7d4fec8b8ac1b4dcc71a9d0362d87d6afac2af1e07ad8f09dee79cb8f635c4e7",
+      "git_blob": "d9d263c1357e9f603f4469012ad292fb576b5015",
+      "bytes": 12736
+    },
+    {
+      "path": "src/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "git_blob": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+      "bytes": 8962
+    },
+    {
+      "path": "src/suite/ParameterUndo.h",
+      "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc",
+      "git_blob": "a25e89bb99a26f3430d821c17035b202b4980550",
+      "bytes": 2928
+    },
+    {
+      "path": "src/suite/ExtendedSettingsDialog.h",
+      "sha256": "e1e835f1bba3eb5daa4fd4650bd3aa9927acda349e87198d603db20a6b7da0bf",
+      "git_blob": "a92941d03568a1b199245a23b3a317692b2fb5bb",
+      "bytes": 39487
+    },
+    {
+      "path": "src/plugin/PluginEditor.cpp",
+      "sha256": "9ca799990e1661cc85a7b97da2b5590fbebd804d38175a719f7ff5bff1b41829",
+      "git_blob": "e0b02033185d3d047072df740de30090ce9f92ff",
+      "bytes": 33147
+    },
+    {
+      "path": "src/plugin/PluginProcessor.h",
+      "sha256": "46ed50a453c1e4aac44c918bcbad40331bb743aaa36cfa24d3be978201904d22",
+      "git_blob": "7c57b34d3f5c1200b6abffe4f8c9802413708e4c",
+      "bytes": 15368
+    },
+    {
+      "path": "src/plugin/PluginProcessor.cpp",
+      "sha256": "97560211d2dba365b9aa27af0316f5088121a4933ba8eae33bf8782f62f67e06",
+      "git_blob": "7e16776b9ba2633872a916c0cad3846712ccd26f",
+      "bytes": 88344
+    },
+    {
+      "path": "src/plugin/PluginEditor.h",
+      "sha256": "6d2381a63120782c202234baa662054395ed43d560d713725350894eb15317f1",
+      "git_blob": "362f33ad608a7305c2b4c880c23348031b4122b0",
+      "bytes": 3415
+    },
+    {
+      "path": "src/plugin/Cz1Params.h",
+      "sha256": "caaa9075cd14392085642343f990290acbf3ff4b91ccd233572d52686640b1be",
+      "git_blob": "bc171a0230364ec03839db8107f6d1c3c8320320",
+      "bytes": 12786
+    },
+    {
+      "path": "src/dsp/Cz1StandaloneEngine.h",
+      "sha256": "73317cf4af08ec548d0228b9bc7c251ac14195beb49aa7ab4c15c1b3714706ed",
+      "git_blob": "7092bead5afd103740c70a4db783d9013d739445",
+      "bytes": 5591
+    },
+    {
+      "path": "src/dsp/Cz1StandaloneEngine.cpp",
+      "sha256": "81a9b01b9889617fd2a3ca6d963aa729916f4a79a68398b0ded6419a6839f09f",
+      "git_blob": "6305297c5459e34d0e8228278ec40af207a958a9",
+      "bytes": 31757
+    }
+  ],
+  "r2": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "862186d9a1d4512268e5bb4cf503aa78a411c939a23aa6a5489c464689ff0172",
+      "git_blob": "9d0834b2685f3798f912770213705c686925d541",
+      "bytes": 5745
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "bytes": 16726
+    },
+    {
+      "path": "README.md",
+      "sha256": "77715fa4883462c1f69a6db4cddc1f975ed5b131002343d5da1514b5eb8c1dcb",
+      "git_blob": "b6ed44f74c503305e6158bc19a18ea781778f66d",
+      "bytes": 7640
+    },
+    {
+      "path": "VERSION",
+      "sha256": "2e376439ec341f14ae018b8aa4796b9336702e6a59d6c42b91f61d84baac9807",
+      "git_blob": "0f82685331ef8ea53ea75a36a23cb1177f0597b4",
+      "bytes": 6
+    },
+    {
+      "path": "assets/icon.png",
+      "sha256": "c8be63f360d9367d923c9b23f772474bf2b49c98ec2688e043da92225c93ff6e",
+      "git_blob": "3147164cdd91b8d20aa8e20d86e5d2b5af065b2d",
+      "bytes": 1038442
+    },
+    {
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250",
+      "git_blob": "9d0a720e7b35652381fa4a42e81f1757b120a0e1",
+      "bytes": 4964
+    },
+    {
+      "path": "docs/ENGINE.md",
+      "sha256": "a471cdad83fe3078bb0b4eb28bdd60755e7dd76a6b723f0a74d23781e8899001",
+      "git_blob": "94104884d485c168361d78a524809ed1b29ec341",
+      "bytes": 50451
+    },
+    {
+      "path": "docs/SYSEX.md",
+      "sha256": "b2eb2ff6b3acdb829b434995b53a3bd3c8b285a2960ba4ca6fcc9497217f00af",
+      "git_blob": "1422460d0e71ef43c1ebd62143508393e9658c3e",
+      "bytes": 22987
+    },
+    {
+      "path": "dsp/AnalogUnison.h",
+      "sha256": "0a4c1c7f7313c88e38b732165b37b1f0bfd75a0466db3abc8317b54422527a8a",
+      "git_blob": "d5b4a6fdac8c4ed8b7d39db5e58c0ca09ff499ee",
+      "bytes": 7071
+    },
+    {
+      "path": "dsp/DsiPack.h",
+      "sha256": "c3079d7fdfe162e7814f96568760a6a137419d903b94b7c452ddf06c79bbd5cc",
+      "git_blob": "5c6c89e522371ac4428afb8b52008675c19ac695",
+      "bytes": 1210
+    },
+    {
+      "path": "dsp/Dsp.h",
+      "sha256": "20ddffa0d2dbbe2f24d94907adf9e6b1c7b7e9fe31cf035e08ed7ae956f75b38",
+      "git_blob": "772891d791948b0e6130f3fc7696db0d0e76bfa1",
+      "bytes": 14843
+    },
+    {
+      "path": "dsp/Engine.cpp",
+      "sha256": "b9b62d46f1235e90874cc2d215eef33c082b25ae096a558fbc01c20a7051b9fa",
+      "git_blob": "8cf743c3ff822b1a4248bf814ee9dd896996258d",
+      "bytes": 95598
+    },
+    {
+      "path": "dsp/Engine.h",
+      "sha256": "932a1cecbe8e544ab5c340928552c51a3d3ba895672b8f0bf79b4c0ca2cb8067",
+      "git_blob": "26cf8b69ea3cf2ffe9ce47518544d898f674956b",
+      "bytes": 15419
+    },
+    {
+      "path": "dsp/Fx.h",
+      "sha256": "59f10518d1f9a9053b589fdd1ce2cad4382cbadf8a7b81124cc7bce7dfdf579d",
+      "git_blob": "88c6dce0f1e0849589fccd7c6aef96fa4416435b",
+      "bytes": 21472
+    },
+    {
+      "path": "dsp/P08Program.cpp",
+      "sha256": "86d5ff8f967e4344d104f5cb05d897fb6335d51c918a9f199f26fcb76df9235d",
+      "git_blob": "21f3da6ae69346b57793670542e95a9553c31950",
+      "bytes": 12032
+    },
+    {
+      "path": "dsp/P08Program.h",
+      "sha256": "d499f5555467bd36ef58fce6c085527e151fdd0506cfc0c15733874d75536f05",
+      "git_blob": "c77665c4fa31a4812f735d767250c987339bd527",
+      "bytes": 790
+    },
+    {
+      "path": "dsp/P08Syx.cpp",
+      "sha256": "693a498f266f300778c6ffe0649e6028e1f64bcfbb8a61e0b79174a99e23e0a8",
+      "git_blob": "11c71436a595765e111761e61cb2a04658346295",
+      "bytes": 1912
+    },
+    {
+      "path": "dsp/P08Syx.h",
+      "sha256": "1104beda6559afbd66b90de45c89aa7059b158646b7690e65f7b1d6ca0fe8165",
+      "git_blob": "19ac5dec5ec4449d3c813f268a433cfa2441a8b7",
+      "bytes": 876
+    },
+    {
+      "path": "dsp/Params.cpp",
+      "sha256": "5f43b2d33fca5550d011f9c2961f4693479518d3ea0132c4a47a28f050206de5",
+      "git_blob": "c87fe1cd3077d2055f9642f623c58c5801a80beb",
+      "bytes": 11502
+    },
+    {
+      "path": "dsp/Params.h",
+      "sha256": "399416cc79be24e106cdb7f14af9313e4e558da5655dd8231753a5d38e514e63",
+      "git_blob": "59644385a641ce0c7748983ceae032b636bab23f",
+      "bytes": 7640
+    },
+    {
+      "path": "dsp/Rev2Midi.cpp",
+      "sha256": "8a81412f38b45c99c24519b2a6eda62b1809770d283f56776b3f9d6a0f0c337e",
+      "git_blob": "a188af425ab005d48a3c841f6384f26223b379ea",
+      "bytes": 4985
+    },
+    {
+      "path": "dsp/Rev2Midi.h",
+      "sha256": "2335031f6767062cf96828affd0b15779a42f9cdcf99c8f40348a78a5751a41e",
+      "git_blob": "9c1885c06bbc4da8369e054624b09710884b31e6",
+      "bytes": 940
+    },
+    {
+      "path": "dsp/Rev2Syx.cpp",
+      "sha256": "27088ff14f029cc57f9934abf61eb1fa70390deafaf58c6bd34d15de38360561",
+      "git_blob": "bf305adacf3f4ce031ec6ce182acd1cb21bb4267",
+      "bytes": 7307
+    },
+    {
+      "path": "dsp/Rev2Syx.h",
+      "sha256": "c439af42b7981e9d871ee3382fc93c5032d3e55f2456fd9228a7371ce4902722",
+      "git_blob": "f2205a5cd33c3d17cbb23f58d51bfa34096c6ec8",
+      "bytes": 1026
+    },
+    {
+      "path": "fonts/OFL-Saira.txt",
+      "sha256": "f2665d4718b452b3818a877191355ac884a6b9b419d35408fe7ee487e9e8f30f",
+      "git_blob": "38d9b88131f7d2f8ef7fdb0d48e4c9e8aa3fd35d",
+      "bytes": 4386
+    },
+    {
+      "path": "fonts/Saira-Bold.ttf",
+      "sha256": "b34ccdb897c9bdc522d3b146562d3774d16aa011dae8320f315a4e0d62dbd616",
+      "git_blob": "fb0b11466d1b4a2bcd5234609f740f5fbb6b0c2e",
+      "bytes": 82976
+    },
+    {
+      "path": "fonts/Saira-ExpandedExtraBold.ttf",
+      "sha256": "4074d8f150ca2886763899598209857999094688932d83c45c874e8683d94000",
+      "git_blob": "31570590b84dce558e4026e86b43a4e43a90ccbd",
+      "bytes": 83420
+    },
+    {
+      "path": "fonts/Saira-SemiCondensedBold.ttf",
+      "sha256": "925b866ddbb9ef859aebbc071c0630ea0a2b59c77cf89e6966a57250b35575eb",
+      "git_blob": "6e8258aed2ad9b3b19b48ce00a5713a068c01fbd",
+      "bytes": 83448
+    },
+    {
+      "path": "fonts/Saira-SemiCondensedMedium.ttf",
+      "sha256": "1be1527f6411ccfdbe2d7d442f0e94a3bc40fb98565bfcf6c8ced3702949e00e",
+      "git_blob": "eb3666f66452e21fe920efa4b51785dc370cf216",
+      "bytes": 83532
+    },
+    {
+      "path": "presets/Alan-M_Prophet_08_Patches_rev4.syx",
+      "sha256": "2b5f95e6c4987d8c3b0ddaca1a7bf4a824082960c3192dcc9ac6e245f6001633",
+      "git_blob": "f3dcb1d48ac72688822eb79afda9ea73c7237db8",
+      "bytes": 57088
+    },
+    {
+      "path": "src/PanelDialog.h",
+      "sha256": "ebf5d096991ab9f42a3cb1e699f1489d986f186f214fe725eeccb9c2fc7c1a77",
+      "git_blob": "a8f8a4707eae2af3e4d351ba16896529a9110aa9",
+      "bytes": 2970
+    },
+    {
+      "path": "src/PatchFolderIO.h",
+      "sha256": "3063c8b5d94a86485b967e7956f890b4fdf3117ef3432d3f45e7839b2fef8832",
+      "git_blob": "5d29b3f1a5953d063bc33c3ef62030387a280106",
+      "bytes": 8400
+    },
+    {
+      "path": "src/PluginEditor.cpp",
+      "sha256": "5dfeed62fbb3e133adaddadf7d81e100108b6641bf45ee9a4d23bd456af63a8b",
+      "git_blob": "c7e70c6b5def1048b728ed7cb7a0db7476ca54c2",
+      "bytes": 173513
+    },
+    {
+      "path": "src/PluginEditor.h",
+      "sha256": "915bcf8eef48f6b15fb37ee0438f98fe976a7a3c31118e5de119d610132ce27c",
+      "git_blob": "2a2d4473f906fe7ff2ad8fde865b4b46e3e89184",
+      "bytes": 7275
+    },
+    {
+      "path": "src/PluginProcessor.cpp",
+      "sha256": "05dfc2b5c7a00e558f240441618036f75189ef3c2ad637cbc616157a3b8b917d",
+      "git_blob": "9cbf915176d642ede95aaa5c2c4bbf11fb92cb47",
+      "bytes": 80910
+    },
+    {
+      "path": "src/PluginProcessor.h",
+      "sha256": "85e9e14cd33d719f6801f239a155012c360e7561b6033734a0feb5b4028a2ff2",
+      "git_blob": "70aa2318f089325ced2b4b28f1ff7c2982e32304",
+      "bytes": 15899
+    },
+    {
+      "path": "src/SectionZoom.h",
+      "sha256": "ee5a692310cc79f00066db74d1dee6ebb09b08b1d89168d6c37b419cee990d55",
+      "git_blob": "c58668592cbc0ac10a1fcda8494c1e1c9614cebd",
+      "bytes": 17611
+    },
+    {
+      "path": "src/SwtdHelp.h",
+      "sha256": "401d8f1cbdc020946cb6d1803e880aec59eeeb6e5826ddbf21bf1e7163a7c91b",
+      "git_blob": "3bf30acb07f0218aac85349c067c49716c807e00",
+      "bytes": 14350
+    },
+    {
+      "path": "src/TipsText.h",
+      "sha256": "ddff54c0e82bdada85cb54caad522692b4167149e9b9d47fb317671ecc521d39",
+      "git_blob": "f4f7001022677543c724c05bfcb16e5e5ec15da2",
+      "bytes": 10058
+    },
+    {
+      "path": "src/WindowSize.h",
+      "sha256": "cdc21a8f06c5d88431522c32c0b0b1c5222a9afead0b3d91057e6dd7a713562b",
+      "git_blob": "a469d07cd3cc311bb417791ccafc2fd23ad93274",
+      "bytes": 1061
+    },
+    {
+      "path": "src/suite/AbSlots.h",
+      "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c",
+      "git_blob": "3a6464af65641aeb49b004edb82533d2a714d20e",
+      "bytes": 3444
+    },
+    {
+      "path": "src/suite/ExtendedSettings.h",
+      "sha256": "2bbf06755ac2d8fb10326d863c32baf8e6f6e7e87768582304dd905369c85334",
+      "git_blob": "68bd1e17581f5213d3f6049109c2a79657f49952",
+      "bytes": 36591
+    },
+    {
+      "path": "src/suite/ExtendedSettingsDialog.h",
+      "sha256": "6d91f035c056dbffd81853e7e6d0437b8340d6fbfad869a97f5d5e9f95e502c4",
+      "git_blob": "e7754899b45e5073929e4cefdfdf12bbd53af17c",
+      "bytes": 37716
+    },
+    {
+      "path": "src/suite/LastSessionState.h",
+      "sha256": "a773715403b5c1c2f64c0b7bd416178c2c8c702394d3d33cc217476255d1bf46",
+      "git_blob": "33497142cdbf40e9a726d31dcf257b4315614699",
+      "bytes": 12488
+    },
+    {
+      "path": "src/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "git_blob": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+      "bytes": 3703
+    },
+    {
+      "path": "src/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "git_blob": "f459672852494c6de21659d30562a76d7a3a4ee7",
+      "bytes": 7207
+    },
+    {
+      "path": "src/suite/MidiCcMapping.h",
+      "sha256": "fb83e2d96aa35802215549d6bcdf84c08d56c4b1d3b6666f8690e65922316913",
+      "git_blob": "1d0e923de1a3278a7acbf4b60c4e6e1cc443f1ac",
+      "bytes": 37354
+    },
+    {
+      "path": "src/suite/MidiOutFramer.h",
+      "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a",
+      "git_blob": "ff953dbff96bdcaed95fef9608277c67cc2384e9",
+      "bytes": 6293
+    },
+    {
+      "path": "src/suite/ParameterUndo.h",
+      "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc",
+      "git_blob": "a25e89bb99a26f3430d821c17035b202b4980550",
+      "bytes": 2928
+    },
+    {
+      "path": "src/suite/PatchBankManager.h",
+      "sha256": "c5620dea0e1d6137aaa07075dc6b65a71b0e5d90d3c3bf594689dabd8f532fff",
+      "git_blob": "271ad1419d2aa21fd8a091cf5ad4d8244fd225bf",
+      "bytes": 50487
+    },
+    {
+      "path": "src/suite/PatchBrowserComponent.h",
+      "sha256": "4cdf35852eca5ffe638c8e1d0a89a1c08d61d73d1b0a0ffade3b94b15a3ba8ec",
+      "git_blob": "a15ab9945937b49989fae2e7a4f752a5a05a0052",
+      "bytes": 56068
+    },
+    {
+      "path": "src/suite/PostFxRack.h",
+      "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907",
+      "git_blob": "0847b3003ad7d47912af2da54a194bef3a6f3fff",
+      "bytes": 22711
+    },
+    {
+      "path": "src/suite/SafetyLimiter.h",
+      "sha256": "78b7f5291a870685af871686c4e861a0f0d1ab04eaa55409dff4cfc559cd892a",
+      "git_blob": "5f9e43647f07d250da8023612b8b0246a73d297b",
+      "bytes": 10832
+    },
+    {
+      "path": "src/suite/SectionZoom.h",
+      "sha256": "ba83b69c473451edc643d7d4405224f657230cb7fec0d72f113db1c30aa4546e",
+      "git_blob": "8e423298d2d0ad02728cb53b8b329a93b18977d7",
+      "bytes": 16640
+    },
+    {
+      "path": "src/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "git_blob": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+      "bytes": 8962
+    },
+    {
+      "path": "src/suite/SuiteToolbar.h",
+      "sha256": "73b50afc727e0d57e9ee10c7fd25dd72222ed30ee65c6a93475e0ed2914c5ad3",
+      "git_blob": "6acd1ba3e7218675011d6130bc34bdbca63f6b4e",
+      "bytes": 21818
+    },
+    {
+      "path": "src/suite/WavDragButton.h",
+      "sha256": "45288968f1fd1d05c70cf65c665be8a7c4156d02305a8522dd8448e58cc38c93",
+      "git_blob": "d60e7e22ec8bf9957558338bf263f00eaf1c7ae0",
+      "bytes": 6026
+    },
+    {
+      "path": "src/ui/Look.cpp",
+      "sha256": "9f078a7d13564337d06d3645f384fa0fcf49107666efd2aa7ecb89be13a32ed1",
+      "git_blob": "7d92c7914321d3fb1cdcd91c02218a57955b95d2",
+      "bytes": 31522
+    },
+    {
+      "path": "src/ui/Look.h",
+      "sha256": "18547f6664b80831df17c9e2af1353e33405000738c9aa51e44471c673b0507b",
+      "git_blob": "dfd01deee7dac5df9ac29a2f4458e4b0ff526b7f",
+      "bytes": 5547
+    },
+    {
+      "path": "src/ui/Render.cpp",
+      "sha256": "35f47bce747515dc7a2407fc8fba52762e034b3483774721da92a193683ab794",
+      "git_blob": "5f7a44278ef2d5aebcd46f0d5203990569f2aa11",
+      "bytes": 12355
+    },
+    {
+      "path": "src/ui/Render.h",
+      "sha256": "6b263c8e954477e457467bb96269e3856125f08e36b037b0faa4af2c75dc0c99",
+      "git_blob": "d2086cc26d74832ade359528c4c430245a7f03de",
+      "bytes": 1061
+    }
+  ],
+  "vanguard": [
+    {
+      "path": "README.md",
+      "sha256": "47d20170053855d2906ffb4c768d1f88c619eb6622fa55a16b3782728a4700ce",
+      "git_blob": "d0f47d20236c7c376f7b89afbf3635244c7e0a37",
+      "bytes": 4468
+    },
+    {
+      "path": "VERSION",
+      "sha256": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+      "git_blob": "7dea76edb3dc51b6e5e8223e9f941a35c1e364d6",
+      "bytes": 6
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "bytes": 16726
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "b50a9a1612a55cf9a051b27269ba205b2b168a261399abb1134deefb9667b553",
+      "git_blob": "351d10c17033134036d6dbc96a36b1a927996c16",
+      "bytes": 9289
+    },
+    {
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "5e170bfa97472d33822c3fd8cd3af2d7de0c10c51a7bd6eb04c4111cabb94f0c",
+      "git_blob": "739aeaf16e7503e80384a3669e143778ef52e318",
+      "bytes": 4954
+    },
+    {
+      "path": "assets/icon.png",
+      "sha256": "ae98047ad2c35a513b1c8514f63697b71a2d22a275dc3878adb9098800b27e38",
+      "git_blob": "f05f0434adf8be3cf480162b825529ba92dd84c6",
+      "bytes": 38181
+    },
+    {
+      "path": "fonts/Archivo-BoldItalic.ttf",
+      "sha256": "2a6a93a878804257237ce188ab31245fa4b8a0fb1c29a4b34588e8e1ed642b1d",
+      "git_blob": "47b9a9d61d521253ded3a9213cf4af56e803888c",
+      "bytes": 205336
+    },
+    {
+      "path": "fonts/Jost-Bold.ttf",
+      "sha256": "800a5b8d9e7047a3854f3a46c0295ed22b52dae61c399b18572dc4ac2d95cb3e",
+      "git_blob": "7b6b3903ad14fa915cd8314d25ba748dff3b066c",
+      "bytes": 61116
+    },
+    {
+      "path": "fonts/OFL-Archivo.txt",
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "git_blob": "8597481ebc941863ab228e79ea4305507cd73cc6",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/ArchivoCondensed-Bold.ttf",
+      "sha256": "8e2e9499adb31d79a5f50079c4a350dc4083f16a9b4826a3f464eebbfdcf7fc3",
+      "git_blob": "d48a5fa02c5a6185a1dac63a0a1f5421eb136be4",
+      "bytes": 186648
+    },
+    {
+      "path": "fonts/Archivo-SemiBoldItalic.ttf",
+      "sha256": "77eee24151e8e6f6f4d8b91a1219efb8cf6f46f4a8f591afbdc6a50becd16ef5",
+      "git_blob": "3546ae07902d48cd1eef1786dd6a99d18f1ca97a",
+      "bytes": 206492
+    },
+    {
+      "path": "fonts/OFL-Jost.txt",
+      "sha256": "78d701b31d17b61f6edc97e9bc4b9ca1f7514d358882f03db3d7bc574742b8bc",
+      "git_blob": "efaf2b10e7d631894af4b41ad053bbddc2a8b28b",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/ArchivoSemiCondensed-Bold.ttf",
+      "sha256": "ed002e0a86cfd2fb1d04c9e204b412b5056ec62a9dc8b86e03325ad2fbfe6219",
+      "git_blob": "bd8ad806d422b4db26aee40a4481e5aafd0c99f0",
+      "bytes": 190508
+    },
+    {
+      "path": "fonts/JetBrainsMono-Medium.ttf",
+      "sha256": "d16e6dc99672734698d629705f617c79f6eb6040f5113efe3a145204dc988109",
+      "git_blob": "dc2e5d08677d603b6755dc6c34fc8ad9aa6fc8a5",
+      "bytes": 270316
+    },
+    {
+      "path": "fonts/Jost-SemiBold.ttf",
+      "sha256": "51e3c529fad34a2769f7d4f58312ce0d286bd162b69aee74a65c0848d9c86f94",
+      "git_blob": "696edcba37985cb98f96e58de7a05a81803ed84a",
+      "bytes": 61176
+    },
+    {
+      "path": "fonts/ArchivoCondensed-BoldItalic.ttf",
+      "sha256": "dc685afb8ad8aac6cf4cd4fd541d77c6ed73aabcd27fbe53fa0ac638917baa1a",
+      "git_blob": "1eb019187234e7156e16491bce0c1f87c6bc227e",
+      "bytes": 199304
+    },
+    {
+      "path": "fonts/OFL-JetBrainsMono.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "git_blob": "821a3dac22aff15a1f1c9689a1d79c45bb58ca39",
+      "bytes": 4399
+    },
+    {
+      "path": "fonts/Jost-Medium.ttf",
+      "sha256": "847a629bf8bd4579d19f1779219410ef49bc6de5c98623551c64721fef54f6c0",
+      "git_blob": "a23ec26054ede31b3b073f21baf1f8cd5321d2d9",
+      "bytes": 61176
+    },
+    {
+      "path": "presets/README.md",
+      "sha256": "003abf1bc6654bae152788a80023d7a2a856b9325e0cea5a9e162968e90af765",
+      "git_blob": "e1b82dedf6493a8ab703cfb597cf25698ba82f70",
+      "bytes": 1048
+    },
+    {
+      "path": "presets/Alan_M_Vanguard_Bank_A.fxb",
+      "sha256": "921ab351f7eccb156f2dd4e1e3a4a0431f52444377f320c5a0a0b6d008b033bc",
+      "git_blob": "d871a534808cdb239f1a5b05f5e7e0cd398ff1a4",
+      "bytes": 56476
+    },
+    {
+      "path": "src/ui/VanguardPanel.cpp",
+      "sha256": "585cbe782c689821d0f75c124aa9386360a8717e9190c7f54c581b5726daec01",
+      "git_blob": "9c4486fcc4a954b3ca20df389f1cf1213e428db9",
+      "bytes": 35439
+    },
+    {
+      "path": "src/ui/VanguardPanel.h",
+      "sha256": "0d3ada37089986071c29251080be434d14a6e60c623e6417b8aba66f38bdcd60",
+      "git_blob": "651785139bcb39e539184e201a3b8eda7ab50c43",
+      "bytes": 5774
+    },
+    {
+      "path": "src/ui/VanguardFonts.h",
+      "sha256": "cf6f9d0f697c503d4a4ae0052b3ef3485d76f9fc1aa2ac0dad4bb7b79ea60a10",
+      "git_blob": "5d7f68492a69e486d2917f7b62213384cd40c5c2",
+      "bytes": 3003
+    },
+    {
+      "path": "src/ui/VanguardWidgets.h",
+      "sha256": "b4ea6b34460c245419420a01b7d5448311a1d32a4ab9db18469dfc9d4ba878e0",
+      "git_blob": "bba23d61ca245a1478e27dc74bb6c425c7e7f5c6",
+      "bytes": 61623
+    },
+    {
+      "path": "src/suite/PatchBrowserComponent.h",
+      "sha256": "fd55f26725f5022097fdb86977c88bedf354d801fcfdecac11688e2319893b45",
+      "git_blob": "42b81b914ca283883d81cbf76c7b2c943860b62e",
+      "bytes": 68154
+    },
+    {
+      "path": "src/suite/PostFxRack.h",
+      "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907",
+      "git_blob": "0847b3003ad7d47912af2da54a194bef3a6f3fff",
+      "bytes": 22711
+    },
+    {
+      "path": "src/suite/AbSlots.h",
+      "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c",
+      "git_blob": "3a6464af65641aeb49b004edb82533d2a714d20e",
+      "bytes": 3444
+    },
+    {
+      "path": "src/suite/AnalogUnisonStrip.h",
+      "sha256": "e053f17f0531a3bf13025a5e2fb13ff045104f395e0102c859962b805e03c653",
+      "git_blob": "a6afc76020c3e33fc64798c11d76260290c3f6c2",
+      "bytes": 37240
+    },
+    {
+      "path": "src/suite/MidiOutFramer.h",
+      "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a",
+      "git_blob": "ff953dbff96bdcaed95fef9608277c67cc2384e9",
+      "bytes": 6293
+    },
+    {
+      "path": "src/suite/SafetyLimiter.h",
+      "sha256": "c10501efd31744c3e43f226ae58fc20c96ca3aab411742fe19018b7099eeccc2",
+      "git_blob": "9b76975a9b7a796c3175dd76a799b6a0ec657331",
+      "bytes": 10851
+    },
+    {
+      "path": "src/suite/SuiteToolbar.h",
+      "sha256": "67a9ec06a9e2f37c9a9ed1baa83be90934e9b0ababfa8c16ce22c0b0e6cf825b",
+      "git_blob": "785dd6ea31853fa016841bbfcb3c7f1ab540bdc7",
+      "bytes": 23953
+    },
+    {
+      "path": "src/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "git_blob": "f459672852494c6de21659d30562a76d7a3a4ee7",
+      "bytes": 7207
+    },
+    {
+      "path": "src/suite/AnalogUnisonEnsemble.h",
+      "sha256": "2d2f188459a62d31fd888c7d05cb334fc805791f1c670df64ba66022ab1298f7",
+      "git_blob": "b51019d4bac1248392c5920df6f94ecd5df3eab9",
+      "bytes": 13365
+    },
+    {
+      "path": "src/suite/WavDragButton.h",
+      "sha256": "115e65506fafa83aee27c5015b811e01da8458ce82b2d29b70c252b4763822d3",
+      "git_blob": "4499cbe4652d77e4d58558f1d5d29c67c9231df2",
+      "bytes": 6557
+    },
+    {
+      "path": "src/suite/ExtendedSettings.h",
+      "sha256": "4b0e5ed210ee4fb97d3efd8fd7f340c77bf7cb764b2765d55e6ae2dfd66c2c6a",
+      "git_blob": "5d9d589ad7bf722b03477d161075820c0ce87b04",
+      "bytes": 37394
+    },
+    {
+      "path": "src/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "git_blob": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+      "bytes": 3703
+    },
+    {
+      "path": "src/suite/MidiCcMapping.h",
+      "sha256": "8964ec69a2bf2d463f657a89bd8c526edaeed14f51c95565a86b5425e9a5b476",
+      "git_blob": "445699c7da3ec03509107991056ca79f71432ead",
+      "bytes": 33711
+    },
+    {
+      "path": "src/suite/PatchBankManager.h",
+      "sha256": "6e140fd591d77fa692e2aa39ddaf737cc71c35299f2434c28549b4e43fc8df02",
+      "git_blob": "5e08a9dbe1db3ce8b9413b0c9537767b053ccdba",
+      "bytes": 52923
+    },
+    {
+      "path": "src/suite/SectionZoom.h",
+      "sha256": "3fa7bd0f90a5113e550d99e799fb530a033ce9e594f572a7342ea91db5fb99fb",
+      "git_blob": "0a006c3bfce9ed488fb36031bc53721855edce75",
+      "bytes": 16726
+    },
+    {
+      "path": "src/suite/LastSessionState.h",
+      "sha256": "90d729e54954979c1453c2447d1cf3f58a9d8b7720973c39f6d5e514797c44eb",
+      "git_blob": "2ce128fa2a81bdc484144a9fa8f819003d8cc3aa",
+      "bytes": 12846
+    },
+    {
+      "path": "src/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "git_blob": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+      "bytes": 8962
+    },
+    {
+      "path": "src/suite/ParameterUndo.h",
+      "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc",
+      "git_blob": "a25e89bb99a26f3430d821c17035b202b4980550",
+      "bytes": 2928
+    },
+    {
+      "path": "src/suite/ExtendedSettingsDialog.h",
+      "sha256": "90f2eb64765dee74071ade842380929ad18de167cc5ab8266d32733412a40906",
+      "git_blob": "e936889988b503fdffd51f3234dcb9a35095e5ac",
+      "bytes": 39299
+    },
+    {
+      "path": "src/plugin/PluginEditor.cpp",
+      "sha256": "777a367c498deba4b654c0893bd443a8085cd76a606ac850ca573bf75173c327",
+      "git_blob": "c269fde162e65becef31e4d6082a48dadfc7274e",
+      "bytes": 31264
+    },
+    {
+      "path": "src/plugin/PluginProcessor.h",
+      "sha256": "5328d6243a1c0677159b3366fcb4f73974e04255fe7434017f883cd2d44ac6c3",
+      "git_blob": "30f77914608f49bc0db542b013d1fb5d06d91179",
+      "bytes": 12370
+    },
+    {
+      "path": "src/plugin/PluginProcessor.cpp",
+      "sha256": "521417e5c9c457cd6b3d6a9453ca5e1c79b5bf1104dc03cdda67d6174b30539b",
+      "git_blob": "9a16fe1f7af915e23e40c73ba58010ad4f474ee4",
+      "bytes": 82661
+    },
+    {
+      "path": "src/plugin/PluginEditor.h",
+      "sha256": "68b41bf3a3bebd6c71864c9dbd6822bdf340a90adf66e8631f7a40a1eae34a82",
+      "git_blob": "df7dab5ac888f3424a72102213aa63766628c7e3",
+      "bytes": 3841
+    },
+    {
+      "path": "src/plugin/VanguardParams.h",
+      "sha256": "19e5ed00c77d42417d46b1bb1018d257db57a858cb150856a31ccc5f965dced5",
+      "git_blob": "d413ec66927d5758f459e25f9a088d1e0654a813",
+      "bytes": 40478
+    },
+    {
+      "path": "src/dsp/VanguardEffects.cpp",
+      "sha256": "bf1aaeb90397f7e6027b0019a062f029cb7663ef4a71b8a9ca81b0690dc998a9",
+      "git_blob": "5d00d47b22c9982e62cd9cb5d6fdd0b39cc0bd06",
+      "bytes": 26609
+    },
+    {
+      "path": "src/dsp/VanguardEngine.h",
+      "sha256": "349f62e87b4e7f914b4f030f182ad4f58e5bacf2123600aa656fcc8da3f54371",
+      "git_blob": "8804ae171a37b33377192c18b3ea90f5becb734e",
+      "bytes": 8983
+    },
+    {
+      "path": "src/dsp/VanguardFilter.h",
+      "sha256": "50280b898bb8a61e41f5e331f8bc0ce61b29e3784b4d09f2f373d7ea6e24cb37",
+      "git_blob": "79a35f8b5d7f8094cc34a6113608e4689c62dccd",
+      "bytes": 2756
+    },
+    {
+      "path": "src/dsp/VanguardPatch.h",
+      "sha256": "4e1a28541040a503469ab668e75bc64045c2f14037422afb6b6a123d792373dc",
+      "git_blob": "6cef0d4d3b303238dc16eaa3d2a401d99c3811f6",
+      "bytes": 6445
+    },
+    {
+      "path": "src/dsp/VanguardPatch.cpp",
+      "sha256": "32aaba1ff413ba657516fd94c99b5ecbc1f807b86da9a17517d53d9269a9f042",
+      "git_blob": "adc2c159c8fa2f1e555ba452ed0c677cd15d59b7",
+      "bytes": 32086
+    },
+    {
+      "path": "src/dsp/VanguardFilter.cpp",
+      "sha256": "61ef50ed155981c28770692e885d5474c52df223178c0779be1cf530ea07227d",
+      "git_blob": "7e9c6977842b7ce619a2e0e8f1a8a87422c76ce0",
+      "bytes": 18413
+    },
+    {
+      "path": "src/dsp/VanguardOscillator.cpp",
+      "sha256": "1920c030c4a07393e95ac884cf248f8595f46bf3c1b906bdb1a98ac768c3029f",
+      "git_blob": "110bd3ba46542ce0c39e0d6188790b150186a51d",
+      "bytes": 20201
+    },
+    {
+      "path": "src/dsp/VanguardOscillator.h",
+      "sha256": "8a84674eca1cb812469a004a18563987443134949da56a072f4d40106df2c259",
+      "git_blob": "2906508d4a05dc99af21f1a6bae00a02736775be",
+      "bytes": 1853
+    },
+    {
+      "path": "src/dsp/VanguardEffects.h",
+      "sha256": "8e843e5df2f51d3717268ac9e48246de892feb7b888d49afd470b5f1fadb605c",
+      "git_blob": "2e1dea6c3f30fedefd00d83259b2827d402a90e7",
+      "bytes": 4398
+    },
+    {
+      "path": "src/dsp/VanguardEngine.cpp",
+      "sha256": "231755665299500e84830f86d736515fadb556c7ea578caa39b430ca45b7b162",
+      "git_blob": "31d2b4d604d3d8591bf1b8ef38910028e58fefbe",
+      "bytes": 34358
+    },
+    {
+      "path": "src/preset/VanguardFxb.h",
+      "sha256": "339d6f816ca60d0e768b48b3243b48bd595ecbc7db1b16d8a1101dc4bf4600b7",
+      "git_blob": "d83318e01325475e24839598af623f641356b86f",
+      "bytes": 1494
+    },
+    {
+      "path": "src/preset/VanguardFxb.cpp",
+      "sha256": "b01b4178a038e933ec37cc883d17e0f4eb80cd819b5de287b30f1d86f09217aa",
+      "git_blob": "80b8362a9b028baf87e803c98c38ae2cd8e25a13",
+      "bytes": 7863
+    }
+  ],
+  "nl3": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "30b6c1663c3f79a2e3b30e5108541a7d11958854907b3ca6030a6657484f9428",
+      "git_blob": "18ae947e82d177084472b2dc31405c22b7e1722e",
+      "bytes": 5642
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "bytes": 16726
+    },
+    {
+      "path": "README.md",
+      "sha256": "0be44dfc365a2aadf91518bf7f4c2b53a5794dc4b207b7987b77414595ac803b",
+      "git_blob": "59cbe880eef63d27826644a29f777ee8bf985ba0",
+      "bytes": 9175
+    },
+    {
+      "path": "VERSION",
+      "sha256": "ad5adcac95aff5c3ad7deea82369f78901765729dbc12933056cad1483e27f39",
+      "git_blob": "667843220966d5b3fc41ad157f74d482178d3134",
+      "bytes": 6
+    },
+    {
+      "path": "assets/icon.png",
+      "sha256": "f444f75bb12d8c8092f1ce29a8ae6eaef94e2f8010028f4c9ad8a8f5d4d76190",
+      "git_blob": "d10966c34ad951fb9178f13718dff907d9de42e2",
+      "bytes": 1307013
+    },
+    {
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250",
+      "git_blob": "9d0a720e7b35652381fa4a42e81f1757b120a0e1",
+      "bytes": 4964
+    },
+    {
+      "path": "dsp/AnalogUnison.h",
+      "sha256": "de562d8045853f67c30004b2580ce79fae9e59ad3b4d2eecb7553dd97c53e974",
+      "git_blob": "5fd5afe56ab452b395c842180a69ade146eaea0b",
+      "bytes": 4164
+    },
+    {
+      "path": "dsp/Nl3Arp.h",
+      "sha256": "31d92cb6fc6e57701c743cab1679ff0ee178ccdb53b6b7e1ef8c4e330e0a500e",
+      "git_blob": "6c2d94255f0792703eb2c63eebaf0db67c6a4287",
+      "bytes": 14131
+    },
+    {
+      "path": "dsp/Nl3Engine.cpp",
+      "sha256": "e9e1113c27759eb2105720d057a379e513efd46c638370cfb3f2a38e0f178c0f",
+      "git_blob": "bfdd4b9ca4b072d3a88a072afd60888d4cf09733",
+      "bytes": 62246
+    },
+    {
+      "path": "dsp/Nl3Engine.h",
+      "sha256": "c875973afd36d651943a9f9590656daeea1447bab13ddbfc06da797956a5d38b",
+      "git_blob": "2878eedda7d41d73a079352b1369942ded8d51a8",
+      "bytes": 10083
+    },
+    {
+      "path": "dsp/Nl3Filter.h",
+      "sha256": "823160d429c544fccd38f24655a27c9c116f6099b6c554ccb00e5a8236128389",
+      "git_blob": "ad397477f3ce21433596ab6840d7e5ebf04f8ea3",
+      "bytes": 17147
+    },
+    {
+      "path": "dsp/Nl3Midi.cpp",
+      "sha256": "49e1a2a1935e11ba7963d17c1454f88daba899adb806a691341d15f046602542",
+      "git_blob": "2a82574fdd46013b3805bdf9d72f6bf46d8a60bf",
+      "bytes": 6650
+    },
+    {
+      "path": "dsp/Nl3Midi.h",
+      "sha256": "96f9f7cab9ef8a5b386324f5e56c12a276e77b0ed2d057107fe87d9e68188f28",
+      "git_blob": "2c7468d47064e8a8ea61d625414ed6eb33ee081b",
+      "bytes": 1669
+    },
+    {
+      "path": "dsp/Nl3Mod.h",
+      "sha256": "345efd3399da7b09fa2dbdd2a70f46477bc1a47312df4b868bd61009c0281764",
+      "git_blob": "6a71863daf0926974b3f6593fae78d953e8a944c",
+      "bytes": 18411
+    },
+    {
+      "path": "dsp/Nl3Osc.h",
+      "sha256": "829b4566599fa036d8e639825d90e10777d7486bb2d728e392779bdbd9180716",
+      "git_blob": "1505f934f627d049489b9e642f6c82d1b0c4ccd7",
+      "bytes": 29854
+    },
+    {
+      "path": "dsp/Nl3Params.cpp",
+      "sha256": "700f9b19ea3a6de029a157a4b90b274c9acb63875938aef1b77252b5dc26e8ec",
+      "git_blob": "c568a13519732ec74180ab4236af38a4d42cfa07",
+      "bytes": 25026
+    },
+    {
+      "path": "dsp/Nl3Params.h",
+      "sha256": "0e9921b92ce68595faf04a6db32859ea675b853c5f86646bdde1ad34258cc7d7",
+      "git_blob": "3bd91331c55b03b8fcfb9837d2a84363fc9f0722",
+      "bytes": 5767
+    },
+    {
+      "path": "dsp/Nl3Program.cpp",
+      "sha256": "a277d06a55f58425912b8b8ec8f173d78cb772c4628a4e6da3f61e270066176d",
+      "git_blob": "e1dd2fd8c903610fb0008d1abf941797f0fae072",
+      "bytes": 3311
+    },
+    {
+      "path": "dsp/Nl3Program.h",
+      "sha256": "fda1351d7871f305c4a878aa0b0c85001ca106393b631a88e61d7ae002b09cd1",
+      "git_blob": "beb2d9bfc41ce4220a6bed776eaef7a8c79ab4a1",
+      "bytes": 2416
+    },
+    {
+      "path": "dsp/Nl3Syx.cpp",
+      "sha256": "c99a3b32287419cdbee3e45d55cf2798eb0201a3078b41805f8d01719c414867",
+      "git_blob": "8d648e909715f8710b38dd8feb3b5556a3c905ae",
+      "bytes": 26307
+    },
+    {
+      "path": "dsp/Nl3Syx.h",
+      "sha256": "86cd98c671ee591486a6161d615f51f67642cd13f80de8cf26d61f879ae1808c",
+      "git_blob": "1881547920dc248fe1dd37505f804080d33d519d",
+      "bytes": 1615
+    },
+    {
+      "path": "dsp/Nl3Tables.h",
+      "sha256": "e04f096d61fc73b6fdc9e4b576bdfb2e7f566f44bec4cddb3ba299008091218c",
+      "git_blob": "2c4f40602beead97c9eeecda09bbf55ac91b9a22",
+      "bytes": 13810
+    },
+    {
+      "path": "dsp/Nl3Voice.h",
+      "sha256": "7a6f620e8850e537b4feaadbff3eebda02edcb932743385b2736418bc613cd5c",
+      "git_blob": "648dd3ca47750bfece585bf8650f287681253515",
+      "bytes": 41908
+    },
+    {
+      "path": "fonts/ArchivoCondensed-Bold.ttf",
+      "sha256": "8e2e9499adb31d79a5f50079c4a350dc4083f16a9b4826a3f464eebbfdcf7fc3",
+      "git_blob": "d48a5fa02c5a6185a1dac63a0a1f5421eb136be4",
+      "bytes": 186648
+    },
+    {
+      "path": "fonts/ArchivoSemiCondensed-Bold.ttf",
+      "sha256": "ed002e0a86cfd2fb1d04c9e204b412b5056ec62a9dc8b86e03325ad2fbfe6219",
+      "git_blob": "bd8ad806d422b4db26aee40a4481e5aafd0c99f0",
+      "bytes": 190508
+    },
+    {
+      "path": "fonts/JetBrainsMono-Medium.ttf",
+      "sha256": "d16e6dc99672734698d629705f617c79f6eb6040f5113efe3a145204dc988109",
+      "git_blob": "dc2e5d08677d603b6755dc6c34fc8ad9aa6fc8a5",
+      "bytes": 270316
+    },
+    {
+      "path": "fonts/Jost-Medium.ttf",
+      "sha256": "847a629bf8bd4579d19f1779219410ef49bc6de5c98623551c64721fef54f6c0",
+      "git_blob": "a23ec26054ede31b3b073f21baf1f8cd5321d2d9",
+      "bytes": 61176
+    },
+    {
+      "path": "fonts/Jost-SemiBold.ttf",
+      "sha256": "51e3c529fad34a2769f7d4f58312ce0d286bd162b69aee74a65c0848d9c86f94",
+      "git_blob": "696edcba37985cb98f96e58de7a05a81803ed84a",
+      "bytes": 61176
+    },
+    {
+      "path": "fonts/Michroma-Regular.ttf",
+      "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87",
+      "git_blob": "59e8c534349962143f45b48152f80524fe9045bc",
+      "bytes": 64344
+    },
+    {
+      "path": "fonts/OFL-Archivo.txt",
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "git_blob": "8597481ebc941863ab228e79ea4305507cd73cc6",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/OFL-JetBrainsMono.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "git_blob": "821a3dac22aff15a1f1c9689a1d79c45bb58ca39",
+      "bytes": 4399
+    },
+    {
+      "path": "fonts/OFL-Jost.txt",
+      "sha256": "78d701b31d17b61f6edc97e9bc4b9ca1f7514d358882f03db3d7bc574742b8bc",
+      "git_blob": "efaf2b10e7d631894af4b41ad053bbddc2a8b28b",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/OFL-Michroma.txt",
+      "sha256": "33c39ce59a45bfb0dae3280e98bdb46be59d6d68efc62d4dc5fae90a26d2f393",
+      "git_blob": "2d0610cd97822b7b638c99f6e089ce664954de00",
+      "bytes": 4395
+    },
+    {
+      "path": "presets/Alan_M_NL2_for_NL3.syx",
+      "sha256": "acf4159a6abc208546e9427703d152f80594e4d8ca6efa5a9d721f263715818e",
+      "git_blob": "ea935c47fad72e40c93dcdb45785e5c4810e3692",
+      "bytes": 33408
+    },
+    {
+      "path": "presets/Alan_M_NL3_rev3.syx",
+      "sha256": "b6210e25dc1b149f9bb2540a09e677aa92172f4037c0635113974b8cc4b62aaf",
+      "git_blob": "007bff76e6d8589992927cb719206f78e0802828",
+      "bytes": 33408
+    },
+    {
+      "path": "src/PanelDialog.h",
+      "sha256": "9426107ac24ad522c75125648ad204504cc7ca42f2db8e516568acf3879ef74e",
+      "git_blob": "42454348bae4898cba7482e871a6b6f5fc63f5a7",
+      "bytes": 2726
+    },
+    {
+      "path": "src/PatchFolderIO.h",
+      "sha256": "9126cdf121c7db718efc28c9d998f3ab7a4b329f4683dd17d0eca641550f8e1f",
+      "git_blob": "f5b46caa30af4f2786315ce3e2c29655babde594",
+      "bytes": 9046
+    },
+    {
+      "path": "src/PluginEditor.cpp",
+      "sha256": "971a7880600ad14e6990bc1f47cc9951209fef5c64168be29ed12cf764a43668",
+      "git_blob": "44abebd47c09a60a39d8bf846c1fb5266d42ae01",
+      "bytes": 145078
+    },
+    {
+      "path": "src/PluginEditor.h",
+      "sha256": "8db37d0b6a7c4369566ec4e266580c94c3e9fd8aeb17153cad21fdc97685170b",
+      "git_blob": "555b3654103d8314877c17a1c589421ff8784e15",
+      "bytes": 10577
+    },
+    {
+      "path": "src/PluginProcessor.cpp",
+      "sha256": "d3843c040a3cfca6f630b4872e9b7ab48b24b16e87fe51cd103cb32ced7f2c99",
+      "git_blob": "1b8a078f04d0ba8011f6f2bbb5295cdacd8f11d3",
+      "bytes": 94326
+    },
+    {
+      "path": "src/PluginProcessor.h",
+      "sha256": "05825d6d257a6bc312b065288636f2da23898dec0cd08540305ac8b5d895efc4",
+      "git_blob": "eda73a3a5b2921940b14ba3ff1101fe6a267cd9c",
+      "bytes": 14629
+    },
+    {
+      "path": "src/TipsText.h",
+      "sha256": "3144a6e44a974070f3b11107008540861a69329319b023d4873970c5beb671c6",
+      "git_blob": "fcff54f394fc75e37aa646456384b2df5834f4a8",
+      "bytes": 6759
+    },
+    {
+      "path": "src/WindowSize.h",
+      "sha256": "cdc21a8f06c5d88431522c32c0b0b1c5222a9afead0b3d91057e6dd7a713562b",
+      "git_blob": "a469d07cd3cc311bb417791ccafc2fd23ad93274",
+      "bytes": 1061
+    },
+    {
+      "path": "src/suite/AbSlots.h",
+      "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c",
+      "git_blob": "3a6464af65641aeb49b004edb82533d2a714d20e",
+      "bytes": 3444
+    },
+    {
+      "path": "src/suite/ExtendedSettings.h",
+      "sha256": "e3e2d0c741c398151d011dda7e6a98eb14ef32d5e61fe97ecdea4eeeab0ec967",
+      "git_blob": "c86837069b9b46d599a999a576234506c8348119",
+      "bytes": 36580
+    },
+    {
+      "path": "src/suite/ExtendedSettingsDialog.h",
+      "sha256": "c538a0f2932d364cf0876a3b1c0658c850cc6557b85d5d79027e6c7c727914d0",
+      "git_blob": "da9604457c2560c167b80a5423c556fed0e0fb10",
+      "bytes": 38046
+    },
+    {
+      "path": "src/suite/LastSessionState.h",
+      "sha256": "24946204e122cb63584881b522de9d4d11df169953bc9b2cc7f8977bf85ebb22",
+      "git_blob": "4c83417cf5f77a831c08abc3922350e1f9ca79fa",
+      "bytes": 12812
+    },
+    {
+      "path": "src/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "git_blob": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+      "bytes": 3703
+    },
+    {
+      "path": "src/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "git_blob": "f459672852494c6de21659d30562a76d7a3a4ee7",
+      "bytes": 7207
+    },
+    {
+      "path": "src/suite/MidiCcMapping.h",
+      "sha256": "752b996e56bf4fb391d438d1fe5b241507d3b51d926242ddd725239f4ae2a52e",
+      "git_blob": "27d580d9f16e0c6e9bfd35b8ba999c02c35114a9",
+      "bytes": 31391
+    },
+    {
+      "path": "src/suite/MidiOutFramer.h",
+      "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a",
+      "git_blob": "ff953dbff96bdcaed95fef9608277c67cc2384e9",
+      "bytes": 6293
+    },
+    {
+      "path": "src/suite/ParameterUndo.h",
+      "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc",
+      "git_blob": "a25e89bb99a26f3430d821c17035b202b4980550",
+      "bytes": 2928
+    },
+    {
+      "path": "src/suite/PatchBankManager.h",
+      "sha256": "c5620dea0e1d6137aaa07075dc6b65a71b0e5d90d3c3bf594689dabd8f532fff",
+      "git_blob": "271ad1419d2aa21fd8a091cf5ad4d8244fd225bf",
+      "bytes": 50487
+    },
+    {
+      "path": "src/suite/PatchBrowserComponent.h",
+      "sha256": "0b9671f281d78eea1e7833782323a3c7e89b125a4608d601b3b6bea6629d6ec6",
+      "git_blob": "268df09d1e62d82688170e04b3164cc8a3f8d5a5",
+      "bytes": 56713
+    },
+    {
+      "path": "src/suite/PostFxRack.h",
+      "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907",
+      "git_blob": "0847b3003ad7d47912af2da54a194bef3a6f3fff",
+      "bytes": 22711
+    },
+    {
+      "path": "src/suite/SafetyLimiter.h",
+      "sha256": "1c914265e22b512304d0dd03d76e9650a4912fe9e4387c72853f27beafdf5129",
+      "git_blob": "b62627f9a9b78b72d6825c7f54a1c95a7edea81c",
+      "bytes": 10832
+    },
+    {
+      "path": "src/suite/SectionZoom.h",
+      "sha256": "ba83b69c473451edc643d7d4405224f657230cb7fec0d72f113db1c30aa4546e",
+      "git_blob": "8e423298d2d0ad02728cb53b8b329a93b18977d7",
+      "bytes": 16640
+    },
+    {
+      "path": "src/suite/StandaloneAudioBridge.h",
+      "sha256": "f50769fdadfe74693e80f2c36ddaf4e811fea0c0817ab064f290a380c928ec43",
+      "git_blob": "65a77b577fa8130f2fd1aa9d99278c9bc4d5409f",
+      "bytes": 8921
+    },
+    {
+      "path": "src/suite/SuiteToolbar.h",
+      "sha256": "d54fe89c11c573ab72b1e9f5515ac106abc3b91e17876f4e924218e7dc40e4d4",
+      "git_blob": "cf71035bc75ce87300a054a66cc0fd19a53c7151",
+      "bytes": 22811
+    },
+    {
+      "path": "src/suite/WavDragButton.h",
+      "sha256": "d8f646f8cee471fd5588ccf8807a8e9d76069f4aecd994a769cc7f91a736a3a1",
+      "git_blob": "7caaae332b0a45b7df7e8148466f63b1cb56f856",
+      "bytes": 6032
+    },
+    {
+      "path": "src/ui/EditViews.cpp",
+      "sha256": "beab63279f18c24fde708c2699c280e687ce34d9ae88522373fcee7352172660",
+      "git_blob": "5c27e7c076bafa756590aa010d9af4a33c053c0c",
+      "bytes": 50862
+    },
+    {
+      "path": "src/ui/EditViews.h",
+      "sha256": "b696fbdcc5c523a344eec82962a91e41d1795d40fde94f3bbc697d8b2c5d8d61",
+      "git_blob": "3ca31b7b71b70d18ea2818bcf45c929740663c04",
+      "bytes": 4322
+    },
+    {
+      "path": "src/ui/LcdFont.h",
+      "sha256": "e2ccb52383839f77ff44a5df2a3f34a9bb2c393cf3df7968dac3b7b2ea4c41cd",
+      "git_blob": "d3bd6f4aca58136b4387ca4885746cce3d4f9c11",
+      "bytes": 9312
+    },
+    {
+      "path": "src/ui/Look.cpp",
+      "sha256": "8d8a36534dd4737626e7e4e0dbb67a6d364a44fa62e51778f1facc41c289de0d",
+      "git_blob": "83fc2b12da91241c8189c62bfee8cbf73c252532",
+      "bytes": 35931
+    },
+    {
+      "path": "src/ui/Look.h",
+      "sha256": "d2f69361e963457ba58a7267ed9f7b58a162f04b58fcce8fa8c2a4851ba4c8fd",
+      "git_blob": "cd98dc6a3eb590c04d25bd6691f2ecadf8e461c9",
+      "bytes": 7876
+    },
+    {
+      "path": "src/ui/Render.cpp",
+      "sha256": "4065707b25337a803f34557b349f510363d165cbe49881fdefbcdbb3cf436a8f",
+      "git_blob": "12daea69da9a031e29139358b636cde955790463",
+      "bytes": 60885
+    },
+    {
+      "path": "src/ui/Render.h",
+      "sha256": "5cf75c87bf4bf55c4d51ef9eeb36143135945d570ac488d218252ab989ff23be",
+      "git_blob": "0905bcfb66cf8fe8297c3caca86bbc78858362d9",
+      "bytes": 4874
+    }
+  ],
+  "zeta": [
+    {
+      "path": "README.md",
+      "sha256": "8c6f6dee0116a6eb57c3ee2de634ca62a36b7d8aef560f8d9d8906efaa96094a",
+      "git_blob": "0dfa932ec81638c2eb250514cf9b4c1d55db8409",
+      "bytes": 4668
+    },
+    {
+      "path": "VERSION",
+      "sha256": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+      "git_blob": "7dea76edb3dc51b6e5e8223e9f941a35c1e364d6",
+      "bytes": 6
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "bytes": 16726
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "5e18912a668f32ae0a8211b8e74fe2b30dfa0d843718fffa61630b15c4524339",
+      "git_blob": "0f6a2d095e429a34864f6821e52695405921fab9",
+      "bytes": 8699
+    },
+    {
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "5e170bfa97472d33822c3fd8cd3af2d7de0c10c51a7bd6eb04c4111cabb94f0c",
+      "git_blob": "739aeaf16e7503e80384a3669e143778ef52e318",
+      "bytes": 4954
+    },
+    {
+      "path": "assets/icon.png",
+      "sha256": "71de6bb026a50eb27ae1ae18be6b94579c231d95c0a307d83e73bc9256b2aace",
+      "git_blob": "f8da75326ff0f5f38e8fb7c5be40db0c36388f8d",
+      "bytes": 52124
+    },
+    {
+      "path": "fonts/Archivo-BoldItalic.ttf",
+      "sha256": "2a6a93a878804257237ce188ab31245fa4b8a0fb1c29a4b34588e8e1ed642b1d",
+      "git_blob": "47b9a9d61d521253ded3a9213cf4af56e803888c",
+      "bytes": 205336
+    },
+    {
+      "path": "fonts/Jost-Bold.ttf",
+      "sha256": "800a5b8d9e7047a3854f3a46c0295ed22b52dae61c399b18572dc4ac2d95cb3e",
+      "git_blob": "7b6b3903ad14fa915cd8314d25ba748dff3b066c",
+      "bytes": 61116
+    },
+    {
+      "path": "fonts/OFL-Archivo.txt",
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "git_blob": "8597481ebc941863ab228e79ea4305507cd73cc6",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/ArchivoCondensed-Bold.ttf",
+      "sha256": "8e2e9499adb31d79a5f50079c4a350dc4083f16a9b4826a3f464eebbfdcf7fc3",
+      "git_blob": "d48a5fa02c5a6185a1dac63a0a1f5421eb136be4",
+      "bytes": 186648
+    },
+    {
+      "path": "fonts/Archivo-SemiBoldItalic.ttf",
+      "sha256": "77eee24151e8e6f6f4d8b91a1219efb8cf6f46f4a8f591afbdc6a50becd16ef5",
+      "git_blob": "3546ae07902d48cd1eef1786dd6a99d18f1ca97a",
+      "bytes": 206492
+    },
+    {
+      "path": "fonts/OFL-Jost.txt",
+      "sha256": "78d701b31d17b61f6edc97e9bc4b9ca1f7514d358882f03db3d7bc574742b8bc",
+      "git_blob": "efaf2b10e7d631894af4b41ad053bbddc2a8b28b",
+      "bytes": 4388
+    },
+    {
+      "path": "fonts/ArchivoSemiCondensed-Bold.ttf",
+      "sha256": "ed002e0a86cfd2fb1d04c9e204b412b5056ec62a9dc8b86e03325ad2fbfe6219",
+      "git_blob": "bd8ad806d422b4db26aee40a4481e5aafd0c99f0",
+      "bytes": 190508
+    },
+    {
+      "path": "fonts/JetBrainsMono-Medium.ttf",
+      "sha256": "d16e6dc99672734698d629705f617c79f6eb6040f5113efe3a145204dc988109",
+      "git_blob": "dc2e5d08677d603b6755dc6c34fc8ad9aa6fc8a5",
+      "bytes": 270316
+    },
+    {
+      "path": "fonts/Jost-SemiBold.ttf",
+      "sha256": "51e3c529fad34a2769f7d4f58312ce0d286bd162b69aee74a65c0848d9c86f94",
+      "git_blob": "696edcba37985cb98f96e58de7a05a81803ed84a",
+      "bytes": 61176
+    },
+    {
+      "path": "fonts/ArchivoCondensed-BoldItalic.ttf",
+      "sha256": "dc685afb8ad8aac6cf4cd4fd541d77c6ed73aabcd27fbe53fa0ac638917baa1a",
+      "git_blob": "1eb019187234e7156e16491bce0c1f87c6bc227e",
+      "bytes": 199304
+    },
+    {
+      "path": "fonts/OFL-JetBrainsMono.txt",
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+      "git_blob": "821a3dac22aff15a1f1c9689a1d79c45bb58ca39",
+      "bytes": 4399
+    },
+    {
+      "path": "fonts/Jost-Medium.ttf",
+      "sha256": "847a629bf8bd4579d19f1779219410ef49bc6de5c98623551c64721fef54f6c0",
+      "git_blob": "a23ec26054ede31b3b073f21baf1f8cd5321d2d9",
+      "bytes": 61176
+    },
+    {
+      "path": "presets/README.md",
+      "sha256": "5ee26679467c47237362802a61450ae966d7267265a95937381f752ed3bfa10b",
+      "git_blob": "9a3befa9a433b8a1a53c6810e980eb2cce0a1c6b",
+      "bytes": 923
+    },
+    {
+      "path": "presets/Alan_M_Zeta_Bank_A.fxb",
+      "sha256": "f4272a43e83de22382b4c18004ad34ec52f06928ead77493467f381222844041",
+      "git_blob": "0291e07c29621dd44e201a1279f8db482a50ff72",
+      "bytes": 47500
+    },
+    {
+      "path": "src/ui/ZetaTheme.h",
+      "sha256": "a6543997882dc856fde1335f103a5487d1e61375d8d111475437cafc17902155",
+      "git_blob": "bdbd747943e5861897aebfdfe2ea9fc3d1650839",
+      "bytes": 5963
+    },
+    {
+      "path": "src/ui/ZetaWidgets.cpp",
+      "sha256": "abf3df8d9cc12402f3c2790ee2991185c80d52a21790890d3307600cc42592fc",
+      "git_blob": "bec5bf570b5dc08491be44537b74ce13e6cc08f7",
+      "bytes": 57964
+    },
+    {
+      "path": "src/ui/ZetaWidgets.h",
+      "sha256": "42f7dd3195d6df3654e820657eeb81641dc74e0ee74a4b1819007d704454e3ef",
+      "git_blob": "6431f1e368a4847dea7e9bb9e6058d1d6a1b0de9",
+      "bytes": 13287
+    },
+    {
+      "path": "src/suite/PatchBrowserComponent.h",
+      "sha256": "fd55f26725f5022097fdb86977c88bedf354d801fcfdecac11688e2319893b45",
+      "git_blob": "42b81b914ca283883d81cbf76c7b2c943860b62e",
+      "bytes": 68154
+    },
+    {
+      "path": "src/suite/PostFxRack.h",
+      "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907",
+      "git_blob": "0847b3003ad7d47912af2da54a194bef3a6f3fff",
+      "bytes": 22711
+    },
+    {
+      "path": "src/suite/AbSlots.h",
+      "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c",
+      "git_blob": "3a6464af65641aeb49b004edb82533d2a714d20e",
+      "bytes": 3444
+    },
+    {
+      "path": "src/suite/AnalogUnisonStrip.h",
+      "sha256": "e053f17f0531a3bf13025a5e2fb13ff045104f395e0102c859962b805e03c653",
+      "git_blob": "a6afc76020c3e33fc64798c11d76260290c3f6c2",
+      "bytes": 37240
+    },
+    {
+      "path": "src/suite/MidiOutFramer.h",
+      "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a",
+      "git_blob": "ff953dbff96bdcaed95fef9608277c67cc2384e9",
+      "bytes": 6293
+    },
+    {
+      "path": "src/suite/SafetyLimiter.h",
+      "sha256": "c10501efd31744c3e43f226ae58fc20c96ca3aab411742fe19018b7099eeccc2",
+      "git_blob": "9b76975a9b7a796c3175dd76a799b6a0ec657331",
+      "bytes": 10851
+    },
+    {
+      "path": "src/suite/SuiteToolbar.h",
+      "sha256": "67a9ec06a9e2f37c9a9ed1baa83be90934e9b0ababfa8c16ce22c0b0e6cf825b",
+      "git_blob": "785dd6ea31853fa016841bbfcb3c7f1ab540bdc7",
+      "bytes": 23953
+    },
+    {
+      "path": "src/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "git_blob": "f459672852494c6de21659d30562a76d7a3a4ee7",
+      "bytes": 7207
+    },
+    {
+      "path": "src/suite/AnalogUnisonEnsemble.h",
+      "sha256": "2d2f188459a62d31fd888c7d05cb334fc805791f1c670df64ba66022ab1298f7",
+      "git_blob": "b51019d4bac1248392c5920df6f94ecd5df3eab9",
+      "bytes": 13365
+    },
+    {
+      "path": "src/suite/WavDragButton.h",
+      "sha256": "115e65506fafa83aee27c5015b811e01da8458ce82b2d29b70c252b4763822d3",
+      "git_blob": "4499cbe4652d77e4d58558f1d5d29c67c9231df2",
+      "bytes": 6557
+    },
+    {
+      "path": "src/suite/ExtendedSettings.h",
+      "sha256": "73b1b7487f6e66e95f4e92d9845d9aef0627354c4dadae46686048b1855379f3",
+      "git_blob": "8fd3284981102e387ec7967b1f7d5f40c84836e3",
+      "bytes": 39676
+    },
+    {
+      "path": "src/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "git_blob": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+      "bytes": 3703
+    },
+    {
+      "path": "src/suite/MidiCcMapping.h",
+      "sha256": "8964ec69a2bf2d463f657a89bd8c526edaeed14f51c95565a86b5425e9a5b476",
+      "git_blob": "445699c7da3ec03509107991056ca79f71432ead",
+      "bytes": 33711
+    },
+    {
+      "path": "src/suite/PatchBankManager.h",
+      "sha256": "6e140fd591d77fa692e2aa39ddaf737cc71c35299f2434c28549b4e43fc8df02",
+      "git_blob": "5e08a9dbe1db3ce8b9413b0c9537767b053ccdba",
+      "bytes": 52923
+    },
+    {
+      "path": "src/suite/SectionZoom.h",
+      "sha256": "3fa7bd0f90a5113e550d99e799fb530a033ce9e594f572a7342ea91db5fb99fb",
+      "git_blob": "0a006c3bfce9ed488fb36031bc53721855edce75",
+      "bytes": 16726
+    },
+    {
+      "path": "src/suite/LastSessionState.h",
+      "sha256": "7d4fec8b8ac1b4dcc71a9d0362d87d6afac2af1e07ad8f09dee79cb8f635c4e7",
+      "git_blob": "d9d263c1357e9f603f4469012ad292fb576b5015",
+      "bytes": 12736
+    },
+    {
+      "path": "src/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "git_blob": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+      "bytes": 8962
+    },
+    {
+      "path": "src/suite/ParameterUndo.h",
+      "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc",
+      "git_blob": "a25e89bb99a26f3430d821c17035b202b4980550",
+      "bytes": 2928
+    },
+    {
+      "path": "src/suite/ExtendedSettingsDialog.h",
+      "sha256": "90f2eb64765dee74071ade842380929ad18de167cc5ab8266d32733412a40906",
+      "git_blob": "e936889988b503fdffd51f3234dcb9a35095e5ac",
+      "bytes": 39299
+    },
+    {
+      "path": "src/plugin/PluginEditor.cpp",
+      "sha256": "ca7b631f91e4f3f2b3a2116318e3821adc0bc5d54d0db677b4d32835cd78618c",
+      "git_blob": "5d6034c6f9a3f7fc9e005bc8d51fbc76d5533036",
+      "bytes": 79992
+    },
+    {
+      "path": "src/plugin/PluginProcessor.h",
+      "sha256": "3ec874de78d4c03b663e87cb4fd00533c66214e593a498e3c7197268b314f7d3",
+      "git_blob": "04726be4bc966b4f55dfb181e1cd2d9d2d4c86c2",
+      "bytes": 11157
+    },
+    {
+      "path": "src/plugin/ZetaParams.cpp",
+      "sha256": "fb857226a0348d31bf2e3c95a497d1b6edbb4d82215ea97f4155ff17ab17713c",
+      "git_blob": "4dcb85a5c9541bdfbcd6982986a7f83baffed65c",
+      "bytes": 65052
+    },
+    {
+      "path": "src/plugin/PluginEditor.h",
+      "sha256": "b727026860aa7109e38c76a85faa0a9d6b309000b89e19e3f714667a88890671",
+      "git_blob": "2e37f5267f89ac51606b7b3d51149f8eef9ae251",
+      "bytes": 10200
+    },
+    {
+      "path": "src/plugin/ZetaParams.h",
+      "sha256": "0b3cc313100e22dd3e5ba297a4e574ead2b2fdd4a5a104ca1b7860571508ca37",
+      "git_blob": "f85f97b979b8420d87c25e4abc1d2b648a581962",
+      "bytes": 6342
+    },
+    {
+      "path": "src/dsp/ZetaEngine.h",
+      "sha256": "3492504a389fcfc1e22d6a67c9fa74ad7b4716b9214d5952bda6f9e6a8267fc7",
+      "git_blob": "875258319a1c92008914c407764a5488bab812f6",
+      "bytes": 5221
+    },
+    {
+      "path": "src/dsp/ZetaFilter.h",
+      "sha256": "ef8c1cdb7a2886c6dccec13c95e7bd9fd3c7a72a80af87cc468be328431e6d18",
+      "git_blob": "316f2cd96b4e000480269accc9cc305d63c5a021",
+      "bytes": 1911
+    },
+    {
+      "path": "src/dsp/ZetaFx.h",
+      "sha256": "6a89205917b70ab15cac8352bc28196b0cd38bf7aaf300c41a3350961797ebd6",
+      "git_blob": "b4eb82e911c0d4ec41ef3ff19220b6d50b9af5b0",
+      "bytes": 4169
+    },
+    {
+      "path": "src/dsp/ZetaMod.cpp",
+      "sha256": "e1a6d8ad5af42b4a5b3ddc7967dae03123021c15f834d79b8cf007709ef33c55",
+      "git_blob": "8df3dbf6388e71589d5270b6e3e388ffec93297c",
+      "bytes": 21717
+    },
+    {
+      "path": "src/dsp/ZetaTypes.h",
+      "sha256": "9177a4811c67550aefea540c65fe21dcb110957fa39c0e13b0e0c999e5428ff3",
+      "git_blob": "873b36ecc51c1e7e064acd99f89580a3af13603b",
+      "bytes": 9757
+    },
+    {
+      "path": "src/dsp/ZetaEngine.cpp",
+      "sha256": "efb25b9d2bcfe556a526a8e408683227b1e8d5654405de14ea29e3e4537004eb",
+      "git_blob": "94a7006bd0b0ce4d4776426d03cc43010d805cb3",
+      "bytes": 32789
+    },
+    {
+      "path": "src/dsp/ZetaWavetable.h",
+      "sha256": "1b502c3c633ee9bbadf8c37c40010e23d6672ca53815db2f22fbfbc2d2c06f1b",
+      "git_blob": "2131803f2b268e28c26341b4005badb0b9d1e50e",
+      "bytes": 3329
+    },
+    {
+      "path": "src/dsp/ZetaFx.cpp",
+      "sha256": "c99a36b22af42d2914a20201253c5df19562dd5fa1898f1812569cf667aa8f81",
+      "git_blob": "b5068b1e7b3d6b0470d6eedb32ae6bbd55b95b4f",
+      "bytes": 30566
+    },
+    {
+      "path": "src/dsp/ZetaTypes.cpp",
+      "sha256": "8e3d5c4a4efc7b96d8d864bb5326c89d0bc288adf7026c70c9b8a6f2427d0fa2",
+      "git_blob": "3927dcb362e8bea99aaf43956ef2e91a68e45f6f",
+      "bytes": 27042
+    },
+    {
+      "path": "src/dsp/ZetaFft.h",
+      "sha256": "1cce7ccedc8c1c9ea3d5c3bf8129d371f28b313264567d3750bfc74be596244b",
+      "git_blob": "545d608ee8c99c70190abbc1cb91185dd5d12111",
+      "bytes": 1390
+    },
+    {
+      "path": "src/dsp/ZetaWavetable.cpp",
+      "sha256": "0028f98781b27ce578e0859715efe1dcf2feb21345b765310b71569f5741170f",
+      "git_blob": "67a70cbfc36caab0453d1461aec816c871244d91",
+      "bytes": 27992
+    },
+    {
+      "path": "src/dsp/ZetaArp.h",
+      "sha256": "f8665237dc9eab762d1653ebb515c4c823c388d8a84691e1d5d537ce61e4d006",
+      "git_blob": "dc07a6ebc1f37139fa8cfb8ef9a5b181e7827c54",
+      "bytes": 7390
+    },
+    {
+      "path": "src/dsp/ZetaFft.cpp",
+      "sha256": "e59d0c2264193cc32d8dc41c36187d4e64ff40311c8050ea00ac6b78d178a6cf",
+      "git_blob": "6dec31bbe13349dbf81ad594827acbc360dfb907",
+      "bytes": 5236
+    },
+    {
+      "path": "src/dsp/ZetaMod.h",
+      "sha256": "1edf21fe0af507676e0f8ce4800f9b8992c35294d20f27e2c17c1a37e90fcb3a",
+      "git_blob": "e823dfcfba466e8be4c1ed3c4123455ead83120d",
+      "bytes": 5143
+    },
+    {
+      "path": "src/dsp/ZetaFilter.cpp",
+      "sha256": "af0afa1d1fd4161bb84b08857207929ec92c2f59212cd171b9b8ee794e8757fd",
+      "git_blob": "becc817829e6ee4d41fdcf3d0f9509b83b20748f",
+      "bytes": 13569
+    },
+    {
+      "path": "src/preset/ZetaFxb.cpp",
+      "sha256": "32cecae20cc7b13fc82d2448cd6e4ac758795cd847db2d126c5032f25b7569ac",
+      "git_blob": "5f44adf1c6b6451cb90dbb17898f87dfac4f8ab8",
+      "bytes": 40690
+    },
+    {
+      "path": "src/preset/ZetaFxb.h",
+      "sha256": "50f83776c320c641cc0577c1a4e389e65018fa28d5344048d3022908a34fd85b",
+      "git_blob": "4c3f9e0f4a2ad5f5fcfb9630ef7984e07a6f4ca3",
+      "bytes": 2330
+    },
+    {
+      "path": "src/plugin/PluginProcessor.cpp",
+      "sha256": "57fa0135b2b426b2e8f8f7948f38dcbae1f5ee611ac7e714c35d3670b85036dc",
+      "git_blob": "f906caec3e58f7bad9d4374ba4e339a7df6ebdd1",
+      "bytes": 63472
+    }
+  ]
+}

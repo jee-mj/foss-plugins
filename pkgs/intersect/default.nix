@@ -1,5 +1,5 @@
 { lib, gccStdenv, fetchFromGitHub, callPackage, cmake, ninja, pkg-config
-, python3, patchelf, curl, juceRuntime, pluginArtifacts
+, python3, patchelf, curl, juceRuntime, juceSource, pluginArtifacts
 , provider ? "cpu"
 }:
 let
@@ -21,6 +21,10 @@ in gccStdenv.mkDerivation {
   buildInputs = juceRuntime.runtimeLibs ++ [ curl ];
   dontPatchELF = true;
   postPatch = ''
+    grep -Fq 'add_subdirectory(''${CMAKE_CURRENT_SOURCE_DIR}/JUCE JUCE)' CMakeLists.txt
+    test -f JUCE/CMakeLists.txt
+    rm -rf JUCE
+    cp -r ${juceSource} JUCE
     substituteInPlace CMakeLists.txt \
       --replace-fail 'FORMATS VST3 AU Standalone' 'FORMATS VST3 COPY_PLUGIN_AFTER_BUILD FALSE' \
       --replace-fail 'juce::juce_recommended_lto_flags' ""
@@ -51,7 +55,7 @@ in gccStdenv.mkDerivation {
     runHook postInstall
   '';
   passthru = {
-    inherit provider ortRuntime ortHeaders sourceRevision;
+    inherit provider ortRuntime ortHeaders sourceRevision juceSource;
     runtimeId = ortRuntime.runtimeId;
     # Parent may register these only after its own acceptance decision.
     # Use .override { provider = "cuda12"; } or "migraphx"; CPU evaluation
@@ -60,7 +64,7 @@ in gccStdenv.mkDerivation {
   meta = {
     description = "Slicing sampler with optional background stem separation (source-built VST3)";
     homepage = "https://github.com/tucktuckg00se/INTERSECT";
-    license = lib.licenses.gpl3Only;
+    license = [ lib.licenses.gpl3Only lib.licenses.agpl3Only ];
     platforms = [ "x86_64-linux" ];
   };
 }

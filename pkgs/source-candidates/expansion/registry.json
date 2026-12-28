@@ -1,0 +1,576 @@
+{
+  "catalogueOnly": [
+    {
+      "formats": {},
+      "id": "konsequent73",
+      "name": "KONSEQUENT73",
+      "publicAdmission": false,
+      "reason": "Required header grants, mixed factory/legacy assets and ordinary offline stock graph unresolved. No package derivation."
+    }
+  ],
+  "products": [
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Acoustic Loom.vst3",
+          "identity": "ABCDEF019182FAEB46614C6241634C6D",
+          "packageAttr": "acoustic-loom"
+        }
+      },
+      "id": "acoustic-loom",
+      "lane": "other",
+      "name": "Acoustic Loom",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openBassSpace.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F627370",
+          "packageAttr": "openBassSpace"
+        }
+      },
+      "id": "alan-effects-openbassspace",
+      "lane": "alan-effects",
+      "name": "openBassSpace",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openClapper.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F636C70",
+          "packageAttr": "openClapper"
+        }
+      },
+      "id": "alan-effects-openclapper",
+      "lane": "alan-effects",
+      "name": "openClapper",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openDucker.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F64756B",
+          "packageAttr": "openDucker"
+        }
+      },
+      "id": "alan-effects-openducker",
+      "lane": "alan-effects",
+      "name": "openDucker",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openEDMDelay.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F65646C",
+          "packageAttr": "openEDMDelay"
+        }
+      },
+      "id": "alan-effects-openedmdelay",
+      "lane": "alan-effects",
+      "name": "openEDMDelay",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openEDMFilter.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F656466",
+          "packageAttr": "openEDMFilter"
+        }
+      },
+      "id": "alan-effects-openedmfilter",
+      "lane": "alan-effects",
+      "name": "openEDMFilter",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openFruit.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F667274",
+          "packageAttr": "openFruit"
+        }
+      },
+      "id": "alan-effects-openfruit",
+      "lane": "alan-effects",
+      "name": "openFruit",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openGlitchFX.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F676678",
+          "packageAttr": "openGlitchFX"
+        }
+      },
+      "id": "alan-effects-openglitchfx",
+      "lane": "alan-effects",
+      "name": "openGlitchFX",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openHatter.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F686174",
+          "packageAttr": "openHatter"
+        }
+      },
+      "id": "alan-effects-openhatter",
+      "lane": "alan-effects",
+      "name": "openHatter",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openKicker.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F65646B",
+          "packageAttr": "openKicker"
+        }
+      },
+      "id": "alan-effects-openkicker",
+      "lane": "alan-effects",
+      "name": "openKicker",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openSausage.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F736167",
+          "packageAttr": "openSausage"
+        }
+      },
+      "id": "alan-effects-opensausage",
+      "lane": "alan-effects",
+      "name": "openSausage",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openSmacker.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F736D6B",
+          "packageAttr": "openSmacker"
+        }
+      },
+      "id": "alan-effects-opensmacker",
+      "lane": "alan-effects",
+      "name": "openSmacker",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openTunerEQ.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F744571",
+          "packageAttr": "openTunerEQ"
+        }
+      },
+      "id": "alan-effects-opentunereq",
+      "lane": "alan-effects",
+      "name": "openTunerEQ",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "openWallLimiter.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F776C69",
+          "packageAttr": "openWallLimiter"
+        }
+      },
+      "id": "alan-effects-openwalllimiter",
+      "lane": "alan-effects",
+      "name": "openWallLimiter",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "FOSS AM08 Scalar.vst3",
+          "identity": "ABCDEF019182FAEB4A6D467341385331",
+          "packageAttr": "am08-scalar"
+        }
+      },
+      "id": "am08-scalar",
+      "lane": "alan-synths",
+      "name": "AM08 Scalar",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": true
+    },
+    {
+      "formats": {
+        "clap": {
+          "bundle": "Cloud Weave.clap",
+          "identity": "org.fossaudiolab.cloud-weave",
+          "packageAttr": "cloud-weave"
+        },
+        "vst3": {
+          "bundle": "Cloud Weave.vst3",
+          "identity": "466F414C436C6F756450616430303031",
+          "packageAttr": "cloud-weave"
+        }
+      },
+      "id": "cloud-weave",
+      "lane": "rust",
+      "name": "Cloud Weave",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "clap": {
+          "bundle": "Low Thread.clap",
+          "identity": "org.fossaudiolab.low-thread",
+          "packageAttr": "low-thread"
+        },
+        "vst3": {
+          "bundle": "Low Thread.vst3",
+          "identity": "466F414C4C6F77546872656164303031",
+          "packageAttr": "low-thread"
+        }
+      },
+      "id": "low-thread",
+      "lane": "rust",
+      "name": "Low Thread",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Agate.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C41677465",
+          "packageAttr": "agate"
+        }
+      },
+      "id": "myzel-agate",
+      "lane": "myzel",
+      "name": "agate",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Basalt.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C42736C74",
+          "packageAttr": "basalt"
+        }
+      },
+      "id": "myzel-basalt",
+      "lane": "myzel",
+      "name": "basalt",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "CalciteSwitch.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C436C5377",
+          "packageAttr": "calcite"
+        }
+      },
+      "id": "myzel-calcite-switch",
+      "lane": "myzel",
+      "name": "calcite-switch",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "CalciteTap.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C436C5470",
+          "packageAttr": "calcite"
+        }
+      },
+      "id": "myzel-calcite-tap",
+      "lane": "myzel",
+      "name": "calcite-tap",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Cerulean.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C43726C6E",
+          "packageAttr": "cerulean"
+        }
+      },
+      "id": "myzel-cerulean",
+      "lane": "myzel",
+      "name": "cerulean",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Galena.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C476C6E61",
+          "packageAttr": "galena"
+        }
+      },
+      "id": "myzel-galena",
+      "lane": "myzel",
+      "name": "galena",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Halite.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C486C7465",
+          "packageAttr": "halite"
+        }
+      },
+      "id": "myzel-halite",
+      "lane": "myzel",
+      "name": "halite",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Inkcap.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C496E6B63",
+          "packageAttr": "inkcap"
+        }
+      },
+      "id": "myzel-inkcap",
+      "lane": "myzel",
+      "name": "inkcap",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Mulberry.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C4D6C6279",
+          "packageAttr": "mulberry"
+        }
+      },
+      "id": "myzel-mulberry",
+      "lane": "myzel",
+      "name": "mulberry",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Umber.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C556D6272",
+          "packageAttr": "umber"
+        }
+      },
+      "id": "myzel-umber",
+      "lane": "myzel",
+      "name": "umber",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "Viridian.vst3",
+          "identity": "ABCDEF019182FAEB4D797A6C5672646E",
+          "packageAttr": "viridian"
+        }
+      },
+      "id": "myzel-viridian",
+      "lane": "myzel",
+      "name": "viridian",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "OpenAM-01.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F616D31",
+          "packageAttr": "openam01"
+        }
+      },
+      "id": "openam01",
+      "lane": "alan-synths",
+      "name": "OpenAM-01",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "vst3": {
+          "bundle": "OpenAM-SP.vst3",
+          "identity": "ABCDEF019182FAEB416D72634F617370",
+          "packageAttr": "openamsp"
+        }
+      },
+      "id": "openamsp",
+      "lane": "alan-synths",
+      "name": "OpenAM-SP",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "clap": {
+          "bundle": "PitchLab.clap",
+          "identity": "net.goeddel.pitchlab",
+          "packageAttr": "pitchlab"
+        },
+        "vst3": {
+          "bundle": "PitchLab.vst3",
+          "identity": "2046504473616C634C74695062616C50",
+          "packageAttr": "pitchlab"
+        }
+      },
+      "id": "pitchlab",
+      "lane": "other",
+      "name": "PitchLab",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "clap": {
+          "bundle": "Prism Bend.clap",
+          "identity": "org.fossaudiolab.prism-bend",
+          "packageAttr": "prism-bend"
+        },
+        "vst3": {
+          "bundle": "Prism Bend.vst3",
+          "identity": "466F414C507269736D42656E64303031",
+          "packageAttr": "prism-bend"
+        }
+      },
+      "id": "prism-bend",
+      "lane": "rust",
+      "name": "Prism Bend",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "clap": {
+          "bundle": "Pulse Forge.clap",
+          "identity": "org.fossaudiolab.pulse-forge",
+          "packageAttr": "pulse-forge"
+        },
+        "vst3": {
+          "bundle": "Pulse Forge.vst3",
+          "identity": "466F414C50756C73654472756D303031",
+          "packageAttr": "pulse-forge"
+        }
+      },
+      "id": "pulse-forge",
+      "lane": "rust",
+      "name": "Pulse Forge",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "clap": {
+          "bundle": "Signal Kiln.clap",
+          "identity": "org.fossaudiolab.signal-kiln",
+          "packageAttr": "signal-kiln"
+        },
+        "vst3": {
+          "bundle": "Signal Kiln.vst3",
+          "identity": "466F414C5369676E616C4B696C6E3031",
+          "packageAttr": "signal-kiln"
+        }
+      },
+      "id": "signal-kiln",
+      "lane": "rust",
+      "name": "Signal Kiln",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    },
+    {
+      "formats": {
+        "clap": {
+          "bundle": "Silica Chime.clap",
+          "identity": "org.fossaudiolab.silica-chime",
+          "packageAttr": "silica-chime"
+        },
+        "vst3": {
+          "bundle": "Silica Chime.vst3",
+          "identity": "466F414C53696C69636142656C6C3031",
+          "packageAttr": "silica-chime"
+        }
+      },
+      "id": "silica-chime",
+      "lane": "rust",
+      "name": "Silica Chime",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "rightsHeld": false
+    }
+  ],
+  "schema": "foss-expansion-private-catalogue/1",
+  "scope": "optional local source candidates; no public admission",
+  "stableNixpkgsRevision": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957"
+}

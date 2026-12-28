@@ -1,0 +1,59 @@
+{
+  "products": {
+    "acoustic-loom": {
+      "formats": {
+        "vst3": {
+          "identity": "ABCDEF019182FAEB46614C6241634C6D"
+        }
+      },
+      "license": "AGPL-3.0",
+      "name": "Acoustic Loom",
+      "preappliedPatchSha256": "8dc4287f191b6685b93af185bafb3060e1658ce4d97a669311ba4f8006b249d0",
+      "publicRelease": "not-admitted",
+      "releaseGate": "neutral mark/offline updater-free projection; JUCE9.0.5 exact corresponding source and notice closure",
+      "scope": "Independent neutral derivative, no updater, projected JUCE9.0.5, VST3 only.",
+      "scopeGate": "product-specific corresponding source/rights/notice closure pending, not blanket rights-held status",
+      "sourcePins": {
+        "JUCE": "d60b7a78030661574a615b586d9325ba7a7fa7dd",
+        "ST AG": "8e561e7a9ad7d5b660a9dfaf9b2dcaa98d743f5e",
+        "ST Shell": "6d142841d49cce56e9360cbc46474ef63e7965b7"
+      }
+    },
+    "pitchlab": {
+      "formats": {
+        "clap": {
+          "identity": "net.goeddel.pitchlab"
+        },
+        "vst3": {
+          "identity": "2046504473616C634C74695062616C50"
+        }
+      },
+      "license": "AGPL-3.0-or-later",
+      "name": "PitchLab",
+      "publicRelease": "not-admitted",
+      "releaseGate": "supply exact numeric model JSON/exporter corresponding source & dependencies; independent historic training-data rights unresolved; retain both IDs",
+      "scope": "Original local model-enabled CLAP/VST3; no training datasets, demonstrations or excluded assets.",
+      "scopeGate": "product-specific corresponding source/rights/notice closure pending, not blanket rights-held status",
+      "sourcePins": {
+        "DPF": "0d33000444d8a09268fc2c4c8360db81c732f293",
+        "ImGui": "97428e8ac99e339ce05eee531cf55b77b29ea709",
+        "PitchLab": "6d219387a2499a0f5f5de43887a642064f833b57",
+        "Pugl": "0d2d0342b9921f1bbd988d53ed5e65bc1cb95213"
+      }
+    }
+  },
+  "projections": {
+    "acoustic-loom": {
+      "narHash": "sha256-qYv7XhJ3xQUTaFVBR4tsUsp5UglFkuivmrWd5YEwD40=",
+      "publicBuildVerification": "pending",
+      "storeName": "acoustic-loom-source-projection"
+    },
+    "pitchlab": {
+      "narHash": "sha256-HbhTEhnqflcZXArX7ZZGAJXY9A+iCjjTK8UyZlbWHlc=",
+      "publicBuildVerification": "pending",
+      "storeName": "pitchlab-source-projection"
+    }
+  },
+  "qualificationNixpkgsRevision": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+  "schemaVersion": 1
+}

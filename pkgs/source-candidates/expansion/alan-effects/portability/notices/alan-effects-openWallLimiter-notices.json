@@ -1,0 +1,18 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "ebur128-mit",
+      "origin": "jiixyj/libebur128 67b33abe1558160ed76ada1322329b0e9e058b02 COPYING; exact publisher BasSpace copy",
+      "path": "libebur128-MIT.txt",
+      "sha256": "d6b4754bb67bdd08b97d5d11b2d7434997a371585a78fe77007149df3af8d09c",
+      "size": 1059
+    }
+  ],
+  "projectionId": "alan-effects-openWallLimiter-notices",
+  "schema": "approved-local-projection/1",
+  "scope": "notice-only, explicit already-held local license text",
+  "sourceNar": "sha256-KLNKOmWQH/zs38UDZuPZKAEsuImRhvTG+sEQtScC2tM="
+}

@@ -1,0 +1,36 @@
+--- a/dsp/Presets.cpp
++++ b/dsp/Presets.cpp
+@@ -12,22 +12,16 @@
+ {
+ const char *const PATCH_TEXT[] = {
+ #define AM_FACTORY_PATCHES
+-#include "FactoryData.inc"
++#include "ScalarFactoryData.inc"
+ #undef AM_FACTORY_PATCHES
+ };
+ const char *const PRESET_TEXT[] = {
+ #define AM_FACTORY_PRESETS
+-#include "FactoryData.inc"
++#include "ScalarFactoryData.inc"
+ #undef AM_FACTORY_PRESETS
+ };
+-const char *const PATTERN_TEXT[] = {
+-#define AM_FACTORY_PATTERNS
+-#include "FactoryData.inc"
+-#undef AM_FACTORY_PATTERNS
+-};
+ static_assert(sizeof PATCH_TEXT / sizeof PATCH_TEXT[0] == 64, "eight banks of eight");
+ static_assert(sizeof PRESET_TEXT / sizeof PRESET_TEXT[0] == NPRESET, "eight patch presets");
+-static_assert(sizeof PATTERN_TEXT / sizeof PATTERN_TEXT[0] == NPATTERN, "sixteen patterns");
+ 
+ std::vector<Program> readPatches()
+ {
+@@ -49,7 +43,7 @@
+ {
+     std::vector<Pattern> all(NPATTERN);
+     for (int i = 0; i < NPATTERN; i++)
+-        patternParse(PATTERN_TEXT[i], std::strlen(PATTERN_TEXT[i]), all[(size_t)i]);
++        patternInit(all[(size_t)i]); // All steps OFF; no authored factory sequencer content.
+     return all;
+ }
+ const std::vector<Program> PATCHES = readPatches();

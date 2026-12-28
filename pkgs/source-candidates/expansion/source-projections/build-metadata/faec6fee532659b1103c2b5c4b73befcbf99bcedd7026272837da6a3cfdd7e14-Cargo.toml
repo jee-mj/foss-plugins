@@ -1,0 +1,45 @@
+[package]
+edition = "2018"
+rust-version = "1.60"
+name = "gimli"
+version = "0.32.3"
+build = false
+include = [ "/CHANGELOG.md", "/Cargo.toml", "/LICENSE-APACHE", "/LICENSE-MIT", "/README.md", "/src",]
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "A library for reading and writing the DWARF debugging format."
+documentation = "https://docs.rs/gimli"
+readme = "README.md"
+keywords = [ "DWARF", "debug", "ELF", "eh_frame",]
+categories = [ "development-tools::debugging", "development-tools::profiling", "parser-implementations",]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/gimli-rs/gimli"
+resolver = "2"
+
+[features]
+default = [ "read-all", "write",]
+endian-reader = [ "read",]
+fallible-iterator = []
+read = [ "read-core",]
+read-all = [ "read", "std", "endian-reader",]
+read-core = []
+rustc-dep-of-std = []
+std = []
+write = []
+
+[lib]
+name = "gimli"
+path = "src/lib.rs"
+
+[dependencies]
+
+[profile.bench]
+codegen-units = 1
+debug = 2
+split-debuginfo = "packed"
+
+[profile.test]
+split-debuginfo = "packed"

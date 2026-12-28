@@ -1,0 +1,55 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -36,6 +36,11 @@
+     FetchContent_MakeAvailable(juce)
+ endif()
+ 
++# Linux VST3-only packaging. Default upstream graph is unchanged.
++option(OPENAM01_FOSS_QA_VST3_ONLY "Configure only the original Linux VST3 target" OFF)
++if(OPENAM01_FOSS_QA_VST3_ONLY AND NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
++    message(FATAL_ERROR "OPENAM01_FOSS_QA_VST3_ONLY is Linux-only")
++endif()
+ set(OPENAM01_FORMATS VST3 Standalone)
+ if(APPLE)
+     list(APPEND OPENAM01_FORMATS AU)
+@@ -44,6 +49,16 @@
+     list(APPEND OPENAM01_FORMATS LV2)
+ endif()
+ 
++set(OPENAM01_ICON_ARGS
++    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png"
++    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png")
++if(OPENAM01_FOSS_QA_VST3_ONLY)
++    # JUCE 8.0.9 Linux _juce_generate_icon has no generated icon.
++    # No icon is included in OpenAm01Data; preserve editor/font sources.
++    set(OPENAM01_FORMATS VST3)
++    set(OPENAM01_ICON_ARGS)
++endif()
++
+ juce_add_plugin(OpenAm01
+     PRODUCT_NAME "OpenAM-01"
+     COMPANY_NAME "Alan Marcero"
+@@ -60,8 +75,7 @@
+     COPY_PLUGIN_AFTER_BUILD FALSE
+     VST3_CATEGORIES Instrument Synth
+     AU_MAIN_TYPE kAudioUnitType_MusicDevice
+-    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png"
+-    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png"
++    ${OPENAM01_ICON_ARGS}
+     MICROPHONE_PERMISSION_ENABLED FALSE)
+ 
+ juce_add_binary_data(OpenAm01Data SOURCES
+@@ -114,6 +128,7 @@
+     endif()
+ endif()
+ 
++if(NOT OPENAM01_FOSS_QA_VST3_ONLY)
+ enable_testing()
+ add_executable(openam01_engine_tests tests/engine_tests.cpp dsp/Engine.cpp dsp/Params.cpp dsp/Presets.cpp dsp/Prm.cpp)
+ target_include_directories(openam01_engine_tests PRIVATE dsp)
+@@ -125,3 +140,5 @@
+ if(OPENAM01_SNAPSHOT)
+     add_test(NAME openam01_host_shot COMMAND OpenAm01Shot "${CMAKE_CURRENT_BINARY_DIR}/ctest_shot.png" 0.75 0)
+ endif()
++
++endif() # original test graph

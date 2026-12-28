@@ -1,0 +1,250 @@
+--- a/Source/Plugin/PluginEditor.h
++++ b/Source/Plugin/PluginEditor.h
+@@ -2,6 +2,7 @@
+ #include "PluginProcessor.h"
+ #include "EffectsPanel.h"
+ #include "SuiteBar.h"
++#include "UiRefreshGate.h"
+ #include <juce_gui_basics/juce_gui_basics.h>
+ 
+ namespace look {
+@@ -12,6 +13,15 @@
+ constexpr float barTextScale = 0.37f, barPadding = 9.0f;
+ // A control whose setting has no effect in the current state draws at this alpha.
+ constexpr float inactiveAlpha = 0.58f;
++
++// JUCE's software cache renders a dimmed child into its bounded raster once,
++// then draws it at the same group alpha. This avoids allocating/compositing a
++// new transparency layer for each static dimmed control on every parent frame.
++inline void setActivityAlpha(juce::Component& control, bool active) {
++    const bool buffered = control.getCachedComponentImage() != nullptr;
++    if (buffered != !active) control.setBufferedToImage(!active);
++    control.setAlpha(active ? 1.0f : inactiveAlpha);
++}
+ }
+ 
+ inline void bindParamLock(juce::Component& control, const char* paramId) {
+@@ -86,6 +96,7 @@
+     int seenTriggers = 0, flashFrames = 0, holdFrames = 0;
+     float detectorLevel = 0, detectorHold = 0;
+     bool clipped = false;
++    duckui::RefreshGate<2 * DuckerProcessor::displayBins + 16> displayRefresh;
+ };
+ 
+ class DuckerEditor final : public juce::AudioProcessorEditor, private juce::Timer {
+@@ -97,6 +108,8 @@
+     bool keyPressed(const juce::KeyPress&) override;
+ private:
+     void timerCallback() override;
++    duckui::RefreshGate<7> boothRefresh;
++    bool wasShowing = false;
+     void paintDuckBooth(juce::Graphics& g, juce::Rectangle<float> area, float s);
+     void setChoice(const char* id, int index);
+     void stepCurve(int delta);
+--- a/Source/Plugin/PluginEditor.cpp
++++ b/Source/Plugin/PluginEditor.cpp
+@@ -31,9 +31,13 @@
+ class DisabledDimmer {
+ public:
+     DisabledDimmer(juce::Graphics& graphics, const juce::Component& control) : g(graphics), dimmed(!control.isEnabled()) {
+-        if(dimmed) g.beginTransparencyLayer(look::inactiveAlpha);
++        if(dimmed) {
++            g.saveState();
++            g.reduceClipRegion(control.getLocalBounds());
++            g.beginTransparencyLayer(look::inactiveAlpha);
++        }
+     }
+-    ~DisabledDimmer() { if(dimmed) g.endTransparencyLayer(); }
++    ~DisabledDimmer() { if(dimmed) { g.endTransparencyLayer(); g.restoreState(); } }
+ private:
+     juce::Graphics& g;
+     const bool dimmed;
+@@ -436,6 +440,25 @@
+         holdFrames = holdLength;
+     }
+     clipped = clipped || detectorLevel > 1.0f;
++
++    // Snapshot exactly the drawable controls, meter state and waveform bins.
++    // Hidden/idle are not redrawn at 30 Hz; moving data keeps the original cadence.
++    std::array<float, 2 * DuckerProcessor::displayBins + 16> next {};
++    std::size_t i = 0;
++    for (const auto& bin : owner.sourceBins) next[i++] = juce::jlimit(0.0f, 1.0f, bin.load(std::memory_order_relaxed));
++    for (const auto& bin : owner.outputBins) next[i++] = juce::jlimit(0.0f, 1.0f, bin.load(std::memory_order_relaxed));
++    const bool running = owner.visualRunning.load(std::memory_order_relaxed);
++    const auto mode = triggerModeIndex(owner);
++    for (const float value : {lengthFraction(), shiftFraction(), owner.midiCc.valueFor("curve"),
++         owner.midiCc.valueFor("tension"), owner.midiCc.valueFor("floor"),
++         float(owner.sourceIsSidechain.load(std::memory_order_relaxed)), float(running),
++         running ? owner.visualBeat.load(std::memory_order_relaxed) : 0.0f,
++         float(flashFrames), flashFrames > 0 ? owner.triggerBeat.load(std::memory_order_relaxed) : 0.0f,
++         float(mode), mode == 2 ? detectorLevel : 0.0f, mode == 2 ? detectorHold : 0.0f,
++         mode == 2 ? owner.midiCc.valueFor("threshold") : 0.0f,
++         mode == 2 ? float(clipped) : 0.0f, float(dragging)})
++        next[i++] = value;
++    if (displayRefresh.changed(next)) repaint();
+ }
+ 
+ float CurveDisplay::lengthFraction() const { return owner.midiCc.valueFor("length") * 0.01f; }
+@@ -886,17 +909,27 @@
+ void DuckerEditor::refreshActivity() {
+     const bool audioMode = triggerButtons[2].getToggleState();
+     const bool detectorHeard = audioMode || detectorMonitorButton.getToggleState();
+-    threshold.setAlpha(audioMode ? 1.0f : look::inactiveAlpha);
+-    retrigger.setAlpha(!triggerButtons[0].getToggleState() ? 1.0f : look::inactiveAlpha);
+-    detectorHpf.setAlpha(detectorHeard ? 1.0f : look::inactiveAlpha);
+-    detectorLpf.setAlpha(detectorHeard ? 1.0f : look::inactiveAlpha);
++    look::setActivityAlpha(threshold, audioMode);
++    look::setActivityAlpha(retrigger, !triggerButtons[0].getToggleState());
++    look::setActivityAlpha(detectorHpf, detectorHeard);
++    look::setActivityAlpha(detectorLpf, detectorHeard);
+     for(auto* control : std::initializer_list<juce::Component*> {&band, &solo, &bandSlope})
+-        control->setAlpha(bandButton.getToggleState() ? 1.0f : look::inactiveAlpha);
++        look::setActivityAlpha(*control, bandButton.getToggleState());
+ }
+ 
+ void DuckerEditor::timerCallback() {
++    if (!isShowing()) {
++        wasShowing = false;
++        boothRefresh.invalidate();
++        return;
++    }
++    if (!wasShowing) {
++        wasShowing = true;
++        display.repaint();
++    }
+     const auto refreshControls = [this](auto&& self, juce::Component& parent) -> void {
+         for (auto* control : parent.getChildren()) {
++            if (!control->isVisible()) continue;
+             const auto id = control->getProperties()["paramLockId"].toString();
+             if (id.isNotEmpty() && id != "rate" && id != "trigger" && id != "curve")
+                 refreshMidiCcControl(*control, id, owner.parameters, owner.midiCc);
+@@ -918,13 +951,17 @@
+     selectInGroup("curve", curveButtons);
+     refreshActivity();
+     display.tick();
+-    display.repaint();
+     suiteBar.refresh();
+-    if(effectsPanel.isVisible()) {
+-        effectsPanel.refresh();
+-        effectsPanel.repaint(530, 4, 436, 74);
+-    }
+-    repaint(0, 0, getWidth() * 35 / 100, juce::roundToInt((280.0f + contentShift) * static_cast<float>(getWidth()) / 1000.0f));
++    if(effectsPanel.isVisible()) effectsPanel.refresh();
++    const bool running = owner.visualRunning.load(std::memory_order_relaxed);
++    const auto mode = triggerModeIndex(owner);
++    const auto sync = owner.syncState.load(std::memory_order_relaxed);
++    const std::array<float, 7> booth {float(running),
++        running ? owner.visualPhase.load(std::memory_order_relaxed) : 0.0f,
++        owner.artworkPhase(), float(mode), float(sync), float(display.isFlashing()),
++        mode == 0 && sync == 2 ? owner.hostBpm.load(std::memory_order_relaxed) : 0.0f};
++    if (boothRefresh.changed(booth))
++        repaint(0, 0, getWidth() * 35 / 100, juce::roundToInt((280.0f + contentShift) * static_cast<float>(getWidth()) / 1000.0f));
+ }
+ 
+ void DuckerEditor::resized() {
+--- a/Source/Plugin/EffectsPanel.h
++++ b/Source/Plugin/EffectsPanel.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ #include "MidiCcControls.h"
+ #include "PluginProcessor.h"
++#include "UiRefreshGate.h"
+ 
+ /// Suppresses normal click/drag/release on right-click or Alt-click so only the parameter menu opens.
+ template <typename Base>
+@@ -35,6 +36,8 @@
+         double snapValue(double, DragMode) override;
+     };
+     DuckerProcessor& owner;
++    duckui::RefreshGate<10> statusRefresh;
++    bool destroyActivity = false;
+     std::array<Knob, 12> knobs;
+     std::array<LockableControl<juce::ComboBox>, 6> choices;
+     std::array<LockableControl<juce::TextButton>, 3> switches;
+--- a/Source/Plugin/EffectsPanel.cpp
++++ b/Source/Plugin/EffectsPanel.cpp
+@@ -97,14 +97,29 @@
+     const bool reverbOn = switches[2].getToggleState();
+     const std::array<bool, 6> choiceActive {fxOn, fxOn && choices[0].getSelectedId() != 1, fxOn && delayOn,
+         fxOn && reverbOn, fxOn && delayOn && reverbOn, fxOn && knobs[9].getValue() > 0};
+-    for(size_t i = 0; i < choices.size(); ++i) choices[i].setAlpha(choiceActive[i] ? 1.0f : look::inactiveAlpha);
++    for(size_t i = 0; i < choices.size(); ++i) look::setActivityAlpha(choices[i], choiceActive[i]);
+     for(size_t i = 0; i < knobs.size(); ++i) {
+         const bool active = i == 11 || (fxOn && (i >= 8 || switches[i < 4 ? 1 : 2].getToggleState()));
+-        knobs[i].setAlpha(active ? 1.0f : look::inactiveAlpha);
++        look::setActivityAlpha(knobs[i], active);
+     }
+-    switches[1].setAlpha(fxOn ? 1.0f : look::inactiveAlpha);
+-    switches[2].setAlpha(fxOn ? 1.0f : look::inactiveAlpha);
+-    repaint();
++    look::setActivityAlpha(switches[1], fxOn);
++    look::setActivityAlpha(switches[2], fxOn);
++    // Only these ten visible status inputs require a panel repaint. Child
++    // controls invalidate themselves; do not repaint all 21 controls at 30 Hz.
++    const std::array<float, 10> status {float(fxOn), float(delayOn), float(reverbOn),
++        float(choices[0].getSelectedId()), float(choices[1].getSelectedId()), float(choices[5].getSelectedId()),
++        float(knobs[8].getValue() > 0), float(knobs[9].getValue() > 0),
++        float(owner.midiCc.valueFor("bypass") > 0.5f),
++        owner.outputPeak.load(std::memory_order_relaxed)};
++    const auto activity = owner.destroyLevel.load(std::memory_order_relaxed) > 0.01f;
++    const auto s = static_cast<float>(getWidth()) / 962.0f;
++    // The pill's activity is a separate bound; invalidate only the pill when it changes.
++    if (destroyActivity != activity) {
++        destroyActivity = activity;
++        repaint(juce::Rectangle<float>(660 * s, 44 * s, 132 * s, 44 * s).getSmallestIntegerContainer());
++    }
++    if (statusRefresh.changed(status))
++        repaint(juce::Rectangle<float>(530 * s, 0, 432 * s, 88 * s).getSmallestIntegerContainer());
+ }
+ 
+ void EffectsPanel::resized() {
+@@ -164,7 +179,11 @@
+     const juce::Rectangle<float> destroyPill {662 * s, 46 * s, 128 * s, 40 * s};
+     {
+         const juce::Graphics::ScopedSaveState pillState(g);
+-        if(!fxOn) g.beginTransparencyLayer(look::inactiveAlpha);
++        if(!fxOn) {
++            // Preserve group alpha, bounded to this small pill rather than the whole paint clip.
++            g.reduceClipRegion(destroyPill.expanded(2 * s).getSmallestIntegerContainer());
++            g.beginTransparencyLayer(look::inactiveAlpha);
++        }
+         const float corner = destroyPill.getHeight() * 0.45f;
+         g.setColour(destroyLit ? look::yellow : look::panel);
+         g.fillRoundedRectangle(destroyPill, corner);
+--- /dev/null
++++ b/Source/Plugin/UiRefreshGate.h
+@@ -0,0 +1,34 @@
++#pragma once
++
++#include <array>
++#include <cmath>
++#include <cstddef>
++
++// Editor-only dirty snapshots. Preserve active frame cadence, and treat a stable
++// nonfinite input as unchanged rather than turning it into a repaint storm.
++namespace duckui {
++template <std::size_t N>
++class RefreshGate {
++public:
++    bool changed(const std::array<float, N>& next) noexcept {
++        if (valid) {
++            bool same = true;
++            for (std::size_t i = 0; i < N; ++i) {
++                const auto a = previous[i], b = next[i];
++                if (a != b && !(std::isnan(a) && std::isnan(b))) {
++                    same = false;
++                    break;
++                }
++            }
++            if (same) return false;
++        }
++        previous = next;
++        valid = true;
++        return true;
++    }
++    void invalidate() noexcept { valid = false; }
++private:
++    std::array<float, N> previous{};
++    bool valid = false;
++};
++}

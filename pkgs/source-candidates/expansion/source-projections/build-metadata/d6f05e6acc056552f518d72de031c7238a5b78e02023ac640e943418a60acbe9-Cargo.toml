@@ -1,0 +1,41 @@
+[[test]]
+name = "test"
+path = "tests/test.rs"
+
+[[bench]]
+name = "bench"
+path = "benches/bench.rs"
+harness = false
+
+[package]
+edition = "2021"
+rust-version = "1.68"
+name = "itoa"
+version = "1.0.17"
+authors = [ "David Tolnay <dtolnay@gmail.com>",]
+build = false
+exclude = [ "*.png", "chart/**",]
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "Fast integer primitive to string conversion"
+documentation = "https://docs.rs/itoa"
+readme = "README.md"
+keywords = [ "integer",]
+categories = [ "value-formatting", "no-std", "no-std::no-alloc",]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/dtolnay/itoa"
+
+[lib]
+name = "itoa"
+path = "src/lib.rs"
+
+[dependencies]
+
+[target."cfg(not(miri))"]
+
+[package.metadata.docs.rs]
+targets = [ "x86_64-unknown-linux-gnu",]
+rustdoc-args = [ "--generate-link-to-definition", "--generate-macro-expansion", "--extern-html-root-url=core=https://doc.rust-lang.org", "--extern-html-root-url=alloc=https://doc.rust-lang.org", "--extern-html-root-url=std=https://doc.rust-lang.org",]

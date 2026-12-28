@@ -3,6 +3,7 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   patchelf,
@@ -12,23 +13,26 @@
 }:
 
 let
-  juceSrc = fetchFromGitHub {
-    owner = "juce-framework";
-    repo = "JUCE";
-    rev = "29396c22c93392d6738e021b83196283d6e4d850";
-    hash = "sha256-mq7lpPHbb1uF3o50/UZY9LiT81ACAk9ptHQ98fhdk1Q=";
-  };
+  factoryRoot = "share/space-dust-synthesizer/Presets";
+  factoryManifest = ./factory-presets.tsv;
 in
 gccStdenv.mkDerivation {
   pname = "space-dust-synthesizer";
-  version = "1.0.16";
+  version = "1.0.18";
+  passthru = { inherit juceSource; };
 
   src = fetchFromGitHub {
     owner = "gadalleore";
     repo = "Space_Dust_Synthesizer";
-    rev = "1d07997ce14e4c72a1e50c7cf4ff3c74595c23fb";
-    hash = "sha256-yyonO+s+VCm8ikfGTdFb82zu3DRhhjotNJQLsnPusCs=";
+    rev = "708714eb48762bd45dfbc7c8729536b8b162d365";
+    hash = "sha256-5wPXgGtLzZEdeg1PhUIchvxuv9MVVWoooQiIHGf+lpE=";
   };
+
+  patches = [
+    ./preset-state.patch
+    ./factory-discovery.patch
+  ];
+  patchFlags = [ "-p1" "--fuzz=0" "--forward" ];
 
   nativeBuildInputs = [
     cmake
@@ -46,12 +50,13 @@ gccStdenv.mkDerivation {
   configurePhase = ''
     runHook preConfigure
 
-    cp -R ${juceSrc} JUCE
+    cp -R ${juceSource} JUCE
     chmod -R u+w JUCE
-    python3 patches/apply-juce-mpe-patch.py --juce "$PWD/JUCE"
+    python3 ${./mpe.py} patches/apply-juce-mpe-patch.py JUCE
 
     cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
       -DJUCE_DIR="$PWD/JUCE" \
+      -DSPACEDUST_FACTORY_PRESETS:PATH="$out/${factoryRoot}" \
       -DCMAKE_AR=${gccStdenv.cc.cc}/bin/gcc-ar \
       -DCMAKE_RANLIB=${gccStdenv.cc.cc}/bin/gcc-ranlib \
       -DCMAKE_CXX_FLAGS="-DJUCE_WEB_BROWSER=0 -DJUCE_USE_CURL=0" \
@@ -96,8 +101,12 @@ gccStdenv.mkDerivation {
       ];
     }}
 
+    python3 -IB ${./factory.py} ${factoryManifest} "$src" "$out"
+
     runHook postInstall
   '';
+
+  postInstall = (import ../../lib/native-notices.nix { inherit lib juceSource; }).space-dust-synthesizer;
 
   meta = {
     description = "Polyphonic JUCE synthesizer plugin";

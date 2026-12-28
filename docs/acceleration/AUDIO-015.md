@@ -25,4 +25,4 @@ Each is a separate application component pending source inspection, alongside th
 
 ## Disposition
 
-No packaged backend, runtime tuple, model or GPU route established. All evaluation/build/load/model/provider/host validation **not-run**; no build or GPU execution performed. Any future AMD model/provider/host hardware stages must be **not-run-policy**, with the campaign exclusion reason. The block concerns missing source provenance, not license metadata. Existing copyright evidence remains unchanged.
+No packaged backend, runtime tuple, model or GPU route established. All evaluation/build/load/model/provider/host validation **not-run**; no build or GPU execution performed. Any future AMD model/provider/host hardware stages must be **not-run-policy**, with the scope limitation. The block concerns missing source provenance, not license metadata. Existing copyright evidence remains unchanged.

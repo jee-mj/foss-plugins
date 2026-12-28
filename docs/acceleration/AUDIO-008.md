@@ -24,4 +24,4 @@ different from inspected source, and has no uploaded assets in the release API.
 One non-neural DSP component; no inference backend, runtime or model references.
 Obtain an authoritative build manifest and establish CPU platform targets before
 packaging. License uncertainty is informational, not the technical gate.
-All campaign validation stages were not run.
+All validation stages were not run.

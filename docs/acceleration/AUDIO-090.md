@@ -56,8 +56,8 @@ No models or manifests were fetched. All model refs are unacquired, with unknown
 - [SA3 actual inference](https://github.com/innermost47/obsidian-neural-gpu-server/blob/29ed0cdcb971ff5840243bcf43f988055b97396d/sa3_generator.py)
 - [Server model map](https://github.com/innermost47/obsidian-neural-gpu-server/blob/29ed0cdcb971ff5840243bcf43f988055b97396d/settings.py)
 
-## Campaign status and next action
+## Validation status and next action
 
-All recorded routes are **not-packaged**, package attributes/runtime IDs null. Evaluation/build/load/model/provider/host stages are **not-run**, except the AMD model/provider/host stages are **not-run-policy**, with an explicit campaign-policy reason. No upstream logs are campaign results; no model/provider execution or performance claim is made. Native Windows, Wine and Linux contexts do not validate each other.
+All recorded routes are **not-packaged**, package attributes/runtime IDs null. Evaluation/build/load/model/provider/host stages are **not-run**, except the AMD model/provider/host stages are **not-run-policy**, with an explicit validation-scope reason. No upstream logs are local test results; no model/provider execution or performance claim is made. Native Windows, Wine and Linux contexts do not validate each other.
 
 Next action: preserve plugin CPU baseline, reconcile v350/3.2.0 source identity and explicit model acquisition, then independently pin/package a loopback-default, non-autostart server after authorization. AMD needs source/dependency port work and remains hardware-policy-skipped.

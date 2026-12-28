@@ -1,0 +1,468 @@
+diff --git a/src/engine/fx_engine.h b/src/engine/fx_engine.h
+index 9c298ce..a832509 100644
+--- a/src/engine/fx_engine.h
++++ b/src/engine/fx_engine.h
+@@ -154,6 +154,9 @@ fx_pedal_type_t fx_pedal_get_type(fx_engine_t *engine, fx_pedal_id id);
+
+ int          fx_pedal_get_param_count(fx_pedal_type_t type);
+ const char  *fx_pedal_get_param_name(fx_pedal_type_t type, int param);
++/* Former placeholder types: one normalized reset value per named control.
++ * NULL for types retaining the original host/editor policy. */
++const float *fx_pedal_get_param_defaults(fx_pedal_type_t type);
+ const char  *fx_pedal_get_type_name(fx_pedal_type_t type);
+
+ /* ── Multi-amp routing ────────────────────────────────────────── */
+diff --git a/src/engine/internal/pedals.c b/src/engine/internal/pedals.c
+index f9875d9..c8e8f5b 100644
+--- a/src/engine/internal/pedals.c
++++ b/src/engine/internal/pedals.c
+@@ -2893,9 +2893,10 @@ static void pitch_warp_free(pitch_warp_state_t *s) {
+     kiss_fftr_free(s->inverse);
+ }
+
++static const float pitch_warp_defaults[] = { 0.5f, 0.5f };
++
+ static void pitch_warp_init(fx_pedal_instance_t *p, float sr) {
+-    p->params[0] = 0.5f;
+-    p->params[1] = 0.5f;
++    memcpy(p->params, pitch_warp_defaults, sizeof(pitch_warp_defaults));
+     if (!isfinite(sr) || sr < 8000.0f || sr > 384000.0f) return;
+
+     /* Out-of-place, power-of-two KissFFT calls need no render allocation. */
+@@ -3127,6 +3128,23 @@ const char *fx_pedal_get_type_name(fx_pedal_type_t type) {
+     return pedal_type_names[type];
+ }
+
++const float *fx_pedal_get_param_defaults(fx_pedal_type_t type) {
++    switch (type) {
++        case FX_PEDAL_BLUES_GRIT:
++        case FX_PEDAL_ORANGE_DIST:
++        case FX_PEDAL_METAL_ZONE:
++        case FX_PEDAL_AMP_BOX:
++        case FX_PEDAL_WRAITH_FUZZ:  return drive_models[type].initial;
++        case FX_PEDAL_MEMORY_ECHO:  return memory_echo_defaults;
++        case FX_PEDAL_GLASS_COMP:   return glass_comp.defaults;
++        case FX_PEDAL_PUNCH_COMP:   return punch_comp.defaults;
++        case FX_PEDAL_PRECISION_EQ: return precision_eq.defaults;
++        case FX_PEDAL_NOISE_GATE:   return pedal_gate.defaults;
++        case FX_PEDAL_PITCH_WARP:   return pitch_warp_defaults;
++        default: return NULL;
++    }
++}
++
+ int fx_pedal_get_param_count(fx_pedal_type_t type) {
+     switch (type) {
+         case FX_PEDAL_JADE_DRIVE:    return 3;
+diff --git a/src/engine/internal/preset.c b/src/engine/internal/preset.c
+index 023581c..96d3975 100644
+--- a/src/engine/internal/preset.c
++++ b/src/engine/internal/preset.c
+@@ -288,7 +288,8 @@ static bool load_pedal_from_json(fx_engine_t *engine, cJSON *obj,
+         fx_pedal_set_bypass(engine, id, cJSON_IsTrue(bypass_item));
+     }
+
+-    /* Params */
++    /* Named values (including zero) take precedence over inert param_N keys. */
++    bool named = false;
+     cJSON *params = cJSON_GetObjectItem(obj, "params");
+     if (cJSON_IsObject(params)) {
+         int pc = fx_pedal_get_param_count(type);
+@@ -311,10 +312,16 @@ static bool load_pedal_from_json(fx_engine_t *engine, cJSON *obj,
+             if (cJSON_IsNumber(val)) {
+                 float v = clampf((float)val->valuedouble, 0.0f, 1.0f);
+                 fx_pedal_set_param(engine, id, i, v);
++                named = true;
+             }
+         }
+     }
+
++    /* Old placeholders passed audio unchanged even when switched on. Keep
++     * them dry at fresh defaults until explicitly enabled. No file writes. */
++    if (!named && fx_pedal_get_param_defaults(type))
++        fx_pedal_set_bypass(engine, id, true);
++
+     return true;
+ }
+
+diff --git a/src/gui/gui_main.cpp b/src/gui/gui_main.cpp
+index df8550b..6fdbbc5 100644
+--- a/src/gui/gui_main.cpp
++++ b/src/gui/gui_main.cpp
+@@ -1207,7 +1207,7 @@ static const PedalTooltip s_pedal_tooltips[] = {
+     { FX_PEDAL_BLUES_GRIT,    "Warm gritty blues overdrive with presence boost" },
+     { FX_PEDAL_RODENT,        "Aggressive distortion with backwards tone filter (RAT-style)" },
+     { FX_PEDAL_ORANGE_DIST,   "High-gain distortion with scooped mids" },
+-    { FX_PEDAL_METAL_ZONE,    "Modern metal distortion with graphic EQ contour" },
++    { FX_PEDAL_METAL_ZONE,    "Dual-stage distortion with sweepable mids" },
+     { FX_PEDAL_AMP_BOX,       "Amp-in-a-box - simulates a pushed tube amp preamp" },
+     { FX_PEDAL_MAMMOTH_FUZZ,  "Big Muff-style fuzz with 4-stage clipping and scooped mids" },
+     { FX_PEDAL_ROUND_FUZZ,    "Germanium fuzz - smooth and woolly, cleans up with guitar volume" },
+@@ -1234,9 +1234,9 @@ static const PedalTooltip s_pedal_tooltips[] = {
+     { FX_PEDAL_HOWL_WAH,      "Expression wah - bandpass sweep controlled by expression (0-1)" },
+     { FX_PEDAL_QUACK_FILTER,  "Auto-wah - envelope follower drives bandpass cutoff" },
+     { FX_PEDAL_TONE_SCULPTOR, "7-band graphic EQ for precise frequency shaping" },
+-    { FX_PEDAL_PRECISION_EQ,  "Parametric EQ with sweepable frequency bands" },
++    { FX_PEDAL_PRECISION_EQ,  "Five-band EQ with sweepable mid frequency" },
+     { FX_PEDAL_OCTAVE_ENGINE, "Polyphonic octave - sub-octave and octave-up tracking" },
+-    { FX_PEDAL_PITCH_WARP,    "Pitch shifter with intelligent note tracking" },
++    { FX_PEDAL_PITCH_WARP,    "Pitch shift up or down two octaves with dry/wet mix" },
+     { FX_PEDAL_GRIT_CRUSH,    "Bitcrusher - reduces bit depth and sample rate for lo-fi tones" },
+     { FX_PEDAL_RING_TONE,     "Ring modulator - carrier frequency creates metallic tones" },
+     { FX_PEDAL_WARM_TAPE,     "Tape saturation - adds harmonic warmth and soft limiting" },
+@@ -5671,7 +5671,7 @@ int main(int argc, char *argv[]) {
+                                 { "jet_flanger", 4, { {0.359f,0.181f},{0.365f,0.362f},{0.635f,0.179f},{0.635f,0.363f} } },
+                                 { "liquid_chorus", 3, { {0.345f,0.203f},{0.503f,0.203f},{0.661f,0.201f} } },
+                                 { "mammoth_fuzz", 3, { {0.335f,0.213f},{0.495f,0.217f},{0.657f,0.213f} } },
+-                                { "memory_echo", 6, { {0.323f,0.333f},{0.325f,0.163f},{0.503f,0.165f},{0.503f,0.331f},{0.677f,0.329f},{0.679f,0.163f} } },
++                                { "memory_echo", 5, { {0.323f,0.333f},{0.325f,0.163f},{0.503f,0.165f},{0.503f,0.331f},{0.677f,0.329f} } },
+                                 { "metal_zone", 6, { {0.327f,0.171f},{0.333f,0.333f},{0.499f,0.333f},{0.501f,0.171f},{0.663f,0.173f},{0.671f,0.331f} } },
+                                 { "noise_gate", 4, { {0.381f,0.263f},{0.621f,0.263f},{0.377f,0.409f},{0.621f,0.407f} } },
+                                 { "orange_dist", 3, { {0.321f,0.201f},{0.507f,0.201f},{0.681f,0.203f} } },
+@@ -5691,8 +5691,8 @@ int main(int argc, char *argv[]) {
+                                 { "wraith_fuzz", 6, { {0.348f,0.214f},{0.351f,0.349f},{0.501f,0.214f},{0.501f,0.350f},{0.657f,0.345f},{0.664f,0.211f} } },
+                                 { "grain_cloud", 4, { {0.379f,0.242f},{0.625f,0.242f},{0.379f,0.422f},{0.621f,0.422f} } },
+                                 { "infinite_hold", 3, { {0.363f,0.230f},{0.508f,0.230f},{0.656f,0.230f} } },
+-                                { "precision_eq", 5, { {0.350f,0.193f},{0.350f,0.354f},{0.502f,0.193f},{0.502f,0.350f},{0.646f,0.197f} } },
+-                                { "pitch_warp", 3, { {0.361f,0.225f},{0.506f,0.225f},{0.650f,0.225f} } },
++                                { "precision_eq", 6, { {0.350f,0.193f},{0.350f,0.354f},{0.502f,0.193f},{0.502f,0.350f},{0.646f,0.197f},{0.646f,0.354f} } },
++                                { "pitch_warp", 2, { {0.361f,0.225f},{0.506f,0.225f} } },
+                                 { "octave_engine", 4, { {0.377f,0.178f},{0.377f,0.330f},{0.623f,0.178f},{0.623f,0.330f} } },
+                                 { "loop_station", 2, { {0.387f,0.238f},{0.609f,0.238f} } },
+                             };
+@@ -5733,7 +5733,8 @@ int main(int argc, char *argv[]) {
+                                     char kid[48];
+                                     snprintf(kid, sizeof(kid), "%s##ped_ov_%d_%d",
+                                              kname, (int)pid, k);
+-                                    if (knob_overlay(kid, &kval, 0.0f, 1.0f, 0.5f, 0.01f,
++                                    const float *defaults = fx_pedal_get_param_defaults(pt);
++                                    if (knob_overlay(kid, &kval, 0.0f, 1.0f, defaults ? defaults[k] : 0.5f, 0.01f,
+                                                      kx, ky, PEDAL_KNOB_SZ, knob_tex)) {
+                                         fx_pedal_set_param(engine, pid, k, kval);
+                                     }
+diff --git a/src/gui/gui_render.cpp b/src/gui/gui_render.cpp
+index bc588c4..27bf345 100644
+--- a/src/gui/gui_render.cpp
++++ b/src/gui/gui_render.cpp
+@@ -68,7 +68,7 @@ static const PedalTooltip s_pedal_tooltips[] = {
+     { FX_PEDAL_BLUES_GRIT,    "Warm gritty blues overdrive with presence boost" },
+     { FX_PEDAL_RODENT,        "Aggressive distortion with backwards tone filter (RAT-style)" },
+     { FX_PEDAL_ORANGE_DIST,   "High-gain distortion with scooped mids" },
+-    { FX_PEDAL_METAL_ZONE,    "Modern metal distortion with graphic EQ contour" },
++    { FX_PEDAL_METAL_ZONE,    "Dual-stage distortion with sweepable mids" },
+     { FX_PEDAL_AMP_BOX,       "Amp-in-a-box - simulates a pushed tube amp preamp" },
+     { FX_PEDAL_MAMMOTH_FUZZ,  "Big Muff-style fuzz with 4-stage clipping and scooped mids" },
+     { FX_PEDAL_ROUND_FUZZ,    "Germanium fuzz - smooth and woolly, cleans up with guitar volume" },
+@@ -95,9 +95,9 @@ static const PedalTooltip s_pedal_tooltips[] = {
+     { FX_PEDAL_HOWL_WAH,      "Expression wah - bandpass sweep controlled by expression (0-1)" },
+     { FX_PEDAL_QUACK_FILTER,  "Auto-wah - envelope follower drives bandpass cutoff" },
+     { FX_PEDAL_TONE_SCULPTOR, "7-band graphic EQ for precise frequency shaping" },
+-    { FX_PEDAL_PRECISION_EQ,  "Parametric EQ with sweepable frequency bands" },
++    { FX_PEDAL_PRECISION_EQ,  "Five-band EQ with sweepable mid frequency" },
+     { FX_PEDAL_OCTAVE_ENGINE, "Polyphonic octave - sub-octave and octave-up tracking" },
+-    { FX_PEDAL_PITCH_WARP,    "Pitch shifter with intelligent note tracking" },
++    { FX_PEDAL_PITCH_WARP,    "Pitch shift up or down two octaves with dry/wet mix" },
+     { FX_PEDAL_GRIT_CRUSH,    "Bitcrusher - reduces bit depth and sample rate for lo-fi tones" },
+     { FX_PEDAL_RING_TONE,     "Ring modulator - carrier frequency creates metallic tones" },
+     { FX_PEDAL_WARM_TAPE,     "Tape saturation - adds harmonic warmth and soft limiting" },
+@@ -3047,7 +3047,7 @@ extern "C" void fx_gui_render_frame(fx_gui_state_t *gui, float win_w, float win_
+                             { "jet_flanger", 4, { {0.359f,0.181f},{0.365f,0.362f},{0.635f,0.179f},{0.635f,0.363f} } },
+                             { "liquid_chorus", 3, { {0.345f,0.203f},{0.503f,0.203f},{0.661f,0.201f} } },
+                             { "mammoth_fuzz", 3, { {0.335f,0.213f},{0.495f,0.217f},{0.657f,0.213f} } },
+-                            { "memory_echo", 6, { {0.323f,0.333f},{0.325f,0.163f},{0.503f,0.165f},{0.503f,0.331f},{0.677f,0.329f},{0.679f,0.163f} } },
++                            { "memory_echo", 5, { {0.323f,0.333f},{0.325f,0.163f},{0.503f,0.165f},{0.503f,0.331f},{0.677f,0.329f} } },
+                             { "metal_zone", 6, { {0.327f,0.171f},{0.333f,0.333f},{0.499f,0.333f},{0.501f,0.171f},{0.663f,0.173f},{0.671f,0.331f} } },
+                             { "noise_gate", 4, { {0.381f,0.263f},{0.621f,0.263f},{0.377f,0.409f},{0.621f,0.407f} } },
+                             { "orange_dist", 3, { {0.321f,0.201f},{0.507f,0.201f},{0.681f,0.203f} } },
+@@ -3067,8 +3067,8 @@ extern "C" void fx_gui_render_frame(fx_gui_state_t *gui, float win_w, float win_
+                             { "wraith_fuzz", 6, { {0.348f,0.214f},{0.351f,0.349f},{0.501f,0.214f},{0.501f,0.350f},{0.657f,0.345f},{0.664f,0.211f} } },
+                             { "grain_cloud", 4, { {0.379f,0.242f},{0.625f,0.242f},{0.379f,0.422f},{0.621f,0.422f} } },
+                             { "infinite_hold", 3, { {0.363f,0.230f},{0.508f,0.230f},{0.656f,0.230f} } },
+-                            { "precision_eq", 5, { {0.350f,0.193f},{0.350f,0.354f},{0.502f,0.193f},{0.502f,0.350f},{0.646f,0.197f} } },
+-                            { "pitch_warp", 3, { {0.361f,0.225f},{0.506f,0.225f},{0.650f,0.225f} } },
++                            { "precision_eq", 6, { {0.350f,0.193f},{0.350f,0.354f},{0.502f,0.193f},{0.502f,0.350f},{0.646f,0.197f},{0.646f,0.354f} } },
++                            { "pitch_warp", 2, { {0.361f,0.225f},{0.506f,0.225f} } },
+                             { "octave_engine", 4, { {0.377f,0.178f},{0.377f,0.330f},{0.623f,0.178f},{0.623f,0.330f} } },
+                             { "loop_station", 2, { {0.387f,0.238f},{0.609f,0.238f} } },
+                         };
+@@ -3106,7 +3106,8 @@ extern "C" void fx_gui_render_frame(fx_gui_state_t *gui, float win_w, float win_
+                                 char kid[48];
+                                 snprintf(kid, sizeof(kid), "%s##ped_ov_%d_%d",
+                                          kname, (int)pid, k);
+-                                if (knob_overlay(kid, &kval, 0.0f, 1.0f, 0.5f, 0.01f,
++                                const float *defaults = fx_pedal_get_param_defaults(pt);
++                                if (knob_overlay(kid, &kval, 0.0f, 1.0f, defaults ? defaults[k] : 0.5f, 0.01f,
+                                                  kx, ky, PEDAL_KNOB_SZ, knob_tex)) {
+                                     fx_pedal_set_param(engine, pid, k, kval);
+                                 }
+diff --git a/src/plugin/plugin.c b/src/plugin/plugin.c
+index ab2d8e8..e2068b0 100644
+--- a/src/plugin/plugin.c
++++ b/src/plugin/plugin.c
+@@ -329,6 +329,8 @@ typedef struct {
+      * -1 means empty (no pedal in this slot).
+      */
+     fx_pedal_id pedal_ids[NUM_PEDAL_SLOTS];
++    /* Explicit knob events received while empty, even if the value was 0. */
++    uint8_t pending_knobs[NUM_PEDAL_SLOTS];
+
+     /*
+      * Active studio processor IDs for each slot.
+@@ -598,6 +600,54 @@ static float param_default(int index)
+
+ /* ── Engine apply helpers ────────────────────────────────────────── */
+
++/* The editor operates directly on engine IDs. Never compact sparse host slots
++ * or borrow a pedal owned by a different slot. Only adopt an unbound editor
++ * addition at its own pre/post ordinal, and only for the new controls. */
++static fx_pedal_id live_pedal_id(OxFXPlugin *p, int slot)
++{
++    fx_pedal_id id = p->pedal_ids[slot];
++    if (id >= 0 && fx_pedal_get_type(p->engine, id) != FX_PEDAL_TYPE_COUNT)
++        return id;
++    int ordinal = slot < NUM_PRE_PEDAL_SLOTS ? slot : slot - NUM_PRE_PEDAL_SLOTS;
++    id = fx_chain_get_pedal_at(p->engine, slot_pos(slot), ordinal);
++    if (id < 0 || !fx_pedal_get_param_defaults(fx_pedal_get_type(p->engine, id)))
++        return -1;
++    for (int i = 0; i < NUM_PEDAL_SLOTS; ++i)
++        if (p->pedal_ids[i] == id) return -1;
++    return id;
++}
++
++static fx_pedal_type_t named_knob_type(OxFXPlugin *p, int slot, int knob)
++{
++    if (!p || !p->engine || knob < 0) return FX_PEDAL_TYPE_COUNT;
++    fx_pedal_type_t type = fx_pedal_get_type(p->engine, live_pedal_id(p, slot));
++    return fx_pedal_get_param_defaults(type) && knob < fx_pedal_get_param_count(type)
++        ? type : FX_PEDAL_TYPE_COUNT;
++}
++
++/* Capture editor changes at control/state boundaries, not in the DSP loop. */
++static void sync_control_slot(OxFXPlugin *p, int slot)
++{
++    if (!p->engine) return;
++    int base = PEDAL_BLOCK_START(slot);
++    fx_pedal_id id = live_pedal_id(p, slot);
++    fx_pedal_type_t type = fx_pedal_get_type(p->engine, id);
++    if (fx_pedal_get_param_defaults(type)) {
++        p->pending_knobs[slot] = 0;
++        p->pedal_ids[slot] = id;
++        p->param_values[base] = (float)(type + 1);
++        p->param_values[base + 1] = fx_pedal_get_bypass(p->engine, id);
++        for (int k = 0; k < fx_pedal_get_param_count(type); ++k)
++            p->param_values[base + 2 + k] = fx_pedal_get_param(p->engine, id, k);
++    } else if (id < 0 && fx_pedal_get_param_defaults(
++                   type_from_param(p->param_values[base], FX_PEDAL_TYPE_COUNT))) {
++        /* The editor removed the old pedal. Do not resurrect it on reload. */
++        p->pending_knobs[slot] = 0;
++        p->pedal_ids[slot] = -1;
++        memset(&p->param_values[base], 0, PARAMS_PER_PEDAL * sizeof(float));
++    }
++}
++
+ /*
+  * Ensure a pedal slot matches the requested type.
+  * If type_idx == -1, remove any existing pedal.
+@@ -1068,6 +1118,7 @@ static void sync_params_from_engine(OxFXPlugin *p)
+     }
+
+     /* ── Pedal slots — read back from engine ──────────────────── */
++    memset(p->pending_knobs, 0, sizeof(p->pending_knobs));
+     /* Pre-pedals */
+     int pre_count = fx_chain_get_pedal_count(p->engine, FX_CHAIN_POS_PRE);
+     for (int slot = 0; slot < NUM_PRE_PEDAL_SLOTS; slot++) {
+@@ -1339,7 +1390,6 @@ void cplug_getParameterRange(void *ptr, uint32_t param_id, double *min, double *
+
+ void cplug_getParameterName(void *ptr, uint32_t param_id, char *buf, size_t buflen)
+ {
+-    (void)ptr;
+     int index = find_param_index(param_id);
+
+     /* Chain A amp knobs */
+@@ -1470,7 +1520,12 @@ void cplug_getParameterName(void *ptr, uint32_t param_id, char *buf, size_t bufl
+         } else if (sub == 1) {
+             snprintf(buf, buflen, "%s Pedal %d Bypass", pos_name, slot_num);
+         } else {
+-            snprintf(buf, buflen, "%s Pedal %d P%d", pos_name, slot_num, sub - 1);
++            fx_pedal_type_t type = named_knob_type(ptr, slot, sub - 2);
++            if (type != FX_PEDAL_TYPE_COUNT)
++                snprintf(buf, buflen, "%s Pedal %d P%d %s", pos_name, slot_num,
++                         sub - 1, fx_pedal_get_param_name(type, sub - 2));
++            else
++                snprintf(buf, buflen, "%s Pedal %d P%d", pos_name, slot_num, sub - 1);
+         }
+         return;
+     }
+@@ -1509,15 +1564,35 @@ double cplug_getParameterValue(void *ptr, uint32_t param_id)
+             if (index == IDX_MIX_B) return fx_chain_get_mix(p->engine, chain_b);
+         }
+         if (index == IDX_MASTER_VOLUME) return fx_engine_get_master_volume(p->engine);
++        if (index >= IDX_PEDAL_START && index < IDX_MASTER_VOLUME) {
++            int slot = (index - IDX_PEDAL_START) / PARAMS_PER_PEDAL;
++            int sub = index - PEDAL_BLOCK_START(slot);
++            fx_pedal_id id = live_pedal_id(p, slot);
++            fx_pedal_type_t type = fx_pedal_get_type(p->engine, id);
++            if (fx_pedal_get_param_defaults(type)) {
++                if (sub == 0) return type + 1;
++                if (sub == 1) return fx_pedal_get_bypass(p->engine, id);
++                if (sub - 2 < fx_pedal_get_param_count(type))
++                    return fx_pedal_get_param(p->engine, id, sub - 2);
++            } else if (id < 0 && fx_pedal_get_param_defaults(
++                           type_from_param(p->param_values[PEDAL_BLOCK_START(slot)], FX_PEDAL_TYPE_COUNT))) {
++                return 0.0;
++            }
++        }
+     }
+     return (double)p->param_values[index];
+ }
+
+ double cplug_getDefaultParameterValue(void *ptr, uint32_t param_id)
+ {
+-    (void)ptr;
+     int index = find_param_index(param_id);
+     if (index >= NUM_PARAMS) return 0.0;
++    if (index >= IDX_PEDAL_START && index < IDX_MASTER_VOLUME) {
++        int slot = (index - IDX_PEDAL_START) / PARAMS_PER_PEDAL;
++        int knob = index - PEDAL_BLOCK_START(slot) - 2;
++        fx_pedal_type_t type = named_knob_type(ptr, slot, knob);
++        if (type != FX_PEDAL_TYPE_COUNT) return fx_pedal_get_param_defaults(type)[knob];
++    }
+     return (double)param_default(index);
+ }
+
+@@ -1543,6 +1618,25 @@ void cplug_setParameterValue(void *ptr, uint32_t param_id, double value)
+     if (fval < fmin) fval = fmin;
+     if (fval > fmax) fval = fmax;
+
++    if (index >= IDX_PEDAL_START && index < IDX_MASTER_VOLUME) {
++        int slot = (index - IDX_PEDAL_START) / PARAMS_PER_PEDAL;
++        int base = PEDAL_BLOCK_START(slot), sub = index - base;
++        sync_control_slot(p, slot);
++        if (sub == 0) {
++            /* Only a fresh live selection seeds knobs. State restore and rate
++             * changes use apply_param directly with the complete snapshot. */
++            int type = type_from_param(fval, FX_PEDAL_TYPE_COUNT);
++            const float *defaults = fx_pedal_get_param_defaults(type);
++            if (defaults && type != type_from_param(p->param_values[base], FX_PEDAL_TYPE_COUNT)) {
++                for (int k = 0; k < fx_pedal_get_param_count(type); ++k)
++                    if (!(p->pending_knobs[slot] & (1u << k)))
++                        p->param_values[base + 2 + k] = defaults[k];
++            }
++            p->pending_knobs[slot] = 0;
++        } else if (sub >= 2 && p->pedal_ids[slot] < 0) {
++            p->pending_knobs[slot] |= 1u << (sub - 2);
++        }
++    }
+     p->param_values[index] = fval;
+     apply_param(p, index, fval);
+ }
+@@ -1787,6 +1881,8 @@ void cplug_setSampleRateAndBlockSize(void *ptr, double sample_rate, uint32_t max
+
+     /* Retain live gain controls before recreating the engine. */
+     sync_gain_controls(p);
++    for (int slot = 0; slot < NUM_PEDAL_SLOTS; ++slot)
++        sync_control_slot(p, slot);
+     /* Re-create the engine at the new sample rate */
+     if (p->engine) {
+         fx_engine_destroy(p->engine);
+@@ -1907,6 +2003,10 @@ typedef struct {
+     uint32_t reserved;
+ } StateTail;
+
++/* Same record IDs, order and tail size. v1 and tail-less states assigned
++ * generic, inaudible numbers to these types, not the new controls. */
++#define OXFX_PEDAL_STATE_VERSION 2u
++
+ void cplug_saveState(void *user_plugin, const void *state_ctx, cplug_writeProc write_proc)
+ {
+     OxFXPlugin *p = (OxFXPlugin *)user_plugin;
+@@ -1932,6 +2032,10 @@ void cplug_saveState(void *user_plugin, const void *state_ctx, cplug_writeProc w
+ #endif
+
+     StateTail tail = { OXFX_STATE_TAIL_MAGIC, 1u, (int32_t)theme, 0u };
++    for (int slot = 0; slot < NUM_PEDAL_SLOTS; ++slot) {
++        int type = type_from_param(state[PEDAL_BLOCK_START(slot)].value, FX_PEDAL_TYPE_COUNT);
++        if (fx_pedal_get_param_defaults(type)) tail.version = OXFX_PEDAL_STATE_VERSION;
++    }
+     write_proc(state_ctx, &tail, sizeof(tail));
+ }
+
+@@ -1939,21 +2043,28 @@ void cplug_loadState(void *user_plugin, const void *state_ctx, cplug_readProc re
+ {
+     OxFXPlugin *p = (OxFXPlugin *)user_plugin;
+
+-    /* Read params + optional tail into one buffer. */
+-    enum { BUF_BYTES = (int)(sizeof(ParamState) * NUM_PARAMS) + (int)sizeof(StateTail) + 256 };
++    /* A short read at the array/tail boundary must not turn a new pedal
++     * snapshot into a legacy one. The optional tail is the only extension. */
++    enum { BUF_BYTES = (int)(sizeof(ParamState) * NUM_PARAMS + sizeof(StateTail)) };
+     unsigned char buf[BUF_BYTES];
+-    int64_t bytes_read = read_proc(state_ctx, buf, sizeof(buf));
++    int64_t bytes_read = 0;
++    while (bytes_read < BUF_BYTES) {
++        int64_t n = read_proc(state_ctx, buf + bytes_read, BUF_BYTES - bytes_read);
++        if (n <= 0) break;
++        bytes_read += n;
++    }
+     if (bytes_read <= 0) return;
+
+-    int param_bytes = (int)(bytes_read - ((bytes_read >= (int64_t)sizeof(StateTail)) ? 0 : 0));
+     /* Params come first, tail (if present) comes last. Detect the tail
+      * by scanning the final sizeof(StateTail) bytes for our magic. */
+     int tail_bytes = 0;
++    bool named_controls = false;
+     if (bytes_read >= (int64_t)sizeof(StateTail)) {
+         StateTail maybe;
+         memcpy(&maybe, buf + (bytes_read - (int64_t)sizeof(StateTail)), sizeof(maybe));
+         if (maybe.magic == OXFX_STATE_TAIL_MAGIC) {
+             tail_bytes = (int)sizeof(StateTail);
++            named_controls = maybe.version == OXFX_PEDAL_STATE_VERSION;
+             if (maybe.theme_id >= 0) {
+                 p->theme_id = (int)maybe.theme_id;
+ #ifdef OXFX_PLUGIN_HAS_GUI
+@@ -1965,9 +2076,11 @@ void cplug_loadState(void *user_plugin, const void *state_ctx, cplug_readProc re
+             }
+         }
+     }
+-    param_bytes = (int)(bytes_read - tail_bytes);
++    int param_bytes = (int)(bytes_read - tail_bytes);
+
+     int count = param_bytes / (int)sizeof(ParamState);
++    for (int slot = 0; slot < NUM_PEDAL_SLOTS; ++slot)
++        sync_control_slot(p, slot);
+     bool present[NUM_PARAMS] = {false};
+     for (int i = 0; i < count; i++) {
+         ParamState record;
+@@ -1982,6 +2095,25 @@ void cplug_loadState(void *user_plugin, const void *state_ctx, cplug_readProc re
+             present[index] = true;
+         }
+     }
++    for (int slot = 0; slot < NUM_PEDAL_SLOTS; ++slot) {
++        int base = PEDAL_BLOCK_START(slot);
++        if (!present[base]) continue;
++        p->pending_knobs[slot] = 0;
++        int type = type_from_param(p->param_values[base], FX_PEDAL_TYPE_COUNT);
++        const float *defaults = fx_pedal_get_param_defaults(type);
++        if (!defaults) continue;
++        /* A legacy placeholder must stay dry until deliberately enabled.
++         * Never use zero as an absence marker in a new snapshot. */
++        if (!named_controls || !present[base + 1]) {
++            p->param_values[base + 1] = named_controls ? 0.0f : 1.0f;
++            present[base + 1] = true;
++        }
++        for (int k = 0; k < fx_pedal_get_param_count(type); ++k) {
++            int index = base + 2 + k;
++            if (!named_controls || !present[index]) p->param_values[index] = defaults[k];
++            present[index] = true;
++        }
++    }
+     /* Apply in dependency order only after reading the complete shadow. */
+     for (int i = 0; i < NUM_PARAMS; ++i)
+         if (present[i])
+@@ -2046,6 +2178,7 @@ void cplug_setPreset(void *user_plugin, uint32_t index)
+         p->engine = create_plugin_engine(p->sample_rate);
+
+         /* Reset all params to defaults and apply */
++        memset(p->pending_knobs, 0, sizeof(p->pending_knobs));
+         if (p->engine) {
+             for (int i = 0; i < NUM_PARAMS; i++)
+                 p->param_values[i] = param_default(i);

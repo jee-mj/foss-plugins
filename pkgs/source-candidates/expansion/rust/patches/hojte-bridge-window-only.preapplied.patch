@@ -1,0 +1,127 @@
+--- a/deps/egui-baseview/src/window.rs
++++ b/deps/egui-baseview/src/window.rs
+@@ -4,7 +4,6 @@
+     Event, EventStatus, PhySize, Window, WindowHandle, WindowHandler, WindowOpenOptions,
+     WindowScalePolicy,
+ };
+-use copypasta::ClipboardProvider;
+ use egui::{pos2, vec2, Pos2, Rect, Rgba, ViewportCommand};
+ use keyboard_types::Modifiers;
+ use raw_window_handle::HasRawWindowHandle;
+@@ -90,8 +89,6 @@
+     current_cursor_icon: baseview::MouseCursor,
+ 
+     renderer: Renderer,
+-
+-    clipboard_ctx: Option<copypasta::ClipboardContext>,
+ 
+     physical_size: PhySize,
+     scale_policy: WindowScalePolicy,
+@@ -169,14 +166,6 @@
+         let mut queue = Queue::new(&mut bg_color, &mut close_requested, &mut physical_size);
+         (build)(&egui_ctx, &mut queue, &mut state);
+ 
+-        let clipboard_ctx = match copypasta::ClipboardContext::new() {
+-            Ok(clipboard_ctx) => Some(clipboard_ctx),
+-            Err(e) => {
+-                log::error!("Failed to initialize clipboard: {}", e);
+-                None
+-            }
+-        };
+-
+         let start_time = Instant::now();
+ 
+         Self {
+@@ -191,8 +180,6 @@
+             current_cursor_icon: baseview::MouseCursor::Default,
+ 
+             renderer,
+-
+-            clipboard_ctx,
+ 
+             physical_size,
+             pixels_per_point,
+@@ -362,25 +349,8 @@
+             self.repaint_after = Some(repaint_after);
+         }
+ 
+-        for command in full_output.platform_output.commands {
+-            match command {
+-                egui::OutputCommand::CopyText(text) => {
+-                    if let Some(clipboard_ctx) = &mut self.clipboard_ctx {
+-                        if let Err(err) = clipboard_ctx.set_contents(text) {
+-                            log::error!("Copy/Cut error: {}", err);
+-                        }
+-                    }
+-                }
+-                egui::OutputCommand::CopyImage(_) => {
+-                    log::warn!("Copying images is not supported in egui_baseview.");
+-                }
+-                egui::OutputCommand::OpenUrl(open_url) => {
+-                    if let Err(err) = open::that_detached(&open_url.url) {
+-                        log::error!("Open error: {}", err);
+-                    }
+-                }
+-            }
+-        }
++        // No platform command may launch a browser or exchange clipboard data.
++        full_output.platform_output.commands.clear();
+ 
+         let cursor_icon =
+             crate::translate::translate_cursor_icon(full_output.platform_output.cursor_icon);
+@@ -524,26 +494,7 @@
+                 }
+ 
+                 if pressed {
+-                    // VirtualKeyCode::Paste etc in winit are broken/untrustworthy,
+-                    // so we detect these things manually:
+-                    //
+-                    // TODO: See if this is an issue in baseview as well.
+-                    if is_cut_command(self.egui_input.modifiers, event.code) {
+-                        self.egui_input.events.push(egui::Event::Cut);
+-                    } else if is_copy_command(self.egui_input.modifiers, event.code) {
+-                        self.egui_input.events.push(egui::Event::Copy);
+-                    } else if is_paste_command(self.egui_input.modifiers, event.code) {
+-                        if let Some(clipboard_ctx) = &mut self.clipboard_ctx {
+-                            match clipboard_ctx.get_contents() {
+-                                Ok(contents) => {
+-                                    self.egui_input.events.push(egui::Event::Text(contents))
+-                                }
+-                                Err(err) => {
+-                                    log::error!("Paste error: {}", err);
+-                                }
+-                            }
+-                        }
+-                    } else if let keyboard_types::Key::Character(written) = &event.key {
++                    if let keyboard_types::Key::Character(written) = &event.key {
+                         if !self.egui_input.modifiers.ctrl && !self.egui_input.modifiers.command {
+                             self.egui_input
+                                 .events
+@@ -606,27 +557,6 @@
+     }
+ }
+ 
+-fn is_cut_command(modifiers: egui::Modifiers, keycode: keyboard_types::Code) -> bool {
+-    (modifiers.command && keycode == keyboard_types::Code::KeyX)
+-        || (cfg!(target_os = "windows")
+-            && modifiers.shift
+-            && keycode == keyboard_types::Code::Delete)
+-}
+-
+-fn is_copy_command(modifiers: egui::Modifiers, keycode: keyboard_types::Code) -> bool {
+-    (modifiers.command && keycode == keyboard_types::Code::KeyC)
+-        || (cfg!(target_os = "windows")
+-            && modifiers.ctrl
+-            && keycode == keyboard_types::Code::Insert)
+-}
+-
+-fn is_paste_command(modifiers: egui::Modifiers, keycode: keyboard_types::Code) -> bool {
+-    (modifiers.command && keycode == keyboard_types::Code::KeyV)
+-        || (cfg!(target_os = "windows")
+-            && modifiers.shift
+-            && keycode == keyboard_types::Code::Insert)
+-}
+-
+ /// Calculate screen rectangle in logical size.
+ fn calculate_screen_rect(physical_size: PhySize, points_per_pixel: f32) -> Rect {
+     let logical_size = (

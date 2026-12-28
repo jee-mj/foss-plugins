@@ -1,0 +1,22 @@
+Based on Myzel Audio source, under AGPL version 3. All original
+copyright, licence and attribution notices apply; see LICENSE, NOTICE and
+the included dependency notices. Not affiliated with or endorsed by the
+original publisher.
+
+Source changes dated 2026-12-28: the Linux VST3 target uses explicit local
+dependency and compilation units, native JUCE build options, embedded
+read-only help and retained font data. The JUCE X11 implementation uses
+standard system hand/copy cursors and releases the external-drag cursor
+after the pointer grab. Original embedded cursor bitmap data is excluded.
+Stand-alone tools, tests, optional unused wrappers, icons and demonstrations
+are not part of this source projection. Source and dependency modifications
+must be conveyed under their applicable terms.
+
+This software is based in part on the work of the Independent JPEG Group.
+This software is based in part on the work of the FreeType Team.
+Portions of this software are copyright © 1996–2020 The FreeType Project
+(www.freetype.org). All rights reserved. Preserve applicable OFL notices
+and original source notices for font programs.
+Calcite Tap and Switch are paired audio-routing components.
+
+This source is based on Myzel release revision e91fe92432abbe03ef66d550f471120b9c151c47.

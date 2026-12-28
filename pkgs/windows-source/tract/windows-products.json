@@ -1,0 +1,18 @@
+{
+  "gain-brain":       {"name": "Gain Brain",       "vst3": "4761696e427261696e4d7064506c6700"},
+  "gated":            {"name": "Gated",            "vst3": "47617465645472616e63654d70643031"},
+  "gs-meter":         {"name": "GS Meter",         "vst3": "47734d657465724d7064506c7567696e"},
+  "hd26":             {"name": "HD26",             "vst3": "48443236487970657244696d4d706400"},
+  "imagine":          {"name": "Imagine",          "vst3": "6d7064496d6167696e65303030314142"},
+  "lincoln":          {"name": "Lincoln",          "vst3": "4c696e636f6c6e436f6d704d70640000"},
+  "miff":             {"name": "Miff",             "vst3": "4d6966664d7064436f6e7646696c7472"},
+  "minitosis":        {"name": "Minitosis",        "vst3": "4d696e69746f7369734d7064506c6700"},
+  "multosis":         {"name": "Multosis",         "vst3": "4d756c746f7369734d7064506c670000"},
+  "nap":              {"name": "Nap",              "vst3": "4e61704d7064506c7567696e00000000"},
+  "pope-scope":       {"name": "Pope Scope",       "vst3": "506f706553636f70654d7064506c6700"},
+  "satch":            {"name": "Satch",            "vst3": "53617463684d7064506c7567696e0000"},
+  "six-pack":         {"name": "Six Pack",         "vst3": "6d70645369785061636b303030314142"},
+  "tinylimit":        {"name": "Tinylimit",        "vst3": "54696e796c696d69744d7064506c6700"},
+  "warp-zone":        {"name": "Warp Zone",        "vst3": "576172705a6f6e654d70640000000000"},
+  "wavetable-filter": {"name": "Wavetable Filter", "vst3": "576176657461626c6546696c74657231"}
+}

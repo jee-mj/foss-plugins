@@ -1,0 +1,16 @@
+--- a/VASTvaporizer/Source/Plugin/VASTScopeDisplay/VASTFilterDisplay.cpp
++++ b/VASTvaporizer/Source/Plugin/VASTScopeDisplay/VASTFilterDisplay.cpp
+@@ -162 +162 @@
+-	float stringWidth = myFont.getStringWidthFloat(dbText);
++	float stringWidth = juce::GlyphArrangement::getStringWidth(myFont, dbText);
+--- a/VASTvaporizer/Source/Plugin/VASTUtils/VASTLookAndFeel.cpp
++++ b/VASTvaporizer/Source/Plugin/VASTUtils/VASTLookAndFeel.cpp
+@@ -354 +354 @@
+-	int width = font.getStringWidth(button.getButtonText().trim())
++	int width = juce::GlyphArrangement::getStringWidthInt(font, button.getButtonText().trim())
+@@ -696 +696 @@
+-		auto textW = text.isEmpty() ? 0 : jlimit(0.0f, jmax(0.0f, w - cs2 - textEdgeGap * 2), f.getStringWidth(text) + textEdgeGap * 2.0f);
++		auto textW = text.isEmpty() ? 0 : jlimit(0.0f, jmax(0.0f, w - cs2 - textEdgeGap * 2), juce::GlyphArrangement::getStringWidthInt(f, text) + textEdgeGap * 2.0f);
+@@ -898 +898 @@
+-		idealWidth = font.getStringWidth(text) * 1.1f + idealHeight * 2 + 20;
++		idealWidth = juce::GlyphArrangement::getStringWidthInt(font, text) * 1.1f + idealHeight * 2 + 20;

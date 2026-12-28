@@ -3,6 +3,7 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   patchelf,
@@ -10,15 +11,6 @@
   pluginArtifacts,
 }:
 
-let
-  # Pin JUCE to a specific commit instead of "master"
-  juce-src = fetchFromGitHub {
-    owner = "juce-framework";
-    repo = "JUCE";
-    rev = "8.0.12";
-    hash = "sha256-mq7lpPHbb1uF3o50/UZY9LiT81ACAk9ptHQ98fhdk1Q=";
-  };
-in
 gccStdenv.mkDerivation {
   pname = "openkick";
   version = "1.0.0";
@@ -37,6 +29,7 @@ gccStdenv.mkDerivation {
     patchelf
   ];
 
+  passthru = { inherit juceSource; };
   buildInputs = juceRuntime.runtimeLibs;
 
   dontPatchELF = true;
@@ -50,7 +43,7 @@ gccStdenv.mkDerivation {
         GIT_TAG        master
     )
     FetchContent_MakeAvailable(juce)' \
-      "add_subdirectory(${juce-src} juce)"
+      "add_subdirectory(${juceSource} juce)"
   '';
 
   configurePhase = ''
@@ -100,6 +93,8 @@ gccStdenv.mkDerivation {
 
     runHook postInstall
   '';
+
+  postInstall = (import ../../lib/native-notices.nix { inherit lib juceSource; }).openkick;
 
   meta = {
     description = "Lightweight VST3 volume-ducking and transient sidechain utility";

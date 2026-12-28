@@ -16,6 +16,6 @@ This CSD is the executable DSP source and plugin-definition input. Framework bin
 
 Linux CPU `csound-cabbage-dsp`, architecture unknown; integration `not-packaged`. Export/runtime ID null and runtime pins/model refs empty. No neural/model loading, external inference or GPU-audio dispatch in the inspected CSD route. Existing catalog runtime-version descriptions are not promoted into a verified fetched runtime tuple.
 
-All six validation stages `not-run`. No Windows/Wine GPU compatibility inferred. Any future AMD GPU model/provider/host stage remains `not-run-policy` because hardware execution is outside campaign policy; no speculative AMD backend is listed.
+All six validation stages `not-run`. No Windows/Wine GPU compatibility inferred. Any future AMD GPU model/provider/host stage remains `not-run-policy` because hardware execution is outside validation scope; no speculative AMD backend is listed.
 
 Next: pin compatible Cabbage/Csound inputs and verify actual Linux export format under separate authorization. Preserve the informational incomplete GPLv2 full-license evidence and review framework notices; missing license detail is not a technical assessment gate.

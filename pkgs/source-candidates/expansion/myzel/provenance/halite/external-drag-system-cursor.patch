@@ -1,0 +1,25 @@
+--- a/deps/juce/modules/juce_gui_basics/native/juce_DragAndDrop_linux.cpp
++++ b/deps/juce/modules/juce_gui_basics/native/juce_DragAndDrop_linux.cpp
+@@ -35,7 +35,6 @@
+ namespace juce
+ {
+ 
+-static Cursor createDraggingHandCursor();
+ ComponentPeer* getPeerFor (::Window);
+ 
+ //==============================================================================
+@@ -365,7 +364,13 @@
+ 
+         XWindowSystemUtilities::ScopedXLock xLock;
+ 
+-        if (XWindowSystem::getInstance()->grabPointerForExternalDrag (windowH, (Cursor) createDraggingHandCursor()))
++        // Modified 2026-12-28: use and release the system hand cursor for external drag.
++        auto* windowSystem = XWindowSystem::getInstance();
++        const auto cursor = windowSystem->createStandardMouseCursor (MouseCursor::DraggingHandCursor);
++        const auto grabbed = windowSystem->grabPointerForExternalDrag (windowH, cursor);
++        windowSystem->deleteMouseCursor (cursor);
++
++        if (grabbed)
+         {
+             const auto& atoms = getAtoms();
+ 

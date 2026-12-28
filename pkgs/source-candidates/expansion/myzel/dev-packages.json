@@ -1,0 +1,12 @@
+{
+  "inkcap": {
+    "sourceNar": "sha256-vMcOLbYZg3o7+l/TB1bdiV8JCKxmTheupiXgq43ZSDI=",
+    "stem": "Inkcap",
+    "version": "0.1.0"
+  },
+  "viridian": {
+    "sourceNar": "sha256-p2GnjWdZ6T+CcYYmWpJNt8kwqLrqsovzXxS2XzG5HBk=",
+    "stem": "Viridian",
+    "version": "0.1.0"
+  }
+}

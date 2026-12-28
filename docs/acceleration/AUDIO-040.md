@@ -23,4 +23,4 @@ Package attribute and runtime ID are null. Runtime pins/model references are emp
 
 ## Validation and next action
 
-Evaluation, build, load, model execution, provider execution and host stages are **not-run**. No AMD backend is asserted; any future AMD hardware model/provider/host stages must be `not-run-policy` with the campaign reason. Investigate a native Linux CPU recipe, reconcile this source pin with the desired release, then perform separately authorized host checks. No GPU inference enablement is indicated.
+Evaluation, build, load, model execution, provider execution and host stages are **not-run**. No AMD backend is asserted; any future AMD hardware model/provider/host stages must be `not-run-policy` with the scope limitation. Investigate a native Linux CPU recipe, reconcile this source pin with the desired release, then perform separately authorized host checks. No GPU inference enablement is indicated.

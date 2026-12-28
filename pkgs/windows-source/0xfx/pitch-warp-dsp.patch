@@ -1,0 +1,241 @@
+diff --git a/src/engine/internal/pedals.c b/src/engine/internal/pedals.c
+index 77a7e2f..f9875d9 100644
+--- a/src/engine/internal/pedals.c
++++ b/src/engine/internal/pedals.c
+@@ -2872,6 +2872,186 @@ static void grain_cloud_process(fx_pedal_instance_t *p, float *buf, int n,
+     }
+ }
+
++/* PITCH WARP — phase-locked short-time spectral transposition.
++ * [0] Pitch: 48 * (p - .5) semitones. [1] Mix: linear dry to shifted.
++ * Keep the dry path immediate, including at exact unison. The wet path
++ * uses one frame of history; all plans and workspace belong to this pedal. */
++#define PITCH_WARP_MAX 4096
++typedef struct {
++    int size, pos;
++    float ratio, mix, mix_step;
++    kiss_fftr_cfg forward, inverse;
++    float input[PITCH_WARP_MAX], output[PITCH_WARP_MAX];
++    float window[PITCH_WARP_MAX], frame[PITCH_WARP_MAX];
++    kiss_fft_cpx bins[PITCH_WARP_MAX/2 + 1], prev[PITCH_WARP_MAX/2 + 1];
++    kiss_fft_cpx shifted[PITCH_WARP_MAX/2 + 1];
++    float power[PITCH_WARP_MAX/2], phase[PITCH_WARP_MAX/2];
++} pitch_warp_state_t;
++
++static void pitch_warp_free(pitch_warp_state_t *s) {
++    kiss_fftr_free(s->forward);
++    kiss_fftr_free(s->inverse);
++}
++
++static void pitch_warp_init(fx_pedal_instance_t *p, float sr) {
++    p->params[0] = 0.5f;
++    p->params[1] = 0.5f;
++    if (!isfinite(sr) || sr < 8000.0f || sr > 384000.0f) return;
++
++    /* Out-of-place, power-of-two KissFFT calls need no render allocation. */
++    int size = 256;
++    while (size < 0.021f * sr && size < PITCH_WARP_MAX) size *= 2;
++    pitch_warp_state_t *s = calloc(1, sizeof(*s));
++    if (!s) return;
++    s->forward = kiss_fftr_alloc(size, 0, NULL, NULL);
++    s->inverse = kiss_fftr_alloc(size, 1, NULL, NULL);
++    if (!s->forward || !s->inverse) {
++        pitch_warp_free(s);
++        free(s);
++        return;
++    }
++    s->size = size;
++    s->mix_step = 1.0f / (0.005f * sr);
++    for (int i = 0; i < size; ++i)
++        s->window[i] = (float)(0.5 - 0.5 * cos(2.0 * M_PI * i / size));
++    p->state = s;
++}
++
++/* Accumulate a positive-frequency contribution and its conjugate. Fold
++ * through DC on downward shifts, but never wrap across Nyquist. */
++static inline void pitch_warp_add(pitch_warp_state_t *s, int k,
++                                  float re, float im, float gain) {
++    if (k < 0) { k = -k; im = -im; }
++    if (k >= s->size / 2) return;
++    s->shifted[k].r += gain * re * (k == 0 ? 2.0f : 1.0f);
++    s->shifted[k].i += gain * im;
++}
++
++static void pitch_warp_translate(pitch_warp_state_t *s) {
++    const int half = s->size / 2;
++    for (int i = 0; i < half; ++i) {
++        kiss_fft_cpx x = s->bins[i];
++        s->power[i] = x.r * x.r + x.i * x.i;
++    }
++
++    /* Walk valley-to-valley once. Move each lobe together so adjacent
++     * bins retain relative phase, even when several tones are present. */
++    for (int lo = 0, hi; lo < half; lo = hi) {
++        int peak = lo;
++        while (peak + 1 < half && s->power[peak+1] > s->power[peak]) ++peak;
++        hi = peak + 1;
++        while (hi < half && s->power[hi] < s->power[hi-1]) ++hi;
++        if (s->power[peak] < 1e-18f) continue;
++
++        /* With a quarter-frame hop, bin k advances k quarter turns.
++         * Unwrap around that prediction, then integrate only the shift. */
++        kiss_fft_cpx x = s->bins[peak], y = s->prev[peak];
++        double freq = peak, phase = 0;
++        if (y.r*y.r + y.i*y.i >= 1e-18f) {
++            double advance = atan2(x.i*y.r - x.r*y.i, x.r*y.r + x.i*y.i);
++            freq += remainder(advance * (2.0 / M_PI) - peak, 4.0);
++            phase = s->phase[peak];
++        }
++        freq = fmax(0.0, freq);
++        double shift = (s->ratio - 1.0) * freq;
++        phase = remainder(phase + shift, 4.0);
++        int jump = (int)floor(shift);
++        float frac = (float)(shift - jump);
++        /* Interpolate translations about the window centre, hence opposite
++         * signs on adjacent bins. Fade out lobes headed past Nyquist. */
++        float gain = (float)fmin(1.0, fmax(0.0, half - freq * s->ratio));
++        if (jump % 2) gain = -gain;
++        float c = gain * (float)cos(phase * (M_PI / 2.0));
++        float d = gain * (float)sin(phase * (M_PI / 2.0));
++        for (int i = lo; i < hi; ++i) {
++            s->phase[i] = (float)phase;
++            kiss_fft_cpx b = s->bins[i];
++            float re = b.r*c - b.i*d, im = b.r*d + b.i*c;
++            float weight = i == 0 ? 0.5f : 1.0f;
++            pitch_warp_add(s, i + jump, re, im, weight * (1.0f - frac));
++            pitch_warp_add(s, i + jump + 1, re, im, -weight * frac);
++        }
++    }
++    memcpy(s->prev, s->bins, half * sizeof(*s->prev));
++}
++
++static void pitch_warp_frame(pitch_warp_state_t *s) {
++    const int size = s->size, half = size / 2, mask = size - 1;
++    double energy = 0, peak = 0;
++    int origin = 0;
++    for (int i = 0; i < size; ++i) {
++        float x = s->input[(s->pos + i) & mask] * s->window[i];
++        double power = (double)x * x;
++        energy += power;
++        if (power > peak) { peak = power; origin = i; }
++        s->frame[i] = x;
++    }
++    if (energy == 0) {
++        memset(s->prev, 0, half * sizeof(*s->prev));
++        return;
++    }
++
++    /* A sharp attack may lack stable spectral peaks. Above a ~15 dB
++     * crest factor, put the attack at time zero, resample its complex
++     * spectrum coherently, then undo the rotation during overlap-add. */
++    memset(s->shifted, 0, (half + 1) * sizeof(*s->shifted));
++    if (peak * size > 32.0 * energy) {
++        for (int i = 0; i < size; ++i)
++            s->frame[(i + size - origin) & mask] = s->input[(s->pos + i) & mask] * s->window[i];
++        kiss_fftr(s->forward, s->frame, s->bins);
++        for (int i = 0; i < half; ++i) {
++            float pos = i / s->ratio;
++            int k = (int)pos;
++            if (k >= half) break;
++            float t = pos - k;
++            kiss_fft_cpx a = s->bins[k], b = s->bins[k+1];
++            s->shifted[i].r = a.r + t * (b.r - a.r);
++            s->shifted[i].i = a.i + t * (b.i - a.i);
++        }
++        memset(s->prev, 0, half * sizeof(*s->prev));
++    } else {
++        origin = 0;
++        kiss_fftr(s->forward, s->frame, s->bins);
++        pitch_warp_translate(s);
++    }
++    kiss_fftri(s->inverse, s->shifted, s->frame);
++    /* Unnormalised inverse; four overlapping squared Hann windows sum to 3/2. */
++    float scale = 2.0f / (3.0f * size);
++    for (int i = 0; i < size; ++i) {
++        float x = s->frame[(i + size - origin) & mask];
++        s->output[(s->pos + i) & mask] += x * s->window[i] * scale;
++    }
++}
++
++static void pitch_warp_process(fx_pedal_instance_t *p, float *buf, int n, float sr) {
++    (void)sr; /* sample rate is fixed at preparation */
++    pitch_warp_state_t *s = p->state;
++    if (n <= 0) return;
++    float pitch = isfinite(p->params[0]) ? fminf(1.0f, fmaxf(0.0f, p->params[0])) : 0.5f;
++    float mix = isfinite(p->params[1]) ? fminf(1.0f, fmaxf(0.0f, p->params[1])) : 0.0f;
++    float ratio = exp2f(4.0f * (pitch - 0.5f));
++    /* Start at the requested settings. Thereafter slew the blend by sample
++     * and the read ratio by hop, keeping history warm even when dry. */
++    if (pitch == 0.5f) mix = 0.0f;
++    if (s->ratio == 0.0f) { s->ratio = ratio; s->mix = mix; }
++
++    for (int i = 0; i < n; ++i) {
++        /* Allow inter-pedal headroom; bound both the FFT input and wet sum. */
++        float dry = isfinite(buf[i]) ? fminf(4.0f, fmaxf(-4.0f, buf[i])) : 0.0f;
++        float wet = fminf(2.0f, fmaxf(-2.0f, s->output[s->pos]));
++        s->input[s->pos] = fabsf(dry) < 1e-18f ? 0.0f : dry;
++        s->output[s->pos] = 0.0f;
++        s->mix += fminf(s->mix_step, fmaxf(-s->mix_step, mix - s->mix));
++        buf[i] = s->mix == 0.0f ? dry : dry * (1.0f - s->mix) + wet * s->mix;
++
++        s->pos = (s->pos + 1) & (s->size - 1);
++        if ((s->pos & (s->size/4 - 1)) == 0) {
++            s->ratio += 0.5f * (ratio - s->ratio);
++            pitch_warp_frame(s);
++        }
++    }
++}
++
+ /* ══════════════════════════════════════════════════════════════════
+  * Pedal metadata
+  * ══════════════════════════════════════════════════════════════════ */
+@@ -2937,6 +3117,7 @@ static const char *plate_verb_params[]     = { "Decay", "Damping", "Mix" };
+ static const char *shimmer_verb_params[]   = { "Decay", "Shimmer", "Mix" };
+ static const char *cloud_verb_params[]     = { "Decay", "Filter", "Mix" };
+ static const char *octave_engine_params[]  = { "Sub", "Dry", "Up" };
++static const char *pitch_warp_params[]     = { "Pitch", "Mix" };
+ static const char *loop_station_params[]   = { "Mode", "Level", "Feedback" };
+ static const char *infinite_hold_params[]  = { "Hold", "Decay", "Mix" };
+ static const char *grain_cloud_params[]    = { "Density", "Size", "Pitch", "Mix" };
+@@ -2985,6 +3166,7 @@ int fx_pedal_get_param_count(fx_pedal_type_t type) {
+         case FX_PEDAL_SHIMMER_VERB:    return 3;
+         case FX_PEDAL_CLOUD_VERB:      return 3;
+         case FX_PEDAL_OCTAVE_ENGINE:   return 3;
++        case FX_PEDAL_PITCH_WARP:      return 2;
+         case FX_PEDAL_LOOP_STATION:    return 3;
+         case FX_PEDAL_INFINITE_HOLD:   return 3;
+         case FX_PEDAL_GRAIN_CLOUD:     return 4;
+@@ -3099,6 +3281,9 @@ const char *fx_pedal_get_param_name(fx_pedal_type_t type, int param) {
+         case FX_PEDAL_OCTAVE_ENGINE:
+             if (param < 3) return octave_engine_params[param];
+             break;
++        case FX_PEDAL_PITCH_WARP:
++            if (param < 2) return pitch_warp_params[param];
++            break;
+         case FX_PEDAL_LOOP_STATION:
+             if (param < 3) return loop_station_params[param];
+             break;
+@@ -3170,6 +3355,7 @@ void fx_pedal_init_state(fx_pedal_instance_t *p, float sr) {
+         case FX_PEDAL_SHIMMER_VERB:    shimmer_verb_init(p, sr);    break;
+         case FX_PEDAL_CLOUD_VERB:      cloud_verb_init(p, sr);      break;
+         case FX_PEDAL_OCTAVE_ENGINE:   octave_engine_init(p, sr);   break;
++        case FX_PEDAL_PITCH_WARP:      pitch_warp_init(p, sr);      break;
+         case FX_PEDAL_LOOP_STATION:    loop_station_init(p, sr);    break;
+         case FX_PEDAL_INFINITE_HOLD:   infinite_hold_init(p, sr);   break;
+         case FX_PEDAL_GRAIN_CLOUD:     grain_cloud_init(p, sr);     break;
+@@ -3193,6 +3379,7 @@ void fx_pedal_free_state(fx_pedal_instance_t *p) {
+             case FX_PEDAL_PLATE_VERB:   plate_verb_free(p);   break;
+             case FX_PEDAL_SHIMMER_VERB: shimmer_verb_free(p);   break;
+             case FX_PEDAL_CLOUD_VERB:   cloud_verb_free(p);     break;
++            case FX_PEDAL_PITCH_WARP:   pitch_warp_free(p->state); break;
+             case FX_PEDAL_LOOP_STATION: loop_station_free(p);   break;
+             default: break;
+         }
+@@ -3242,6 +3429,7 @@ void fx_pedal_process(fx_pedal_instance_t *p, float *buf, int n, float sr) {
+         case FX_PEDAL_SHIMMER_VERB:    shimmer_verb_process(p, buf, n, sr);    break;
+         case FX_PEDAL_CLOUD_VERB:      cloud_verb_process(p, buf, n, sr);      break;
+         case FX_PEDAL_OCTAVE_ENGINE:   octave_engine_process(p, buf, n, sr);   break;
++        case FX_PEDAL_PITCH_WARP:      pitch_warp_process(p, buf, n, sr);      break;
+         case FX_PEDAL_LOOP_STATION:    loop_station_process(p, buf, n, sr);    break;
+         case FX_PEDAL_INFINITE_HOLD:   infinite_hold_process(p, buf, n, sr);   break;
+         case FX_PEDAL_GRAIN_CLOUD:     grain_cloud_process(p, buf, n, sr);     break;

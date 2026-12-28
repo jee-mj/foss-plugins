@@ -1,0 +1,40 @@
+--- a/src/PluginProcessor.cpp
++++ b/src/PluginProcessor.cpp
+@@ -119,8 +119,8 @@
+                          .withOutput("Output", juce::AudioChannelSet::stereo(), true)
+                          .withOutput("Upper", juce::AudioChannelSet::stereo(), false)
+                          .withOutput("Lower", juce::AudioChannelSet::stereo(), false)),
+-      apvts(*this, nullptr, "AM08", createLayout()),
+-      patches(pdlg::docsOrAppData().getChildFile("OpenAM-08").getChildFile("Patches"))
++      apvts(*this, nullptr, "FOSS_AM08_SCALAR", createLayout()),
++      patches(pdlg::docsOrAppData().getChildFile("FOSS AM08 Scalar").getChildFile("Patches"))
+ {
+     for (int p = 0; p < NPARAM; p++) {
+         params[p] = apvts.getParameter(idOf(p));
+@@ -147,7 +147,7 @@
+     extendedSettings_.qwertyCaptureEnabled = (wrapperType == wrapperType_Standalone);
+     extendedSettings_.rt.vintageDrift = 0.5f;
+     if (wrapperType != wrapperType_Undefined)
+-        extendedSettings_.loadDefaults("OpenAM-08");
++        extendedSettings_.loadDefaults("FOSS AM08 Scalar");
+ 
+     publishPatterns();
+     loadUserPrograms();
+@@ -1048,7 +1048,7 @@
+     offline.render(buf.getWritePointer(0) + 44100, buf.getWritePointer(1) + 44100, 44100);
+     const float vol = midiCc.valueFor("volume");
+     buf.applyGain(vol * vol * 2.0f);
+-    return suite::WavDragButton::writeTempWav("OpenAM-08-" + programName(editPart.load()), buf, sr);
++    return suite::WavDragButton::writeTempWav("FOSS AM08 Scalar-" + programName(editPart.load()), buf, sr);
+ }
+ 
+ juce::File Am08Processor::renderPatternMidiFile()
+@@ -1070,7 +1070,7 @@
+     const double bpm = value(perfParam(HOST_SYNC)) != 0 && bpmNow.load(std::memory_order_relaxed) > 1.0f
+                            ? static_cast<double>(bpmNow.load(std::memory_order_relaxed))
+                            : static_cast<double>(value(perfParam(TEMPO)));
+-    return suite::MidiDragButton::writeTempMidi("OpenAM-08-pattern-" + juce::String(idx + 1), seq, bpm, 480);
++    return suite::MidiDragButton::writeTempMidi("FOSS AM08 Scalar-pattern-" + juce::String(idx + 1), seq, bpm, 480);
+ }
+ 
+ /* ------------------------------------------------------------------------------- the block --- */

@@ -1,0 +1,505 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "d9e99a6103e320a2042fb157097217f0a87511b5",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "c28a3f9aa29695f7824a3450830f4c465a5ca86288d39a542a2c3e7e45c987dc",
+      "size": 3899
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "b2774290e3d9004a9d756fcda0b82207af822be3",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "README.md",
+      "sha256": "6e717680beeaf314395a389930ef2379b216a6856c67b4e62302a2effff76007",
+      "size": 5069
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6f0b7704f09313c5e9c7df3f060a6f3cb25281b8",
+        "path": "Source/Core/Algorithm.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Core/Algorithm.h",
+      "sha256": "1186b4f3a206f0d6a099c29ca4e16dba3fdc8c61b82a341ce1a334413b956268",
+      "size": 355
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8f82c75a362a67f4220fac4d3756d80f118c9f0e",
+        "path": "Source/Core/SauceRack.cpp",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Core/SauceRack.cpp",
+      "sha256": "0b53d9d505ef9fb16304717383f5bb43d50cd6dedc060b528872e1adc7cafc6f",
+      "size": 26761
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8eaac1e1968917230b3a69d1a31ca6f3c3482da4",
+        "path": "Source/Core/SauceRack.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Core/SauceRack.h",
+      "sha256": "0c806101a59b51fa81e9e3f930e6daeb4538d9d2f4bb7702aff4356319ea3f09",
+      "size": 4363
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "12a603d188995fa3887bd2762a95aa7d33ac8729",
+        "path": "Source/Core/SausageCore.cpp",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Core/SausageCore.cpp",
+      "sha256": "e8ea11f101f75caddeac22a0028cbc7b95ddfe51827df877bd70dc6f03448a80",
+      "size": 11456
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7422a5882b77145d138f6c79ce1e21628bbba3e5",
+        "path": "Source/Core/SausageCore.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Core/SausageCore.h",
+      "sha256": "004ebb60d2127b16de894bc22c9538f00daba7b3148efbfb620047f227c5c44d",
+      "size": 5255
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ff9a6e96c12dce1c70efdb1fb47a57ed24a66e3e",
+        "path": "Source/Core/Waveshaper.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Core/Waveshaper.h",
+      "sha256": "d6fe9ee407f3f5a1d2025663210aa4570be89ae5be91086fd672fafd65e69ffc",
+      "size": 4100
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "86842a43a0e617f4b3620eaffa61954294453fa8",
+        "path": "Source/Plugin/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Plugin/PluginEditor.cpp",
+      "sha256": "5151e4ca8706e7f65eb748db42f929e63fb0ed3639e3921cb6c49d79a3b8b76b",
+      "size": 36062
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "df582fea8b0d4d5f5b4420fa4c30e06db8a494af",
+        "path": "Source/Plugin/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Plugin/PluginEditor.h",
+      "sha256": "69cdea6d8d9268e73eadd5804234b6e7dc69c43e50b52762b32e389880ef1972",
+      "size": 5417
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "705c38fe10f4b7450000c0fa3b806ab2f8d23385",
+        "path": "Source/Plugin/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Plugin/PluginProcessor.cpp",
+      "sha256": "4713f30cfd788a9552e2ee7c4a84f83db107c9d11acd092c2ba2039a597ac3d9",
+      "size": 23911
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "38c5b0b8fb16b46d31ec9330ec5287a5f6f352c3",
+        "path": "Source/Plugin/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Plugin/PluginProcessor.h",
+      "sha256": "8f8ba2b9293090b1820f648ea7a5798e974baa1407ca4d3558bf7c64341efff0",
+      "size": 3614
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "43d5a78fd3ca1e355bf0a6c4a8a503ed6d5fd740",
+        "path": "Source/Plugin/SausageLookAndFeel.cpp",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Plugin/SausageLookAndFeel.cpp",
+      "sha256": "a23fa2a2fae9b280fc8df5af9a9f90bf8b3bfc1a8faffcbfb75682086eba91f9",
+      "size": 10729
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4963dd8eb6428d3307838c7910aea2d5effe240a",
+        "path": "Source/Plugin/SausageLookAndFeel.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/Plugin/SausageLookAndFeel.h",
+      "sha256": "08db75230a2fc0a959142815d362d346c27f41429152fd2c907dd0f2b0a245f2",
+      "size": 692
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a5a423bcddabb33547590b6e8553b4e8c6e429dc",
+        "path": "Source/suite/ABCompare.cpp",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/ABCompare.cpp",
+      "sha256": "7f40756c08c274e366e617ab1ee26eed1ba40645e01fd0009047f65e03101465",
+      "size": 4145
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "77dfbda19454526ea91b5329e1a07ad78d10f2a6",
+        "path": "Source/suite/ABCompare.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/ABCompare.h",
+      "sha256": "e6f1cb9d73274da7e278139d1183f43fff9608d7162b128eaa31a0c93cd95975",
+      "size": 1323
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b82dd3c413278e35da9142b93836232c3f4c4870",
+        "path": "Source/suite/MidiCcControls.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/MidiCcControls.h",
+      "sha256": "e94890b7a2636406f473e9f7329294b0bc55575c7f009a6cb9d48c7eda1eaee0",
+      "size": 5632
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7c6a1d1511267c0e49fe7bb7cbc5aa9a4e363b08",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "eeb5ee45a24382de0eb07444be2d4af19c070e3181153d53ebfd757c5256fad3",
+      "size": 11983
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "654b58db2498f519098159f9fc90fe0e1c19b1f0",
+        "path": "Source/suite/MidiCcSpans.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/MidiCcSpans.h",
+      "sha256": "1b2671f07477d1b232d8100eb84b2c6318c188f1fcab93ee27fc83c1d84cbd64",
+      "size": 856
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a6350377ade6e042fef2915d0ed1c75f02c45833",
+        "path": "Source/suite/ParameterUndo.cpp",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/ParameterUndo.cpp",
+      "sha256": "91bcd2e9b8ae1090443b8fe71dfb443ac0c3848456119de2bb3b2b0e9d0fc3f8",
+      "size": 5704
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b7037afdf0f346c92dcdc1932da3e6223e46c485",
+        "path": "Source/suite/ParameterUndo.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/ParameterUndo.h",
+      "sha256": "284d9722d73ebe1ea389837d6e1bcef0098773d4a2dfbecde524f24402ca0d3b",
+      "size": 2343
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d81c6a3630f2a460a06bf0189c62aafe4f3ebff1",
+        "path": "Source/suite/PresetLibrary.cpp",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/PresetLibrary.cpp",
+      "sha256": "5c60f0f856bdc1661d92a475484d44fba0505b3a6aee63a2c63cab456171fc82",
+      "size": 6946
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9c3d2d70223a440f492c4e4e2fa6460d79cbb3c3",
+        "path": "Source/suite/PresetLibrary.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/PresetLibrary.h",
+      "sha256": "47672d881b7d80f193da8bbdcabc361f9d926baeeb043317f85ea92a51e3ef98",
+      "size": 1498
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f78a1dd45308fa1962dd8768516e82842f58d013",
+        "path": "Source/suite/SuiteBar.cpp",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/SuiteBar.cpp",
+      "sha256": "a3856dab76609e18591d54da911ee5a55f26d3a087ee137ebbf809b1d1eb8909",
+      "size": 14218
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d9bb605ad25fa4c7170a5458fe04d0111f233e94",
+        "path": "Source/suite/SuiteBar.h",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "Source/suite/SuiteBar.h",
+      "sha256": "76bcb361ace2d85638fa57f8eaf32e0b06cd8bdfa65a777eba10e8c20c638b8e",
+      "size": 2113
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "456ce76c0eb61d4281f64572274cb2fe08dff082",
+        "path": "THIRD_PARTY.md",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "THIRD_PARTY.md",
+      "sha256": "89cc20435c90310859bc24c89766220911f3551b3a2ea22c1fd46a6737216ee2",
+      "size": 1537
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "d5ca1d500bc1b70ad3a3255e90ecf79d8bf47e70",
+        "path": "assets/ANALOG-CYBER.md",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "assets/ANALOG-CYBER.md",
+      "sha256": "4b940569189f17e2bd9dd8b5e6728faf71dfc3cba450a5620e1b86a4a927e286",
+      "size": 1211
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0028",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "60f21c02744f39c07269d42135e5c3dd397e340f",
+        "path": "assets/EXPRESSION-PROMPT.md",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "assets/EXPRESSION-PROMPT.md",
+      "sha256": "437d4e3286490df72364b840d2202a2763180fd031fdcea8f4928c6b1c49e6d6",
+      "size": 1656
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0029",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "99f9a468eec6944498b618c4ca0daf6df8e0af38",
+        "path": "assets/PROMPTS.md",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "assets/PROMPTS.md",
+      "sha256": "947aa056ad02d78f032246522b7ebac30551e211de6ccd7d4598baf30656edb9",
+      "size": 2101
+    }
+  ],
+  "fullProjectionId": "alan-effects-openSausage",
+  "fullSourceNar": "sha256-7j3MtgHDfRdk5BHyUUIxLI5NA+A9Pu9ajopwCk+LAQQ=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "cccb1a0f52b711a6c571409e28d9f4c1671ccfde",
+        "path": "assets/analog-cyber-faceplate.png",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "assets/analog-cyber-faceplate.png",
+      "sha256": "fb2af7aeaab540985d2044c093b56690bc78d9a08c3aa6d18b889c78af77d429",
+      "size": 2235980
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "e55d3b1b0ab7ef207b74b17a4bc7ae944e25ba44",
+        "path": "assets/grill.svg",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "assets/grill.svg",
+      "sha256": "38b561d030764062c6da80e9cd24a16036cc6d135d046fff2ba8ce9501ea932b",
+      "size": 1167
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "47a1d83d86d1b2da8a01fbfa9e9ee6ddc66157b2",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openSausage",
+        "revision": "87ead40e40073b9c8ede8881f9fe66244a21130b"
+      },
+      "path": "assets/icon.png",
+      "sha256": "9108aef4dd0c7f6f0b567f259bc7f64dabf8110ff6c2f5fd9bc64d6b3052ca96",
+      "size": 1188614
+    }
+  ],
+  "projectionId": "alan-effects-openSausage-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-I7NcSbfAn9oLl0McxiPqi/MjoU6x503Jn9uXK4ztSS8="
+}

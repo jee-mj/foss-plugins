@@ -3,7 +3,7 @@
   cmake,
   curl,
   expat,
-  fetchFromGitHub,
+  juceSource,
   fontconfig,
   freetype,
   lib,
@@ -22,14 +22,9 @@
 
 stdenv.mkDerivation {
   pname = "projucer";
-  version = "8.0.1";
-
-  src = fetchFromGitHub {
-    owner = "juce-framework";
-    repo = "JUCE";
-    rev = "46c2a95905abffe41a7aa002c70fb30bd3b626ef";
-    hash = "sha256-2Bx3QHRcYRPrnw2zZzwleUQ+Q1zOKr4bl8cmsT7vUNs=";
-  };
+  version = "8.0.18-security";
+  src = juceSource;
+  passthru = { inherit juceSource; };
 
   nativeBuildInputs = [ cmake ninja pkg-config ];
 
@@ -72,7 +67,7 @@ stdenv.mkDerivation {
   meta = {
     description = "Projucer project management tool from JUCE";
     homepage = "https://juce.com";
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.agpl3Only;
     platforms = lib.platforms.linux;
   };
 }

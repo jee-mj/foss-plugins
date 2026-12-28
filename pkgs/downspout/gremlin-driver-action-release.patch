@@ -1,0 +1,152 @@
+diff --git a/plugins/gremlin-driver/README.md b/plugins/gremlin-driver/README.md
+index dca8b7d..9a048c4 100644
+--- a/plugins/gremlin-driver/README.md
++++ b/plugins/gremlin-driver/README.md
+@@ -29,3 +29,5 @@ it off when the driver should emit only its own CCs and action notes.
+ The DPF/VST3 wrapper exposes a silent stereo output bus for compatibility with
+ hosts that reject event-only plugins with no audio outputs. The portable core
+ remains MIDI-only, and the wrapper clears both output channels every block.
++
++Synthetic action triggers retain their original note, velocity and attack timing, with a matching explicit release one sample later (next block when necessary). Only generated action pulses are paired; incoming MIDI passed through is unchanged.
+diff --git a/plugins/gremlin-driver/include/gremlin_driver_processor.hpp b/plugins/gremlin-driver/include/gremlin_driver_processor.hpp
+index 1262314..24cb243 100644
+--- a/plugins/gremlin-driver/include/gremlin_driver_processor.hpp
++++ b/plugins/gremlin-driver/include/gremlin_driver_processor.hpp
+@@ -101,6 +101,10 @@ private:
+     int randomizeBlocksRemaining_ = 0;
+     int clockMode_ = static_cast<int>(ClockMode::Transport);
+     float bpm_ = 120.0f;
++    // Only synthetic action pulses are paired. At most one pending release per trigger
++    // can cross a block edge; user pass-through notes are never rewritten.
++    std::array<std::uint8_t, kTriggerCount> pendingActionOffs_ {};
++    std::size_t pendingActionOffCount_ = 0;
+     bool passInput_ = true;
+     Status status_ {};
+ };
+diff --git a/plugins/gremlin-driver/src/gremlin_driver_processor.cpp b/plugins/gremlin-driver/src/gremlin_driver_processor.cpp
+index e13cd8a..4396e81 100644
+--- a/plugins/gremlin-driver/src/gremlin_driver_processor.cpp
++++ b/plugins/gremlin-driver/src/gremlin_driver_processor.cpp
+@@ -180,6 +180,18 @@ ProcessResult Processor::processBlock(const std::uint32_t frameCount,
+                                       const std::uint32_t inputEventCount)
+ {
+     ProcessResult result {};
++    if (frameCount == 0)
++    {
++        result.status = status_;
++        return result; // a zero-frame call cannot deliver a MIDI event
++    }
++
++    // Complete any action pulse whose attack was on the previous block's last sample.
++    // This runs before the clock, including a stopped/located successor.
++    for (std::size_t i = 0; i < pendingActionOffCount_; ++i)
++        appendEvent(result, 0, 0x80u, pendingActionOffs_[i], 0u);
++    pendingActionOffCount_ = 0;
++
+     const float randomizeDrop = static_cast<float>(frameCount) / std::max(1.0, sampleRate_ * 0.18);
+     status_.randomizeFlash = std::max(0.0f, status_.randomizeFlash - randomizeDrop);
+ 
+@@ -239,11 +251,17 @@ ProcessResult Processor::processBlock(const std::uint32_t frameCount,
+         if (note == 0u)
+             continue;
+ 
+-        appendEvent(result,
+-                    std::min(engineResult.triggerFrames[i], frameCount > 0 ? frameCount - 1 : 0u),
+-                    0x90u,
+-                    note,
+-                    127u);
++        const std::uint32_t frame = std::min(engineResult.triggerFrames[i], frameCount - 1u);
++        const bool crossesBlock = frame == frameCount - 1u;
++        // Never emit a synthetic press unless its release is guaranteed capacity.
++        if (result.eventCount + 2u > result.events.size()
++            || (crossesBlock && pendingActionOffCount_ == pendingActionOffs_.size()))
++            continue;
++        appendEvent(result, frame, 0x90u, note, 127u);
++        if (crossesBlock)
++            pendingActionOffs_[pendingActionOffCount_++] = note;
++        else
++            appendEvent(result, frame + 1u, 0x80u, note, 0u);
+     }
+ 
+     if (passInput_)
+diff --git a/plugins/gremlin-driver/tests/gremlin_driver_core_tests.cpp b/plugins/gremlin-driver/tests/gremlin_driver_core_tests.cpp
+index d86e2fd..daf67d0 100644
+--- a/plugins/gremlin-driver/tests/gremlin_driver_core_tests.cpp
++++ b/plugins/gremlin-driver/tests/gremlin_driver_core_tests.cpp
+@@ -34,6 +34,69 @@ int ccValueFor(const downspout::gremlin_driver::ProcessResult& result, const std
+     return -1;
+ }
+ 
++void testActionPulses()
++{
++    using namespace downspout::gremlin_driver;
++    const TransportSnapshot running {true, true, true, 120.0f};
++    const TransportSnapshot stopped {true, false, false, 120.0f};
++    for (int action = 1; action <= 10; ++action)
++    {
++        for (const std::uint32_t frames : {1u, 64u, 256u})
++        {
++            Processor p;
++            // A short deterministic simulation exercises block-edge cases without audio.
++            p.init(1000.0);
++            for (std::size_t lane = 0; lane < kLaneCount; ++lane)
++                p.setLaneTarget(lane, 0);
++            p.setTriggerAction(0, action);
++            p.setTriggerRate(0, 1.0f);
++            p.setTriggerChance(0, 1.0f);
++            p.setTriggerAction(1, 0);
++            const auto key = kActionNotes[static_cast<std::size_t>(action)];
++            bool found = false;
++            std::uint64_t sample = 0, attack = 0;
++            unsigned onCount = 0, offCount = 0;
++            for (int block = 0; block < 1000 && !found; ++block)
++            {
++                const auto result = p.processBlock(frames, running, nullptr, 0);
++                for (std::uint32_t i = 0; i < result.eventCount; ++i)
++                {
++                    const auto& e = result.events[i];
++                    require(e.frame < frames && e.data[1] == key, "action retains original note and legal offset");
++                    if (e.data[0] == 0x90u)
++                    {
++                        require(e.data[2] == 127u, "original action press velocity");
++                        // At most one action fires per callback. This first pulse is isolated.
++                        require(!onCount, "unexpected second action press");
++                        ++onCount; attack = sample + e.frame; found = true;
++                    }
++                    else
++                    {
++                        require(e.data[0] == 0x80u && e.data[2] == 0u &&
++                                sample + e.frame == attack + 1u, "action release must be one sample after press");
++                        ++offCount;
++                    }
++                }
++                sample += frames;
++            }
++            require(found && onCount == 1, "expected synthetic action press");
++            // A zero-frame call cannot consume a cross-block release. Stop/locate still
++            // releases a last-sample press at the next real frame, exactly once.
++            require(p.processBlock(0, stopped, nullptr, 0).eventCount == 0, "zero-frame call emitted MIDI");
++            const auto stop = p.processBlock(frames, stopped, nullptr, 0);
++            for (std::uint32_t i = 0; i < stop.eventCount; ++i)
++            {
++                const auto& e = stop.events[i];
++                require(e.data[0] == 0x80u && e.data[1] == key && e.data[2] == 0u &&
++                        sample + e.frame == attack + 1u, "stopped successor must release last-frame action");
++                ++offCount;
++            }
++            require(offCount == 1, "every action press needs exactly one release");
++            require(p.processBlock(frames, stopped, nullptr, 0).eventCount == 0, "duplicate action releases");
++        }
++    }
++}
++
+ }  // namespace
+ 
+ int main()
+@@ -111,5 +174,6 @@ int main()
+     }
+     require(!foundBlockedInput, "gremlin-driver pass input switch should block incoming MIDI");
+ 
++    testActionPulses();
+     return 0;
+ }

@@ -1,0 +1,12 @@
+{
+  "cerulean": {
+    "sourceNar": "sha256-6/bjelbjbYwFUdQFBmLOlc1RLa2ym/FN8IiFws4RXLM=",
+    "stem": "Cerulean",
+    "version": "0.4.0"
+  },
+  "mulberry": {
+    "sourceNar": "sha256-IXbfnGj6xqKZUTVCTRapingrD2OvflNP9TD51k6eci4=",
+    "stem": "Mulberry",
+    "version": "0.4.0"
+  }
+}

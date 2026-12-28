@@ -10,7 +10,7 @@ Pinned source: `nanokataclysm/they-them@cab36f2eda28e00fcb455a713e8e330bd9174c6b
 - [VocalEngine processing](https://github.com/nanokataclysm/they-them/blob/cab36f2eda28e00fcb455a713e8e330bd9174c6b/Source/VocalEngine.cpp)
 - [Build and dependency declarations](https://github.com/nanokataclysm/they-them/blob/cab36f2eda28e00fcb455a713e8e330bd9174c6b/CMakeLists.txt)
 
-No model/provider backend is identified; backend and model arrays are empty. CPU-native build investigation is appropriate. Live microphone/headphone acceptance and plugin-host behavior are untested; upstream QA documents do not constitute campaign passes. All campaign stages remain not-run, and no build or executable was run.
+No model/provider backend is identified; backend and model arrays are empty. CPU-native build investigation is appropriate. Live microphone/headphone acceptance and plugin-host behavior are untested; upstream QA documents do not constitute local test passes. All validation stages remain not-run, and no build or executable was run.
 
 Rights: retain AGPL-3.0, separate MIT DSP and JUCE obligations as informational pending audit; no change to consumer judgement.
 

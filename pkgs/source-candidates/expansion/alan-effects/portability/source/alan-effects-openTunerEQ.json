@@ -1,0 +1,640 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "118376cf0cdd667fd6d5a10e48a3107dab60685e",
+        "path": "CHANGELOG.md",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "CHANGELOG.md",
+      "sha256": "6e306690d7a248c525e0ac5cd99b1beeb6a3be7e347cecaac03eba02ed7521a3",
+      "size": 3298
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "4d9aada91d418848a3fad5ba04a0cccccde3d8f9",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "4234cf116e1e07d002b9a5da2d4ec6824d9d9eeba88e503345fc94d9ec0428c5",
+      "size": 3594
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "5252a6b3af860c46aae92d4b88fb60cf003c1db8",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "README.md",
+      "sha256": "aedcfb33eb1a3dce357844dc4ef7df755f1fce9277be69fa0c88a16800a0a07f",
+      "size": 3901
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "707eb0fa034737b843b11754095688a4dbe86161",
+        "path": "Source/Core/Equalizer.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Core/Equalizer.cpp",
+      "sha256": "b2fb8c68bb9e48e3d9519dd33e3ca4f4eb8f05af4f5f2ebb8f4af31c335e4050",
+      "size": 20637
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7b74dac42eb66a9ae75ca51c18f8a5fd87d7b138",
+        "path": "Source/Core/Equalizer.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Core/Equalizer.h",
+      "sha256": "bb139c08782cda7ad3a5c92f5fda0a825f8aaa4ef872cbffe397aeccd522b1fd",
+      "size": 2676
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3bf4367be07d747991bcd4cbb0a370c8a5a236f4",
+        "path": "Source/Core/Filters.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Core/Filters.cpp",
+      "sha256": "6effe50702fa85a4073580dce1d5e12c0eb0983aa79117d0b50c1ca4ea88e399",
+      "size": 11831
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a4a0aeefe4d0241909745b931c39281a96318c4b",
+        "path": "Source/Core/Filters.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Core/Filters.h",
+      "sha256": "95d01323e8e12447c15bdc4302d10c8a27e99e23fe292b259b34b6ec6195d518",
+      "size": 2239
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6b3195287edf5d61cd7b25c8fb1c3fc14b72a79c",
+        "path": "Source/Core/Notes.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Core/Notes.cpp",
+      "sha256": "3f03918ecb36b644195d517a4b0049ce601fcb22636f4ee371c42e4eecd24657",
+      "size": 2156
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1d0ed982e627326795166d2bce1c32a989321767",
+        "path": "Source/Core/Notes.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Core/Notes.h",
+      "sha256": "aff652c69b2695efffe28e4e212f12d5998571fae7b5335ab87b5572b63a7fd4",
+      "size": 777
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "26acda356a3aaf409e49c8c1ee42a1630b5dfa74",
+        "path": "Source/Plugin/ArtworkBeatClock.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/ArtworkBeatClock.h",
+      "sha256": "0a157667591ad3863cf852c3bd60f23ccbddb54924d13c43160060c789be67c1",
+      "size": 1276
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9b946f0936ef0bda6d37466aa3f334c4d2604904",
+        "path": "Source/Plugin/BandPanel.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/BandPanel.cpp",
+      "sha256": "26dad8b7cd7c59e4f4d0ca02dc8c617abd369dd99501135902105c5e5bd23514",
+      "size": 12248
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "eec58cb43d969ec29660fa93dc96a4162ddde3c9",
+        "path": "Source/Plugin/BandPanel.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/BandPanel.h",
+      "sha256": "14f734574b7c8295126e40121e72621102fd134ad904ee35c585431f44bebf72",
+      "size": 1479
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "813d1a25816af14d65554c26ca3d268616dba5d4",
+        "path": "Source/Plugin/FactoryPresets.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/FactoryPresets.cpp",
+      "sha256": "b15d5c4247c65ace997dbd3bb2302c98f606dcd2cf611117f5a2f7cde42f91a3",
+      "size": 2876
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9fc2ce64446a03051a759d0beac897cfdda34df8",
+        "path": "Source/Plugin/FactoryPresets.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/FactoryPresets.h",
+      "sha256": "d1b434f8b945da197b9261e559b552378da56f02d7d7018fc8b559a40f527682",
+      "size": 205
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a5d37b337df916459724db6b5e1d2e3f73839d5f",
+        "path": "Source/Plugin/Parameters.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/Parameters.cpp",
+      "sha256": "2233160ee63c416048ae3169b7b3f75d03921d2deb2e9206e8b81155f29ba925",
+      "size": 6170
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "df409dcf6bd1a55ce700616a3712144aa6f8ac35",
+        "path": "Source/Plugin/Parameters.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/Parameters.h",
+      "sha256": "9c42adde1d1384b550c7aae15e1994cdd47852356f44a3e17863e5d898521947",
+      "size": 757
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e7d80b260073f690fe149b348ee1c0265c05c663",
+        "path": "Source/Plugin/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/PluginEditor.cpp",
+      "sha256": "d8a951f2166825fd87343dc2ed23f62c95d02a52be9c5416a2e7734bb6a8e5da",
+      "size": 22005
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ba835d3a3ef0b7bcbf2c792b021275a4aca97e21",
+        "path": "Source/Plugin/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/PluginEditor.h",
+      "sha256": "d34954f49f848ff33a0dc082f965130a30d089bcb06a347b93f47607b4bd64cf",
+      "size": 2749
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5f9bb0817536ad586e72a08bac0fb5716ad442b7",
+        "path": "Source/Plugin/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/PluginProcessor.cpp",
+      "sha256": "2ee3a4f15d3eaceb4c21dbb2984cec6849b3728a6a76d172b01d86182446d359",
+      "size": 17181
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "507c64ea08eb0ff82ed7e5855a19b287e8fab983",
+        "path": "Source/Plugin/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/PluginProcessor.h",
+      "sha256": "1dffb597a9f7a09e1ce4e917e79433833441cdfe2c798c575e5995d04f4655d0",
+      "size": 4574
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "953b40281fec1b2bdb9fc9206770aeb03bd5f7be",
+        "path": "Source/Plugin/ResponseGraph.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/ResponseGraph.cpp",
+      "sha256": "96435818bc1c76aa83dbb01d186528dfad38e2d3f0f5a3c9881099086e1e6073",
+      "size": 33632
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "116e38243080d938679097334cb3453b9c166214",
+        "path": "Source/Plugin/ResponseGraph.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/ResponseGraph.h",
+      "sha256": "d06720245b4697439e59b26fba0ca9f6a9154a4b9f87d3cbfe16028c671705fb",
+      "size": 3343
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "aec5ff445f90fbb44d64a9b76e61ccad9eabe40a",
+        "path": "Source/Plugin/SpectrumAnalyzer.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/SpectrumAnalyzer.cpp",
+      "sha256": "76b38c0e7a5825a938e266e4aeede152c336c1f792c9d625332ec8de564afcc3",
+      "size": 6635
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6c295a22d05f19f3f387ff9d4652120d4dd33aa4",
+        "path": "Source/Plugin/SpectrumAnalyzer.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/SpectrumAnalyzer.h",
+      "sha256": "e493b8bee526739387685c7d873ec02d9e7995c7a46e1e66633376859096206c",
+      "size": 2235
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "2a45bd42db44579970bcd5a431fa3274dcdc6f63",
+        "path": "Source/Plugin/Theme.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/Theme.cpp",
+      "sha256": "11f88a7d023604e92c94844ddff958f3c37774b8279b5597a29bcafd8cbc4758",
+      "size": 13025
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7ee2543d90977e19fe8d0d11dd9b26d7862e45ee",
+        "path": "Source/Plugin/Theme.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/Plugin/Theme.h",
+      "sha256": "21bb64a132c50bd0565f1d63d2c72749278a9b3c0835168d353676c4425048d2",
+      "size": 3364
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1525e648a0c52f1ddf33b532a4f02b0c276e692e",
+        "path": "Source/suite/ABCompare.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/ABCompare.cpp",
+      "sha256": "74b1a84178de149790b10fd91245631ecda96085752bb3726ab47d7f79cfccc3",
+      "size": 1809
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0028",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d92b220852c58413573dd3ee509b6a1b2e0fe2e1",
+        "path": "Source/suite/ABCompare.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/ABCompare.h",
+      "sha256": "47d9fafb1f278903fee82c0ad7051619159d7b710b05af551088d9c7968c3fff",
+      "size": 510
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0029",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "63f674f09f10b83e44ecf26b5f033bc8400c870f",
+        "path": "Source/suite/MidiCcControls.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/MidiCcControls.h",
+      "sha256": "945d49a2eaf62b03a0754a59e7d1cc68ed0e2b6a040d5c4a391fd675af4b0d8b",
+      "size": 3326
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0030",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "32789e59a0cec3dcbb8f67ceb2d8447296654a77",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "a84c93bb6c7c6042a5863d5996e3dc1022da79e12a2c3a1b7ec94736860fc3f0",
+      "size": 12066
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0031",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "654b58db2498f519098159f9fc90fe0e1c19b1f0",
+        "path": "Source/suite/MidiCcSpans.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/MidiCcSpans.h",
+      "sha256": "1b2671f07477d1b232d8100eb84b2c6318c188f1fcab93ee27fc83c1d84cbd64",
+      "size": 856
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0032",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "262534180df8f0021c50e2970859575ace5115ce",
+        "path": "Source/suite/ParameterUndo.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/ParameterUndo.cpp",
+      "sha256": "0b573fb4d642bb77cb210995db22277cae702d4b6a52bf36af25f06947eecf6e",
+      "size": 3997
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0033",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "63a155439b2f854b9d227a96d359e2258f104610",
+        "path": "Source/suite/ParameterUndo.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/ParameterUndo.h",
+      "sha256": "fe145d60aa0f592d8c95cf33a9b6d7dab5c177de4f3d45a815b41164026c8d13",
+      "size": 1774
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0034",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "2256b82e09061582c5bc27ad2da39c735875b444",
+        "path": "Source/suite/PresetStore.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/PresetStore.cpp",
+      "sha256": "9f099ac244326cdf66565e67e6a0d353c87ab5a342f5cf45cf494f72500d3db9",
+      "size": 4332
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0035",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a494ec27e79770c1e0ae0a39e9c16aed4c6b2bd1",
+        "path": "Source/suite/PresetStore.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/PresetStore.h",
+      "sha256": "89ccd44a50515edfeb4942d81a16a93f65849f77a130e4279404e7c2e09d3080",
+      "size": 1274
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0036",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c935a86eb1417ff2c74c5134e5d7a5928a0fd943",
+        "path": "Source/suite/SuiteBar.cpp",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/SuiteBar.cpp",
+      "sha256": "b1769d1bf61e617df485c924a127b99b3cfd0ce6c080ba75d0f5d75b531ddcf4",
+      "size": 14249
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0037",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9e04c9817f1dadecee3e16d1aff0a1d2c5bddc9b",
+        "path": "Source/suite/SuiteBar.h",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "Source/suite/SuiteBar.h",
+      "sha256": "3c74be89963b9bf420a5f08e305344605e72c273667f3f2e1a84c6e1bde7ede1",
+      "size": 1005
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0038",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "5de87ffdfc8e75e7fab155993880c37bdae3a3ce",
+        "path": "assets/ANALOG-CYBER.md",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "assets/ANALOG-CYBER.md",
+      "sha256": "09f5bf20d430096dba35e5cad09720ff5197274d8a2c743a300b3412e1729098",
+      "size": 1221
+    }
+  ],
+  "fullProjectionId": "alan-effects-openTunerEQ",
+  "fullSourceNar": "sha256-tjOh+sBNmWsK6znoBpU7yIBNHuvifq7byWc9B+EmKSI=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "d6b4a0c317abcd2a9a50ca6a3404c1a447d09271",
+        "path": "assets/analog-cyber-faceplate.png",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "assets/analog-cyber-faceplate.png",
+      "sha256": "93f4bc4e09a56f5dc9de10eb888f5c49d688135395a1ccc9941d0b35d90bbff8",
+      "size": 1890281
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "17bf80a6c99051ab0ec2f8c4a85b6f4e847073c2",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "assets/icon.png",
+      "sha256": "1448c52fdd4cd03a37a4f441588ba723e6fab30eeca466e5d95a1513bb6d7f3e",
+      "size": 1133569
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "302790b2b9b9350431953d69338ae8f3b01fd43b",
+        "path": "assets/tuning-fork.svg",
+        "repository": "https://github.com/alanmarcero/openTunerEQ",
+        "revision": "eba2e822619820e7671eff5835b6ff7cfa61b4c4"
+      },
+      "path": "assets/tuning-fork.svg",
+      "sha256": "5fcfa6b10cc7373766568bb2e538f20dbac1bf24098882ff558b5cff87fc5c31",
+      "size": 516
+    }
+  ],
+  "projectionId": "alan-effects-openTunerEQ-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-tW+Xcnh4y0JMqII5Rvhp3MID1SGI7CL6DfaiFBs8XCg="
+}

@@ -2,7 +2,7 @@
 
 **Complete; ai_role: none; execution_mode: not-applicable.** Repository `GareBear99/MeterMaid`, pinned `48f06f7f8288dca777889afc7d5a6bddf4537382`; official commits/tree/contents APIs inspected.
 
-One metering product: `MeterEngine` computes peak/RMS, correlation, oversampled true peak, K-weighted loudness/LRA and windowed FFT spectrum/chroma. These are conventional signal measurements, not model inference. The callback feeds this engine and its frame pipe. CMake declares AU/VST3/Standalone, caller-supplied JUCE, and an optional reference-tone test. Presence of upstream test source is not a passing calibration result in this campaign.
+One metering product: `MeterEngine` computes peak/RMS, correlation, oversampled true peak, K-weighted loudness/LRA and windowed FFT spectrum/chroma. These are conventional signal measurements, not model inference. The callback feeds this engine and its frame pipe. CMake declares AU/VST3/Standalone, caller-supplied JUCE, and an optional reference-tone test. Presence of upstream test source is not a passing calibration result in the documented validation scope.
 
 Pinned upstream assessment evidence:
 - [Processor](https://github.com/GareBear99/MeterMaid/blob/48f06f7f8288dca777889afc7d5a6bddf4537382/MeterMaid/Source/PluginProcessor.cpp)

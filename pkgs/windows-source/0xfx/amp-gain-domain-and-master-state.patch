@@ -1,0 +1,272 @@
+--- a/src/plugin/plugin.c
++++ b/src/plugin/plugin.c
+@@ -179,6 +179,7 @@
+ #define PARAM_ID_CHAIN_MODE  'chMD'
+ #define PARAM_ID_MIX_A       'chMA'
+ #define PARAM_ID_MIX_B       'chMB'
++#define PARAM_ID_MASTER_VOLUME 'mv00'
+
+ /* Chain B param IDs */
+ #define PARAM_ID_B_AMP_MODEL 'bxAM'
+@@ -403,6 +404,8 @@
+         }
+     }
+
++    if (param_id == PARAM_ID_MASTER_VOLUME) return IDX_MASTER_VOLUME;
++
+     return NUM_PARAMS; /* not found */
+ }
+
+@@ -662,6 +665,54 @@
+     fx_cab_generate_ir(p->engine, chain, &params);
+ }
+
++/* Host amp knobs retain their published 0..10 / 0..1 ranges.
++ * The engine and the standalone GUI use normalized 0..1 controls. */
++static float amp_to_engine(int knob, float value)
++{
++    const AmpParamDef *def = &AMP_KNOBS[knob];
++    return (value - def->min_val) / (def->max_val - def->min_val);
++}
++
++static float amp_from_engine(int knob, float value)
++{
++    const AmpParamDef *def = &AMP_KNOBS[knob];
++    return def->min_val + value * (def->max_val - def->min_val);
++}
++
++static void apply_amp_model(OxFXPlugin *p, fx_chain_id chain, int start, int model)
++{
++    if (fx_amp_get_model(p->engine, chain) != (fx_amp_type_t)model)
++        fx_amp_set_model(p->engine, chain, (fx_amp_type_t)model);
++    /* Selecting a model resets engine knobs. Restore the host shadow after it. */
++    for (int k = 0; k < NUM_AMP_KNOBS; ++k)
++        fx_amp_set_param(p->engine, chain, AMP_KNOBS[k].amp_param,
++                         amp_to_engine(k, p->param_values[start + k]));
++}
++
++static void sync_amp_from_engine(OxFXPlugin *p, fx_chain_id chain, int start, int model_index)
++{
++    for (int k = 0; k < NUM_AMP_KNOBS; ++k)
++        p->param_values[start + k] = amp_from_engine(k,
++            fx_amp_get_param(p->engine, chain, AMP_KNOBS[k].amp_param));
++    p->param_values[model_index] = (float)fx_amp_get_model(p->engine, chain);
++}
++
++/* The embedded editor writes normalized values directly to the engine.
++ * Capture its gain-related controls before saving or recreating the engine. */
++static void sync_gain_controls(OxFXPlugin *p)
++{
++    if (!p->engine) return;
++    p->chain_b_id = fx_chain_get_count(p->engine) > 1 ? 1 : -1;
++    p->param_values[IDX_CHAIN_MODE] = p->chain_b_id >= 0 ? 1.0f : 0.0f;
++    p->param_values[IDX_MIX_A] = fx_chain_get_mix(p->engine, FX_CHAIN_DEFAULT);
++    sync_amp_from_engine(p, FX_CHAIN_DEFAULT, IDX_A_AMP_START, IDX_A_AMP_MODEL);
++    if (p->chain_b_id >= 0) {
++        p->param_values[IDX_MIX_B] = fx_chain_get_mix(p->engine, p->chain_b_id);
++        sync_amp_from_engine(p, p->chain_b_id, IDX_B_AMP_START, IDX_B_AMP_MODEL);
++    }
++    p->param_values[IDX_MASTER_VOLUME] = fx_engine_get_master_volume(p->engine);
++}
++
+ /* Apply a parameter value to the engine */
+ static void apply_param(OxFXPlugin *p, int index, float value)
+ {
+@@ -670,7 +721,7 @@
+     /* ── Chain A amp knob ─────────────────────────────────────────── */
+     if (index < NUM_AMP_KNOBS) {
+         fx_amp_set_param(p->engine, FX_CHAIN_DEFAULT,
+-                         AMP_KNOBS[index].amp_param, value);
++                         AMP_KNOBS[index].amp_param, amp_to_engine(index, value));
+         return;
+     }
+
+@@ -679,7 +730,7 @@
+         int model = (int)(value + 0.5f);
+         if (model < 0) model = 0;
+         if (model >= FX_AMP_COUNT) model = FX_AMP_COUNT - 1;
+-        fx_amp_set_model(p->engine, FX_CHAIN_DEFAULT, (fx_amp_type_t)model);
++        apply_amp_model(p, FX_CHAIN_DEFAULT, IDX_A_AMP_START, model);
+         return;
+     }
+
+@@ -780,7 +831,7 @@
+         if (p->chain_b_id >= 0) {
+             int knob = index - IDX_B_AMP_START;
+             fx_amp_set_param(p->engine, p->chain_b_id,
+-                             AMP_KNOBS[knob].amp_param, value);
++                             AMP_KNOBS[knob].amp_param, amp_to_engine(knob, value));
+         }
+         return;
+     }
+@@ -791,7 +842,7 @@
+             int model = (int)(value + 0.5f);
+             if (model < 0) model = 0;
+             if (model >= FX_AMP_COUNT) model = FX_AMP_COUNT - 1;
+-            fx_amp_set_model(p->engine, p->chain_b_id, (fx_amp_type_t)model);
++            apply_amp_model(p, p->chain_b_id, IDX_B_AMP_START, model);
+         }
+         return;
+     }
+@@ -905,13 +956,7 @@
+     if (!p->engine) return;
+
+     /* ── Chain A amp knobs ─────────────────────────────────────── */
+-    for (int i = 0; i < NUM_AMP_KNOBS; i++)
+-        p->param_values[i] = fx_amp_get_param(p->engine, FX_CHAIN_DEFAULT,
+-                                               AMP_KNOBS[i].amp_param);
+-
+-    /* Chain A amp model */
+-    p->param_values[IDX_A_AMP_MODEL] = (float)fx_amp_get_model(p->engine,
+-                                                                 FX_CHAIN_DEFAULT);
++    sync_amp_from_engine(p, FX_CHAIN_DEFAULT, IDX_A_AMP_START, IDX_A_AMP_MODEL);
+
+     /* Chain A cab — cab type is synthetic so we leave cached value;
+      * cab bypass we can read back */
+@@ -956,13 +1001,7 @@
+         p->param_values[IDX_MIX_B] = fx_chain_get_mix(p->engine, p->chain_b_id);
+
+         /* Chain B amp knobs */
+-        for (int i = 0; i < NUM_AMP_KNOBS; i++)
+-            p->param_values[IDX_B_AMP_START + i] =
+-                fx_amp_get_param(p->engine, p->chain_b_id,
+-                                 AMP_KNOBS[i].amp_param);
+-
+-        p->param_values[IDX_B_AMP_MODEL] = (float)fx_amp_get_model(p->engine,
+-                                                                     p->chain_b_id);
++        sync_amp_from_engine(p, p->chain_b_id, IDX_B_AMP_START, IDX_B_AMP_MODEL);
+         p->param_values[IDX_B_CAB_BYPASS] = fx_cab_get_bypass(p->engine,
+                                                                 p->chain_b_id) ? 1.0f : 0.0f;
+         p->param_values[IDX_B_MIC_TYPE] = (float)fx_mic_get_type(p->engine,
+@@ -1072,11 +1111,11 @@
+         return NULL;
+     }
+
+-    /* Initialise parameter shadow values to defaults and apply to engine */
+-    for (int i = 0; i < NUM_PARAMS; i++) {
++    /* Initialize the entire shadow before any model/chain applies it. */
++    for (int i = 0; i < NUM_PARAMS; i++)
+         p->param_values[i] = param_default(i);
++    for (int i = 0; i < NUM_PARAMS; i++)
+         apply_param(p, i, p->param_values[i]);
+-    }
+
+     return p;
+ }
+@@ -1171,6 +1210,8 @@
+         return pedal_param_id(slot, sub);
+     }
+
++    if (i == IDX_MASTER_VOLUME) return PARAM_ID_MASTER_VOLUME;
++
+     return 0;
+ }
+
+@@ -1400,6 +1441,23 @@
+     OxFXPlugin *p = (OxFXPlugin *)ptr;
+     int index = find_param_index(param_id);
+     if (index >= NUM_PARAMS) return 0.0;
++    if (p->engine) {
++        int chain_b = fx_chain_get_count(p->engine) > 1 ? 1 : -1;
++        if (index < NUM_AMP_KNOBS)
++            return amp_from_engine(index, fx_amp_get_param(p->engine, FX_CHAIN_DEFAULT, AMP_KNOBS[index].amp_param));
++        if (index == IDX_A_AMP_MODEL) return fx_amp_get_model(p->engine, FX_CHAIN_DEFAULT);
++        if (index == IDX_CHAIN_MODE) return chain_b >= 0 ? 1.0 : 0.0;
++        if (index == IDX_MIX_A) return fx_chain_get_mix(p->engine, FX_CHAIN_DEFAULT);
++        if (chain_b >= 0) {
++            if (index >= IDX_B_AMP_START && index < IDX_B_AMP_START + NUM_AMP_KNOBS) {
++                int k = index - IDX_B_AMP_START;
++                return amp_from_engine(k, fx_amp_get_param(p->engine, chain_b, AMP_KNOBS[k].amp_param));
++            }
++            if (index == IDX_B_AMP_MODEL) return fx_amp_get_model(p->engine, chain_b);
++            if (index == IDX_MIX_B) return fx_chain_get_mix(p->engine, chain_b);
++        }
++        if (index == IDX_MASTER_VOLUME) return fx_engine_get_master_volume(p->engine);
++    }
+     return (double)p->param_values[index];
+ }
+
+@@ -1415,7 +1473,17 @@
+ {
+     OxFXPlugin *p = (OxFXPlugin *)ptr;
+     int index = find_param_index(param_id);
+-    if (index >= NUM_PARAMS) return;
++    if (index >= NUM_PARAMS || !isfinite(value)) return;
++
++    /* Model changes preserve current editor knob settings. */
++    if (p->engine && index == IDX_A_AMP_MODEL)
++        sync_amp_from_engine(p, FX_CHAIN_DEFAULT, IDX_A_AMP_START, IDX_A_AMP_MODEL);
++    if (p->engine && (index == IDX_CHAIN_MODE || index == IDX_MIX_B ||
++                      (index >= IDX_B_AMP_START && index <= IDX_B_MIC_POSITION))) {
++        p->chain_b_id = fx_chain_get_count(p->engine) > 1 ? 1 : -1;
++        if (index == IDX_B_AMP_MODEL && p->chain_b_id >= 0)
++            sync_amp_from_engine(p, p->chain_b_id, IDX_B_AMP_START, IDX_B_AMP_MODEL);
++    }
+
+     float fmin = param_min(index);
+     float fmax = param_max(index);
+@@ -1665,6 +1733,8 @@
+     p->sample_rate    = (float)sample_rate;
+     p->max_block_size = max_block_size;
+
++    /* Retain live gain controls before recreating the engine. */
++    sync_gain_controls(p);
+     /* Re-create the engine at the new sample rate */
+     if (p->engine) {
+         fx_engine_destroy(p->engine);
+@@ -1789,10 +1859,11 @@
+ {
+     OxFXPlugin *p = (OxFXPlugin *)user_plugin;
+
++    /* Read live gain controls into the local snapshot without mutating the shadow. */
+     ParamState state[NUM_PARAMS];
+     for (int i = 0; i < NUM_PARAMS; i++) {
+         state[i].id    = cplug_getParameterID(p, (uint32_t)i);
+-        state[i].value = p->param_values[i];
++        state[i].value = (float)cplug_getParameterValue(p, state[i].id);
+     }
+     write_proc(state_ctx, state, sizeof(state));
+
+@@ -1845,14 +1916,24 @@
+     param_bytes = (int)(bytes_read - tail_bytes);
+
+     int count = param_bytes / (int)sizeof(ParamState);
+-    ParamState *state = (ParamState *)buf;
++    bool present[NUM_PARAMS] = {false};
+     for (int i = 0; i < count; i++) {
+-        int index = find_param_index(state[i].id);
+-        if (index < NUM_PARAMS) {
+-            p->param_values[index] = state[i].value;
+-            apply_param(p, index, state[i].value);
++        ParamState record;
++        memcpy(&record, buf + i * sizeof(record), sizeof(record));
++        int index = find_param_index(record.id);
++        /* Historical snapshots wrote the reserved final master slot with ID 0. */
++        if (record.id == 0 && i == IDX_MASTER_VOLUME)
++            index = IDX_MASTER_VOLUME;
++        if (index < NUM_PARAMS && isfinite(record.value)) {
++            float lo = param_min(index), hi = param_max(index);
++            p->param_values[index] = fmaxf(lo, fminf(hi, record.value));
++            present[index] = true;
+         }
+     }
++    /* Apply in dependency order only after reading the complete shadow. */
++    for (int i = 0; i < NUM_PARAMS; ++i)
++        if (present[i])
++            apply_param(p, i, p->param_values[i]);
+ }
+
+ /* ── Factory preset enumeration ─────────────────────────────────── */
+@@ -1914,10 +1995,10 @@
+
+         /* Reset all params to defaults and apply */
+         if (p->engine) {
+-            for (int i = 0; i < NUM_PARAMS; i++) {
++            for (int i = 0; i < NUM_PARAMS; i++)
+                 p->param_values[i] = param_default(i);
++            for (int i = 0; i < NUM_PARAMS; i++)
+                 apply_param(p, i, p->param_values[i]);
+-            }
+         }
+     }
+ }

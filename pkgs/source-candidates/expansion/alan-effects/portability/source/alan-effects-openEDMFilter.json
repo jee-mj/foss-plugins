@@ -1,0 +1,714 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "f3fe956bdbf2993a14a41ddd9b4366b2cc789bd6",
+        "path": "CHANGELOG.md",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "CHANGELOG.md",
+      "sha256": "6e6cd9bb82a7b0a35e67417d7cd7c3cc6b7161f9d4f12dafb91fa53f909b3f23",
+      "size": 3654
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "7a3faac2ea1b222b24f31d2c3f3617d1796a21ec",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "3434e5e448001fe625c97ec24e3fc5d227ef64459246f39bb9cbf9263a392110",
+      "size": 4987
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "4479a82bf3d560ea41b9ebdcf796d401cb1c3b45",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "README.md",
+      "sha256": "be17c93259caa6dad29f9c39af3ffb372ea90db5926de0b8d6e5d5039b37f947",
+      "size": 5464
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8d46493a99930080ac77a4f46f4f1c4ff63cbadb",
+        "path": "Source/Core/Effects.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/Effects.cpp",
+      "sha256": "16a57ac4bd249cf54b06e326894b0314c9db8509dd99181dfcf2ae431b88131d",
+      "size": 8490
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4ac13f64c91b8dbdfd71868d92b6e3925a1bcda9",
+        "path": "Source/Core/Effects.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/Effects.h",
+      "sha256": "d407eeca16294cc4fbe934ac912788cc3dd51f46ea6eb1701fe216e30a6901f9",
+      "size": 7286
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6a1b0837984652e1ed2f6870706ed2e684b52954",
+        "path": "Source/Core/FilterEngine.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/FilterEngine.cpp",
+      "sha256": "24da325d2e58d982f80e3e5587825c7bf410c566691710ae6ba5eed0f77e91dd",
+      "size": 30787
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0da6bfd1ee36ff483a07b173683be094c454db80",
+        "path": "Source/Core/FilterEngine.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/FilterEngine.h",
+      "sha256": "1d3d41d9c289d13862f4bca9c148b0567d9a113b64de12b422f845ca0276b345",
+      "size": 6886
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c6ca11f4b2725e8e02a5f52323476e7252932d85",
+        "path": "Source/Core/Modulators.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/Modulators.cpp",
+      "sha256": "1297d43c3ad04b9af3e7e4be287435a8cc967979db614787492d4d073edf357b",
+      "size": 7021
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "021da5391c1fe9d5cca8144a66efd96d332b5f80",
+        "path": "Source/Core/Modulators.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/Modulators.h",
+      "sha256": "6f4bfc9824299e8c939b5b10fdf92097422a77ad0ae3cacecbf70af04dcada9f",
+      "size": 4111
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "781b047ec2ed4ba386f9b6bbc4d69202bb0c93a6",
+        "path": "Source/Core/MultiModeFilter.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/MultiModeFilter.cpp",
+      "sha256": "9e53cd636731842cf93c7825be69f07142f946c84c4fd369ede7f28f922acfc3",
+      "size": 12326
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "04a7bc31582515ff29c69469528c51dc5f1f2ea7",
+        "path": "Source/Core/MultiModeFilter.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/MultiModeFilter.h",
+      "sha256": "f5403e2e241875cc5ca7e1e209cde648c0f67d6d03070944f736a5df23d1aeac",
+      "size": 2687
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "30bbf702fd92f1c09e9b5aac83e4e3c58901be05",
+        "path": "Source/Core/Oversampler.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/Oversampler.cpp",
+      "sha256": "78362c70871b64547febc60e73d2173c4785a90551a1be4862ed9db449a9f70c",
+      "size": 2810
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e6210a940dc4a4f216c59e59527a6bfd7d06cd1d",
+        "path": "Source/Core/Oversampler.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/Oversampler.h",
+      "sha256": "4541d440620cc83862bdc34a5a8bd947c181fcdd4e2ce0a8649a19d39b4f3222",
+      "size": 1413
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "de3d8cf69c7544a810445b2f735d578f0cfed4eb",
+        "path": "Source/Core/Svf.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Core/Svf.h",
+      "sha256": "5f54d521f966586ee49016845b3896c0fa18a4b0f9bc387e229f3601cf435365",
+      "size": 1274
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "2aa18fbf79a39b06e4e8a921171bff158528a393",
+        "path": "Source/Plugin/Controls.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/Controls.cpp",
+      "sha256": "c045ab388f947641bd86a27f91f965b7ed1026628ec2d2accc98d5ed0d81ebd1",
+      "size": 19889
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1c3aeb6b09384eb1c50fdb4b3f9f3064222b74d8",
+        "path": "Source/Plugin/Controls.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/Controls.h",
+      "sha256": "ff32d45a578dc4e16633c79ef703a4503612762a13ffd81579548a7ae32a7125",
+      "size": 4785
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ad767055dd8a4534d4999e25270b6466c5819a68",
+        "path": "Source/Plugin/EdmLookAndFeel.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/EdmLookAndFeel.cpp",
+      "sha256": "c0b9c6886773937928f5a6b194a282f798a21621bb00bf5c19981985d348ccce",
+      "size": 8128
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "190dbfc3128d561140318b3eb4494ff531a5e927",
+        "path": "Source/Plugin/EdmLookAndFeel.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/EdmLookAndFeel.h",
+      "sha256": "b0e745e7b522fb4ff7311ebd1a5db25120dbf99fde3677a90042e432570b289e",
+      "size": 1129
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "01b4c85fa13810d5af9aca53113b00d6b7a70a4a",
+        "path": "Source/Plugin/Panels.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/Panels.cpp",
+      "sha256": "e8e9ede5a325863ecff9f16480eb2330a71e26d7e0674f861904fb18ff6b5ef4",
+      "size": 73663
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "50084c775811e330ad2bba04b213d317d7e8f0da",
+        "path": "Source/Plugin/Panels.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/Panels.h",
+      "sha256": "a156a2d65761f67dcadaa463dbc4d08c2bc2cdea2c2b803cb1bd0eee3fd50e8b",
+      "size": 9781
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "dc03a8e79d3a96f696b83e2e72dea351aa81962c",
+        "path": "Source/Plugin/Parameters.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/Parameters.cpp",
+      "sha256": "6a13e9734a46bdb3a2e661d562041a56eba3fd71a6f419215df55d7120b8f7f7",
+      "size": 18297
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "367b49925103fe083a7e7d80d045e27008fa8b69",
+        "path": "Source/Plugin/Parameters.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/Parameters.h",
+      "sha256": "f1e7778edce657a2abd776b507347fd9a70c75b6a49ff22a0002fcc5cf5c53f1",
+      "size": 6280
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0b32f3c97a4ac76bafac6fe9eeea9dc43ad5eb83",
+        "path": "Source/Plugin/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/PluginEditor.cpp",
+      "sha256": "bf469a821bf2c80664524c7b681fbfe53e766bb67f8d699275f0e50e1cdec4ed",
+      "size": 15935
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bcc15b08296fc2ec0e32e49a8e40cb0511f8476a",
+        "path": "Source/Plugin/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/PluginEditor.h",
+      "sha256": "a6e9e29e0808cafdc9dbfb69ec1122b85e83c871d598de553436308beefc0bf6",
+      "size": 2019
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "672342cdfddc915169cf477d37b6370dd8598cff",
+        "path": "Source/Plugin/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/PluginProcessor.cpp",
+      "sha256": "efeca50c95aec7184264ff52d7eadda94a1181795dfd95fe23627cb97ed52ccf",
+      "size": 36225
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b33a595f4aa95a7db31bbb177bc76fcc26a3c9ca",
+        "path": "Source/Plugin/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/PluginProcessor.h",
+      "sha256": "16f150e9dbfcb04e53daab61a5983a8b202f8ca56d7ff343a17741d8897858e9",
+      "size": 10538
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b663eb5e7b9c8ad097a5dd1d0cd9d3d40e2a3d85",
+        "path": "Source/Plugin/Presets.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/Presets.cpp",
+      "sha256": "20edd4d73d62e1fa58d38024ac83e2ab401dcddf865b88843bba34b9c800011d",
+      "size": 48499
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0028",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "cd67f75df127e7f3bbfadae7cbe32450ff8e03d5",
+        "path": "Source/Plugin/Presets.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/Presets.h",
+      "sha256": "64331e999f4553a9a391f0dc9fad21509dc581be7da24a256f50a42d0d8e2fd5",
+      "size": 1064
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0029",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d067e4501b54b242a177c3da7d2214e82712a8da",
+        "path": "Source/Plugin/Theme.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/Plugin/Theme.h",
+      "sha256": "503fda0bd485a7e4117e2bcac2bce5c168e6330eb4c77be01ccd67718818661c",
+      "size": 950
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0030",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f02010749aeeafd4e6e0122c06a9de543a3715b3",
+        "path": "Source/suite/ABCompare.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/ABCompare.cpp",
+      "sha256": "e2033520dd1cf584fa4d1581ecaadc03456e6ebf876a84a071dffb74fa68b73e",
+      "size": 1405
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0031",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "712a4c270cfd38a9628cb2f042d64414773153c3",
+        "path": "Source/suite/ABCompare.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/ABCompare.h",
+      "sha256": "29c8e9b7f6cd7d5938dc097d160c4feec8d029cd860a775a94455be798fda71d",
+      "size": 726
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0032",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6ac0fcf3aad9d3369b2330d8b9edad8f3011cdee",
+        "path": "Source/suite/MidiCcControls.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/MidiCcControls.h",
+      "sha256": "d06b7c8ed3751763e98defd59289778cee8232063002003ec0ef647a53159282",
+      "size": 2520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0033",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5f6b2fd93aa5faeccf7209dd5c18eb28b8f7e079",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "65caae5d130ea1408bf601851f5e09cf21b38576239738e8b3a3364f73bcffef",
+      "size": 12052
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0034",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "edc222f5a02868508bb4660736e9bcc978b7c471",
+        "path": "Source/suite/ParameterUndo.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/ParameterUndo.cpp",
+      "sha256": "2a021fdacf9b5b7acb1c258aee567acbc97ad7fc991762c5cd1c1e2087c4e3ab",
+      "size": 5610
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0035",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "fa526077e21fb1033dba01fe77328624ec6ce2dc",
+        "path": "Source/suite/ParameterUndo.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/ParameterUndo.h",
+      "sha256": "1521ae993531c6811600a9de4099290a53bc9078e5d60b8c0cddc116139b6fc0",
+      "size": 2825
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0036",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3b17ca631082912615cf16b73c0b38258d44811c",
+        "path": "Source/suite/PresetBrowser.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/PresetBrowser.cpp",
+      "sha256": "ef590d9a4be85805fba8719dae2503f651c135adc3326ebbea94fa87a8fdc241",
+      "size": 12231
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0037",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a955ef46bacd74be9c62e2ae69ef1fd8f53931c7",
+        "path": "Source/suite/PresetBrowser.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/PresetBrowser.h",
+      "sha256": "0a07d615d83a8fc4a228204ec403bc9fe410432410087aa2ca519b03835e8daf",
+      "size": 2785
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0038",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "885ae2bd1e6426967720d7b2adecd4e16f3f4e52",
+        "path": "Source/suite/PresetStore.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/PresetStore.cpp",
+      "sha256": "bc7562dd594a25e843401d9dd5eee7223e3921a1850ff799f026633e584f0317",
+      "size": 5915
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0039",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "627dfc31db0ce4fb0ecb4f28b0e8e4284ae7fd31",
+        "path": "Source/suite/PresetStore.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/PresetStore.h",
+      "sha256": "9f74fd2ba4f5c06195d5a01cf57d86170b2de6d1c0a0d56090c89e5c74d6ae46",
+      "size": 1539
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0040",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e0392e8892b66aa3260b5fb0004f3f1d99d1e2b5",
+        "path": "Source/suite/SuiteBar.cpp",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/SuiteBar.cpp",
+      "sha256": "09048de84457c72d82df7b3c9b66e9dd109d6627bf07c8d3c02e5a772d0d1ead",
+      "size": 2558
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0041",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "eb2e464c9b2ef0c86175b26a531f85b320df45cd",
+        "path": "Source/suite/SuiteBar.h",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "Source/suite/SuiteBar.h",
+      "sha256": "432ed3d9b7103c3915dda097e1e858e5cd3ebdefbd29a0c07128ec3f4f4ca858",
+      "size": 1215
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0042",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "0b6eeef2388175dc693145fc5a3ec065947494ff",
+        "path": "assets/ANALOG-CYBER.md",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "assets/ANALOG-CYBER.md",
+      "sha256": "7d6f5c15e4adf6203fbd560333925cd1ae88475576b90679dede86690950373e",
+      "size": 1230
+    }
+  ],
+  "fullProjectionId": "alan-effects-openEDMFilter",
+  "fullSourceNar": "sha256-M1eOtV/6Lyd++hhx10jdauPyBshvOUHPuEvLFL11Rls=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "4ba65240787fa52df5fde4e8df554a4ae949e447",
+        "path": "assets/analog-cyber-faceplate.png",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "assets/analog-cyber-faceplate.png",
+      "sha256": "77faf2da92cb6e3d21ecddcfea5f3a43937f7e4fc87863885275e0cc321a8339",
+      "size": 3109811
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "4d29cd86cb65f8b82139fed39ae7dc5d3fd0eb5c",
+        "path": "assets/cyber-filter-sphere.png",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "assets/cyber-filter-sphere.png",
+      "sha256": "dd417d58890b7d5dd06f5f29265793c9588a2a76f3f4b384a47fe4b391471771",
+      "size": 950547
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "0da1b3d2198517b12a4277d0c74c8bdf29380d37",
+        "path": "assets/filter-pulse.svg",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "assets/filter-pulse.svg",
+      "sha256": "87e01bf43dd79d7624b170dbb47ecfba13b8ddcdf6acc7a72f6a5062707eaa5e",
+      "size": 476
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "abe6b008f5453d35086c05670f3fabc4cf6bfe85",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openEDMFilter",
+        "revision": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a"
+      },
+      "path": "assets/icon.png",
+      "sha256": "10873cbfc286388240f0b692aca98657b0ff57f4dab2cefa052b07e078ae7990",
+      "size": 1221351
+    }
+  ],
+  "projectionId": "alan-effects-openEDMFilter-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-jq7uvjI6mglIx0bgt9ReaPJt2SQz46i50ZDtJFX9DNg="
+}

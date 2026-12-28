@@ -1,0 +1,85 @@
+[[test]]
+name = "compiletest"
+path = "tests/compiletest.rs"
+
+[[test]]
+name = "debug"
+path = "tests/debug.rs"
+
+[[test]]
+name = "lexical"
+path = "tests/lexical.rs"
+
+[[test]]
+name = "map"
+path = "tests/map.rs"
+
+[[test]]
+name = "regression"
+path = "tests/regression.rs"
+
+[[test]]
+name = "stream"
+path = "tests/stream.rs"
+
+[[test]]
+name = "test"
+path = "tests/test.rs"
+
+[package]
+edition = "2021"
+rust-version = "1.68"
+name = "serde_json"
+version = "1.0.149"
+authors = [ "Erick Tryzelaar <erick.tryzelaar@gmail.com>", "David Tolnay <dtolnay@gmail.com>",]
+build = "build.rs"
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "A JSON serialization file format"
+documentation = "https://docs.rs/serde_json"
+readme = "README.md"
+keywords = [ "json", "serde", "serialization",]
+categories = [ "encoding", "parser-implementations", "no-std",]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/serde-rs/json"
+
+[features]
+alloc = [ "serde_core/alloc",]
+arbitrary_precision = []
+default = [ "std",]
+float_roundtrip = []
+preserve_order = [ "std",]
+raw_value = []
+std = [ "memchr/std", "serde_core/std",]
+unbounded_depth = []
+
+[lib]
+name = "serde_json"
+path = "src/lib.rs"
+
+[dependencies.itoa]
+version = "1.0"
+
+[dependencies.memchr]
+version = "2"
+default-features = false
+
+[dependencies.serde_core]
+version = "1.0.220"
+default-features = false
+
+[dependencies.zmij]
+version = "1.0"
+
+[package.metadata.playground]
+features = [ "float_roundtrip", "raw_value", "unbounded_depth",]
+
+[target."cfg(any())".dependencies]
+
+[package.metadata.docs.rs]
+features = [ "preserve_order", "raw_value", "unbounded_depth",]
+targets = [ "x86_64-unknown-linux-gnu",]
+rustdoc-args = [ "--generate-link-to-definition", "--generate-macro-expansion", "--extern-html-root-url=core=https://doc.rust-lang.org", "--extern-html-root-url=alloc=https://doc.rust-lang.org", "--extern-html-root-url=std=https://doc.rust-lang.org",]

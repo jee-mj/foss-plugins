@@ -1,0 +1,12 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -109,7 +109,8 @@
+             ${OF_APP_LIBRARIES}
+         PUBLIC
+             juce::juce_recommended_config_flags
+-            juce::juce_recommended_lto_flags
++            # FOSS-Plugins GCC16/Linux: do not emit slim LTO archives with the
++            # default Nix archiver; preserve regular optimized Release objects.
+             juce::juce_recommended_warning_flags)
+ 
+     openam_configure_audio_drivers(OpenFruit)

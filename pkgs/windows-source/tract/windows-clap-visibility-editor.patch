@@ -1,0 +1,244 @@
+--- a/tiny-skia-widgets/src/editor_base.rs
++++ b/tiny-skia-widgets/src/editor_base.rs
+@@ -79,6 +79,17 @@
+ }
+
+ impl EditorHandle {
++    /// Expose only the actual editor-owned child handle, for the patched Win32 CLAP wrapper.
++    #[cfg(target_os = "windows")]
++    pub fn win32_child_handle(handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        let handle = handle.downcast_ref::<Self>()?;
++        if !handle.window.is_open() { return None; }
++        match handle.window.raw_window_handle() {
++            RawWindowHandle::Win32(raw) if !raw.hwnd.is_null() => Some(raw.hwnd as isize),
++            _ => None,
++        }
++    }
++
+     pub fn new(state: Arc<EditorState>, window: WindowHandle) -> Self {
+         Self { state, window }
+     }
+--- a/gain-brain/src/editor.rs
++++ b/gain-brain/src/editor.rs
+@@ -667,6 +667,11 @@
+ }
+
+ impl Editor for GainBrainEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/gated/src/editor.rs
++++ b/gated/src/editor.rs
+@@ -1121,6 +1121,11 @@
+ }
+
+ impl Editor for GatedEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/gs-meter/src/editor.rs
++++ b/gs-meter/src/editor.rs
+@@ -950,6 +950,11 @@
+ }
+
+ impl Editor for GsMeterEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/hd26/src/editor.rs
++++ b/hd26/src/editor.rs
+@@ -626,6 +626,11 @@
+ }
+
+ impl Editor for Hd26Editor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/imagine/src/editor.rs
++++ b/imagine/src/editor.rs
+@@ -967,6 +967,11 @@
+ }
+
+ impl Editor for ImagineEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/lincoln/src/editor.rs
++++ b/lincoln/src/editor.rs
+@@ -579,6 +579,11 @@
+ }
+
+ impl Editor for LincolnEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/miff/src/editor.rs
++++ b/miff/src/editor.rs
+@@ -1040,6 +1040,11 @@
+ }
+
+ impl Editor for MiffEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/minitosis/src/editor.rs
++++ b/minitosis/src/editor.rs
+@@ -758,6 +758,11 @@
+ }
+
+ impl Editor for MinitosisEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/multosis/src/editor.rs
++++ b/multosis/src/editor.rs
+@@ -1283,6 +1283,11 @@
+ }
+
+ impl Editor for MultosisEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/nap/src/editor.rs
++++ b/nap/src/editor.rs
+@@ -1251,6 +1251,11 @@
+ }
+
+ impl Editor for NapEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/pope-scope/src/editor.rs
++++ b/pope-scope/src/editor.rs
+@@ -1668,6 +1668,11 @@
+ }
+
+ impl Editor for PopeScopeEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/satch/src/editor.rs
++++ b/satch/src/editor.rs
+@@ -479,6 +479,11 @@
+ }
+
+ impl Editor for SatchEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/six-pack/src/editor.rs
++++ b/six-pack/src/editor.rs
+@@ -757,6 +757,11 @@
+ }
+
+ impl Editor for SixPackEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/tinylimit/src/editor.rs
++++ b/tinylimit/src/editor.rs
+@@ -976,6 +976,11 @@
+ }
+
+ impl Editor for TinylimitEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/warp-zone/src/editor.rs
++++ b/warp-zone/src/editor.rs
+@@ -674,6 +674,11 @@
+ }
+
+ impl Editor for WarpZoneEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,
+--- a/wavetable-filter/src/editor.rs
++++ b/wavetable-filter/src/editor.rs
+@@ -705,6 +705,11 @@
+ }
+
+ impl Editor for WavetableFilterEditor {
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, handle: &(dyn std::any::Any + Send)) -> Option<isize> {
++        widgets::EditorHandle::win32_child_handle(handle)
++    }
++
+     fn spawn(
+         &self,
+         parent: ParentWindowHandle,

@@ -27,7 +27,7 @@ No model files, inference sessions or neural provider initialization were identi
 
 ## Evidence
 
-All evidence below is **upstream / assessment**, not campaign verification:
+All evidence below is **upstream / assessment**, not local verification:
 
 - [Workspace](https://github.com/xxx/tract-plugin-pack/blob/d51775b383f339d0c72e02f6d59b99798ef93b89/Cargo.toml)
 - [Shared DSP manifest](https://github.com/xxx/tract-plugin-pack/blob/d51775b383f339d0c72e02f6d59b99798ef93b89/tract-dsp/Cargo.toml)
@@ -35,7 +35,7 @@ All evidence below is **upstream / assessment**, not campaign verification:
 
 ## Disposition
 
-CPU-native source investigation is appropriate; no CUDA/ROCm inference dependency is supported by this inspection. No release payload or executable was downloaded. No campaign evaluation/build/load/model/provider/host checks were run. Native Windows, Wine and Linux acceptance remain separate.
+CPU-native source investigation is appropriate; no CUDA/ROCm inference dependency is supported by this inspection. No release payload or executable was downloaded. No evaluation/build/load/model/provider/host checks were run. Native Windows, Wine and Linux acceptance remain separate.
 
 Rights: preserve the catalog's GPL-3.0-or-later README claim and unresolved full-license notices as informational, with consumer judgement required. This assessment grants no model, asset or dependency rights.
 

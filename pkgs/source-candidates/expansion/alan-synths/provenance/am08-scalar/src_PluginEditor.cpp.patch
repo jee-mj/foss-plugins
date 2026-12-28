@@ -1,0 +1,83 @@
+--- a/src/PluginEditor.cpp
++++ b/src/PluginEditor.cpp
+@@ -1301,7 +1301,7 @@
+ {
+     if (dialog != nullptr)
+         return;
+-    auto *w = new juce::AlertWindow("WRITE", "The edited part's sound as a JP-08 patch file (.PRM), in Documents/OpenAM-08/Patches.",
++    auto *w = new juce::AlertWindow("WRITE", "The edited part's sound as a JP-08 patch file (.PRM), in Documents/FOSS AM08 Scalar/Patches.",
+                                     juce::MessageBoxIconType::NoIcon);
+     w->setLookAndFeel(&look);
+     w->addTextEditor("name", juce::String(proc.programName(proc.editPart.load())).trimCharactersAtEnd("*"), "Name:");
+@@ -2025,7 +2025,7 @@
+     const double fit = juce::jlimit(0.4, 1.6, juce::jmin((area.getWidth() - 40) / W, (area.getHeight() - 90 - chromeH) / H));
+     setResizable(true, true);
+     setResizeLimits((int)(W * 0.4), (int)(H * 0.4) + chromeH, (int)(W * 2.0), (int)(H * 2.0) + chromeH);
+-    double s = proc.uiScaleSet ? (double)proc.uiScale.load() : winsize::last("OpenAM-08", juce::jmin(fit, 0.75));
++    double s = proc.uiScaleSet ? (double)proc.uiScale.load() : winsize::last("FOSS AM08 Scalar", juce::jmin(fit, 0.75));
+     s = juce::jlimit(0.4, fit, s);
+     sized = true;
+     setSize((int)std::lround(W * s), totalHeightForScale((float)s));
+@@ -2106,7 +2106,7 @@
+         toolbar_->setZoomPercent((int)std::lround(s * 100.0f));
+     proc.uiScale = s;
+     proc.uiScaleSet = true;
+-    winsize::remember("OpenAM-08", (double)s);
++    winsize::remember("FOSS AM08 Scalar", (double)s);
+     proc.markSessionStateDirty();
+ }
+ 
+@@ -2257,7 +2257,7 @@
+         cb.onCopyPatch = [this] { proc.copyPatchClipboard(); };
+         cb.onPastePatch = [this] { proc.pastePatchClipboard(); };
+         cb.onImportFiles = [this] {
+-            fileChooser_ = std::make_unique<juce::FileChooser>("Import OpenAM-08 Patch / Pack", juce::File(), "*.PRM;*.prm;*.fxp;*.zip");
++            fileChooser_ = std::make_unique<juce::FileChooser>("Import FOSS AM08 Scalar Patch / Pack", juce::File(), "*.PRM;*.prm;*.fxp;*.zip");
+             fileChooser_->launchAsync(juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles
+                                       | juce::FileBrowserComponent::canSelectMultipleItems,
+                 [safe = juce::Component::SafePointer<Am08Editor>(this)](const juce::FileChooser &fc) {
+@@ -2268,7 +2268,7 @@
+                 });
+         };
+         cb.onExportSyx = [this] {
+-            fileChooser_ = std::make_unique<juce::FileChooser>("Export OpenAM-08 .PRM", juce::File(), "*.PRM");
++            fileChooser_ = std::make_unique<juce::FileChooser>("Export FOSS AM08 Scalar .PRM", juce::File(), "*.PRM");
+             fileChooser_->launchAsync(juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
+                 [safe = juce::Component::SafePointer<Am08Editor>(this)](const juce::FileChooser &fc) {
+                     if (safe == nullptr)
+@@ -2278,7 +2278,7 @@
+         };
+         cb.exportSyxLabel = "Exp .PRM";
+         cb.onExportZip = [this] {
+-            fileChooser_ = std::make_unique<juce::FileChooser>("Export OpenAM-08 Pack (.zip)", juce::File(), "*.zip");
++            fileChooser_ = std::make_unique<juce::FileChooser>("Export FOSS AM08 Scalar Pack (.zip)", juce::File(), "*.zip");
+             fileChooser_->launchAsync(juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles,
+                 [safe = juce::Component::SafePointer<Am08Editor>(this)](const juce::FileChooser &fc) {
+                     if (safe == nullptr)
+@@ -2335,7 +2335,7 @@
+             }
+             resized();
+         };
+-        cb.onSaveDefaults = [this] { proc.extendedSettings().saveDefaults("OpenAM-08"); };
++        cb.onSaveDefaults = [this] { proc.extendedSettings().saveDefaults("FOSS AM08 Scalar"); };
+         cb.onLoadScala = [this](const juce::File &f) { proc.loadScalaFiles(f); };
+         cb.onLoadKbm = [this](const juce::File &f) {
+             if (proc.extendedSettings().sclFilePath.isNotEmpty())
+@@ -2347,7 +2347,7 @@
+         cb.onLoadCcProfile = [this](const juce::File &f) { proc.midiCc.loadProfile(f); };
+         cb.onClose = [this] { resized(); };
+ 
+-        // OpenAM-08 does not read these settings.
++        // FOSS AM08 Scalar does not read these settings.
+         suite::ExtendedSettingsCapabilities caps;
+         caps.showSafetyBuffer = false;
+         caps.showTurboMidi = false;
+@@ -2358,7 +2358,7 @@
+         caps.showAuthenticDac = false;
+         caps.hasPanelQuality = true;
+         settings_ = std::make_unique<suite::ExtendedSettingsDialog>(
+-            proc.extendedSettings(), &proc.midiCc, &proc.mtsClient(), hw, std::move(cb), "OpenAM-08", std::move(caps));
++            proc.extendedSettings(), &proc.midiCc, &proc.mtsClient(), hw, std::move(cb), "FOSS AM08 Scalar", std::move(caps));
+         addChildComponent(*settings_);
+         syncThemeAndChrome();
+     }

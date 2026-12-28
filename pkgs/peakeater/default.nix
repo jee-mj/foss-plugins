@@ -3,6 +3,7 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   patchelf,
@@ -11,13 +12,6 @@
 }:
 
 let
-  # Match conanfile.py and CMakeLists.txt at the pinned upstream release.
-  juceSource = fetchFromGitHub {
-    owner = "juce-framework";
-    repo = "JUCE";
-    rev = "69795dc8e589a9eb5df251b6dd994859bf7b3fab"; # 7.0.5
-    hash = "sha256-NRF9oSE04hk6KVSxuUBpP+z+DKRyb6pzBXtz/pLz0/0=";
-  };
   clapSource = fetchFromGitHub {
     owner = "free-audio";
     repo = "clap-juce-extensions";
@@ -38,10 +32,20 @@ gccStdenv.mkDerivation {
   };
 
   nativeBuildInputs = [ cmake ninja pkg-config patchelf ];
+  passthru = { inherit juceSource; };
   buildInputs = juceRuntime.runtimeLibs;
   dontPatchELF = true;
 
   postPatch = ''
+    # Adapt the pinned wrapper locally; never modify its store source.
+    cp -R ${clapSource} clap-juce-extensions
+    chmod -R u+w clap-juce-extensions
+    substituteInPlace clap-juce-extensions/src/wrapper/clap-juce-wrapper.cpp \
+      --replace-fail '#include <juce_audio_plugin_client/utility/juce_LinuxMessageThread.h>' \
+        '#include <juce_audio_plugin_client/detail/juce_LinuxMessageThread.h>' \
+      --replace-fail 'while (juce::dispatchNextMessageOnSystemQueue(true))' \
+        'while (juce::detail::dispatchNextMessageOnSystemQueue(true))'
+
     # Use the upstream build graph, replacing only dependency provisioning and
     # selecting plugin formats. No Conan, pluginval, archives or user installs.
     substituteInPlace CMakeLists.txt \
@@ -59,7 +63,7 @@ gccStdenv.mkDerivation {
       -DCONAN_PROJECT_URL=https://github.com/vvvar/PeakEater \
       -DCMAKE_CXX_STANDARD=20 -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
-      -DFETCHCONTENT_SOURCE_DIR_CLAP-JUCE-EXTENSIONS=${clapSource} \
+      -DFETCHCONTENT_SOURCE_DIR_CLAP-JUCE-EXTENSIONS="$PWD/clap-juce-extensions" \
       -DCLAP_JUCE_EXTENSIONS_BUILD_EXAMPLES=OFF -DBUILD_TESTING=OFF \
       -DCMAKE_AR=${gccStdenv.cc.cc}/bin/gcc-ar \
       -DCMAKE_RANLIB=${gccStdenv.cc.cc}/bin/gcc-ranlib

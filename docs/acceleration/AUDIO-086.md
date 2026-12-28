@@ -10,7 +10,7 @@ Source and `v1.0.0` tag: `maluscomas/JC120-Plugin@fc99022d49f5305c3dcd3bea072434
 - [Processor implementation](https://github.com/maluscomas/JC120-Plugin/blob/fc99022d49f5305c3dcd3bea0724344b7be1c802/Source/PluginProcessor.cpp)
 - [Projucer build declarations](https://github.com/maluscomas/JC120-Plugin/blob/fc99022d49f5305c3dcd3bea0724344b7be1c802/JC120.jucer)
 
-Only `JC120-macOS-VST3.zip` is listed by the v1.0.0 release API. Windows readiness and a Linux port remain separate work; a Windows/Wine route cannot be asserted from the macOS payload. No inference backends or models are recorded. All campaign stages remain not-run; no archive or executable was fetched.
+Only `JC120-macOS-VST3.zip` is listed by the v1.0.0 release API. Windows readiness and a Linux port remain separate work; a Windows/Wine route cannot be asserted from the macOS payload. No inference backends or models are recorded. All validation stages remain not-run; no archive or executable was fetched.
 
 Rights: retain MIT evidence and separately review JUCE/dependency obligations; no inferred license change.
 

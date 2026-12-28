@@ -1,0 +1,18 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "mpl",
+      "origin": "alanmarcero/OpenAM-01 545539333afffc9a8f959064b8dbef88bc3827c5 LICENSE",
+      "path": "MPL-2.0.txt",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "size": 16726
+    }
+  ],
+  "projectionId": "alan-effects-openFruit-notices",
+  "schema": "approved-local-projection/1",
+  "scope": "notice-only, explicit already-held local license text",
+  "sourceNar": "sha256-GMkecCyomXT/GxjBibDX/El7KipXKghahovhgyjTroc="
+}

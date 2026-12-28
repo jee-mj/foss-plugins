@@ -29,6 +29,9 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-mS8uUc9+8kiAOw9uxfXG3KdD6u/ODMMunCgRukAb/TE=";
 
+  # Finite step-preview gate; ordinary held MIDI notes are unchanged.
+  patches = [ ./audition-gate.patch ];
+
   # Vendoring happens before postPatch, so provide the committed resolution first.
   cargoPatches = [
     (runCommand "squelchbox-cargo-lock.patch" { nativeBuildInputs = [ git ]; } ''
@@ -88,7 +91,10 @@ rustPlatform.buildRustPackage {
         {
           format = "clap";
           source = "bundled/squelchbox.clap";
-          type = "executable";
+          # On Linux the CLAP artifact is a shared object loaded via dlopen, so
+          # the executable bit is incidental and not guaranteed by the nih-plug
+          # bundler. Require a regular file rather than an executable.
+          type = "file";
           destination = "squelchbox.clap";
         }
         {
@@ -102,6 +108,8 @@ rustPlatform.buildRustPackage {
 
     runHook postInstall
   '';
+
+  postInstall = (import ../../lib/native-notices.nix { inherit lib; }).squelchbox;
 
   meta = {
     description = "TB-303-style acid bassline synthesizer plugin";

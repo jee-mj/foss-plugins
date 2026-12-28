@@ -1,0 +1,355 @@
+diff --git a/plugins/lifeform/include/lifeform_processor.hpp b/plugins/lifeform/include/lifeform_processor.hpp
+index adce618..7e05436 100644
+--- a/plugins/lifeform/include/lifeform_processor.hpp
++++ b/plugins/lifeform/include/lifeform_processor.hpp
+@@ -4,6 +4,7 @@
+
+ #include <array>
+ #include <cstdint>
++#include <optional>
+
+ namespace downspout::lifeform {
+
+@@ -51,6 +52,14 @@ public:
+                                std::uint32_t inputEventCount);
+
+ private:
++    struct HostClock {
++        double startBeat = 0.0;
++        double endBeat = 0.0;
++        double samplesPerBeat = 0.0;
++        std::optional<double> lastBeat;
++        std::optional<double> edgeBeat;
++    };
++
+     struct PendingNoteOff {
+         bool active = false;
+         std::uint8_t status = 0;
+@@ -120,7 +129,7 @@ private:
+     std::array<std::uint8_t, 8> lastSideLeds_ {};
+     std::array<PendingNoteOff, 192> pendingNoteOffs_ {};
+     std::uint64_t generation_ = 0;
+-    std::uint64_t lastHostBeat_ = static_cast<std::uint64_t>(-1);
++    HostClock hostClock_ {};
+     double freeBeatSamples_ = 0.0;
+     std::uint32_t ledRefreshSamples_ = 0;
+     std::uint32_t randomState_ = 0x1f123bb5u;
+diff --git a/plugins/lifeform/src/lifeform_processor.cpp b/plugins/lifeform/src/lifeform_processor.cpp
+index c8dfa53..ccfabab 100644
+--- a/plugins/lifeform/src/lifeform_processor.cpp
++++ b/plugins/lifeform/src/lifeform_processor.cpp
+@@ -8,6 +8,17 @@ namespace {
+
+ inline constexpr std::uint32_t kLeanMaxNotesPerGeneration = 8;
+
++[[nodiscard]] bool positiveFinite(const double value) noexcept
++{
++    return value > 0.0 && std::isfinite(value);
++}
++
++[[nodiscard]] double generationFrame(const double offset) noexcept
++{
++    // Keep exact half-sample ties rounding up across different block splits.
++    return std::max(0.0, std::round(offset + 1.0e-6));
++}
++
+ template <typename T>
+ [[nodiscard]] T clampValue(const T value, const T minimum, const T maximum) noexcept
+ {
+@@ -71,7 +82,7 @@ void Processor::resetToDefaults()
+     lastSideLeds_.fill(255u);
+     pendingNoteOffs_.fill({});
+     generation_ = 0;
+-    lastHostBeat_ = static_cast<std::uint64_t>(-1);
++    hostClock_ = {};
+     freeBeatSamples_ = 0.0;
+     ledRefreshSamples_ = 0;
+     ledInitialized_ = false;
+@@ -185,6 +196,11 @@ void Processor::setParameter(const std::uint32_t index, float value)
+         break;
+     }
+
++    // A Run or clock-mode change can occur between two playing snapshots.
++    if ((index == kParamRunning && value == 0.0f) ||
++        (index == kParamClockMode && value == static_cast<float>(ClockMode::free)))
++        hostClock_ = {};
++
+     parameters_[index] = value;
+     updateStatus();
+ }
+@@ -226,8 +242,12 @@ ProcessResult Processor::processBlock(const std::uint32_t frameCount,
+     std::uint32_t generationCount = 0;
+     if (useHost && transport.valid && transport.playing)
+         scheduleClockedGenerations(generationFrames, generationCount, frameCount, transport);
+-    else if (useFree)
+-        scheduleFreeGenerations(generationFrames, generationCount, frameCount, transport.bpm > 1.0 ? transport.bpm : 120.0);
++    else
++    {
++        hostClock_ = {};
++        if (useFree)
++            scheduleFreeGenerations(generationFrames, generationCount, frameCount, transport.bpm > 1.0 ? transport.bpm : 120.0);
++    }
+
+     bool forceLeds = false;
+     std::uint32_t midiIndex = 0;
+@@ -443,27 +463,56 @@ void Processor::scheduleClockedGenerations(std::array<std::uint32_t, 32>& frames
+                                            const std::uint32_t frameCount,
+                                            const TransportSnapshot& transport)
+ {
+-    const double safeBpm = std::max(1.0, transport.bpm);
+-    const double beatsPerSecond = safeBpm / 60.0;
++    const double beatsPerSecond = std::max(1.0, transport.bpm) / 60.0;
++    const double samplesPerBeat = sampleRate_ / beatsPerSecond;
+     const double startBeat = transport.bar * std::max(1.0, transport.beatsPerBar) + transport.barBeat;
+     const double endBeat = startBeat + static_cast<double>(frameCount) * beatsPerSecond / sampleRate_;
+
+-    std::uint64_t firstBeat = static_cast<std::uint64_t>(std::floor(startBeat));
+-    if (static_cast<double>(firstBeat) < startBeat - 1.0e-9)
+-        ++firstBeat;
++    // Leave room for unit-spaced integer beat keys throughout the candidate window.
++    const double maxBeat = 0x1p53 - static_cast<double>(frames.size());
++    if (frameCount == 0 || !positiveFinite(transport.beatsPerBar) || !positiveFinite(transport.bpm) ||
++        !positiveFinite(samplesPerBeat) || !(startBeat >= -maxBeat && endBeat <= maxBeat))
++    {
++        hostClock_ = {};
++        return;
++    }
+
+-    const std::uint64_t lastBeat = static_cast<std::uint64_t>(std::floor(endBeat + 1.0e-9));
+-    for (std::uint64_t beat = firstBeat; beat <= lastBeat; ++beat)
++    if (hostClock_.samplesPerBeat > 0.0)
++    {
++        if (startBeat == hostClock_.startBeat && endBeat == hostClock_.endBeat)
++            return;
++        // A locate starts a new window. Measure continuity at the previous tempo.
++        if (std::abs(startBeat - hostClock_.endBeat) * hostClock_.samplesPerBeat > 1.0e-3)
++            hostClock_ = {};
++    }
++    hostClock_.startBeat = startBeat;
++    hostClock_.endBeat = endBeat;
++    hostClock_.samplesPerBeat = samplesPerBeat;
++
++    // Clip the first key, not the signed position: beat zero can be inside the block.
++    const auto edgeBeat = hostClock_.edgeBeat;
++    hostClock_.edgeBeat.reset();
++    const double firstBeat = edgeBeat.value_or(std::max(0.0, std::ceil(startBeat - 1.0e-9)));
++    for (std::size_t i = 0; i < frames.size(); ++i)
+     {
+-        if (beat == lastHostBeat_)
++        const double beat = firstBeat + static_cast<double>(i);
++        if (beat > endBeat)
++            break;
++        if (beat == hostClock_.lastBeat)
+             continue;
+-        const double frame = (static_cast<double>(beat) - startBeat) / beatsPerSecond * sampleRate_;
+-        if (frame >= -0.5 && frame < static_cast<double>(frameCount))
++        const double offset = beat == edgeBeat ? 0.0 : (beat - startBeat) / beatsPerSecond * sampleRate_;
++        if (!std::isfinite(offset) || offset < -0.5)
++            continue;
++        const double frame = generationFrame(offset);
++        if (frame >= frameCount)
+         {
+-            if (count < frames.size())
+-                frames[count++] = static_cast<std::uint32_t>(std::max(0.0, std::round(frame)));
+-            lastHostBeat_ = beat;
++            // Only the contiguous successor owns a beat rounding to its frame zero.
++            if (frame == frameCount)
++                hostClock_.edgeBeat = beat;
++            break;
+         }
++        frames[count++] = static_cast<std::uint32_t>(frame);
++        hostClock_.lastBeat = beat;
+     }
+ }
+
+@@ -473,14 +522,26 @@ void Processor::scheduleFreeGenerations(std::array<std::uint32_t, 32>& frames,
+                                         const double bpm)
+ {
+     const double samplesPerBeat = sampleRate_ * 60.0 / std::max(1.0, bpm);
++    if (frameCount == 0 || !positiveFinite(samplesPerBeat))
++        return;
++
+     double local = freeBeatSamples_;
+-    while (local < static_cast<double>(frameCount))
++    for (std::size_t i = 0; i < frames.size(); ++i)
+     {
+-        if (count < frames.size())
+-            frames[count++] = static_cast<std::uint32_t>(std::round(local));
++        const double frame = generationFrame(local);
++        if (frame >= frameCount)
++            break;
++        frames[count++] = static_cast<std::uint32_t>(frame);
+         local += samplesPerBeat;
+     }
+-    freeBeatSamples_ = local - static_cast<double>(frameCount);
++    // Preserve fractional phase even when a beat rounded to the next block.
++    freeBeatSamples_ = local - frameCount;
++    if (count == frames.size() && freeBeatSamples_ < 0.0)
++    {
++        freeBeatSamples_ = std::fmod(freeBeatSamples_, samplesPerBeat);
++        if (freeBeatSamples_ < -0.5)
++            freeBeatSamples_ += samplesPerBeat;
++    }
+ }
+
+ void Processor::runGeneration(ProcessResult& result, const std::uint32_t frame)
+@@ -621,7 +682,7 @@ void Processor::runPanic(ProcessResult& result)
+     clearCells();
+     parameters_[kParamRunning] = 0.0f;
+     generation_ = 0;
+-    lastHostBeat_ = static_cast<std::uint64_t>(-1);
++    hostClock_ = {};
+     freeBeatSamples_ = 0.0;
+     ledRefreshSamples_ = 0;
+     lastCellLeds_.fill(255u);
+diff --git a/plugins/lifeform/tests/lifeform_core_tests.cpp b/plugins/lifeform/tests/lifeform_core_tests.cpp
+index af06fa7..d88711a 100644
+--- a/plugins/lifeform/tests/lifeform_core_tests.cpp
++++ b/plugins/lifeform/tests/lifeform_core_tests.cpp
+@@ -1,9 +1,11 @@
+ #include "lifeform_processor.hpp"
+
+ #include <array>
++#include <cmath>
+ #include <cstdlib>
+ #include <initializer_list>
+ #include <iostream>
++#include <optional>
+
+ namespace {
+
+@@ -116,6 +118,113 @@ bool containsLedChannelMusicNote(const downspout::lifeform::ProcessResult& resul
+     return false;
+ }
+
++using namespace downspout::lifeform;
++
++TransportSnapshot atSample(const std::uint32_t sample, const double bpm = 120.0, const double rate = 48000.0)
++{
++    const double beat = sample * bpm / (60.0 * rate);
++    const double bar = std::floor(beat / 4.0);
++    return {true, true, bar, beat - bar * 4.0, 4.0, bpm};
++}
++
++// The default blinker emits three notes and rotates once per generation.
++void checkBlock(Processor& processor, const TransportSnapshot& transport, const std::uint32_t frames,
++                const std::optional<std::uint32_t> expected = std::nullopt)
++{
++    const float before = processor.getStatus().generation;
++    const auto result = processor.processBlock(frames, transport, nullptr, 0);
++    require(result.status.generation == before + (expected ? 1.0f : 0.0f), "unexpected generation delta");
++    require(countNoteOns(result) == (expected ? 3u : 0u), "unexpected blinker note count");
++    for (std::uint32_t i = 0; i < result.eventCount; ++i)
++    {
++        const auto& event = result.events[i];
++        require(event.frame < frames, "event outside its block");
++        if ((event.data[0] & 0xf0u) == 0x90u && event.data[2] > 0u)
++            require(event.frame == expected, "wrong beat offset");
++    }
++    const bool vertical = static_cast<int>(result.status.generation) % 2 != 0;
++    require(processor.getParameter(kParamStatusCellStart + cellIndex(2, 3)) == (vertical ? 1.0f : 0.0f),
++            "blinker phase changed independently of the clock");
++}
++
++void testTransport(const ClockMode mode)
++{
++    Processor p;
++    p.init(48000.0);
++    p.setParameter(kParamLedFeedback, 0.0f);
++    p.setParameter(kParamClockMode, static_cast<float>(mode));
++    auto stopped = atSample(0);
++    stopped.playing = false;
++    checkBlock(p, atSample(0), 512, 0);
++    checkBlock(p, atSample(512), 512);
++    checkBlock(p, atSample(0), 512, 0);
++    checkBlock(p, atSample(0), 512); // identical playing window
++    checkBlock(p, stopped, 512);
++    checkBlock(p, atSample(0), 512, 0);
++    checkBlock(p, atSample(23760), 512, 240);
++    checkBlock(p, atSample(23489), 512, 511);
++    checkBlock(p, atSample(23488), 512);
++    checkBlock(p, atSample(24000), 512, 0);
++    checkBlock(p, atSample(24512), 512);
++    checkBlock(p, atSample(95744), 512, 256); // across a bar
++    checkBlock(p, atSample(36000), 512);      // mid-beat locate
++    checkBlock(p, atSample(24000), 512, 0);
++
++    // Beat one is 255.634... samples away. Compare a whole block with a split.
++    const auto left = atSample(23159, 123.0);
++    const auto right = atSample(23415, 123.0);
++    checkBlock(p, left, 512, 256);
++    checkBlock(p, left, 256);
++    checkBlock(p, left, 256);
++    checkBlock(p, right, 256, 0);
++    checkBlock(p, right, 256);
++    auto slower = right;
++    slower.bpm = 80.0; // same position; edge ownership was decided at the old tempo
++    checkBlock(p, left, 256);
++    checkBlock(p, slower, 256, 0);
++    checkBlock(p, left, 256);
++    checkBlock(p, atSample(36000), 256); // a jump must discard the edge
++    checkBlock(p, left, 256);
++    checkBlock(p, stopped, 256);
++    checkBlock(p, right, 256);
++    checkBlock(p, left, 256);
++    p.setParameter(kParamRunning, 0.0f);
++    checkBlock(p, right, 256);
++    p.setParameter(kParamRunning, 1.0f);
++    checkBlock(p, right, 256);
++    checkBlock(p, left, 256);
++    p.setParameter(kParamRunning, 0.0f);
++    p.setParameter(kParamRunning, 1.0f);
++    checkBlock(p, right, 256);
++
++    TransportSnapshot noBbt {};
++    noBbt.playing = true;
++    checkBlock(p, left, 256);
++    if (mode == ClockMode::host)
++        checkBlock(p, noBbt, 256);
++    else
++        checkBlock(p, noBbt, 256, 0);
++    checkBlock(p, right, 256);
++}
++
++void testGrid(const ClockMode mode, const std::uint32_t frames, const double rate, const double bpm,
++              const std::initializer_list<std::uint32_t> beats)
++{
++    Processor p;
++    p.init(rate);
++    p.setParameter(kParamLedFeedback, 0.0f);
++    p.setParameter(kParamClockMode, static_cast<float>(mode));
++    std::uint32_t start = 0;
++    for (const std::uint32_t beat : beats)
++    {
++        for (; start + frames <= beat; start += frames)
++            checkBlock(p, atSample(start, bpm, rate), frames);
++        checkBlock(p, atSample(start, bpm, rate), frames, beat - start);
++        start += frames;
++    }
++    checkBlock(p, atSample(start, bpm, rate), frames);
++}
++
+ } // namespace
+
+ int main()
+@@ -285,5 +394,20 @@ int main()
+     processor.setParameter(kParamSeed, 1.0f);
+     require(processor.getStatus().activeCells >= 5.0f, "lifeform seed control should load an organism");
+
++    for (const auto mode : {ClockMode::host, ClockMode::autoClock})
++    {
++        testTransport(mode);
++        for (const auto frames : {256u, 512u, 1024u})
++        {
++            testGrid(mode, frames, 44100, 120, {0, 22050});
++            testGrid(mode, frames, 48000, 120, {0, 24000});
++            testGrid(mode, frames, 96000, 120, {0, 48000});
++            testGrid(mode, frames, 44100, 96, {0, 27563}); // exact half sample
++        }
++    }
++    // Four consecutive rounded edges, then the accumulated fractional phase matters.
++    for (const auto mode : {ClockMode::host, ClockMode::free})
++        testGrid(mode, 1024, 44100, 136, {0, 19456, 38912, 58368, 77824, 97279});
++
+     return 0;
+ }

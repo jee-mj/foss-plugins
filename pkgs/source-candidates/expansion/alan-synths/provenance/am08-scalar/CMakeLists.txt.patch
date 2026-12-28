@@ -1,0 +1,58 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -44,13 +44,15 @@
+     list(APPEND OPENAM08_FORMATS LV2)
+ endif()
+ 
++# Distinct VST3 scalar-only derivative; never package under original ID.
++set(OPENAM08_FORMATS VST3)
+ juce_add_plugin(OpenAm08
+-    PRODUCT_NAME "OpenAM-08"
+-    COMPANY_NAME "Alan Marcero"
+-    BUNDLE_ID "com.alanmarcero.openam08"
+-    LV2URI "https://github.com/alanmarcero/OpenAM-08"
+-    PLUGIN_MANUFACTURER_CODE Amrc
+-    PLUGIN_CODE Oam8
++    PRODUCT_NAME "FOSS AM08 Scalar"
++    COMPANY_NAME "FOSS QA (original Alan Marcero)"
++    BUNDLE_ID "org.jeemj.foss.am08.scalar"
++    LV2URI "https://github.com/jee-mj/foss-plugins/am08-scalar"
++    PLUGIN_MANUFACTURER_CODE JmFs
++    PLUGIN_CODE A8S1
+     FORMATS ${OPENAM08_FORMATS}
+     IS_SYNTH TRUE
+     NEEDS_MIDI_INPUT TRUE
+@@ -60,8 +62,6 @@
+     COPY_PLUGIN_AFTER_BUILD FALSE
+     VST3_CATEGORIES Instrument Synth
+     AU_MAIN_TYPE kAudioUnitType_MusicDevice
+-    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png"
+-    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png"
+     MICROPHONE_PERMISSION_ENABLED FALSE)
+ 
+ juce_add_binary_data(OpenAm08Data SOURCES
+@@ -97,7 +97,7 @@
+ 
+ openam_configure_audio_drivers(OpenAm08)
+ openam_attach_low_latency_standalone(OpenAm08 "${CMAKE_CURRENT_SOURCE_DIR}/src/suite/LowLatencyStandaloneApp.cpp")
+-openam_add_clap_target(OpenAm08 "com.alanmarcero.openam08" instrument synthesizer poly)
++openam_add_clap_target(OpenAm08 "org.jeemj.foss.am08.scalar" instrument synthesizer poly)
+ openam_sign_macos_bundles(OpenAm08)
+ 
+ # The snapshot tool and its checks (tools/snapshot.cpp): -DOPENAM08_SNAPSHOT=ON
+@@ -115,14 +115,4 @@
+     endif()
+ endif()
+ 
+-enable_testing()
+-add_executable(openam08_engine_tests tests/engine_tests.cpp dsp/Engine.cpp dsp/Params.cpp dsp/Presets.cpp dsp/Prm.cpp)
+-target_include_directories(openam08_engine_tests PRIVATE dsp)
+-target_compile_definitions(openam08_engine_tests PRIVATE _USE_MATH_DEFINES AM_PATCH_DIR="${CMAKE_CURRENT_SOURCE_DIR}/patches")
+-if(MSVC)
+-    target_link_options(openam08_engine_tests PRIVATE /STACK:16777216)
+-endif()
+-add_test(NAME openam08_engine_tests COMMAND openam08_engine_tests)
+-if(OPENAM08_SNAPSHOT)
+-    add_test(NAME openam08_host_shot COMMAND OpenAm08Shot "${CMAKE_CURRENT_BINARY_DIR}/ctest_shot.png" 0.75 0)
+-endif()
++# Original stock tests require the excluded original pattern bank; use independent QA.

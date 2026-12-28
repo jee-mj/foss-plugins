@@ -3,6 +3,7 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   patchelf,
@@ -33,6 +34,14 @@ gccStdenv.mkDerivation {
 
   # JUCE loads several runtime libraries with dlopen, so fixup must not shrink them.
   dontPatchELF = true;
+
+  passthru = { inherit juceSource; };
+  postPatch = ''
+    grep -Fq 'add_subdirectory(libs/JUCE SYSTEM)' CMakeLists.txt
+    test -f libs/JUCE/CMakeLists.txt
+    rm -rf libs/JUCE
+    cp -r ${juceSource} libs/JUCE
+  '';
 
   configurePhase = ''
     runHook preConfigure
@@ -83,6 +92,8 @@ gccStdenv.mkDerivation {
 
     runHook postInstall
   '';
+
+  postInstall = (import ../../lib/native-notices.nix { inherit lib juceSource; }).modal-synth;
 
   meta = {
     description = "Modal synthesis software instrument";

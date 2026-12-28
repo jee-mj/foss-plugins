@@ -1,0 +1,698 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "cd44e39945559944a8b2df93f0d3dec69b3ec7e7",
+        "path": "CHANGELOG.md",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "CHANGELOG.md",
+      "sha256": "e675ad57cc0069bf3b3e776dd2cf737f58a0312fe635cc6e9a858ef8e7ce3362",
+      "size": 5683
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "12167b4d0a6ee92b3ddf184205a7709de376a222",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "51fe39243f8aea1586f3aa2b44203e8c499ac0bae6d14cbaf3646e75013c916f",
+      "size": 4699
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "604b1cfaf5ffe8690901a5441b3cf94ddadbd499",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "README.md",
+      "sha256": "c6ca3688216927afeeb136f87348e793385af60efea98714809301660db5f6da",
+      "size": 5314
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1ab97b18243b10418261990a473ea2e6850ad242",
+        "path": "Source/Core/BeatStepSequencer.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Core/BeatStepSequencer.cpp",
+      "sha256": "edd4a82f127bd255e4f23ddb60be9d21947afc25b7b6f8f866cbde40d9082e8f",
+      "size": 17661
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "65348464c049507e59e407a9007a947a28d31a45",
+        "path": "Source/Core/BeatStepSequencer.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Core/BeatStepSequencer.h",
+      "sha256": "593629c9e770725b36c9e87d776184709973fc64fa18b5dfeb0b2c947755eb28",
+      "size": 5699
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e1d6a5c7c3564442a717d010077751fe8a517bf2",
+        "path": "Source/Core/GlitchEffects.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Core/GlitchEffects.cpp",
+      "sha256": "d4fc1c97509b5240b512a6276596d846e5dfc43a646a63c9ddcf4d0fc72dec9e",
+      "size": 62060
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ccf2871120688f158100789ba6f78c893c352075",
+        "path": "Source/Core/GlitchEffects.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Core/GlitchEffects.h",
+      "sha256": "3cc073ab5be37851cccc6e0f5e37e49c99b9e68c7a1a58219b5811d468e8b9c6",
+      "size": 10299
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8bf6e3742c1df04c95b9235fb6300462ee35e14b",
+        "path": "Source/Core/GlitchProcessorCore.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Core/GlitchProcessorCore.cpp",
+      "sha256": "cdba135feb3a4f1da05ab5a6ede2de70eaa4338aea264a6e7024a449d5574023",
+      "size": 29304
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c582d982defc21ea4d4ab645f5430a54cfd97d9b",
+        "path": "Source/Core/GlitchProcessorCore.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Core/GlitchProcessorCore.h",
+      "sha256": "dfebfc5894768d37918c812b49efe5ee5496439f943bbe3f19721fef68a8ac9e",
+      "size": 7806
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "05c2d8d7055c9213e2c001660bd93bf1626d7f12",
+        "path": "Source/Core/ModEnvelope.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Core/ModEnvelope.cpp",
+      "sha256": "7328b0015e15c85a15cac43a8846ee3b7f7d52fd3a8af50d7ec2da905ff3ed4f",
+      "size": 2234
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0693999d658e81ced7850d5884564b52e89f018f",
+        "path": "Source/Core/ModEnvelope.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Core/ModEnvelope.h",
+      "sha256": "786fa8927122f458ba4f41fc924d2727dd047ace6a2f7ff0ed40d11beef21e40",
+      "size": 884
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3d89b0605a7056bd4e29a8b655209f48f20963a6",
+        "path": "Source/Plugin/DetailPanelComponent.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/DetailPanelComponent.cpp",
+      "sha256": "1566f2bd0c67f3ff69d99f139403278dd2e016ae4a356c7dcf38893976c10b2d",
+      "size": 20328
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4f9b539dda8cde50cd25360f697108c9838bfcab",
+        "path": "Source/Plugin/DetailPanelComponent.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/DetailPanelComponent.h",
+      "sha256": "c9c5e4129e69bf8941b5fcc8298504d9c91e9662b167a6d0fbeab02ebd5b3423",
+      "size": 3820
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f0e9558c92f196cfc75767219d0571db8910730c",
+        "path": "Source/Plugin/EnvelopeEditorComponent.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/EnvelopeEditorComponent.cpp",
+      "sha256": "f9f4de9d3cbe531721e7b089bcd18da9b0a7f9167e62122f4e8cd28159e704cb",
+      "size": 10725
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "53d2575746f6c7d0d6740280ba1a2037c835d0f4",
+        "path": "Source/Plugin/EnvelopeEditorComponent.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/EnvelopeEditorComponent.h",
+      "sha256": "df2a5a7943c6af81e05a16d78278e4bdcc4e52f4246fbcbe589361ca56df73f4",
+      "size": 2410
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d28fd70b7d12a728c8a2d6dd89e1b05376243a32",
+        "path": "Source/Plugin/FactoryPatterns.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/FactoryPatterns.cpp",
+      "sha256": "5f85a889f57648e175110cf7a53dabb34fdf46cbc4eeeed35b0cd91498c3791b",
+      "size": 11374
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0554326f8146d4f7584797da6e03ee3ae76ad6e4",
+        "path": "Source/Plugin/FactoryPatterns.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/FactoryPatterns.h",
+      "sha256": "e971651f52e8929192565701f001ae59a177076e6b7119bb8865894d2c0dbccd",
+      "size": 325
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "91062a32946d87310ea44f7ba1ad6cbd10d832b9",
+        "path": "Source/Plugin/GlitchLookAndFeel.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/GlitchLookAndFeel.cpp",
+      "sha256": "0baff0cf60999d45617e7c550d12b454a719c874b2a6322f3681ef4aa7442975",
+      "size": 20394
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "224e11cbd0aa93a0f2feeee5b0bdff3dab488c3d",
+        "path": "Source/Plugin/GlitchLookAndFeel.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/GlitchLookAndFeel.h",
+      "sha256": "17cac0c7413633377a43a26bd7abb8c77538146984d260a2d65eab842279026e",
+      "size": 2856
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1f7f9b6dbcb6eefc09bf4d9d4e4fe8435c2e33e9",
+        "path": "Source/Plugin/ParamLockHelper.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/ParamLockHelper.cpp",
+      "sha256": "cb5aee4d935e638c535824a3e4387ff85a4f346565e8ab85a3af339756a94359",
+      "size": 6741
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "215d25d1c00cd0a953a0ee267c69c98b96263082",
+        "path": "Source/Plugin/ParamLockHelper.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/ParamLockHelper.h",
+      "sha256": "fcc6bb2337dd506cec854b490f3bff754deb9142130bbb991c4168d0006da060",
+      "size": 1388
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "86c423b5519a8a824b93645b69e7755e6aab1ad8",
+        "path": "Source/Plugin/Parameters.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/Parameters.cpp",
+      "sha256": "e521916175398781d55e8573872a9b114fbb658de362cd0423db42f9ccbeb047",
+      "size": 12804
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b117017835b6961ecb3f4015c37a5d7f4e32f047",
+        "path": "Source/Plugin/Parameters.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/Parameters.h",
+      "sha256": "e033038a22daaa78680facda9aca23768f8b67f367d6cfc609caa61984ca3dcd",
+      "size": 6274
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4b6c4136e9ae12f17b44ea6b49df69ad03d599fe",
+        "path": "Source/Plugin/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/PluginEditor.cpp",
+      "sha256": "36255ee4dd7c18b58cfc546be10fc93d52fb29c947bb264e73a56929c031b8f9",
+      "size": 50334
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0bb3f596c5255862f32ece664400c08a83b3898d",
+        "path": "Source/Plugin/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/PluginEditor.h",
+      "sha256": "eb914a46978b46e258505ceb3f33de9e8f296f6e5993f5653c3e6d5aed7d18ac",
+      "size": 8339
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d14805c6c068e5b609edbfdc935cc998fce0dd39",
+        "path": "Source/Plugin/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/PluginProcessor.cpp",
+      "sha256": "7cdd649d22d9032175ea88185fcc7a72cc6ceebef0b2c236fca3821d983934c0",
+      "size": 27943
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "30dbcda370b271f5ba4574b6955721e775826ea5",
+        "path": "Source/Plugin/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/PluginProcessor.h",
+      "sha256": "8b43bc7bcff3cf8df4bf296e2130e9b63288058c62323f05a25c712f06d57f56",
+      "size": 5014
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0028",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ebf79b8341f2f39a5b7dc11f4c58474f577706c7",
+        "path": "Source/Plugin/StepSequencerComponent.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/StepSequencerComponent.cpp",
+      "sha256": "5101a33c9b33b91d1767cd48dadfa43ae46a321b5998814dc7d3483701e0712a",
+      "size": 41284
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0029",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "87e74f0c0fb0de2d8ae8f6b047ece2f12193fd96",
+        "path": "Source/Plugin/StepSequencerComponent.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/Plugin/StepSequencerComponent.h",
+      "sha256": "9e58b317bae32ccee285c31d0e245c849a447d594a6ca4cbc69c33b219f9d8f7",
+      "size": 3974
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0030",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1c3e1cd73b158ddfe4d031b13b1c11c8c973df74",
+        "path": "Source/suite/AbCompare.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/AbCompare.cpp",
+      "sha256": "59a85d467235d6f3c1f2225bc6fe47dbea44e9fc4d347a1747c5abf23910712c",
+      "size": 1253
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0031",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bad59bb1cb3e7a87681d8c01bfd6e12e82badbe2",
+        "path": "Source/suite/AbCompare.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/AbCompare.h",
+      "sha256": "b9bbd93b3b8c25544751154b911f09e6ebb027d0b50a035fc07cd08aaa5b1496",
+      "size": 1199
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0032",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6ac0fcf3aad9d3369b2330d8b9edad8f3011cdee",
+        "path": "Source/suite/MidiCcControls.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/MidiCcControls.h",
+      "sha256": "d06b7c8ed3751763e98defd59289778cee8232063002003ec0ef647a53159282",
+      "size": 2520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0033",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5f6b2fd93aa5faeccf7209dd5c18eb28b8f7e079",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "65caae5d130ea1408bf601851f5e09cf21b38576239738e8b3a3364f73bcffef",
+      "size": 12052
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0034",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8b86ad8855de2ba74d01156035cc661b15a9fb00",
+        "path": "Source/suite/ParameterUndo.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/ParameterUndo.cpp",
+      "sha256": "362f31de25608ea17f15d41462529e494d62416700db8828a5da5de47090b565",
+      "size": 5194
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0035",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "54f869ec8d5967ca6f791fc15487c3ff083bc630",
+        "path": "Source/suite/ParameterUndo.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/ParameterUndo.h",
+      "sha256": "50278915998ccc66baa67a595846412af53de2545e7453fb9b183bdea2b3fec4",
+      "size": 2324
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0036",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "fc27dcf38fb31e396371f189bc68c6c40f296009",
+        "path": "Source/suite/PresetLibrary.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/PresetLibrary.cpp",
+      "sha256": "8e1af4fd73090b92918c49da0f3d3d913b43058437ba842c027eef774d65b46f",
+      "size": 6780
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0037",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6572711c468c41b1ad9a8cde6ad0add202a3bc22",
+        "path": "Source/suite/PresetLibrary.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/PresetLibrary.h",
+      "sha256": "b5b01c3c1ea7e8e10c01ffacee78d32a8e2b3b9ca160d443b0144b3fa8f46cb6",
+      "size": 1664
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0038",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "34fead6f743be5321ffbe3ad7f84da07c6177026",
+        "path": "Source/suite/SuiteBar.cpp",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/SuiteBar.cpp",
+      "sha256": "f803d4a50a446073f378b97a1abb6fe4254f0ba245373097b21985425fee091e",
+      "size": 13818
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0039",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "799f7e519be2257ec4db6ad985f061633c55f948",
+        "path": "Source/suite/SuiteBar.h",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "Source/suite/SuiteBar.h",
+      "sha256": "47c1154a7daeb5191baf59064f6dc410ad1d377501fd842388243b249d9d2901",
+      "size": 3621
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0040",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "85a96435e5bb7910011616bc62d2755d2fc41a54",
+        "path": "assets/ANALOG-CYBER.md",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "assets/ANALOG-CYBER.md",
+      "sha256": "de7622a26a67772640ba550546bfe8825c82ae3cfe2163bf744f2902b300d4d6",
+      "size": 1261
+    }
+  ],
+  "fullProjectionId": "alan-effects-openGlitchFX",
+  "fullSourceNar": "sha256-L3FEW6tj7hHzvKYc7wSyxSD6PSBNrAKmPHewe2n6PDg=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "8fab85ffb012540081f78be6fc5d4292c7e75123",
+        "path": "assets/alan_marcero_logo.jpg",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "assets/alan_marcero_logo.jpg",
+      "sha256": "d2b616e7d327982ec20fbff6bad884af0c7bac28eea46e4e2c7d31e9a920f037",
+      "size": 640548
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "93fc9426d0b1dce747907af5328e46f666c11cae",
+        "path": "assets/analog-cyber-faceplate.png",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "assets/analog-cyber-faceplate.png",
+      "sha256": "4085fe6671b0cc69cd8e55fc73e8d345bf59c92652799e585b0c91fba8fc73ed",
+      "size": 2570763
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "6cd74e4b46e56d362964f0331256d52476e6949d",
+        "path": "assets/glitch-cube-matrix.png",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "assets/glitch-cube-matrix.png",
+      "sha256": "0a635192bde77f7571118193cebd61bd53ce23b16220a7b2c82c3651d51189cf",
+      "size": 1044119
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "9ccaf3ea5f5b8daac30f750b22252eace73eb7e1",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "assets/icon.png",
+      "sha256": "57af3d4d293836ea322ecaba76fc4e048b271ad9811801d9f442e6daf7188f30",
+      "size": 1189684
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "9e9253a2126882a63ce1b17f38beb61d7c24f598",
+        "path": "assets/slice-register.svg",
+        "repository": "https://github.com/alanmarcero/openGlitchFX",
+        "revision": "3e685ff29fa94441fba23de1edd6398d0884a7c8"
+      },
+      "path": "assets/slice-register.svg",
+      "sha256": "2db689d1e02665fb3935b0bfd1d0fc571d8759e3284f3a95cce44dcc9463edbc",
+      "size": 519
+    }
+  ],
+  "projectionId": "alan-effects-openGlitchFX-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-y3aJrUq8qJ52V88lPjVQYij+kWz7KDMdLj+/AJcDhJE="
+}

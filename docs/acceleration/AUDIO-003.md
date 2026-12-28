@@ -25,4 +25,4 @@ assets; current-source conclusions do not establish the contents of those archiv
 Non-neural vocal-chain component; no inference/GPU backend or model references.
 Reconcile the source pin with the selected release before investigating native
 portability or the Windows/Wine route. Wine is unverified, independently of native
-Windows availability. No campaign validation stages were run.
+Windows availability. No validation stages were run.

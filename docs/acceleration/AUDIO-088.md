@@ -10,7 +10,7 @@ The actual processor analyzes block level/crest/transient characteristics and ma
 - [Processor and analysis mappings](https://github.com/GareBear99/SpaceMaid/blob/1a192b51254f630d4ee3253f1f4458734af3a08f/SpaceMaidJUCE/Source/PluginProcessor.cpp)
 - [Build dependencies](https://github.com/GareBear99/SpaceMaid/blob/1a192b51254f630d4ee3253f1f4458734af3a08f/SpaceMaidJUCE/CMakeLists.txt)
 
-No inference backend/model references are warranted. CPU-native platform investigation is useful, but caller-supplied JUCE is not an immutable runtime pin, and format declarations do not establish working Linux/Windows artifacts or Wine behavior. All campaign stages remain not-run.
+No inference backend/model references are warranted. CPU-native platform investigation is useful, but caller-supplied JUCE is not an immutable runtime pin, and format declarations do not establish working Linux/Windows artifacts or Wine behavior. All validation stages remain not-run.
 
 Rights: retain the catalog's inspected MIT license evidence and README wording discrepancy; dependency obligations remain separate informational review.
 

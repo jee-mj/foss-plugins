@@ -1,0 +1,30 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -46,6 +46,17 @@
+     endif()
+ endif()
+ 
++# Preserve upstream defaults. Linux VST3 has no generated platform icon.
++option(OPENAMSP_FOSS_QA_VST3_ONLY "Original Linux VST3 qualification target" OFF)
++set(OPENAMSP_ICON_ARGS ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png" ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png")
++if(OPENAMSP_FOSS_QA_VST3_ONLY)
++    if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
++        message(FATAL_ERROR "OPENAMSP_FOSS_QA_VST3_ONLY is Linux-only")
++    endif()
++    set(FORMATS VST3)
++    set(OPENAMSP_ICON_ARGS)
++endif()
++
+ juce_add_plugin(OpenAMSP
+     PRODUCT_NAME "OpenAM-SP"
+     COMPANY_NAME "Alan Marcero"
+@@ -62,8 +73,7 @@
+     VST3_CATEGORIES Instrument Synth
+     AU_MAIN_TYPE kAudioUnitType_MusicDevice
+     LV2URI "https://github.com/alanmarcero/OpenAM-SP"
+-    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png"
+-    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png"
++    ${OPENAMSP_ICON_ARGS}
+     MICROPHONE_PERMISSION_ENABLED FALSE)
+ 
+ juce_add_binary_data(OpenAMSPData SOURCES

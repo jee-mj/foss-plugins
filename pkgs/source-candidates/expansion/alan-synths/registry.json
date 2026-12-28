@@ -1,0 +1,150 @@
+{
+  "framework": {
+    "name": "JUCE",
+    "narHash": "sha256-RUrKQFRLX68L3ROCUFaODSaRMH6zPpAKbc4/e5yDcZ4=",
+    "publicSecurityMigration": "Separate explicit JUCE8-security compatibility and native QA required; no silent substitution.",
+    "replayName": "7cygm2pwi1i19haf12hyj2pydaf0iipf-source",
+    "sourceRevision": "f72bad64d29715216226685810c5196bd0d79d77",
+    "version": "8.0.9"
+  },
+  "platform": "x86_64-linux",
+  "products": {
+    "am08-scalar": {
+      "bundleName": "FOSS AM08 Scalar.vst3",
+      "componentId": "ABCDEF019182FAEB4A6D467341385331",
+      "controllerId": "ABCDEF011234ABCD4A6D467341385331",
+      "format": "vst3",
+      "frameworkLicense": "AGPL-3.0",
+      "id": "am08-scalar",
+      "kind": "derivative",
+      "manufacturerCode": "JmFs",
+      "patches": [],
+      "pluginCode": "A8S1",
+      "prepatchedProvenance": [
+        {
+          "file": "provenance/am08-scalar/CMakeLists.txt.patch",
+          "mode": "already-in-projection; never reapply",
+          "sha256": "55201b26d0f9705d3ebc7cf8995347db7618fac530fae4da0a12a0d2a29395bc"
+        },
+        {
+          "file": "provenance/am08-scalar/dsp_Presets.cpp.patch",
+          "mode": "already-in-projection; never reapply",
+          "sha256": "e97196570f96cc7e185c75790672f4222add364ca93cb86654051c050914087f"
+        },
+        {
+          "file": "provenance/am08-scalar/src_PluginEditor.cpp.patch",
+          "mode": "already-in-projection; never reapply",
+          "sha256": "df9d68c4c7ef3640cb2a11dfb06d5cb37734e8a52fb81375159c3bf6d6fab4f5"
+        },
+        {
+          "file": "provenance/am08-scalar/src_PluginProcessor.cpp.patch",
+          "mode": "already-in-projection; never reapply",
+          "sha256": "311ec91ef6c532907478c05f46548ee328d73a047b71ea6826460b98c88071d2"
+        },
+        {
+          "file": "provenance/am08-scalar/src_PluginProcessor.h.patch",
+          "mode": "already-in-projection; never reapply",
+          "sha256": "48e0c4e7d86a76d53ddaa6d48d481a5970a28dc9584da0ebda39902fda62c29e"
+        },
+        {
+          "file": "provenance/am08-scalar/src_ui_Look.cpp.patch",
+          "mode": "already-in-projection; never reapply",
+          "sha256": "cc63006555d0581a83805f415c11db4eee4b984c06a0f202c20952e8343519d9"
+        }
+      ],
+      "privateHeld": true,
+      "product": "AM08 Scalar",
+      "projectionId": "am08-scalar",
+      "publicAdmission": false,
+      "publicBuildVerification": "pending",
+      "publicHold": "Missing complete Emil Norrmann MIT copyright/permission notice for bq_jp08_tables.h; no public redistribution.",
+      "scope": "64 exact scalar timbres, 8 part memories; 16 blank sequencer slots",
+      "sourceLeaves": 123,
+      "sourceLicense": "MPL-2.0",
+      "sourceNarHash": "sha256-UKuGVQd2i2PXza8/UXR5XIhAEjjWXricC76AWRzaMJQ=",
+      "sourceReplayName": "source",
+      "upstream": {
+        "repository": "https://github.com/alanmarcero/OpenAM-08",
+        "revision": "1fe0517abf00269a1ad082cd64ad945a011e9b46"
+      },
+      "upstreamLeafWitnesses": 120,
+      "version": "0.5.10"
+    },
+    "openam01": {
+      "bundleName": "OpenAM-01.vst3",
+      "componentId": "ABCDEF019182FAEB416D72634F616D31",
+      "controllerId": "ABCDEF011234ABCD416D72634F616D31",
+      "format": "vst3",
+      "frameworkLicense": "AGPL-3.0",
+      "id": "openam01",
+      "kind": "original",
+      "manufacturerCode": "Amrc",
+      "patches": [
+        {
+          "file": "recipes/openam01/linux-vst3-qualification.patch",
+          "mode": "apply-at-build",
+          "sha256": "0f993fd25c6de2f9810efc51bb7081166bf44f0717d8c7307b906f93861f6271"
+        }
+      ],
+      "pluginCode": "Oam1",
+      "prepatchedProvenance": [],
+      "privateHeld": false,
+      "product": "OpenAM-01",
+      "projectionId": "openam01",
+      "publicAdmission": false,
+      "publicHold": "Public security framework migration/retest, complete corresponding-source and linked notice audit pending.",
+      "scope": "64 exact original scalar factory timbres",
+      "sourceLeaves": 111,
+      "sourceLicense": "MPL-2.0",
+      "sourceNarHash": "sha256-QSR/w+a9eFNknG/kYyeOWTdU4qOsn0w6RxglMnz9pJ4=",
+      "sourceReplayName": "source",
+      "upstream": {
+        "repository": "https://github.com/alanmarcero/OpenAM-01",
+        "revision": "545539333afffc9a8f959064b8dbef88bc3827c5"
+      },
+      "upstreamLeafWitnesses": 111,
+      "version": "0.7.8"
+    },
+    "openamsp": {
+      "bundleName": "OpenAM-SP.vst3",
+      "componentId": "ABCDEF019182FAEB416D72634F617370",
+      "controllerId": "ABCDEF011234ABCD416D72634F617370",
+      "format": "vst3",
+      "frameworkLicense": "AGPL-3.0",
+      "id": "openamsp",
+      "kind": "original",
+      "manufacturerCode": "Amrc",
+      "patches": [
+        {
+          "file": "recipes/openamsp/linux-vst3-qualification.patch",
+          "mode": "apply-at-build",
+          "sha256": "eae708221c9aac6b3a3e727ff9686ffa137399cf2a018946812706e3a99d08b4"
+        }
+      ],
+      "pluginCode": "Oasp",
+      "prepatchedProvenance": [],
+      "privateHeld": false,
+      "product": "OpenAM-SP",
+      "projectionId": "openamsp",
+      "publicAdmission": false,
+      "publicHold": "Public security framework migration/retest, complete corresponding-source and linked notice audit pending.",
+      "scope": "100 exact original scalar factory presets + 101st device calibration record",
+      "sourceLeaves": 47,
+      "sourceLicense": "MPL-2.0",
+      "sourceNarHash": "sha256-Y5QGyWFUeRHdFBEtCVtVpI9yjYj0Az/TLEZUNFm2NIY=",
+      "sourceReplayName": "source",
+      "upstream": {
+        "repository": "https://github.com/alanmarcero/OpenAM-SP",
+        "revision": "6ba5a185a5e0f0383d1d1f78c3c9e33608bb74b4"
+      },
+      "upstreamLeafWitnesses": 47,
+      "version": "0.3.10"
+    }
+  },
+  "schema": 1,
+  "scope": "optional-local-source-candidates",
+  "toolchain": {
+    "narHash": "sha256-HyxoX4B6qSi9OVwY6Pu7vbnonVWqjkEUvfUGelIZ3W8=",
+    "revision": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957"
+  }
+}

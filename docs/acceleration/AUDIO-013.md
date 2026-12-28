@@ -22,20 +22,18 @@ plugin inference implementation.
 6. [GPUSpectralProcessor.cpp](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/Source/GPU/GPUSpectralProcessor.cpp): `processGPU` is TODO and calls `processCPU`, itself simplified/unimplemented analysis; spectrogram GPU rendering also TODO.
 7. [GPUBatchProcessor.cpp](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/Source/GPU/GPUBatchProcessor.cpp): batch worker exists but full GPU audio processing/profile upload remains TODO. It does not establish background neural inference or completed GPU batch restoration.
 8. [models/README.txt](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/models/README.txt) and the [pinned tree](https://github.com/flarkflarkflark/AudioRestorationVST/tree/df7bf68c764095634b45d79f3a40839f0ff39306/models): filenames include provider-optimized RNNoise variants, but tree metadata contains only generic `rnnoise_48k.onnx` (1,020,606 bytes) and `rnnoise_48k_olive_dml.onnx` (1,314,085 bytes). Naming alone does not establish compatibility, provenance or model-specific terms.
-9. [release.yml](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/.github/workflows/release.yml), lines 66–69: macOS release configuration explicitly sets `arm64;x86_64` with ONNX and CoreML enabled. This supplies source-level architecture evidence, not a successful campaign build.
+9. [release.yml](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/.github/workflows/release.yml), lines 66–69: macOS release configuration explicitly sets `arm64;x86_64` with ONNX and CoreML enabled. This supplies source-level architecture evidence, not a successful local build.
 
 All numbered items are upstream assessment evidence at the full commit above,
-not campaign verification results. Source content and tree metadata were obtained
+not local verification results. Source content and tree metadata were obtained
 through official GitHub APIs without fetching model bodies.
 
 ## Source versus releases
 
-The API now lists **v1.6.36**, newer than catalog v1.6.35. Both tag commit lookups
-resolve to `df7bf68c764095634b45d79f3a40839f0ff39306`. Thus the source pin
+The v1.6.35 and v1.6.36 source tags both resolve to `df7bf68c764095634b45d79f3a40839f0ff39306`. Thus the source pin
 matches both tags at inspection time; release packaging can still differ. No
 binary version is inferred from the new tag: CMake still declares project 1.6.35. No
-release archive, model payload or bundled provider library was inspected. The
-catalog's original version/copyright fields were not changed.
+release archive, model payload or bundled provider library was inspected. The selected source recipe uses the pinned 1.6.35 project declaration.
 
 ## Backend disposition
 
@@ -81,12 +79,11 @@ Establish a model-pinned Linux CPU baseline with GPU auto-detection disabled, th
 pin and inspect the optional CUDA runtime tuple. Review legacy ROCm separately;
 MIGraphX needs a real port. Complete/audit DSP kernels and wiring before exposing
 HIP/CUDA DSP. Measure callback scheduling and real provider node execution only
-in a separately authorized validation campaign.
+in a separately authorized validation scope.
 
 ## Validation
 
-Evaluation, build and load: **not-run** for every backend. Model execution,
-provider execution and host: **not-run** for non-AMD records, **not-run-policy**
-for all AMD records because AMD hardware execution is deliberately outside this
-campaign. No upstream claim or workflow is treated as campaign success. No model
-download, build, upstream execution, installation or hardware test was performed.
+The CPU-default native recipe is documented in
+[Audio Restoration VST](audio-restoration-vst-build.md). Optional
+accelerator routes are held; model and provider execution and hardware
+acceptance are not established by source assessment or library loading.

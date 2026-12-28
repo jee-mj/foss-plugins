@@ -1,0 +1,429 @@
+diff --git a/plugins/lifeform/README.md b/plugins/lifeform/README.md
+index e14de32..9b01366 100644
+--- a/plugins/lifeform/README.md
++++ b/plugins/lifeform/README.md
+@@ -11,7 +11,7 @@ generation, and living cells emit MIDI before the board evolves.
+ - `Step` advances one generation immediately.
+ - `Random` fills the grid using the `Density` control.
+ - `Clear` empties the board.
+-- `LED` enables Launchpad feedback.
++- `LED` enables Launchpad feedback; off by default. Enable it only when routing to a Launchpad.
+ - `Pass` forwards unhandled input MIDI when enabled; it is off by default.
+ - `Scale`, `Root`, `Output`, and `Emit` choose how cells become notes.
+ - `Mutation` adds a small amount of random cellular drift.
+@@ -30,7 +30,7 @@ Top-row buttons:
+ - `95`: next seed pattern
+ - `96`/`97`: mutation down/up
+ - `98`: density up
+-- `99`: panic; stop, clear cells, re-enter programmer mode, and clear Launchpad LEDs
++- `99`: panic; stop, release musical notes and clear cells. Re-enter programmer mode and clear Launchpad LEDs only when LED feedback is enabled.
+ 
+ Side buttons `19` through `89` load seed patterns.
+ 
+@@ -64,6 +64,10 @@ the current generation column, and newly born cells. Drum mode uses the palette
+ 
+ The musical core has no audio I/O. Route its MIDI output to an instrument track, and
+ route the same MIDI output back to the Launchpad if you want hardware LEDs.
++Enable `LED` for that hardware route only; LED note/CC messages are not
++musical notes. Filter or separate the hardware LED stream from instrument
++inputs when using feedback. Existing sessions retain their saved LED state.
++To darken the hardware before disabling feedback, use Panic while LED is enabled.
+ `Pass` is off by default so unrecognised controller note/CC input does not leak
+ into the instrument route. Enable it only when you intentionally want unhandled
+ input MIDI to continue downstream.
+diff --git a/plugins/lifeform/include/lifeform_params.hpp b/plugins/lifeform/include/lifeform_params.hpp
+index a08e396..0668403 100644
+--- a/plugins/lifeform/include/lifeform_params.hpp
++++ b/plugins/lifeform/include/lifeform_params.hpp
+@@ -61,6 +61,7 @@ inline constexpr std::uint32_t kParamClockMode = 70;
+ inline constexpr std::uint32_t kParamOutputMode = 71;
+ inline constexpr std::uint32_t kParamBaseChannel = 72;
+ inline constexpr std::uint32_t kParamLedFeedback = 73;
++inline constexpr float kDefaultLedFeedback = 0.0f; // Hardware feedback is opt-in.
+ inline constexpr std::uint32_t kParamRunning = 74;
+ inline constexpr std::uint32_t kParamRandomize = 75;
+ inline constexpr std::uint32_t kParamClear = 76;
+diff --git a/plugins/lifeform/src/dpf/LifeformPlugin.cpp b/plugins/lifeform/src/dpf/LifeformPlugin.cpp
+index a210239..d910f4e 100644
+--- a/plugins/lifeform/src/dpf/LifeformPlugin.cpp
++++ b/plugins/lifeform/src/dpf/LifeformPlugin.cpp
+@@ -32,6 +32,7 @@ using downspout::lifeform::kParamDensity;
+ using downspout::lifeform::kParamEmitMode;
+ using downspout::lifeform::kParamGate;
+ using downspout::lifeform::kParamLedFeedback;
++using downspout::lifeform::kDefaultLedFeedback;
+ using downspout::lifeform::kParamMutation;
+ using downspout::lifeform::kParamOutputMode;
+ using downspout::lifeform::kParamPanic;
+@@ -303,7 +304,7 @@ protected:
+             parameter.hints |= kParameterIsBoolean | kParameterIsInteger;
+             parameter.ranges.min = 0.0f;
+             parameter.ranges.max = 1.0f;
+-            parameter.ranges.def = 1.0f;
++            parameter.ranges.def = kDefaultLedFeedback;
+             break;
+         case kParamPassInput:
+             parameter.name = "Pass Input";
+diff --git a/plugins/lifeform/src/dpf/LifeformUI.cpp b/plugins/lifeform/src/dpf/LifeformUI.cpp
+index 5c05359..2629e86 100644
+--- a/plugins/lifeform/src/dpf/LifeformUI.cpp
++++ b/plugins/lifeform/src/dpf/LifeformUI.cpp
+@@ -27,6 +27,7 @@ using downspout::lifeform::kParamDensity;
+ using downspout::lifeform::kParamEmitMode;
+ using downspout::lifeform::kParamGate;
+ using downspout::lifeform::kParamLedFeedback;
++using downspout::lifeform::kDefaultLedFeedback;
+ using downspout::lifeform::kParamMutation;
+ using downspout::lifeform::kParamOutputMode;
+ using downspout::lifeform::kParamPanic;
+@@ -111,7 +112,7 @@ public:
+         values_[kParamVelocity] = 0.72f;
+         values_[kParamDensity] = 0.34f;
+         values_[kParamBaseChannel] = 4.0f;
+-        values_[kParamLedFeedback] = 1.0f;
++        values_[kParamLedFeedback] = kDefaultLedFeedback;
+         values_[kParamRunning] = 1.0f;
+         values_[kParamPassInput] = 0.0f;
+ 
+diff --git a/plugins/lifeform/src/lifeform_processor.cpp b/plugins/lifeform/src/lifeform_processor.cpp
+index 00af696..3ba11e4 100644
+--- a/plugins/lifeform/src/lifeform_processor.cpp
++++ b/plugins/lifeform/src/lifeform_processor.cpp
+@@ -108,7 +108,7 @@ float Processor::parameterDefault(const std::uint32_t index) const noexcept
+     case kParamOutputMode: return 0.0f;
+     case kParamEmitMode: return 0.0f;
+     case kParamBaseChannel: return 4.0f;
+-    case kParamLedFeedback: return 1.0f;
++    case kParamLedFeedback: return kDefaultLedFeedback;
+     case kParamRunning: return 1.0f;
+     case kParamSeed: return 0.0f;
+     case kParamPassInput: return 0.0f;
+@@ -160,6 +160,14 @@ void Processor::setParameter(const std::uint32_t index, float value)
+         value = static_cast<float>(clampValue(static_cast<int>(std::lround(value)), 1, 16));
+         break;
+     case kParamLedFeedback:
++        value = value >= 0.5f ? 1.0f : 0.0f;
++        if (value != parameters_[index])
++        {
++            // Stop immediately when disabled; initialize hardware on the next opt-in.
++            ledInitialized_ = false;
++            ledRefreshSamples_ = 0;
++        }
++        break;
+     case kParamRunning:
+     case kParamPassInput:
+         value = value >= 0.5f ? 1.0f : 0.0f;
+@@ -664,9 +672,13 @@ void Processor::runPanic(ProcessResult& result, const std::uint32_t frame)
+ {
+     releaseThrough(result, frame, true);
+ 
+-    appendSysex(result, kProgrammerModeSysex.data(), static_cast<std::uint16_t>(kProgrammerModeSysex.size()));
+-    appendClearAllSysex(result);
+-    appendClearAllMidi(result);
++    const bool hardwareFeedback = parameters_[kParamLedFeedback] >= 0.5f;
++    if (hardwareFeedback)
++    {
++        appendSysex(result, kProgrammerModeSysex.data(), static_cast<std::uint16_t>(kProgrammerModeSysex.size()));
++        appendClearAllSysex(result);
++        appendClearAllMidi(result);
++    }
+ 
+     clearCells();
+     parameters_[kParamRunning] = 0.0f;
+@@ -677,7 +689,7 @@ void Processor::runPanic(ProcessResult& result, const std::uint32_t frame)
+     lastCellLeds_.fill(255u);
+     lastTopLeds_.fill(255u);
+     lastSideLeds_.fill(255u);
+-    ledInitialized_ = true;
++    ledInitialized_ = hardwareFeedback;
+     suppressLedFeedbackOnce_ = true;
+     panicRequested_ = false;
+     updateStatus();
+diff --git a/plugins/lifeform/tests/lifeform_core_tests.cpp b/plugins/lifeform/tests/lifeform_core_tests.cpp
+index 57a0259..b7347fd 100644
+--- a/plugins/lifeform/tests/lifeform_core_tests.cpp
++++ b/plugins/lifeform/tests/lifeform_core_tests.cpp
+@@ -327,7 +327,8 @@ void testGates()
+     expectGroup(r, 3, 512, true);
+     expectGroup(r, 6, 2048, false);
+     expectGroup(r, 9, 2100, false);
+-    require(!r.status.generation && !p.getParameter(kParamRunning) && containsLargeClearSysex(r), "MIDI panic");
++    require(!r.status.generation && !p.getParameter(kParamRunning) && r.eventCount == 12,
++            "LED-off MIDI panic must emit only pending musical releases");
+     require(!p.processBlock(4096, stopped, nullptr, 0).eventCount, "duplicate releases after panic");
+ 
+     p = freshProcessor();
+@@ -335,7 +336,9 @@ void testGates()
+     p.setParameter(kParamGate, 0.0f);
+     expectGroup(p.processBlock(512, atSample(24000), nullptr, 0), 0, 0, true);
+     p.setParameter(kParamPanic, 1.0f);
+-    expectGroup(p.processBlock(512, stopped, nullptr, 0), 0, 0, false);
++    r = p.processBlock(512, stopped, nullptr, 0);
++    expectGroup(r, 0, 0, false);
++    require(r.eventCount == 3, "LED-off parameter panic must emit only pending musical releases");
+     require(!p.processBlock(4096, stopped, nullptr, 0).eventCount, "parameter panic left MIDI pending");
+ 
+     p = freshProcessor();
+@@ -344,6 +347,58 @@ void testGates()
+     require(!r.status.generation && !p.getParameter(kParamRunning), "generation after MIDI panic");
+ }
+ 
++void testLedOptIn()
++{
++    for (const double rate : {44100.0, 48000.0, 96000.0})
++    {
++        for (const std::uint32_t frames : {256u, 1024u})
++        {
++            Processor p;
++            p.init(rate);
++            require(p.getParameter(kParamLedFeedback) == 0.0f, "LED must default to off");
++            TransportSnapshot stopped {};
++            stopped.valid = true;
++            // Both empty and fully occupied stopped boards traverse two periodic refreshes.
++            for (const float cell : {0.0f, 1.0f})
++            {
++                for (std::uint32_t i = 0; i < kCellCount; ++i)
++                    p.setParameter(kParamCellStart + i, cell);
++                const auto blocks = static_cast<std::uint32_t>(2.0 * rate / frames) + 2;
++                for (std::uint32_t i = 0; i < blocks; ++i)
++                    require(p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                            "no hardware or musical events while LED off and stopped");
++            }
++
++            p.setParameter(kParamLedFeedback, 1.0f);
++            const auto initial = p.processBlock(frames, stopped, nullptr, 0);
++            require(initial.eventCount == 82 && initial.events[0].data[0] == 0xf0u,
++                    "explicit LED opt-in must initialize and refresh all pads/buttons");
++            require(p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                    "unchanged board must not repeat feedback every block");
++            p.setParameter(kParamLedFeedback, 1.0f);
++            require(p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                    "same-value host update must not force a refresh");
++            p.setParameter(kParamLedFeedback, 0.0f);
++            require(p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                    "disable must suppress feedback immediately");
++            p.setParameter(kParamLedFeedback, 1.0f);
++            const auto again = p.processBlock(frames, stopped, nullptr, 0);
++            require(again.eventCount == 82 && again.events[0].data[0] == 0xf0u,
++                    "re-enable must immediately refresh hardware");
++
++            p.activate();
++            require(p.getParameter(kParamLedFeedback) == 1.0f &&
++                    p.processBlock(frames, stopped, nullptr, 0).eventCount == 82,
++                    "host activation preserves explicitly enabled LED setting");
++            p.setParameter(kParamLedFeedback, 0.0f);
++            p.activate();
++            require(p.getParameter(kParamLedFeedback) == 0.0f &&
++                    p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                    "host activation preserves explicitly disabled LED setting");
++        }
++    }
++}
++
+ } // namespace
+ 
+ int main()
+@@ -494,6 +549,8 @@ int main()
+     require(processor.getParameter(kParamStatusGeneration) == 1.0f,
+             "lifeform same-frame beat should still advance exactly one generation");
+ 
++    // Hardware clearing remains available on explicit opt-in.
++    processor.setParameter(kParamLedFeedback, 1.0f);
+     processor.setParameter(kParamPanic, 1.0f);
+     result = processor.processBlock(128, transport, nullptr, 0);
+     require(processor.getParameter(kParamStatusCellStart + cellIndex(4, 4)) == 0.0f,
+@@ -514,6 +571,7 @@ int main()
+ 
+     testSession();
+     testGates();
++    testLedOptIn();
+     for (const auto mode : {ClockMode::host, ClockMode::autoClock})
+     {
+         testTransport(mode);
+diff --git a/plugins/luma/README.md b/plugins/luma/README.md
+index a21d261..5c95b75 100644
+--- a/plugins/luma/README.md
++++ b/plugins/luma/README.md
+@@ -14,7 +14,10 @@ The 8x8 grid holds lightweight musical agents:
+ Tap a Launchpad pad or UI pad to toggle an agent. Luma follows host transport
+ when available, otherwise `Auto` clock free-runs so it can still be played in a
+ simple setup. The same MIDI output carries generated notes and Launchpad LED
+-feedback.
++feedback. LED feedback is off by default; enable it only for the hardware
++route. LED note/CC messages are not musical notes; filter or separate them
++from instrument inputs when using feedback. Existing sessions retain their
++saved LED state.
+ 
+ ## Routing
+ 
+@@ -24,7 +27,7 @@ In Reaper, use the same basic pattern as Gremlin's MIDImix feedback:
+ 2. Send the Launchpad MIDI input to that track.
+ 3. Route Luma's MIDI output to the synth/drum tracks you want to drive.
+ 4. Set the Luma track's `MIDI Hardware Output` to the Launchpad output port for
+-   LEDs.
++   LEDs and explicitly enable the LED control.
+ 
+ In split output mode, melodic/chord agents use the base channel, bass agents
+ use the next channel, and drum agents use channel 10. In single output mode,
+diff --git a/plugins/luma/include/luma_params.hpp b/plugins/luma/include/luma_params.hpp
+index 685e1ab..7401305 100644
+--- a/plugins/luma/include/luma_params.hpp
++++ b/plugins/luma/include/luma_params.hpp
+@@ -66,6 +66,7 @@ inline constexpr std::uint32_t kParamClockMode = 70;
+ inline constexpr std::uint32_t kParamOutputMode = 71;
+ inline constexpr std::uint32_t kParamBaseChannel = 72;
+ inline constexpr std::uint32_t kParamLedFeedback = 73;
++inline constexpr float kDefaultLedFeedback = 0.0f; // Hardware feedback is opt-in.
+ inline constexpr std::uint32_t kParamRandomize = 74;
+ inline constexpr std::uint32_t kParamClear = 75;
+ inline constexpr std::uint32_t kParamStatusActive = 76;
+diff --git a/plugins/luma/src/dpf/LumaPlugin.cpp b/plugins/luma/src/dpf/LumaPlugin.cpp
+index aa954da..3a4bdcb 100644
+--- a/plugins/luma/src/dpf/LumaPlugin.cpp
++++ b/plugins/luma/src/dpf/LumaPlugin.cpp
+@@ -29,6 +29,7 @@ using downspout::luma::kParamDensity;
+ using downspout::luma::kParamEnergy;
+ using downspout::luma::kParamGate;
+ using downspout::luma::kParamLedFeedback;
++using downspout::luma::kDefaultLedFeedback;
+ using downspout::luma::kParamOutputMode;
+ using downspout::luma::kParamPassInput;
+ using downspout::luma::kParamRandomize;
+@@ -277,7 +278,7 @@ protected:
+             parameter.hints |= kParameterIsBoolean | kParameterIsInteger;
+             parameter.ranges.min = 0.0f;
+             parameter.ranges.max = 1.0f;
+-            parameter.ranges.def = 1.0f;
++            parameter.ranges.def = kDefaultLedFeedback;
+             break;
+         case kParamPassInput:
+             parameter.name = "Pass Input";
+diff --git a/plugins/luma/src/dpf/LumaUI.cpp b/plugins/luma/src/dpf/LumaUI.cpp
+index 0115c04..bde3cf3 100644
+--- a/plugins/luma/src/dpf/LumaUI.cpp
++++ b/plugins/luma/src/dpf/LumaUI.cpp
+@@ -26,6 +26,7 @@ using downspout::luma::kParamDensity;
+ using downspout::luma::kParamEnergy;
+ using downspout::luma::kParamGate;
+ using downspout::luma::kParamLedFeedback;
++using downspout::luma::kDefaultLedFeedback;
+ using downspout::luma::kParamOutputMode;
+ using downspout::luma::kParamPassInput;
+ using downspout::luma::kParamRandomize;
+@@ -114,7 +115,7 @@ public:
+         values_[kParamClockMode] = 0.0f;
+         values_[kParamOutputMode] = 0.0f;
+         values_[kParamBaseChannel] = 1.0f;
+-        values_[kParamLedFeedback] = 1.0f;
++        values_[kParamLedFeedback] = kDefaultLedFeedback;
+         values_[kParamPassInput] = 0.0f;
+ 
+        #ifdef DGL_NO_SHARED_RESOURCES
+diff --git a/plugins/luma/src/luma_processor.cpp b/plugins/luma/src/luma_processor.cpp
+index 3096088..0fb85e5 100644
+--- a/plugins/luma/src/luma_processor.cpp
++++ b/plugins/luma/src/luma_processor.cpp
+@@ -121,7 +121,7 @@ float Processor::parameterDefault(const std::uint32_t index) const noexcept
+     case kParamClockMode: return 0.0f;
+     case kParamOutputMode: return 0.0f;
+     case kParamBaseChannel: return 1.0f;
+-    case kParamLedFeedback: return 1.0f;
++    case kParamLedFeedback: return kDefaultLedFeedback;
+     case kParamPassInput: return 0.0f;
+     default: return 0.0f;
+     }
+@@ -161,6 +161,14 @@ void Processor::setParameter(const std::uint32_t index, float value)
+         value = static_cast<float>(clampValue(static_cast<int>(std::lround(value)), 1, 16));
+         break;
+     case kParamLedFeedback:
++        value = value >= 0.5f ? 1.0f : 0.0f;
++        if (value != parameters_[index])
++        {
++            // Stop immediately when disabled; initialize hardware on the next opt-in.
++            ledInitialized_ = false;
++            ledRefreshSamples_ = 0;
++        }
++        break;
+     case kParamPassInput:
+         value = value >= 0.5f ? 1.0f : 0.0f;
+         break;
+diff --git a/plugins/luma/tests/luma_core_tests.cpp b/plugins/luma/tests/luma_core_tests.cpp
+index c60e3b4..0e34082 100644
+--- a/plugins/luma/tests/luma_core_tests.cpp
++++ b/plugins/luma/tests/luma_core_tests.cpp
+@@ -296,6 +296,58 @@ void checkGates()
+     checkBlock(held, stopped, 2048, 0);
+ }
+ 
++void testLedOptIn()
++{
++    for (const double rate : {44100.0, 48000.0, 96000.0})
++    {
++        for (const std::uint32_t frames : {256u, 1024u})
++        {
++            Processor p;
++            p.init(rate);
++            require(p.getParameter(kParamLedFeedback) == 0.0f, "LED must default to off");
++            TransportSnapshot stopped {};
++            stopped.valid = true;
++            // Both empty and fully occupied stopped boards traverse two periodic refreshes.
++            for (const float cell : {0.0f, 1.0f})
++            {
++                for (std::uint32_t i = 0; i < kCellCount; ++i)
++                    p.setParameter(kParamCellStart + i, cell);
++                const auto blocks = static_cast<std::uint32_t>(2.0 * rate / frames) + 2;
++                for (std::uint32_t i = 0; i < blocks; ++i)
++                    require(p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                            "no hardware or musical events while LED off and stopped");
++            }
++
++            p.setParameter(kParamLedFeedback, 1.0f);
++            const auto initial = p.processBlock(frames, stopped, nullptr, 0);
++            require(initial.eventCount == 82 && initial.events[0].data[0] == 0xf0u,
++                    "explicit LED opt-in must initialize and refresh all pads/buttons");
++            require(p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                    "unchanged board must not repeat feedback every block");
++            p.setParameter(kParamLedFeedback, 1.0f);
++            require(p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                    "same-value host update must not force a refresh");
++            p.setParameter(kParamLedFeedback, 0.0f);
++            require(p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                    "disable must suppress feedback immediately");
++            p.setParameter(kParamLedFeedback, 1.0f);
++            const auto again = p.processBlock(frames, stopped, nullptr, 0);
++            require(again.eventCount == 82 && again.events[0].data[0] == 0xf0u,
++                    "re-enable must immediately refresh hardware");
++
++            p.activate();
++            require(p.getParameter(kParamLedFeedback) == 1.0f &&
++                    p.processBlock(frames, stopped, nullptr, 0).eventCount == 82,
++                    "host activation preserves explicitly enabled LED setting");
++            p.setParameter(kParamLedFeedback, 0.0f);
++            p.activate();
++            require(p.getParameter(kParamLedFeedback) == 0.0f &&
++                    p.processBlock(frames, stopped, nullptr, 0).eventCount == 0,
++                    "host activation preserves explicitly disabled LED setting");
++        }
++    }
++}
++
+ } // namespace
+ 
+ int main()
+@@ -317,6 +369,8 @@ int main()
+     processor.init(48000.0);
+ 
+     require(processor.getParameter(kParamStatusActive) == 0.0f, "luma should start with no active pads");
++    require(processor.getParameter(kParamLedFeedback) == 0.0f, "luma default LED off");
++    processor.setParameter(kParamLedFeedback, 1.0f); // Explicit hardware-feedback test.
+ 
+     MidiMessage pad {};
+     pad.size = 3;
+@@ -386,6 +440,7 @@ int main()
+     checkClockSwitchAndRelease();
+     checkSession();
+     checkGates();
++    testLedOptIn();
+ 
+     return 0;
+ }

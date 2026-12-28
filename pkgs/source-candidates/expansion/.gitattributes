@@ -1,0 +1,3 @@
+# Source patch documents retain their exact diff/preimage bytes, including
+# context whitespace and CRLF; do not normalize or recalculate their hashes.
+*.patch -text whitespace=-blank-at-eol,-blank-at-eof

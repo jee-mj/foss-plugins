@@ -1,0 +1,374 @@
+{
+  "candidate-offline-r2": [
+    {
+      "file": "deps/clap-sys/src/ext/mod.rs",
+      "before": "6fa6d0826d2a36e57782ad9ff3b1f0d2e093cb0600e6ab6838ffc07ec64d437d",
+      "after": "8c61f20ee1a38a5ae5f3f2b30b2d8f3419e01bfd5034efb25d92c0f543576a3d",
+      "removed_intervals": [
+        [
+          19,
+          19
+        ]
+      ],
+      "replaced_lines": []
+    },
+    {
+      "file": "deps/nih/src/prelude.rs",
+      "before": "358a57f311dda029d3aea7edf1754731500d4740f81ecb6b6c4c4b4219496b42",
+      "after": "8566c92d35d4710748852b8253c3e9dade86d8e1d925d496b0c54638025888ce",
+      "removed_intervals": [
+        [
+          27,
+          29
+        ]
+      ],
+      "replaced_lines": []
+    },
+    {
+      "file": "deps/nih/src/plugin/clap.rs",
+      "before": "c53d753b6985e75d70447b868536aa5ac17c165138c87e7b2d23041511945b3d",
+      "after": "f93da1c432b05694053e70d8555e1d597846673a60dea63160f455a6baeadd11",
+      "removed_intervals": [
+        [
+          23,
+          27
+        ]
+      ],
+      "replaced_lines": [
+        2
+      ]
+    },
+    {
+      "file": "deps/nih/src/plugin.rs",
+      "before": "f8938deb4a845fc58f5ef44b0a6b35ee92e7754f0478d8cfa3a61a70b9bd40ad",
+      "after": "566684373f7ed96aaee86b41aee03547e5285f09d682e4e06265cc6819f44b06",
+      "removed_intervals": [
+        [
+          40,
+          41
+        ]
+      ],
+      "replaced_lines": [
+        40
+      ]
+    },
+    {
+      "file": "deps/nih/src/context.rs",
+      "before": "440351bd43282f2dfb77fe1e7e6f7bf06c7b91317a237d6ff35fcb357cf6e73c",
+      "after": "7cfec9b460dbc4bd84c5ae407f5fe6da57fcaf797e7f1bfac630ce0810394868",
+      "removed_intervals": [
+        [
+          9,
+          10
+        ]
+      ],
+      "replaced_lines": []
+    },
+    {
+      "file": "deps/nih/src/wrapper/clap/context.rs",
+      "before": "e7796b2fc1becede377406fd0d2a27039c1384a4033a20d7e3439abcffe88e84",
+      "after": "d07a684bf199188a92163869de4903e794e1f1758aef52983b4e9de4b62d18bd",
+      "removed_intervals": [
+        [
+          2,
+          4
+        ],
+        [
+          58,
+          67
+        ],
+        [
+          245,
+          378
+        ]
+      ],
+      "replaced_lines": [
+        15
+      ]
+    },
+    {
+      "file": "deps/nih/src/wrapper/clap/wrapper.rs",
+      "before": "c48105c5715f9a26d01eed330109fa937f8c53de41223350a51a5422688e0755",
+      "after": "8ec4f82e19847b36b08572849a25cda66a46685984aeb897524df9f65b38ebff",
+      "removed_intervals": [
+        [
+          25,
+          27
+        ],
+        [
+          91,
+          91
+        ],
+        [
+          228,
+          230
+        ],
+        [
+          527,
+          533
+        ],
+        [
+          648,
+          652
+        ],
+        [
+          2330,
+          2331
+        ],
+        [
+          3046,
+          3070
+        ]
+      ],
+      "replaced_lines": []
+    }
+  ],
+  "candidate-bass-drums-offline-r2": [
+    {
+      "file": "deps/clap-sys/src/ext/mod.rs",
+      "before": "6fa6d0826d2a36e57782ad9ff3b1f0d2e093cb0600e6ab6838ffc07ec64d437d",
+      "after": "8c61f20ee1a38a5ae5f3f2b30b2d8f3419e01bfd5034efb25d92c0f543576a3d",
+      "removed_intervals": [
+        [
+          19,
+          19
+        ]
+      ],
+      "replaced_lines": []
+    },
+    {
+      "file": "deps/nih/src/prelude.rs",
+      "before": "358a57f311dda029d3aea7edf1754731500d4740f81ecb6b6c4c4b4219496b42",
+      "after": "8566c92d35d4710748852b8253c3e9dade86d8e1d925d496b0c54638025888ce",
+      "removed_intervals": [
+        [
+          27,
+          29
+        ]
+      ],
+      "replaced_lines": []
+    },
+    {
+      "file": "deps/nih/src/plugin/clap.rs",
+      "before": "c53d753b6985e75d70447b868536aa5ac17c165138c87e7b2d23041511945b3d",
+      "after": "f93da1c432b05694053e70d8555e1d597846673a60dea63160f455a6baeadd11",
+      "removed_intervals": [
+        [
+          23,
+          27
+        ]
+      ],
+      "replaced_lines": [
+        2
+      ]
+    },
+    {
+      "file": "deps/nih/src/plugin.rs",
+      "before": "f8938deb4a845fc58f5ef44b0a6b35ee92e7754f0478d8cfa3a61a70b9bd40ad",
+      "after": "566684373f7ed96aaee86b41aee03547e5285f09d682e4e06265cc6819f44b06",
+      "removed_intervals": [
+        [
+          40,
+          41
+        ]
+      ],
+      "replaced_lines": [
+        40
+      ]
+    },
+    {
+      "file": "deps/nih/src/context.rs",
+      "before": "440351bd43282f2dfb77fe1e7e6f7bf06c7b91317a237d6ff35fcb357cf6e73c",
+      "after": "7cfec9b460dbc4bd84c5ae407f5fe6da57fcaf797e7f1bfac630ce0810394868",
+      "removed_intervals": [
+        [
+          9,
+          10
+        ]
+      ],
+      "replaced_lines": []
+    },
+    {
+      "file": "deps/nih/src/wrapper/clap/context.rs",
+      "before": "e7796b2fc1becede377406fd0d2a27039c1384a4033a20d7e3439abcffe88e84",
+      "after": "d07a684bf199188a92163869de4903e794e1f1758aef52983b4e9de4b62d18bd",
+      "removed_intervals": [
+        [
+          2,
+          4
+        ],
+        [
+          58,
+          67
+        ],
+        [
+          245,
+          378
+        ]
+      ],
+      "replaced_lines": [
+        15
+      ]
+    },
+    {
+      "file": "deps/nih/src/wrapper/clap/wrapper.rs",
+      "before": "c48105c5715f9a26d01eed330109fa937f8c53de41223350a51a5422688e0755",
+      "after": "8ec4f82e19847b36b08572849a25cda66a46685984aeb897524df9f65b38ebff",
+      "removed_intervals": [
+        [
+          25,
+          27
+        ],
+        [
+          91,
+          91
+        ],
+        [
+          228,
+          230
+        ],
+        [
+          527,
+          533
+        ],
+        [
+          648,
+          652
+        ],
+        [
+          2330,
+          2331
+        ],
+        [
+          3046,
+          3070
+        ]
+      ],
+      "replaced_lines": []
+    }
+  ],
+  "candidate-amp-offline-r2": [
+    {
+      "file": "deps/clap-sys/src/ext/mod.rs",
+      "before": "6fa6d0826d2a36e57782ad9ff3b1f0d2e093cb0600e6ab6838ffc07ec64d437d",
+      "after": "8c61f20ee1a38a5ae5f3f2b30b2d8f3419e01bfd5034efb25d92c0f543576a3d",
+      "removed_intervals": [
+        [
+          19,
+          19
+        ]
+      ],
+      "replaced_lines": []
+    },
+    {
+      "file": "deps/nih/src/prelude.rs",
+      "before": "358a57f311dda029d3aea7edf1754731500d4740f81ecb6b6c4c4b4219496b42",
+      "after": "8566c92d35d4710748852b8253c3e9dade86d8e1d925d496b0c54638025888ce",
+      "removed_intervals": [
+        [
+          27,
+          29
+        ]
+      ],
+      "replaced_lines": []
+    },
+    {
+      "file": "deps/nih/src/plugin/clap.rs",
+      "before": "c53d753b6985e75d70447b868536aa5ac17c165138c87e7b2d23041511945b3d",
+      "after": "f93da1c432b05694053e70d8555e1d597846673a60dea63160f455a6baeadd11",
+      "removed_intervals": [
+        [
+          23,
+          27
+        ]
+      ],
+      "replaced_lines": [
+        2
+      ]
+    },
+    {
+      "file": "deps/nih/src/plugin.rs",
+      "before": "f8938deb4a845fc58f5ef44b0a6b35ee92e7754f0478d8cfa3a61a70b9bd40ad",
+      "after": "566684373f7ed96aaee86b41aee03547e5285f09d682e4e06265cc6819f44b06",
+      "removed_intervals": [
+        [
+          40,
+          41
+        ]
+      ],
+      "replaced_lines": [
+        40
+      ]
+    },
+    {
+      "file": "deps/nih/src/context.rs",
+      "before": "440351bd43282f2dfb77fe1e7e6f7bf06c7b91317a237d6ff35fcb357cf6e73c",
+      "after": "7cfec9b460dbc4bd84c5ae407f5fe6da57fcaf797e7f1bfac630ce0810394868",
+      "removed_intervals": [
+        [
+          9,
+          10
+        ]
+      ],
+      "replaced_lines": []
+    },
+    {
+      "file": "deps/nih/src/wrapper/clap/context.rs",
+      "before": "e7796b2fc1becede377406fd0d2a27039c1384a4033a20d7e3439abcffe88e84",
+      "after": "d07a684bf199188a92163869de4903e794e1f1758aef52983b4e9de4b62d18bd",
+      "removed_intervals": [
+        [
+          2,
+          4
+        ],
+        [
+          58,
+          67
+        ],
+        [
+          245,
+          378
+        ]
+      ],
+      "replaced_lines": [
+        15
+      ]
+    },
+    {
+      "file": "deps/nih/src/wrapper/clap/wrapper.rs",
+      "before": "c48105c5715f9a26d01eed330109fa937f8c53de41223350a51a5422688e0755",
+      "after": "8ec4f82e19847b36b08572849a25cda66a46685984aeb897524df9f65b38ebff",
+      "removed_intervals": [
+        [
+          25,
+          27
+        ],
+        [
+          91,
+          91
+        ],
+        [
+          228,
+          230
+        ],
+        [
+          527,
+          533
+        ],
+        [
+          648,
+          652
+        ],
+        [
+          2330,
+          2331
+        ],
+        [
+          3046,
+          3070
+        ]
+      ],
+      "replaced_lines": []
+    }
+  ]
+}

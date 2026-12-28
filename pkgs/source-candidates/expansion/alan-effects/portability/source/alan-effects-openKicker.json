@@ -1,0 +1,986 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "95904a066a3a1df367b638f129c67a669172f400",
+        "path": "CHANGELOG.md",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "CHANGELOG.md",
+      "sha256": "3786134ee6e97e394bae9f51c72b9aa6994f69867ba3db9c4eca23a5fccdae65",
+      "size": 7677
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "5e81f5b33ba92de94f4792e4e43eed3ff7ff204b",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "fe450b302e7f2005f9c424265f11c2a7a093382101fa5b3286e0816963c31b79",
+      "size": 4730
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "7b700422c6e276fc887699fb988c8eb5d19b3a80",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "README.md",
+      "sha256": "4d86cb11421ab77be189c64be845c84e46dfae103c533552a68caddaab6e43bc",
+      "size": 4210
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d2751620ae7bd47f460b50d0bfeca2778180facd",
+        "path": "Source/Core/AutoSequencer.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/AutoSequencer.cpp",
+      "sha256": "0fd571f4789b8b68b215257d27dadbd324f7b148b5cdcea68fe4dbb4f51600d5",
+      "size": 16319
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ce48ab16ca501a0444b3ed64cf2cbcd04d07ea3d",
+        "path": "Source/Core/AutoSequencer.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/AutoSequencer.h",
+      "sha256": "71a3ed786d3c2cfbc5176bf1f04f4975b9face01de99e4b9d50ac6a0c7688bb7",
+      "size": 5514
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9b5cee5863952b1056ab0f93420f8272354c5f89",
+        "path": "Source/Core/ClickSample.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/ClickSample.cpp",
+      "sha256": "7ce337d6a1fd496b82d40b228d0d55c6188530f6dd8e3abdcd446989e3996427",
+      "size": 6556
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1fcdf3ed42eb4824f141c62cf3c18e6433f5afb1",
+        "path": "Source/Core/ClickSample.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/ClickSample.h",
+      "sha256": "4493b6b874245ed3e4abbfe7fa12136ff712fbb9c8b933428b0d100018adf34f",
+      "size": 1765
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e9a55380f73c3d096238946e939510f09c4ef230",
+        "path": "Source/Core/Effects.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/Effects.cpp",
+      "sha256": "1f70626f5194445685bfa1da4e3c07c9302b50d37eef14dc08c2f35526a46a70",
+      "size": 29204
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "795e5379d96e06778c0c71fbe6c1f330522f2eae",
+        "path": "Source/Core/Effects.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/Effects.h",
+      "sha256": "35c4d6116a21b0f85d6443097e0befa5e690c7e8bfa43b98d1d04f4b0863a028",
+      "size": 7678
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e7c1df7f03d69e20ded06ba28c91fb4671bb316f",
+        "path": "Source/Core/KickDsp.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/KickDsp.cpp",
+      "sha256": "abd6f757401480115bcb7a68bc5259d8ec76ebb246910bb7e97920ac81d55835",
+      "size": 2938
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d62c4b78f98ae1347a67a8d0a875fb6fa6552af8",
+        "path": "Source/Core/KickDsp.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/KickDsp.h",
+      "sha256": "2f6cdb724644e77a3d678dc92885122090f2361585cd032de4923a77a44c541b",
+      "size": 7502
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a6af5e4f3baeda49d1eaaa171d99b47ded1308e6",
+        "path": "Source/Core/KickEngine.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/KickEngine.cpp",
+      "sha256": "c0599f76ad6e01117d6f826ac8e580e5ab14d463d9c4aedd5b8667ec98a39039",
+      "size": 35088
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6adcab92e23ab76e0e07164601ea7167f3760fd9",
+        "path": "Source/Core/KickEngine.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/KickEngine.h",
+      "sha256": "779fc0729481f2fd5e5addc4a2823605346205673a5ad346b2ab35cab67d9433",
+      "size": 8283
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "99e39b1cb5cf423179a7827d04e86d4d538e718c",
+        "path": "Source/Core/KickSynth.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/KickSynth.cpp",
+      "sha256": "f6044fc892da3c1e0a682cd9df905122c601ac41253a81dfd5372d59aac57d8d",
+      "size": 38524
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8db2e6f31e7d558b5595ecd1ee622a855b28ca0f",
+        "path": "Source/Core/KickSynth.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/KickSynth.h",
+      "sha256": "16552495feceaf6f6229cb4f1941e017a41da86ea2e056d6c636b34d0dbdac38",
+      "size": 8215
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "484b35591df27d9899825095d23295815edfbbae",
+        "path": "Source/Core/KickWavetable.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/KickWavetable.cpp",
+      "sha256": "e7f092f5f76ae3b8ebe2c33005f8c815810e5073f4806428b7a4c78c02cc8bd8",
+      "size": 4079
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "81f568eb7ac532c3920665cc159b7ed55df6446f",
+        "path": "Source/Core/KickWavetable.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Core/KickWavetable.h",
+      "sha256": "447057da4fad9c7ea95b3b32110f0419939665d41b40c84aa4b0aa1844e37b96",
+      "size": 737
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e579999250b043ce436453d0ee1479fc0d38e615",
+        "path": "Source/Plugin/Controls.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/Controls.cpp",
+      "sha256": "574ba93df26f4de5aa4ebff5c96b505d78f58cd50224befdbb2d06fe2e159970",
+      "size": 31801
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "96d444f93dfe9321f99822e51a91d996a0c604eb",
+        "path": "Source/Plugin/Controls.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/Controls.h",
+      "sha256": "559b5614355fd501bbbc687aeb66f98d96e17b89b396d96d3610974ee01a1031",
+      "size": 7559
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8da78b57a5b473125794264ca3c5fa3d110d7806",
+        "path": "Source/Plugin/EdmLookAndFeel.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/EdmLookAndFeel.cpp",
+      "sha256": "04999fdffdedfec050efb22e8fd5eb756760264dd9b5daf484b2f2ad3fdf5adb",
+      "size": 8590
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8fdb5c54315da1c63774c6878065305c734e701c",
+        "path": "Source/Plugin/EdmLookAndFeel.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/EdmLookAndFeel.h",
+      "sha256": "b08f904a7a1c35060eb9ba4e440903d13146207ae122e6a4170de81dbce6c612",
+      "size": 1137
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "06a807ca6104b417793fca645c23447111f95767",
+        "path": "Source/Plugin/Panels.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/Panels.cpp",
+      "sha256": "3c3b631a96cef705ecf89b9574c90aca856068e93256977ead1f04d9dc93d1fd",
+      "size": 33485
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1d001703007b54ed88c1c712ef14c0c9c9155c2c",
+        "path": "Source/Plugin/Panels.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/Panels.h",
+      "sha256": "d9bce8f2403f2abae761ff8151339501f976f65bba948c98ff05d42fcc1c4778",
+      "size": 4022
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "77d5eda7f0aae49c97ad82415e4e65195a23a3f2",
+        "path": "Source/Plugin/ParameterRouting.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/ParameterRouting.cpp",
+      "sha256": "dfe51098ce49d8a495ee91b496a8057d06d474a84c7717c8dd381ea931e3c9b1",
+      "size": 19849
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6a87e0ef48708991b52fc54ad738e9ed80aeb0d0",
+        "path": "Source/Plugin/ParameterRouting.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/ParameterRouting.h",
+      "sha256": "d65e7d50f8c1fe65902276c7a816c8ff8dc2b9f84eebce732083b056116d2075",
+      "size": 3361
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d8f3b8292cc329cb7c00bdbd1e111ec06f503d44",
+        "path": "Source/Plugin/Parameters.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/Parameters.cpp",
+      "sha256": "7c5fd79f14a9aab554e4dbdc57d0f1d4ca5090b9d833a6c7ec57ddce879ea8b3",
+      "size": 15991
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b4944b5ab84dde920701b6643a7b461ef17e4df4",
+        "path": "Source/Plugin/Parameters.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/Parameters.h",
+      "sha256": "73558180d38b9e24574d2baac78839b7b429977202f7a199317db98abe49ce3f",
+      "size": 5934
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0028",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "db2701393080976322ceb4c9fecc653590e7a2e1",
+        "path": "Source/Plugin/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/PluginEditor.cpp",
+      "sha256": "6d3fbdc97d9074b8889dc3bfd9f630c88c9b847eb0468d728bfda58e11be44ef",
+      "size": 25205
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0029",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d191ebcbde35efcb7f8b42534ec3b58238a9ad20",
+        "path": "Source/Plugin/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/PluginEditor.h",
+      "sha256": "86ce995af47e87bc140a23f17ab34886c4cd6d060438b90f4f90ee0035c63609",
+      "size": 2481
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0030",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8f0f5c827fc15b9b0c4301d5122eef5ddf75e05e",
+        "path": "Source/Plugin/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/PluginProcessor.cpp",
+      "sha256": "e2a41802e1b47c58b4484e2fb00c4b8da3f1999401f14f7da400d3ca480ac07b",
+      "size": 53118
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0031",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7600881c6c3c37587f5329798e10865143d70807",
+        "path": "Source/Plugin/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/PluginProcessor.h",
+      "sha256": "449254d732ff454588ad8f2a90d73a9bd7a8d44fe8e7b4de3f33680e2c004c54",
+      "size": 14553
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0032",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "970ba7311a7851b62d6ce60409a4fbae79a01164",
+        "path": "Source/Plugin/Presets.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/Presets.cpp",
+      "sha256": "9614ccf45f0b702da80316063711c3ba38a3e1377d5835e3663fd6d6800f6bac",
+      "size": 29615
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0033",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "30578bc64b604197b0619dbc223907193c1bc4b9",
+        "path": "Source/Plugin/Presets.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/Presets.h",
+      "sha256": "1c15afc97a5ed4e01a7ad6dd0100a759ffcc72705f87688d4156560048138b18",
+      "size": 669
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0034",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5526c6de09597a1635a089bbdb1a6315422d6dec",
+        "path": "Source/Plugin/Theme.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/Plugin/Theme.h",
+      "sha256": "dc34bf23c7fa1c3b59d3f47c67efbe1cbe1c020e3be0bb55ada91c1088b88f31",
+      "size": 557
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0035",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "07702fa95f1a728f1046270d2eb2f39eeb3d8133",
+        "path": "Source/suite/AbCompare.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/AbCompare.cpp",
+      "sha256": "30a674e41d97e907f60b8d93f347ce626033891f0ebb051a04035a0816861774",
+      "size": 448
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0036",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "382e53f340b3622c10059e74c88eb0ed6e45c907",
+        "path": "Source/suite/AbCompare.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/AbCompare.h",
+      "sha256": "9c1477ff356a6340bebb4b963b6155fec20a14c001fc824421abc1f6d8e280a0",
+      "size": 604
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0037",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "59880bd3882ee45007996a01f69ab125135ce381",
+        "path": "Source/suite/EqNotes.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/EqNotes.h",
+      "sha256": "b439641a3f8c53269992d53d5fde4cecb42232cf301ceef2f7cba23cc531e0b8",
+      "size": 5131
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0038",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3e172ef90e7b9e8d571df92999eb73dbbd4a6f03",
+        "path": "Source/suite/ExtendedSettings.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/ExtendedSettings.h",
+      "sha256": "8ae34c6165127aba35fe503f47ee594d44b9a956018bc68bcba132c8cde16364",
+      "size": 35476
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0039",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "fb122a9b6938d97e6756698383ab3d19979c5e6d",
+        "path": "Source/suite/ExtendedSettingsDialog.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/ExtendedSettingsDialog.h",
+      "sha256": "26ece281fe5f4a11bc0fe41c4401e83084de748ba2a15cba89e225b38ca7eb44",
+      "size": 43481
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0040",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "07c0bedf38912fa508b6e067cceffe14d4d24588",
+        "path": "Source/suite/FamilyLayout.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/FamilyLayout.h",
+      "sha256": "31659f7306ce2cf6555665d69df7f43ca3be3f6e7abae5743e5a569dcc4d54e4",
+      "size": 282
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0041",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ee094679c40dbabf24d5eef89126c5ff8f385001",
+        "path": "Source/suite/LastSessionState.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/LastSessionState.h",
+      "sha256": "6960a234a6400942449b3b10a405ac87ec071aba3d8b6f3ece5c4dfdb1a0f760",
+      "size": 12198
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0042",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+        "path": "Source/suite/LockFreeQueue.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "size": 3703
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0043",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f459672852494c6de21659d30562a76d7a3a4ee7",
+        "path": "Source/suite/LowLatencyStandaloneApp.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "size": 7207
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0044",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d67c4977dc75d4acaf7ccaf59407d7c88100b419",
+        "path": "Source/suite/MidiActionButton.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/MidiActionButton.h",
+      "sha256": "247d79d787f3906af0e099f1245f987a1150c705f95bab554b9fc9826a5b28c9",
+      "size": 972
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0045",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "072663ea7ffae4ac3eeccc2d02d28d59bf65ad25",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "2912da5f60885585ebca586c4b7d9b2c4d293db31f321491a5d8b86e0c570716",
+      "size": 28325
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0046",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ff953dbff96bdcaed95fef9608277c67cc2384e9",
+        "path": "Source/suite/MidiOutFramer.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/MidiOutFramer.h",
+      "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a",
+      "size": 6293
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0047",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b87083778cdac34383bf46a04a3e3f1ea80f93b5",
+        "path": "Source/suite/ParameterUndo.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/ParameterUndo.cpp",
+      "sha256": "7a277c7b02064c6a426384492c98d36c4678f6ac1b8ed2c4f51bd10cb0072d01",
+      "size": 4596
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0048",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e6b7363f30c061a89b8e59432f735bb3dcecb629",
+        "path": "Source/suite/ParameterUndo.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/ParameterUndo.h",
+      "sha256": "fcca152afb171f83d1ee9e2e3be448d4218565c3661066f49ed1c5d540bff7cd",
+      "size": 2174
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0049",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "feca4e930a2e76f5d2e8ab9b80e58397114ac041",
+        "path": "Source/suite/PatchBankManager.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/PatchBankManager.h",
+      "sha256": "06d5c4d5135f1b18299240e71013fdbc59d565425d3a154150c0a40f6af07ad0",
+      "size": 28557
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0050",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0aec215d74a0ef891257bec9a5e3dc11a1eec79d",
+        "path": "Source/suite/PatchBrowserComponent.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/PatchBrowserComponent.h",
+      "sha256": "07753a609122ec3c1fe25b9f3de96f22d4f7d110681249f05428a3c7e9d0ad04",
+      "size": 29379
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0051",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "86f556023ac26d213e7addcbe78540e9a51dc4e6",
+        "path": "Source/suite/PostFxRack.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/PostFxRack.h",
+      "sha256": "7f9b64d22b991f3ecbbac6ea13b4a827f94901261a139ca7dfc2e07d30678021",
+      "size": 20343
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0052",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b680f44a4e9a7db4e89670b121ae3073d2e54d7d",
+        "path": "Source/suite/PresetLibrary.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/PresetLibrary.cpp",
+      "sha256": "5b2bef4e616d032ed2beee0a1e411c8f8cccba9822830535576ecc052c0b779d",
+      "size": 6036
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0053",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "48292b91d185861c9d9ceebf739e76e2a5f3d975",
+        "path": "Source/suite/PresetLibrary.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/PresetLibrary.h",
+      "sha256": "edc7de49d245d3532ae839b3381e169e312778fc602b8627c201628623fdc52f",
+      "size": 1548
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0054",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f1de24fa7662737efdfbb558cee9e627b0949d1c",
+        "path": "Source/suite/SafetyLimiter.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/SafetyLimiter.h",
+      "sha256": "1a55b736451e89edec991ac10e1a017a77aa8e7570b8083453b427b75dc2fac4",
+      "size": 7912
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0055",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+        "path": "Source/suite/StandaloneAudioBridge.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "size": 8962
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0056",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a94240b205dbf7dded4cd3d6eb98de39394fe113",
+        "path": "Source/suite/SuiteBar.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/SuiteBar.cpp",
+      "sha256": "379d0dc656793e0afb4131faa5b7c80a7d005d2ce183bdbe7bb215e885ce5c3e",
+      "size": 15818
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0057",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4843516ffac7af3f7be76990e3f2f2bca5237d1e",
+        "path": "Source/suite/SuiteBar.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/SuiteBar.h",
+      "sha256": "319a2ad7709217c646000cd5947bf6097684cf26c7e39f844ab6e7dc157a86e2",
+      "size": 3629
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0058",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5f982a70dc039bf0db3eca62d6ebf4449a944ef3",
+        "path": "Source/suite/SuiteToolbar.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/SuiteToolbar.h",
+      "sha256": "9981626be9b354e5fd71b2cb612f2bdb381091b57b0aa7a5af662cada6cb0e97",
+      "size": 19717
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0059",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d86e9e438a7fb33e851b861dc75b8aa82e8a30d0",
+        "path": "Source/suite/WavDragButton.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/WavDragButton.h",
+      "sha256": "f9edb268a4168b78e05d51f45e63c47d81837c8161e7f4199eefd64151350496",
+      "size": 4894
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0060",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6512cf1a92c69c76dbd681d9998ddf6b8e038710",
+        "path": "Source/suite/WavFile.cpp",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/WavFile.cpp",
+      "sha256": "f8351783e0d521acb07c40b2d591b5c18345b0ea8da4cf3f7b81075fab8d0c37",
+      "size": 2709
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0061",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1f036f81e1954f638254768c99395647c17ea078",
+        "path": "Source/suite/WavFile.h",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "Source/suite/WavFile.h",
+      "sha256": "a251edff4b4b3ea3fba7e7b81c3633fd0fbc01dc296cdc0812b2e516be9feaa6",
+      "size": 265
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0064",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9d0a720e7b35652381fa4a42e81f1757b120a0e1",
+        "path": "cmake/OpenAMSuite.cmake",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250",
+      "size": 4964
+    }
+  ],
+  "fullProjectionId": "alan-effects-openKicker",
+  "fullSourceNar": "sha256-MergI8DJHPwg1nWQQOUXTrQTdVzPWzgMelrKD2on67o=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "681913e5ea7915383a7f5e5c738fda63bd9cfd82",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "assets/icon.png",
+      "sha256": "03c6cfb0aa259f9504a00b1268beea99d3f76129eb6a2580500b3330ab998ceb",
+      "size": 1507129
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "cf71e480a90b8999a675296ec3a14bab0509672c",
+        "path": "assets/kick-drum.svg",
+        "repository": "https://github.com/alanmarcero/openKicker",
+        "revision": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976"
+      },
+      "path": "assets/kick-drum.svg",
+      "sha256": "6a6ffe8d42b6aa7e0b501be7d3f6a673bfdddc4cb083c1fec5875e2486973ead",
+      "size": 631
+    }
+  ],
+  "projectionId": "alan-effects-openKicker-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-vWSywmrNd2gF72hzt9wVbslWZl4SHpHEEwidcuL2Gas="
+}

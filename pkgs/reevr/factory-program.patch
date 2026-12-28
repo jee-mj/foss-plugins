@@ -1,0 +1,90 @@
+REEV-R 1.4.0, native package only, 2026-12-27. Retain the explicit
+factory index, not the embedded XML's -1. A saved index is metadata,
+not permission to replace the saved parameters, patterns or IR.
+
+The last file is the private JUCE 8.0.18-security VST3 client. Separate
+host Program writes (including repeats) from controller cache updates.
+Do not apply to shared JUCE or to the original submodule.
+
+--- a/src/PluginProcessor.h
++++ b/src/PluginProcessor.h
+@@ -391,3 +391,4 @@
+ private:
++    void restoreState(const void* data, int sizeInBytes, int factoryIndex);
+     Pattern* patterns[12]; // audio process reverb patterns
+     Pattern* sendpatterns[12]; // audio process send patterns
+--- a/src/PluginProcessor.cpp
++++ b/src/PluginProcessor.cpp
+@@ -567,5 +567,5 @@
+ void REEVRAudioProcessor::setCurrentProgram (int index)
+ {
+-    if (currentProgram == index) return;
++    // A repeated selection can reset edits to the same program.
+     loadProgram(index);
+ }
+@@ -573,6 +573,5 @@
+ void REEVRAudioProcessor::loadProgram (int index)
+ {
+-    currentProgram = index;
+-    if (currentProgram == -1) return;
++    if (index < 0 || index >= getNumPrograms()) return;
+
+     auto data = BinaryData::init_xml;
+@@ -592,2 +591,2 @@
+-    setStateInformation(data, size);
++    restoreState(data, size, index);
+ }
+@@ -2049,4 +2048,9 @@
+ void REEVRAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
++{
++    restoreState(data, sizeInBytes, -1);
++}
++
++void REEVRAudioProcessor::restoreState(const void* data, int sizeInBytes, int factoryIndex)
+ {
+     if (sequencer->isOpen) {
+         sequencer->close();
+@@ -2066,5 +2070,6 @@
+     params.replaceState(state.getChild(0));
+     if (state.hasProperty("version")) {
+-        currentProgram = (int)state.getProperty("currentProgram");
++        // Only loadProgram supplies an index. Project state is authoritative otherwise.
++        currentProgram = factoryIndex >= 0 ? factoryIndex : (int)state.getProperty("currentProgram");
+         alwaysPlaying = (bool)state.getProperty("alwaysPlaying");
+         dualSmooth = (bool)state.getProperty("dualSmooth");
+--- a/libs/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp
++++ b/libs/JUCE/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp
+@@ -1041,9 +1041,9 @@
++        void selectProgram (Vst::ParamValue v)
++        {
++            owner.setCurrentProgram (getProgramValueFromNormalised (v));
++        }
++
+         bool setNormalized (Vst::ParamValue v) override
+         {
+-            const auto programValue = getProgramValueFromNormalised (v);
+-
+-            if (programValue != owner.getCurrentProgram())
+-                owner.setCurrentProgram (programValue);
+-
+             if (! approximatelyEqual (valueNormalized, v))
+             {
+@@ -1197,3 +1197,14 @@
++    // REEV-R: only an incoming Program request selects a factory state.
++    // Internal parameter feedback and setComponentState use the base setter.
++    tresult PLUGIN_API setParamNormalized (Vst::ParamID id, Vst::ParamValue value) override
++    {
++        if (! inSetState && audioProcessor != nullptr && id == audioProcessor->getProgramParamID())
++            if (auto* program = dynamic_cast<ProgramChangeParameter*> (getParameterObject (id)))
++                program->selectProgram (value);
++
++        return EditController::setParamNormalized (id, value);
++    }
++
+     tresult PLUGIN_API setComponentState (IBStream*) override
+     {
+         // As an IEditController member, the host should only call this from the message thread.
+@@ -1219,2 +1230,2 @@
+-                setParamNormalized (vstParamId, paramValue);
++                EditController::setParamNormalized (vstParamId, paramValue);
+             }

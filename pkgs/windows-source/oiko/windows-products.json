@@ -1,0 +1,5 @@
+{
+  "inton": {"name": "Oiko Inton", "clap": "audio.oiko.inton", "vst3": "5b4e8d4be8854764a6f82ecbd8430f68", "source": "plugins/inton/src/plugin.rs"},
+  "spectral-plugin": {"name": "Oiko Weft", "clap": "com.oikoaudio.weft", "vst3": "6fd2d5de42a34ea4a2fc89789764408e", "source": "plugins/weft/crates/spectral-plugin/src/lib.rs"},
+  "wow-plugin": {"name": "Oiko Wow", "clap": "com.oikoaudio.wow", "vst3": "728eae367e0a409a9b92eb5d9d591386", "source": "plugins/wow/crates/wow-plugin/src/lib.rs"}
+}

@@ -1,0 +1,11 @@
+--- a/src/ui/Look.cpp
++++ b/src/ui/Look.cpp
+@@ -384,7 +384,7 @@
+         p.applyTransform(AffineTransform::scale(sx, 1.0f));
+         return p;
+     };
+-    Path p = outline("OpenAM");
++    Path p = outline("FOSS");
+     const Path digits = outline("08");
+     // the sizes are final ones: the outline is smaller by the stroke
+     const float gap = 0.23f * cap + stroke, barX = p.getBounds().getRight() + gap;

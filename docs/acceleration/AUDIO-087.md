@@ -11,7 +11,7 @@ Pinned source: `a1exwang/wavelollies@05009e8fedcdb970ec31cae9bc668627d8b69dca`.
 - [Spectrogram/OpenGL implementation](https://github.com/a1exwang/wavelollies/blob/05009e8fedcdb970ec31cae9bc668627d8b69dca/Source/SpectrogramComponent.cpp)
 - [CMake test targets](https://github.com/a1exwang/wavelollies/blob/05009e8fedcdb970ec31cae9bc668627d8b69dca/Source/CMakeLists.txt)
 
-The inspected CMake file exposes DSP test executables, not a demonstrated complete Linux plugin build. Symbol-loading branches show source intent, not supported/validated platform artifacts. No neural backends/models are recorded. All campaign stages remain not-run, including graphics and host execution. No upstream test result is promoted.
+The inspected CMake file exposes DSP test executables, not a demonstrated complete Linux plugin build. Symbol-loading branches show source intent, not supported/validated platform artifacts. No neural backends/models are recorded. All validation stages remain not-run, including graphics and host execution. No upstream test result is promoted.
 
 Rights: preserve GPL-3.0 evidence; FFTW, JUCE and visualization dependencies retain separate obligations.
 

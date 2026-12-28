@@ -1,0 +1,336 @@
+diff --git a/plugins/m-mix/include/m_mix_core_types.hpp b/plugins/m-mix/include/m_mix_core_types.hpp
+index f663be0..f643c4b 100644
+--- a/plugins/m-mix/include/m_mix_core_types.hpp
++++ b/plugins/m-mix/include/m_mix_core_types.hpp
+@@ -10,6 +10,7 @@ namespace downspout::mmix {
+ inline constexpr int kMaxMidiMessageData = 4;
+ inline constexpr int kMaxScheduledMidiEvents = 2048;
+ inline constexpr int kHeldNoteCount = 16 * 128;
++inline constexpr int kMaxStopReleasesPerBlock = 128;
+ inline constexpr float kFadeMinFraction = 0.125f;
+ 
+ struct Parameters {
+@@ -65,6 +66,9 @@ struct EngineState {
+     double cycleOriginBar = 0.0;
+     double lastBarPos = 0.0;
+     std::array<std::uint8_t, kHeldNoteCount> heldNotes {};
++    // Late releases belonging to rolling notes already released on stop.
++    std::array<std::uint8_t, kHeldNoteCount> stoppedRetiredNotes {};
++    bool stopRetirementPending = false;
+ };
+ 
+ }  // namespace downspout::mmix
+diff --git a/plugins/m-mix/src/m_mix_engine.cpp b/plugins/m-mix/src/m_mix_engine.cpp
+index 75ced5a..ba12990 100644
+--- a/plugins/m-mix/src/m_mix_engine.cpp
++++ b/plugins/m-mix/src/m_mix_engine.cpp
+@@ -176,6 +176,60 @@ void releaseHeldNotes(EngineState& state, BlockResult& result, const std::uint32
+     }
+ }
+ 
++// Retire currently sounded notes at the transport boundary. Keep their
++// outstanding input-release counts only while stopped, so the stopped
++// MIDI-through path does not send a second release for the same old note.
++void retireHeldOnStop(EngineState& state, BlockResult& result) {
++    state.stopRetirementPending = false;
++    for (std::size_t i = 0; i < state.heldNotes.size(); ++i) {
++        auto& held = state.heldNotes[i];
++        auto& retired = state.stoppedRetiredNotes[i];
++        while (held != 0 && result.eventCount < kMaxStopReleasesPerBlock) {
++            ScheduledMidiEvent event {};
++            event.frame = 0;
++            event.size = 3;
++            event.data[0] = static_cast<std::uint8_t>(0x80 | (i / 128));
++            event.data[1] = static_cast<std::uint8_t>(i % 128);
++            appendMidi(result, event);
++            --held;
++            if (retired < 255)
++                ++retired;
++        }
++        // Do not silently forget releases if a dense stop exceeds one block's
++        // event capacity. Finish before admitting new output on the next call.
++        state.stopRetirementPending = state.stopRetirementPending || held != 0;
++    }
++}
++
++void processStoppedMidi(EngineState& state,
++                        BlockResult& result,
++                        const InputMidiEvent& input,
++                        const bool muted) {
++    if (isNoteOn(input)) {
++        if (muted)
++            return;
++        const std::size_t index = static_cast<std::size_t>(heldIndex(input));
++        // A newly played stopped note supersedes any retired note of the same
++        // MIDI channel/key. MIDI 1 does not uniquely identify overlapping notes.
++        if (result.eventCount < kMaxScheduledMidiEvents) {
++            state.stoppedRetiredNotes[index] = 0;
++            if (state.heldNotes[index] < 255)
++                ++state.heldNotes[index];
++        }
++    } else if (isNoteOff(input)) {
++        const std::size_t index = static_cast<std::size_t>(heldIndex(input));
++        if (state.heldNotes[index] != 0) {
++            if (!muted && result.eventCount < kMaxScheduledMidiEvents)
++                --state.heldNotes[index];
++        } else if (state.stoppedRetiredNotes[index] != 0) {
++            --state.stoppedRetiredNotes[index];
++            return;
++        }
++    }
++    if (!muted)
++        appendMidi(result, input);
++}
++
+ void processMidiEvent(EngineState& state,
+                       BlockResult& result,
+                       const InputMidiEvent& input,
+@@ -248,10 +302,14 @@ void activate(EngineState& state) {
+     state.cycleOriginBar = 0.0;
+     state.lastBarPos = 0.0;
+     state.heldNotes.fill(0);
++    state.stoppedRetiredNotes.fill(0);
++    state.stopRetirementPending = false;
+ }
+ 
+ void deactivate(EngineState& state) {
+     state.heldNotes.fill(0);
++    state.stoppedRetiredNotes.fill(0);
++    state.stopRetirementPending = false;
+     state.wasPlaying = false;
+     state.gateWasOpen = true;
+ }
+@@ -278,18 +336,23 @@ BlockResult processBlock(EngineState& state,
+                              sampleRate > 0.0;
+ 
+     if (!hostPlaying) {
+-        if (muted) {
+-            releaseHeldNotes(state, result, 0);
++        if (state.wasPlaying || muted || state.stopRetirementPending)
++            retireHeldOnStop(state, result);
++        if (state.stopRetirementPending) {
++            // Rare dense retirement: prioritize earlier held notes over new
++            // traffic until the bounded pending releases have drained.
++            result.overflow = midiEventCount != 0;
+             state.wasPlaying = false;
+-            state.gateWasOpen = false;
++            state.gateWasOpen = !muted;
+             return result;
+         }
+ 
+-        for (std::uint32_t i = 0; i < midiEventCount; ++i) {
+-            appendMidi(result, midiEvents[i]);
+-        }
++        // Keep stopped input monitoring intact while tracking actual new attacks.
++        // A late release of a retired rolling note is already accounted for.
++        for (std::uint32_t i = 0; i < midiEventCount; ++i)
++            processStoppedMidi(state, result, midiEvents[i], muted);
+         state.wasPlaying = false;
+-        state.gateWasOpen = true;
++        state.gateWasOpen = !muted;
+         return result;
+     }
+ 
+@@ -298,7 +361,16 @@ BlockResult processBlock(EngineState& state,
+     const double startBarPos = transport.bar + (transport.barBeat / transport.beatsPerBar);
+     const bool restart = !state.wasPlaying || (startBarPos + 1e-6 < state.lastBarPos);
+     if (restart) {
+-        releaseHeldNotes(state, result, 0);
++        if (!state.wasPlaying) {
++            retireHeldOnStop(state, result);
++            if (state.stopRetirementPending) {
++                result.overflow = midiEventCount != 0;
++                return result;
++            }
++        } else {
++            releaseHeldNotes(state, result, 0);
++        }
++        state.stoppedRetiredNotes.fill(0);
+         state.cycleOriginBar = startBarPos;
+         state.gateWasOpen = true;
+     }
+diff --git a/plugins/m-mix/tests/m_mix_core_tests.cpp b/plugins/m-mix/tests/m_mix_core_tests.cpp
+index 8d4808f..5eb6d8e 100644
+--- a/plugins/m-mix/tests/m_mix_core_tests.cpp
++++ b/plugins/m-mix/tests/m_mix_core_tests.cpp
+@@ -3,6 +3,8 @@
+ 
+ #include <cassert>
+ #include <cmath>
++#include <vector>
++#include <algorithm>
+ 
+ using namespace downspout::mmix;
+ 
+@@ -169,6 +171,158 @@ void gate_closure_releases_held_notes() {
+     assert(result.events[1].data[1] == 60);
+ }
+ 
++void stop_retires_rolling_notes_once() {
++    EngineState state {};
++    activate(state);
++    const auto parameters = stableParameters();
++    auto stopped = playingTransport();
++    stopped.playing = false;
++    const auto on = noteOn(0, 60, 90);
++    const auto off = noteOff(3, 60);
++    auto result = processBlock(state, parameters, playingTransport(), 4, 48000.0, &on, 1);
++    assert(result.eventCount == 1 && result.events[0].data[0] == 0x90 && !result.overflow);
++    result = processBlock(state, parameters, stopped, 4, 48000.0, nullptr, 0);
++    assert(result.eventCount == 1 && result.events[0].frame == 0 &&
++           result.events[0].data[0] == 0x80 && result.events[0].data[1] == 60);
++    result = processBlock(state, parameters, stopped, 4, 48000.0, &off, 1);
++    assert(result.eventCount == 0);
++    result = processBlock(state, parameters, playingTransport(), 4, 48000.0, nullptr, 0);
++    assert(result.eventCount == 0);
++}
++
++void stop_block_late_release_and_new_stopped_notes() {
++    EngineState state {};
++    activate(state);
++    const auto parameters = stableParameters();
++    auto stopped = playingTransport();
++    stopped.playing = false;
++    const auto old = noteOn(0, 60, 90);
++    (void)processBlock(state, parameters, playingTransport(), 4, 48000.0, &old, 1);
++    const InputMidiEvent events[] = {noteOff(0, 60), noteOn(1, 61, 70), noteOff(2, 61), noteOff(3, 62)};
++    auto result = processBlock(state, parameters, stopped, 4, 48000.0, events, 4);
++    assert(result.eventCount == 4 && !result.overflow);
++    assert(result.events[0].frame == 0 && result.events[0].data[1] == 60 && result.events[0].data[0] == 0x80);
++    // New stopped monitoring and unmatched ordinary off retain exact offset/data.
++    for (int i=1; i<4; ++i) {
++        assert(result.events[i].data == events[i].data && result.events[i].frame == events[i].frame);
++    }
++    result = processBlock(state, parameters, playingTransport(), 4, 48000.0, nullptr, 0);
++    assert(result.eventCount == 0);
++}
++
++void new_stopped_note_is_not_mistaken_for_retired_note() {
++    EngineState state {};
++    activate(state);
++    const auto parameters = stableParameters();
++    auto stopped = playingTransport(); stopped.playing = false;
++    const auto old = noteOn(0, 60);
++    (void)processBlock(state, parameters, playingTransport(), 4, 48000.0, &old, 1);
++    (void)processBlock(state, parameters, stopped, 4, 48000.0, nullptr, 0);
++    const InputMidiEvent events[] = {noteOn(0, 60), noteOff(1, 60)};
++    auto result = processBlock(state, parameters, stopped, 4, 48000.0, events, 2);
++    assert(result.eventCount == 2 && result.events[0].data[0] == 0x90 &&
++           result.events[1].data[0] == 0x80);
++    result = processBlock(state, parameters, playingTransport(), 4, 48000.0, nullptr, 0);
++    assert(result.eventCount == 0);
++
++    // A manual note still held at resume must not be stranded behind the gate.
++    (void)processBlock(state, parameters, stopped, 4, 48000.0, &old, 1);
++    result = processBlock(state, parameters, playingTransport(), 4, 48000.0, nullptr, 0);
++    assert(result.eventCount == 1 && result.events[0].data[0] == 0x80);
++    const auto off = noteOff(2, 60);
++    result = processBlock(state, parameters, playingTransport(), 4, 48000.0, &off, 1);
++    assert(result.eventCount == 0);
++}
++
++void muted_stop_and_channel_identity() {
++    EngineState state {};
++    activate(state);
++    auto parameters = stableParameters();
++    auto stopped = playingTransport(); stopped.playing = false;
++    auto on = noteOn(0, 60); on.data[0] = 0x93;
++    (void)processBlock(state, parameters, playingTransport(), 4, 48000.0, &on, 1);
++    parameters.mute = 1.0f;
++    auto result = processBlock(state, parameters, stopped, 4, 48000.0, nullptr, 0);
++    assert(result.eventCount == 1 && result.events[0].data[0] == 0x83);
++    parameters.mute = 0.0f;
++    auto off = noteOff(1, 60); off.data[0] = 0x93; // velocity-zero NoteOn release
++    auto other = noteOff(0, 60);
++    const InputMidiEvent events[] = {other, off};
++    result = processBlock(state, parameters, stopped, 4, 48000.0, events, 2);
++    assert(result.eventCount == 1 && result.events[0].data[0] == 0x80);
++    result = processBlock(state, parameters, playingTransport(), 4, 48000.0, nullptr, 0);
++    assert(result.eventCount == 0);
++}
++
++void dense_stop_drains_every_tracked_attack_bounded() {
++    EngineState state {}; activate(state);
++    auto parameters=stableParameters(); parameters.totalBars=1; parameters.division=1; parameters.steps=1;
++    const int rate=48000, frames=64;
++    auto transport=playingTransport();
++    for(int block=0; block<4; ++block) {
++        transport.barBeat=static_cast<double>(block*frames)/rate;
++        std::array<InputMidiEvent,512> inputs{};
++        for(int i=0;i<512;++i) {
++            const int key=block*512+i;
++            inputs[static_cast<std::size_t>(i)]=noteOn(0,static_cast<std::uint8_t>(key%128));
++            inputs[static_cast<std::size_t>(i)].data[0]=static_cast<std::uint8_t>(0x90 | (key/128));
++        }
++        auto result=processBlock(state,parameters,transport,frames,rate,inputs.data(),inputs.size());
++        assert(result.eventCount==512 && !result.overflow);
++    }
++    transport.barBeat=4.0*frames/rate;
++    const auto repeated=noteOn(0,0);
++    auto result=processBlock(state,parameters,transport,frames,rate,&repeated,1);
++    assert(result.eventCount==1 && !result.overflow);
++    transport.playing=false;
++    int offCount=0;
++    for(int block=0; block<32; ++block) {
++        result=processBlock(state,parameters,transport,frames,rate,nullptr,0);
++        assert(result.eventCount<=kMaxStopReleasesPerBlock && !result.overflow);
++        offCount+=result.eventCount;
++        if(!state.stopRetirementPending) break;
++    }
++    assert(offCount==2049 && !state.stopRetirementPending);
++    result=processBlock(state,parameters,transport,frames,rate,nullptr,0);
++    assert(result.eventCount==0);
++    transport.playing=true;transport.barBeat=0;
++    result=processBlock(state,parameters,transport,frames,rate,nullptr,0);
++    assert(result.eventCount==0);
++}
++
++void deterministic_four_of_eight_gate() {
++    constexpr int rate = 44100, slot = rate/4;
++    for (const int frames : {256,1024}) {
++        EngineState state {};
++        activate(state);
++        auto parameters=stableParameters();
++        parameters.totalBars=1; parameters.division=8; parameters.steps=4;
++        parameters.velocityFades=0;
++        int onCount=0, offCount=0;
++        for (int s=0; s<rate*8; s+=frames) {
++            auto transport=playingTransport(); transport.bpm=120;
++            const double barPos=static_cast<double>(s)/(rate*2);
++            transport.bar=std::floor(barPos); transport.barBeat=(barPos-transport.bar)*4;
++            std::vector<InputMidiEvent> input;
++            for (int i=0;i<32;++i) {
++                const int t=i*slot + slot/8, end=t+slot/16;
++                if(t>=s && t<s+frames) input.push_back(noteOn(t-s,60+i%2,80));
++                if(end>=s && end<s+frames) input.push_back(noteOff(end-s,60+i%2));
++            }
++            auto result=processBlock(state,parameters,transport,frames,rate,input.data(),input.size());
++            assert(!result.overflow);
++            for(int i=0;i<result.eventCount;++i) {
++                const auto& e=result.events[i];
++                assert(e.frame<static_cast<std::uint32_t>(frames));
++                assert(std::any_of(input.begin(),input.end(),[&](auto v){return e.frame==v.frame && e.data==v.data;}));
++                if(e.data[0]==0x90) ++onCount;
++                if(e.data[0]==0x80) ++offCount;
++            }
++        }
++        assert(onCount==16 && offCount==16);
++    }
++}
++
+ void serialization_round_trips_parameters() {
+     Parameters parameters = stableParameters();
+     parameters.fadeBars = 0.25f;
+@@ -193,6 +347,12 @@ int main() {
+     euclidean_fade_scales_note_velocity();
+     probabilistic_cut_can_close_gate();
+     gate_closure_releases_held_notes();
++    stop_retires_rolling_notes_once();
++    stop_block_late_release_and_new_stopped_notes();
++    new_stopped_note_is_not_mistaken_for_retired_note();
++    muted_stop_and_channel_identity();
++    dense_stop_drains_every_tracked_attack_bounded();
++    deterministic_four_of_eight_gate();
+     serialization_round_trips_parameters();
+     return 0;
+ }

@@ -8,7 +8,7 @@ Assessment: **complete; inference; background-job** (2026-10-17). This is source
 - ORT `v1.24.2` resolves via official API to [`058787ceead760166e3c50a0a4cba8a833a6f53f`](https://github.com/microsoft/onnxruntime/commit/058787ceead760166e3c50a0a4cba8a833a6f53f).
 - Model exporter/manifest inspected at [`d3edeb0fb0e48df544ce5ceb53e4478bba065e55`](https://github.com/tucktuckg00se/intersect-stem-models/commit/d3edeb0fb0e48df544ce5ceb53e4478bba065e55); model release `v0.1.0` resolves to `8095ac317787ad424ce5380b7d02f6d59cc50469`.
 
-Current source is not automatically the catalog's v0.17.0 binary. Provider releases permit asset replacement (`--clobber`); capture API asset digests rather than treating tags as immutable build provenance. Neither builder HEAD nor tag alone proves which workflow revision produced particular bytes.
+Source pins do not establish the identity of a v0.17.0 binary. Provider releases permit asset replacement (`--clobber`); capture API asset digests rather than treating tags as immutable build provenance. Neither builder HEAD nor tag alone proves which workflow revision produced particular bytes.
 
 ## Actual execution/build path
 [CMakeLists.txt](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/CMakeLists.txt) sets `INTERSECT_ORT_VERSION=1.24.2`, obtains headers (or accepts a header root), and dynamically loads runtime bundles instead of linking/shipping ORT in the plugin. macOS Intel stem separation is explicitly disabled; this does not disable the sampler itself.
@@ -25,7 +25,7 @@ Provider selection is real code:
 Provider availability comes from the active bundle's metadata, not proof that nodes ran on GPU. On provider-configuration failure, lines 644–650 set a warning and attempt CPU operation; this does not prove recovery from session construction, model execution or OOM failure. Source fallback differs from prose in stem-separation docs that suggests manual restart only. Profile node placement before accepting acceleration.
 
 ## Provider/platform matrix
-All records are **not-packaged**, with null package attributes/runtime IDs. CPU fallback is supported as a source path, not a campaign execution result.
+INTERSECT provider selectors are withheld, with no public package attribute. CPU fallback is supported as a source path, not a local execution result.
 
 | Platform / architecture | Route | Source assessment |
 | --- | --- | --- |
@@ -68,11 +68,11 @@ Original sources recorded by exporter:
 - Configuration: <https://huggingface.co/jarredou/BS-ROFO-SW-Fixed/resolve/main/BS-Rofo-SW-Fixed.yaml>; manifest hash `f9fada9f94e5ba2d2e4600196299459294bc5f532b314c209cc156ac63e4329b`.
 - Checkpoint: <https://huggingface.co/jarredou/BS-ROFO-SW-Fixed/resolve/main/BS-Rofo-SW-Fixed.ckpt>; manifest hash `24e7d35ee9c64415673d3fd33e06a67cac2c103c5df6267ba1576459c775916e`.
 
-Hugging Face source revision is not pinned by these `main` URLs. Model metadata API returned HTTP 401 during this research; no credentials or model download attempted. [Exporter LICENSE](https://github.com/tucktuckg00se/intersect-stem-models/blob/d3edeb0fb0e48df544ce5ceb53e4478bba065e55/LICENSE) is MIT for repository software, **not independent proof of checkpoint/training-data/exported-weight terms**. Missing model-term evidence is informational and a provenance follow-up, not a technical gate.
+Hugging Face source revision is not pinned by these main URLs; exact checkpoint provenance remains unresolved. [Exporter LICENSE](https://github.com/tucktuckg00se/intersect-stem-models/blob/d3edeb0fb0e48df544ce5ceb53e4478bba065e55/LICENSE) is MIT for repository software, **not independent proof of checkpoint/training-data/exported-weight terms**. Missing model-term evidence is a separate content acquisition and distribution gate.
 
-The plugin's [model download job](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/StemModelDownloadJob.cpp) accepts manifest override URLs and downloads on demand. [Runtime download job](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/OrtBundleDownloadJob.cpp) fetches a mutable latest manifest and activates a bundle. Record/pin selected artifacts during future integration; do not execute these download paths during evaluation.
+The plugin's [model download job](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/StemModelDownloadJob.cpp) accepts manifest override URLs and downloads on demand. [Runtime download job](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/OrtBundleDownloadJob.cpp) fetches a mutable latest manifest and activates a bundle. Any supported offline recipe must pin independently authorised inputs and disable automatic acquisition.
 
 ## Validation and next action
-Evaluation/build/load/model/provider/host are all **not-run**. AMD model/provider/host are **not-run-policy**: AMD hardware execution is deliberately outside this campaign, including native Windows AMD DirectML. No upstream build/repack/test claim is promoted into local verification.
+Evaluation/build/load/model/provider/host are all **not-run**. AMD model/provider/host are **not-run-policy**: AMD hardware execution is deliberately outside the documented validation scope, including native Windows AMD DirectML. No upstream build/repack/test claim is promoted into local verification.
 
-Next: reconcile plugin release/source, fixed runtime asset digests, ORT API/provider ABI, DirectML DLL version and model provenance; implement optional CPU-first/native variants only after the base package exists. Resolve CUDA and MIGraphX closures independently and keep Wine unknown until independent validation. Authorized later NVIDIA testing must establish actual graph-node placement and distinguish CPU fallback; background separation needs completion-time/VRAM/playback-impact measurement. No package exports, builds, archives, drivers or models were changed/acquired here.
+Next: reconcile plugin release/source, fixed runtime asset digests, ORT API/provider ABI, DirectML DLL version and model provenance; implement optional CPU-first/native variants only after the base package exists. Resolve CUDA and MIGraphX closures independently and keep Wine unknown until independent validation. Authorized later NVIDIA testing must establish actual graph-node placement and distinguish CPU fallback; background separation needs completion-time/VRAM/playback-impact measurement. No provider or model execution is qualified.

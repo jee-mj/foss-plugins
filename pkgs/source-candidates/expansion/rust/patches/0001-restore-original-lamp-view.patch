@@ -1,0 +1,150 @@
+--- a/plugins/amp/src/lamps.rs
++++ b/plugins/amp/src/lamps.rs
+@@ -115,3 +115,147 @@
+         now < self.lit_until
+     }
+ }
++
++/// The level a meter shows: a new peak at once, and then it falls. Belongs to the editor
++struct Ballistics {
++    db: f32,
++    at: f64,
++}
++
++impl Ballistics {
++    fn new() -> Self {
++        Self { db: LEVEL_MIN_DB, at: f64::NEG_INFINITY }
++    }
++
++    /// The level at `now` given the largest sample since the last time, in dBFS
++    fn follow(&mut self, peak: f32, now: f64) -> f32 {
++        let fallen =
++            if self.at.is_finite() { METER_FALL_DB_S * (now - self.at).max(0.0) } else { 0.0 };
++        let held = (self.db as f64 - fallen).max(LEVEL_MIN_DB as f64) as f32;
++        let heard = if peak > 0.0 { (20.0 * peak.log10()).max(LEVEL_MIN_DB) } else { LEVEL_MIN_DB };
++        self.db = held.max(heard);
++        self.at = now;
++        self.db
++    }
++}
++
++/// The two lamps and the two meters as the window shows them. Belongs to the editor
++pub struct LampView {
++    clip: ClipHold,
++    // What is drawn: whether the gate's lamp is lit, and the clip lamp
++    shown: (bool, bool),
++    shown_at: f64,
++    // The input and the output meter: how they fall, and the level that is drawn
++    levels: [Ballistics; 2],
++    shown_levels: [f32; 2],
++    levels_shown_at: f64,
++    // Reactive amp/cabinet animation envelopes driven by the output peak
++    anim: AmpActivity,
++    anim_at: f64,
++    anim_shown_at: f64,
++}
++
++impl LampView {
++    /// For a window that opens now: dark until it has looked
++    pub fn new(reading: &LampReading) -> Self {
++        // What was played while the window was closed is not news
++        reading.take_peaks();
++        Self {
++            clip: ClipHold::new(reading.clips()),
++            shown: (false, false),
++            shown_at: f64::NEG_INFINITY,
++            levels: [Ballistics::new(), Ballistics::new()],
++            shown_levels: [LEVEL_MIN_DB; 2],
++            levels_shown_at: f64::NEG_INFINITY,
++            anim: AmpActivity::IDLE,
++            anim_at: f64::NEG_INFINITY,
++            anim_shown_at: f64::NEG_INFINITY,
++        }
++    }
++
++    /// Looks at the reading at `now`, in the window's seconds. True when the lamps are no
++    /// longer as they were drawn and the window has to be painted again: 20 times a second
++    /// at most, however fast they change
++    pub fn look(&mut self, reading: &LampReading, gate_on: bool, now: f64) -> bool {
++        let lit = self.clip.lit(reading.clips(), now);
++        let seen = (gate_open(gate_on, reading.gate_gain()), lit);
++        let mut changed = seen != self.shown && now - self.shown_at >= REPAINT_S;
++        if changed {
++            self.shown = seen;
++            self.shown_at = now;
++        }
++
++        let (input, output) = reading.take_peaks();
++        let levels = [self.levels[0].follow(input, now), self.levels[1].follow(output, now)];
++        let moved = levels
++            .iter()
++            .zip(&self.shown_levels)
++            .any(|(&new, &old)| lit_level_lamps(new) != lit_level_lamps(old));
++        if moved && now - self.levels_shown_at >= METER_REPAINT_S {
++            self.shown_levels = levels;
++            self.levels_shown_at = now;
++            changed = true;
++        }
++
++        // Reactive amp/cabinet animation envelopes from the output peak
++        let dt = if self.anim_at.is_finite() { (now - self.anim_at).max(0.0) } else { 0.0 };
++        self.anim_at = now;
++        let peak = output.clamp(0.0, 1.0);
++        let was_active = self.anim.level > 0.0 || self.anim.punch > 0.0 || self.anim.thermal > 0.0;
++        if peak > self.anim.level {
++            self.anim.level = peak;
++        } else if dt > 0.0 {
++            self.anim.level *= (-dt as f32 * 6.0).exp();
++        }
++        if peak > self.anim.punch {
++            self.anim.punch = peak;
++        } else if dt > 0.0 {
++            self.anim.punch *= (-dt as f32 * 12.0).exp();
++        }
++        let target_thermal = (self.anim.level * 0.85 + self.anim.punch * 0.2).clamp(0.0, 1.0);
++        if target_thermal > self.anim.thermal {
++            self.anim.thermal += (target_thermal - self.anim.thermal) * (dt as f32 * 5.0).min(1.0);
++        } else if dt > 0.0 {
++            self.anim.thermal *= (-dt as f32 * 3.0).exp();
++        }
++        if self.anim.level < 0.005 {
++            self.anim.level = 0.0;
++        }
++        if self.anim.punch < 0.005 {
++            self.anim.punch = 0.0;
++        }
++        if self.anim.thermal < 0.005 {
++            self.anim.thermal = 0.0;
++        }
++        let is_active = self.anim.level > 0.0 || self.anim.punch > 0.0 || self.anim.thermal > 0.0;
++        if is_active {
++            self.anim.phase = (self.anim.phase + dt as f32 * 52.0) % std::f32::consts::TAU;
++        } else {
++            self.anim.phase = 0.0;
++        }
++        if (is_active || was_active) && now - self.anim_shown_at >= METER_REPAINT_S {
++            self.anim_shown_at = now;
++            changed = true;
++        }
++
++        changed
++    }
++
++    /// Live audio-driven animation state for the amp head and cabinet
++    pub fn amp_activity(&self) -> AmpActivity {
++        self.anim
++    }
++
++    /// The levels of the input and the output in dBFS as of the last look that asked for
++    /// a repaint
++    pub fn levels(&self) -> [f32; 2] {
++        self.shown_levels
++    }
++
++    /// Whether the gate's lamp and the clip lamp are lit, as of the last look that asked
++    /// for a repaint
++    pub fn shown(&self) -> (bool, bool) {
++        self.shown
++    }
++}
++

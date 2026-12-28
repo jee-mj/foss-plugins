@@ -22,4 +22,4 @@ do not establish Linux support or Wine execution.
 
 One non-neural vocal-chain component, empty backend/model/runtime collections.
 Reconcile source versus release and investigate CPU platform portability or the
-Windows/Wine route. All campaign validation stages were not run.
+Windows/Wine route. All validation stages were not run.

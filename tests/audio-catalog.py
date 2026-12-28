@@ -8,7 +8,7 @@ import unittest
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lib.catalog_acceleration import validation_errors
+from lib.catalog_acceleration import portable_catalog_errors, validation_errors
 
 
 PARSER = argparse.ArgumentParser(description=__doc__)
@@ -53,6 +53,7 @@ class AudioCatalogTests(unittest.TestCase):
         )
 
     def test_portable_references_and_required_evidence(self):
+        self.assertEqual(portable_catalog_errors(self.catalog), [])
         required = {
             "id", "repository", "upstream_url", "summary", "kind",
             "initial_proposed_target", "proposed_target", "platform_evidence",
@@ -71,7 +72,6 @@ class AudioCatalogTests(unittest.TestCase):
                     parsed = urlparse(url)
                     self.assertEqual(parsed.scheme, "https")
                     self.assertTrue(parsed.netloc)
-                self.assertNotIn("/home/kalki", json.dumps(entry))
                 self.assertIsInstance(entry["formats"], list)
                 for field in ("released", "documented_source"):
                     self.assertTrue(entry["platform_evidence"][field])

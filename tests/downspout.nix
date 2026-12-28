@@ -1,20 +1,43 @@
-{ runCommand, packageSet }:
+{ lib, runCommand, packageSet, python3 }:
 
-assert packageSet.freePackages ? downspout;
-assert packageSet.freePackages.downspout.pname == "downspout";
-assert packageSet.freePackages.downspout.version == "0.16.2";
-runCommand "foss-plugins-downspout-registration" {
+let
   downspout = packageSet.freePackages.downspout;
+in
+assert packageSet.freePackages ? downspout;
+assert downspout.pname == "downspout";
+assert downspout.version == "0.16.2";
+assert builtins.length downspout.bundles == 40 && lib.allUnique downspout.bundles;
+assert builtins.all (held: !(builtins.elem held downspout.bundles)
+  && builtins.elem "-DDOWNSPOUT_BUILD_${lib.toUpper held}=OFF" downspout.cmakeFlags
+) [ "campione" "sidecar" ];
+assert downspout.omittedBundles == [ "drift" "guardian" "e_mix" "tuney_vst" ];
+assert builtins.all (name: !(builtins.elem name downspout.bundles)) downspout.omittedBundles;
+assert builtins.all (switch: builtins.elem "-DDOWNSPOUT_BUILD_${switch}=OFF" downspout.cmakeFlags)
+  [ "DRIFT" "GUARDIAN" "EMIX" "TUNEY_VST" ];
+runCommand "foss-plugins-downspout-registration" {
+  inherit downspout;
+  nativeBuildInputs = [ python3 ];
 } ''
-  count=0
-  for bundle in "$downspout"/lib/vst3/*.vst3; do
-    test -d "$bundle"
-    name="''${bundle##*/}"
-    name="''${name%.vst3}"
-    test -s "$bundle/Contents/x86_64-linux/$name.so"
-    count=$((count + 1))
+  root="$downspout/lib/vst3"
+  for held in campione sidecar drift guardian e_mix tuney_vst; do
+    test ! -e "$root/$held.vst3"
+    test ! -L "$root/$held.vst3"
   done
-  test "$count" -eq 46
+  shopt -s nullglob dotglob globstar
+  entries=("$root"/*)
+  test "''${#entries[@]}" -eq 40
+  bundles=("$root"/**/*.vst3)
+  test "''${#bundles[@]}" -eq 40
+  for name in ${lib.escapeShellArgs downspout.bundles}; do
+    bundle="$root/$name.vst3"
+    binary="$bundle/Contents/x86_64-linux/$name.so"
+    test -d "$bundle" && test ! -L "$bundle" || exit 1
+    test -f "$binary" && test -s "$binary" && test ! -L "$binary" || exit 1
+  done
+  python3 ${../pkgs/downspout/drumgen-patterns.py} check ${../pkgs/downspout/drumgen-patterns.tsv} \
+    "$root/drumgen.vst3/Contents/Resources/patterns"
+  cmp ${../pkgs/downspout/drumgen-patterns-provenance.txt} \
+    "$downspout/share/doc/downspout/DrumGen-template-provenance.txt"
   test ! -e "$downspout/bin"
   test ! -e "$downspout/lib/clap"
   test ! -e "$downspout/lib/lv2"

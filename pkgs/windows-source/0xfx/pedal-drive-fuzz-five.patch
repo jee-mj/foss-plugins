@@ -1,0 +1,274 @@
+diff --git a/src/engine/internal/pedals.c b/src/engine/internal/pedals.c
+index 6dee00c..8967f7b 100644
+--- a/src/engine/internal/pedals.c
++++ b/src/engine/internal/pedals.c
+@@ -419,6 +419,219 @@ static void gold_drive_process(fx_pedal_instance_t *p, float *buf, int n, float
+     }
+ }
+
++/* Blues Grit, Orange Distortion, Metal Zone, Amp Box and Wraith Fuzz.
++ * The descriptor order is also the preset key / normalized knob order.
++ * Only these five cases use the filters, curves and state below. */
++typedef struct {
++    int count;
++    const char *name[6];
++    float initial[6];
++} drive_model_t;
++
++static const drive_model_t drive_models[] = {
++    [FX_PEDAL_BLUES_GRIT] = { 3, { "Drive", "Tone", "Level" },
++        { 0.3f, 0.5f, 0.6f } },
++    [FX_PEDAL_ORANGE_DIST] = { 3, { "Distortion", "Tone", "Level" },
++        { 0.4f, 0.5f, 0.5f } },
++    [FX_PEDAL_METAL_ZONE] = { 6, { "Gain", "Level", "Low", "Mid", "Mid Freq", "High" },
++        { 0.4f, 0.45f, 0.5f, 0.5f, 0.5f, 0.5f } },
++    [FX_PEDAL_AMP_BOX] = { 6, { "Gain", "Tight", "Bass", "Mid", "Treble", "Level" },
++        { 0.4f, 0.4f, 0.5f, 0.5f, 0.5f, 0.5f } },
++    [FX_PEDAL_WRAITH_FUZZ] = { 6, { "Fuzz", "Bias", "Edge", "Octave", "Gate", "Volume" },
++        { 0.4f, 0.5f, 0.5f, 0.0f, 0.2f, 0.5f } }
++};
++
++typedef struct { double band, low; } drive_filter_t;
++typedef struct { double in, out; } drive_clip_t;
++typedef struct {
++    double knob[6];
++    bool started;
++    drive_filter_t input, mid, tone;
++    drive_clip_t first, second;
++    double coupling, bass, treble, dc, envelope;
++} drive_state_t;
++
++static void drive_init(fx_pedal_instance_t *p) {
++    const drive_model_t *m = &drive_models[p->type];
++    for (int j = 0; j < m->count; ++j) p->params[j] = m->initial[j];
++    p->state = calloc(1, sizeof(drive_state_t));  /* ordinary pedal free; no suballocations */
++}
++
++static inline double drive_store(double x) {
++    return isfinite(x) && fabs(x) >= 1e-18 ? x : 0.0;
++}
++
++/* Trapezoidal integrators keep physical low/band histories when cutoff moves.
++ * Smooth the positive prewarped frequency, not a direct-form denominator. */
++static double drive_g(double hz, double sr) {
++    return tan(M_PI * fmin(hz / sr, 0.45));
++}
++
++static double drive_pole(double hz, double sr) {
++    double g = drive_g(hz, sr);
++    return g / (1.0 + g);
++}
++
++static inline double drive_lp(double *z, double x, double pole) {
++    double v = (x - *z) * pole;
++    double low = *z + v;
++    *z = drive_store(low + v);
++    return low;
++}
++
++typedef struct { double high, band, low; } drive_bands_t;
++
++static inline drive_bands_t drive_svf(drive_filter_t *s, double x, double g, double inv_q) {
++    double high = (x - (inv_q + g) * s->band - s->low) / (1.0 + g * (inv_q + g));
++    double band = s->band + g * high;
++    double low = s->low + g * band;
++    s->band = drive_store(band + g * high);
++    s->low = drive_store(low + g * band);
++    return (drive_bands_t){ high, band, low };
++}
++
++static inline double drive_input(drive_state_t *s, float sample, double g) {
++    double x = isfinite(sample) ? fmax(-4.0, fmin(4.0, sample)) : 0.0;
++    return drive_svf(&s->input, x, g, 1.41421356237).high;
++}
++
++static inline double drive_curve(double x, bool hard, double bias, double octave) {
++    if (hard) return fmax(-0.8, fmin(0.8, x));
++    /* bias = tanh(b). Evaluate tanh(x+b) - tanh(b) with exact zero at rest. */
++    double y = tanh(x);
++    y *= (1.0 - bias * bias) / (1.0 + bias * y);
++    return y + octave * (fabs(y) - y);
++}
++
++/* Evaluate each nonlinear stage at the midpoint and endpoint, then lowpass
++ * [1,2,1]/4 before returning to the original rate. Keep history across calls. */
++static inline double drive_clip(drive_clip_t *s, double x, bool hard, double bias, double octave) {
++    double mid = drive_curve(0.5 * (s->in + x), hard, bias, octave);
++    double end = drive_curve(x, hard, bias, octave);
++    double y = 0.25 * (s->out + 2.0 * mid + end);
++    s->in = drive_store(x);
++    s->out = drive_store(end);
++    return y;
++}
++
++static inline float drive_output(drive_state_t *s, double x, double dc, double level) {
++    /* Round off EQ boosts above the knee, leaving 0.2 headroom for DC
++     * removal (including rectifier offset). Bound transients before trim. */
++    const double knee = 0.65, span = 0.15;
++    double excess = fabs(x) - knee;
++    if (excess > 0.0) x = copysign(knee + span * excess / (span + excess), x);
++    x -= drive_lp(&s->dc, x, dc);
++    return (float)(level * fmax(-1.0, fmin(1.0, drive_store(x))));
++}
++
++static inline void drive_smooth(double *knob, const double *target, int count, double alpha) {
++    for (int j = 0; j < count; ++j) {
++        double d = target[j] - knob[j];
++        knob[j] = fabs(d) < 1e-9 ? target[j] : knob[j] + alpha * d;
++    }
++}
++
++static double drive_eq_amount(double db) {
++    return pow(10.0, db / 20.0) - 1.0;
++}
++
++static void drive_process(fx_pedal_instance_t *p, float *buf, int n, double sr) {
++    if (!buf || n <= 0) return;
++    drive_state_t *s = (drive_state_t *)p->state;
++    const drive_model_t *m = &drive_models[p->type];
++    double target[6] = {0};
++    for (int j = 0; j < m->count; ++j) {
++        double u = p->params[j];
++        target[j] = isfinite(u) ? fmax(0.0, fmin(1.0, u)) : m->initial[j];
++    }
++    if (!isfinite(sr) || sr < 8000.0 || sr > 384000.0) sr = 48000.0;
++    const double dc = drive_pole(12.0, sr);
++    /* Start at the actual preset. Subsequent changes glide with a 3 ms time constant. */
++    const double alpha = s->started ? 1.0 - exp(-1.0 / (0.003 * sr)) : 1.0;
++    s->started = true;
++    double *k = s->knob;
++
++    switch (p->type) {
++    case FX_PEDAL_BLUES_GRIT: {
++        const double hp = drive_g(100.0, sr), shelf = drive_pole(3200.0, sr);
++        target[1] = drive_eq_amount(-4.0 + 10.0 * target[1]);
++        for (int i = 0; i < n; ++i) {
++            drive_smooth(k, target, 3, alpha);
++            double x = drive_input(s, buf[i], hp) * (1.0 + 12.0 * k[0] * k[0]);
++            x = drive_clip(&s->first, x, false, tanh(0.08), 0.0);
++            x += k[1] * (x - drive_lp(&s->treble, x, shelf));
++            buf[i] = drive_output(s, x, dc, k[2]);
++        }
++        break;
++    }
++    case FX_PEDAL_ORANGE_DIST: {
++        const double hp = drive_g(150.0, sr), mid = drive_g(800.0, sr);
++        const double scoop = drive_eq_amount(-3.0);
++        target[1] = drive_g(1500.0 + 6500.0 * target[1], sr);
++        for (int i = 0; i < n; ++i) {
++            drive_smooth(k, target, 3, alpha);
++            double x = drive_input(s, buf[i], hp) * (2.0 + 28.0 * k[0] * k[0]);
++            x = drive_clip(&s->first, x, true, 0.0, 0.0);
++            x += scoop * drive_svf(&s->mid, x, mid, 1.0).band;
++            x = drive_svf(&s->tone, x, k[1], 1.41421356237).low;
++            buf[i] = drive_output(s, x, dc, k[2]);
++        }
++        break;
++    }
++    case FX_PEDAL_METAL_ZONE:
++    case FX_PEDAL_AMP_BOX: {
++        /* Metal: interstage bass cut and a movable mid. Amp Box: tighten the
++         * input BEFORE saturation, retain low end between stages, fixed mid. */
++        const bool metal = p->type == FX_PEDAL_METAL_ZONE;
++        const double hp = drive_g(110.0, sr), coupling = metal ? drive_pole(160.0, sr) : dc;
++        const double bass = drive_pole(metal ? 125.0 : 150.0, sr);
++        const double mid = drive_g(900.0, sr), treble = drive_pole(metal ? 4000.0 : 3500.0, sr);
++        const int high_knob = metal ? 5 : 4, level_knob = metal ? 1 : 5;
++        if (metal) target[4] = drive_g(250.0 * pow(12.0, target[4]), sr);
++        else target[1] = drive_g(50.0 + 170.0 * target[1], sr);
++        target[2] = drive_eq_amount(12.0 * (target[2] - 0.5));
++        target[3] = drive_eq_amount((metal ? 18.0 : 12.0) * (target[3] - 0.5));
++        target[high_knob] = drive_eq_amount(12.0 * (target[high_knob] - 0.5));
++        for (int i = 0; i < n; ++i) {
++            drive_smooth(k, target, 6, alpha);
++            double x = drive_input(s, buf[i], metal ? hp : k[1]);
++            x *= 1.0 + (metal ? 14.0 : 18.0) * k[0] * k[0];
++            x = drive_clip(&s->first, x, false, 0.0, 0.0);
++            x -= drive_lp(&s->coupling, x, coupling);
++            x *= metal ? 1.0 + 3.0 * k[0] : 2.0;
++            x = drive_clip(&s->second, x, false, 0.0, 0.0);
++            x += k[2] * drive_lp(&s->bass, x, bass);
++            x += k[3] * drive_svf(&s->mid, x, metal ? k[4] : mid, 1.0).band;
++            x += k[high_knob] * (x - drive_lp(&s->treble, x, treble));
++            buf[i] = drive_output(s, x, dc, k[level_knob]);
++        }
++        break;
++    }
++    case FX_PEDAL_WRAITH_FUZZ: {
++        const double hp = drive_g(80.0, sr);
++        const double attack = 1.0 - exp(-1.0 / (0.001 * sr));
++        const double release = 1.0 - exp(-1.0 / (0.030 * sr));
++        target[1] = tanh(0.3 * (target[1] - 0.5));
++        target[2] = drive_g(1200.0 + 5800.0 * target[2], sr);
++        for (int i = 0; i < n; ++i) {
++            drive_smooth(k, target, 6, alpha);
++            double x = drive_input(s, buf[i], hp);
++            /* Detect before gain so Fuzz doesn't also move the gate threshold. */
++            double d = fabs(x) - s->envelope;
++            s->envelope = drive_store(s->envelope + d * (d > 0.0 ? attack : release));
++            x *= 2.0 + 16.0 * k[0] * k[0];
++            x = drive_clip(&s->first, x, false, k[1], 0.5 * k[3]);
++            x = drive_svf(&s->tone, x, k[2], 1.41421356237).low;
++            double threshold = 0.03 * k[4], env2 = s->envelope * s->envelope;
++            if (threshold > 0.0) x *= env2 / (env2 + threshold * threshold);
++            buf[i] = drive_output(s, x, dc, k[5]);
++        }
++        break;
++    }
++    default: break;
++    }
++}
++
+ /* ══════════════════════════════════════════════════════════════════
+  * RODENT — op-amp hard clipping distortion
+  * Inspired by ProCo RAT-style circuits
+@@ -2428,6 +2641,11 @@ int fx_pedal_get_param_count(fx_pedal_type_t type) {
+     switch (type) {
+         case FX_PEDAL_JADE_DRIVE:    return 3;
+         case FX_PEDAL_GOLD_DRIVE:    return 3;
++        case FX_PEDAL_BLUES_GRIT:
++        case FX_PEDAL_ORANGE_DIST:
++        case FX_PEDAL_METAL_ZONE:
++        case FX_PEDAL_AMP_BOX:
++        case FX_PEDAL_WRAITH_FUZZ:   return drive_models[type].count;
+         case FX_PEDAL_RODENT:        return 3;
+         case FX_PEDAL_ECHO_DELAY:    return 4;
+         case FX_PEDAL_HALL_VERB:     return 3;
+@@ -2471,6 +2689,13 @@ const char *fx_pedal_get_param_name(fx_pedal_type_t type, int param) {
+         case FX_PEDAL_GOLD_DRIVE:
+             if (param < 3) return gold_drive_params[param];
+             break;
++        case FX_PEDAL_BLUES_GRIT:
++        case FX_PEDAL_ORANGE_DIST:
++        case FX_PEDAL_METAL_ZONE:
++        case FX_PEDAL_AMP_BOX:
++        case FX_PEDAL_WRAITH_FUZZ:
++            if (param < drive_models[type].count) return drive_models[type].name[param];
++            break;
+         case FX_PEDAL_RODENT:
+             if (param < 3) return rodent_params[param];
+             break;
+@@ -2582,6 +2807,11 @@ void fx_pedal_init_state(fx_pedal_instance_t *p, float sr) {
+     switch (p->type) {
+         case FX_PEDAL_JADE_DRIVE:    jade_drive_init(p, sr);    break;
+         case FX_PEDAL_GOLD_DRIVE:    gold_drive_init(p, sr);    break;
++        case FX_PEDAL_BLUES_GRIT:
++        case FX_PEDAL_ORANGE_DIST:
++        case FX_PEDAL_METAL_ZONE:
++        case FX_PEDAL_AMP_BOX:
++        case FX_PEDAL_WRAITH_FUZZ:   drive_init(p);             break;
+         case FX_PEDAL_RODENT:        rodent_init(p, sr);        break;
+         case FX_PEDAL_ECHO_DELAY:    echo_delay_init(p, sr);    break;
+         case FX_PEDAL_HALL_VERB:     hall_verb_init(p, sr);     break;
+@@ -2644,6 +2874,11 @@ void fx_pedal_process(fx_pedal_instance_t *p, float *buf, int n, float sr) {
+     switch (p->type) {
+         case FX_PEDAL_JADE_DRIVE:    jade_drive_process(p, buf, n, sr);    break;
+         case FX_PEDAL_GOLD_DRIVE:    gold_drive_process(p, buf, n, sr);    break;
++        case FX_PEDAL_BLUES_GRIT:
++        case FX_PEDAL_ORANGE_DIST:
++        case FX_PEDAL_METAL_ZONE:
++        case FX_PEDAL_AMP_BOX:
++        case FX_PEDAL_WRAITH_FUZZ:   drive_process(p, buf, n, sr);         break;
+         case FX_PEDAL_RODENT:        rodent_process(p, buf, n, sr);        break;
+         case FX_PEDAL_ECHO_DELAY:    echo_delay_process(p, buf, n, sr);    break;
+         case FX_PEDAL_HALL_VERB:     hall_verb_process(p, buf, n, sr);     break;

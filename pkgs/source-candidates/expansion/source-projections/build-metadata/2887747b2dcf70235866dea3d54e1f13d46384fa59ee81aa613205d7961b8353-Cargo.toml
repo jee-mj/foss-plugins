@@ -1,0 +1,116 @@
+[[example]]
+name = "backtrace"
+path = "examples/backtrace.rs"
+required-features = [ "std",]
+
+[[example]]
+name = "raw"
+path = "examples/raw.rs"
+required-features = [ "std",]
+
+[[test]]
+name = "accuracy"
+path = "tests/accuracy/main.rs"
+required-features = [ "std",]
+edition = "2021"
+
+[[test]]
+name = "concurrent-panics"
+path = "tests/concurrent-panics.rs"
+harness = false
+required-features = [ "std",]
+
+[[test]]
+name = "current-exe-mismatch"
+path = "tests/current-exe-mismatch.rs"
+harness = false
+required-features = [ "std",]
+
+[[test]]
+name = "long_fn_name"
+path = "tests/long_fn_name.rs"
+required-features = [ "std",]
+
+[[test]]
+name = "sgx-image-base"
+path = "tests/sgx-image-base.rs"
+
+[[test]]
+name = "skip_inner_frames"
+path = "tests/skip_inner_frames.rs"
+required-features = [ "std",]
+
+[[test]]
+name = "smoke"
+path = "tests/smoke.rs"
+required-features = [ "std",]
+edition = "2021"
+
+[[bench]]
+name = "benchmarks"
+path = "benches/benchmarks.rs"
+
+[package]
+edition = "2021"
+rust-version = "1.82.0"
+name = "backtrace"
+version = "0.3.76"
+authors = [ "The Rust Project Developers",]
+build = false
+exclude = [ "/ci/",]
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "A library to acquire a stack trace (backtrace) at runtime in a Rust program.\n"
+homepage = "https://github.com/rust-lang/backtrace-rs"
+documentation = "https://docs.rs/backtrace"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rust-lang/backtrace-rs"
+
+[features]
+coresymbolication = []
+dbghelp = []
+default = [ "std",]
+dl_iterate_phdr = []
+dladdr = []
+kernel32 = []
+libunwind = []
+ruzstd = []
+serialize-serde = []
+std = []
+unix-backtrace = []
+
+[lib]
+name = "backtrace"
+path = "src/lib.rs"
+
+[dependencies.cfg-if]
+version = "1.0"
+
+[dependencies.rustc-demangle]
+version = "0.1.24"
+
+[lints.rust]
+unexpected_cfgs = "allow"
+
+[target."cfg(any(windows, target_os = \"cygwin\"))".dependencies]
+
+[target."cfg(not(all(windows, target_env = \"msvc\", not(target_vendor = \"uwp\"))))".dependencies.addr2line]
+version = "0.25.0"
+default-features = false
+
+[target."cfg(not(all(windows, target_env = \"msvc\", not(target_vendor = \"uwp\"))))".dependencies.libc]
+version = "0.2.156"
+default-features = false
+
+[target."cfg(not(all(windows, target_env = \"msvc\", not(target_vendor = \"uwp\"))))".dependencies.miniz_oxide]
+version = "0.8"
+default-features = false
+
+[target."cfg(not(all(windows, target_env = \"msvc\", not(target_vendor = \"uwp\"))))".dependencies.object]
+version = "0.37.0"
+features = [ "read_core", "elf", "macho", "pe", "xcoff", "unaligned", "archive",]
+default-features = false

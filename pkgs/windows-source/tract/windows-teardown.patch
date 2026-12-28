@@ -1,0 +1,28 @@
+--- a/src/wrapper/vst3/view.rs
++++ b/src/wrapper/vst3/view.rs
+@@ -336,7 +336,9 @@
+         let mut editor_handle = self.editor_handle.write();
+-        if editor_handle.is_some() {
++        if let Some(detached) = editor_handle.take() {
+             self.inner.is_editor_open.store(false, Ordering::SeqCst);
+-            *editor_handle = None;
++            // Win32 destruction may synchronously re-enter the plug-in.
++            drop(editor_handle);
++            drop(detached);
+-
++
+             kResultOk
+         } else {
+--- a/src/wrapper/clap/wrapper.rs
++++ b/src/wrapper/clap/wrapper.rs
+@@ -2655,6 +2655,7 @@
+-        let mut editor_handle = wrapper.editor_handle.lock();
+-        if editor_handle.is_some() {
+-            *editor_handle = None;
++        // Release the non-reentrant mutex before dropping the window.
++        let detached = wrapper.editor_handle.lock().take();
++        if let Some(editor_handle) = detached {
++            drop(editor_handle);
+         } else {
+             nih_debug_assert_failure!("Tried destroying editor while the editor was not active");
+         }

@@ -13,7 +13,7 @@ The official recursive Git tree contains documentation, licenses, screenshots an
 
 These are upstream assessment evidence only. **Blocked reason:** actual audio-processing source and build/dependency graph are unavailable in the pinned official tree; therefore AI role and provider routes cannot be determined. No invented backend, package attribute, runtime pin or model source is recorded.
 
-All campaign stages remain not-run. No binaries, installers, source execution or model downloads were used to bypass this evidence gap.
+All validation stages remain not-run. No binaries, installers, source execution or model downloads were used to bypass this evidence gap.
 
 Rights: the catalog's Demo Personal Use License 1.2 restrictions on production, commercial use and redistribution remain explicit. Those restrictions are separate from this technical source-evidence blocker; missing licensing is not the blocker, and this report grants no rights.
 

@@ -1,0 +1,3365 @@
+{
+  "am08-scalar": [
+    {
+      "bytes": 4304,
+      "executable": false,
+      "originKind": "modified-upstream",
+      "path": "CMakeLists.txt",
+      "sha256": "d3858ba33600ecbab395f3adcee72ee9140b2e2fedd5db6448a3470cd7be91a5",
+      "upstream": {
+        "gitBlob": "ff70e5348c39385cd9866eadbdfb046d534d369b",
+        "path": "CMakeLists.txt",
+        "sha256": "7a49087ffd4b8e83a8f359a980a8f1004f4d340ceb60239e7cb0763cce896eb9"
+      }
+    },
+    {
+      "bytes": 536,
+      "executable": false,
+      "originKind": "local-scalar-projection",
+      "path": "DERIVATIVE-NOTICE.md",
+      "sha256": "5da368ec6260e8c6d5f01c91db77bb9860984dee2fa1be0cbb66b2f615ec276a"
+    },
+    {
+      "bytes": 16726,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "upstream": {
+        "gitBlob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+        "path": "LICENSE",
+        "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+      }
+    },
+    {
+      "bytes": 6069,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "README.md",
+      "sha256": "7e1e7fdc68e1a579dc6e26b07fb103857823e221b3d5b821054cdd611802f00f",
+      "upstream": {
+        "gitBlob": "51f85702b51bb9081ba7d0dcdabfa4de2c9b58f0",
+        "path": "README.md",
+        "sha256": "7e1e7fdc68e1a579dc6e26b07fb103857823e221b3d5b821054cdd611802f00f"
+      }
+    },
+    {
+      "bytes": 7,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "VERSION",
+      "sha256": "e892e5a6bf8447fc190e9de0f3d137179a620124f84e057cc0ca5ae95cb724a6",
+      "upstream": {
+        "gitBlob": "50c76ef872e5343637dbef90663be624b766269f",
+        "path": "VERSION",
+        "sha256": "e892e5a6bf8447fc190e9de0f3d137179a620124f84e057cc0ca5ae95cb724a6"
+      }
+    },
+    {
+      "bytes": 4964,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250",
+      "upstream": {
+        "gitBlob": "9d0a720e7b35652381fa4a42e81f1757b120a0e1",
+        "path": "cmake/OpenAMSuite.cmake",
+        "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250"
+      }
+    },
+    {
+      "bytes": 6780,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/AnalogUnison.h",
+      "sha256": "3fc5bd0579a060bd446d11b1ac59f55821fe4997647c81b32bc8f8bbd8b667b5",
+      "upstream": {
+        "gitBlob": "3668235535478219fdc6a1c7195daf95639a055b",
+        "path": "dsp/AnalogUnison.h",
+        "sha256": "3fc5bd0579a060bd446d11b1ac59f55821fe4997647c81b32bc8f8bbd8b667b5"
+      }
+    },
+    {
+      "bytes": 9484,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Dsp.h",
+      "sha256": "f1d07a96d2ee9bc0fe1af371351341488d7f42d71fd3185dc4d1bf5e9df48da1",
+      "upstream": {
+        "gitBlob": "4531376b9994cc8d904e9b4596c8267d91400ba0",
+        "path": "dsp/Dsp.h",
+        "sha256": "f1d07a96d2ee9bc0fe1af371351341488d7f42d71fd3185dc4d1bf5e9df48da1"
+      }
+    },
+    {
+      "bytes": 72055,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Engine.cpp",
+      "sha256": "f90fcba5d23f42257d56b449094319e2b93a6aa8672d88b2f2e6be0ef42ad308",
+      "upstream": {
+        "gitBlob": "412243c8700e5ab1fdf9c628f2687ec450c8c756",
+        "path": "dsp/Engine.cpp",
+        "sha256": "f90fcba5d23f42257d56b449094319e2b93a6aa8672d88b2f2e6be0ef42ad308"
+      }
+    },
+    {
+      "bytes": 9977,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Engine.h",
+      "sha256": "0912b576de63ee3e7ea0bffd364d40ebf9303b205bb98e4d19016beaa1f3b33d",
+      "upstream": {
+        "gitBlob": "8ffe1db61a32d378b1d544f8158b01199b11d81d",
+        "path": "dsp/Engine.h",
+        "sha256": "0912b576de63ee3e7ea0bffd364d40ebf9303b205bb98e4d19016beaa1f3b33d"
+      }
+    },
+    {
+      "bytes": 7192,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Fx.h",
+      "sha256": "d61e46ba0dbef3d923d9eaa4379972dd2cda821deb9cbb20649ea69aa19aac8e",
+      "upstream": {
+        "gitBlob": "7397b4ab78f039e918413ee2f9cbe0dc6449a7d8",
+        "path": "dsp/Fx.h",
+        "sha256": "d61e46ba0dbef3d923d9eaa4379972dd2cda821deb9cbb20649ea69aa19aac8e"
+      }
+    },
+    {
+      "bytes": 9923,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Params.cpp",
+      "sha256": "f9f6c655b2b447fd7d28b014ffb6f9946f4f880b993f7a2f054927177bec7eaf",
+      "upstream": {
+        "gitBlob": "60ee19ff96e4ebe461b05e83e4abf07cac1634fd",
+        "path": "dsp/Params.cpp",
+        "sha256": "f9f6c655b2b447fd7d28b014ffb6f9946f4f880b993f7a2f054927177bec7eaf"
+      }
+    },
+    {
+      "bytes": 4572,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Params.h",
+      "sha256": "89e54927ea2517b7275fb8f28cc6becc4e2aeb219d77a30f9fee75b746590ff5",
+      "upstream": {
+        "gitBlob": "0dda8d127bd02322e30adafede53fc4aadb41107",
+        "path": "dsp/Params.h",
+        "sha256": "89e54927ea2517b7275fb8f28cc6becc4e2aeb219d77a30f9fee75b746590ff5"
+      }
+    },
+    {
+      "bytes": 1787,
+      "executable": false,
+      "originKind": "modified-upstream",
+      "path": "dsp/Presets.cpp",
+      "sha256": "9afda6e16c3f1d516b122f619cf4d9c8c7a3d20b5f0ed8c84e88dc145f60e61c",
+      "upstream": {
+        "gitBlob": "56185d230e29d6fa9f9ba6ca1349e367ab3c57d6",
+        "path": "dsp/Presets.cpp",
+        "sha256": "1b52dbca5a0143938f9107f463aa44c59b23c3e92caf53bfcda45c08e35ceb7b"
+      }
+    },
+    {
+      "bytes": 478,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Presets.h",
+      "sha256": "74b393afbb25e62e18acf912e4b9f8957806b48cbb04e05649145482f17f12da",
+      "upstream": {
+        "gitBlob": "398931b69479806fac07110c72e76179510be255",
+        "path": "dsp/Presets.h",
+        "sha256": "74b393afbb25e62e18acf912e4b9f8957806b48cbb04e05649145482f17f12da"
+      }
+    },
+    {
+      "bytes": 5756,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Prm.cpp",
+      "sha256": "93232621b54828e081ac818aa7d4cd14a5dcc5f2b595889b4d0aa08fe1d2db85",
+      "upstream": {
+        "gitBlob": "4d61137b89f701a1cd4ef6c2e5c408ad86efd19a",
+        "path": "dsp/Prm.cpp",
+        "sha256": "93232621b54828e081ac818aa7d4cd14a5dcc5f2b595889b4d0aa08fe1d2db85"
+      }
+    },
+    {
+      "bytes": 1247,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Prm.h",
+      "sha256": "17c38c0fdcc389fc65694f05fbc2fc19ac98664bbafbe659a46803f3152e08e2",
+      "upstream": {
+        "gitBlob": "5ed611104761243111b67da94bebdafbca9a06f1",
+        "path": "dsp/Prm.h",
+        "sha256": "17c38c0fdcc389fc65694f05fbc2fc19ac98664bbafbe659a46803f3152e08e2"
+      }
+    },
+    {
+      "bytes": 70611,
+      "executable": false,
+      "originKind": "local-scalar-projection",
+      "path": "dsp/ScalarFactoryData.inc",
+      "sha256": "0f0a2897087ad1856be19842bf099916170d866081e4328cf4ce581bb3c36a57"
+    },
+    {
+      "bytes": 186648,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/ArchivoCondensed-Bold.ttf",
+      "sha256": "8e2e9499adb31d79a5f50079c4a350dc4083f16a9b4826a3f464eebbfdcf7fc3",
+      "upstream": {
+        "gitBlob": "d48a5fa02c5a6185a1dac63a0a1f5421eb136be4",
+        "path": "fonts/ArchivoCondensed-Bold.ttf",
+        "sha256": "8e2e9499adb31d79a5f50079c4a350dc4083f16a9b4826a3f464eebbfdcf7fc3"
+      }
+    },
+    {
+      "bytes": 190508,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/ArchivoSemiCondensed-Bold.ttf",
+      "sha256": "ed002e0a86cfd2fb1d04c9e204b412b5056ec62a9dc8b86e03325ad2fbfe6219",
+      "upstream": {
+        "gitBlob": "bd8ad806d422b4db26aee40a4481e5aafd0c99f0",
+        "path": "fonts/ArchivoSemiCondensed-Bold.ttf",
+        "sha256": "ed002e0a86cfd2fb1d04c9e204b412b5056ec62a9dc8b86e03325ad2fbfe6219"
+      }
+    },
+    {
+      "bytes": 64344,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/Michroma-Regular.ttf",
+      "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87",
+      "upstream": {
+        "gitBlob": "59e8c534349962143f45b48152f80524fe9045bc",
+        "path": "fonts/Michroma-Regular.ttf",
+        "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87"
+      }
+    },
+    {
+      "bytes": 4388,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/OFL-Archivo.txt",
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "upstream": {
+        "gitBlob": "8597481ebc941863ab228e79ea4305507cd73cc6",
+        "path": "fonts/OFL-Archivo.txt",
+        "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b"
+      }
+    },
+    {
+      "bytes": 4395,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/OFL-Michroma.txt",
+      "sha256": "33c39ce59a45bfb0dae3280e98bdb46be59d6d68efc62d4dc5fae90a26d2f393",
+      "upstream": {
+        "gitBlob": "2d0610cd97822b7b638c99f6e089ce664954de00",
+        "path": "fonts/OFL-Michroma.txt",
+        "sha256": "33c39ce59a45bfb0dae3280e98bdb46be59d6d68efc62d4dc5fae90a26d2f393"
+      }
+    },
+    {
+      "bytes": 998,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH1.PRM",
+      "sha256": "10e6320831283c93c1511f40bdbf4e41f684d9b5a737e08d04a07fb0e056d56b",
+      "upstream": {
+        "gitBlob": "32ca6fcfaf90ecd9771d2ee106aeaf897f07c703",
+        "path": "patches/JP08_PATCH1.PRM",
+        "sha256": "10e6320831283c93c1511f40bdbf4e41f684d9b5a737e08d04a07fb0e056d56b"
+      }
+    },
+    {
+      "bytes": 998,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH10.PRM",
+      "sha256": "96dd8d769e58059c869f34a16968a8b307849707d709cc74191dfe37181a6911",
+      "upstream": {
+        "gitBlob": "eb5b7198283df1ea5179e9a54de0fac8dd3f2a78",
+        "path": "patches/JP08_PATCH10.PRM",
+        "sha256": "96dd8d769e58059c869f34a16968a8b307849707d709cc74191dfe37181a6911"
+      }
+    },
+    {
+      "bytes": 991,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH11.PRM",
+      "sha256": "8212a71974982c1431bda62e339cfe668bdc113de4f422fe93ef1b7692ac2bb6",
+      "upstream": {
+        "gitBlob": "6609c5e1ddac8d01df6585906d8a443041857341",
+        "path": "patches/JP08_PATCH11.PRM",
+        "sha256": "8212a71974982c1431bda62e339cfe668bdc113de4f422fe93ef1b7692ac2bb6"
+      }
+    },
+    {
+      "bytes": 1001,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH12.PRM",
+      "sha256": "7f0adf2ae3a464c06b68b5e62765f61f6792de02a771a1a846340cb5c7a94c21",
+      "upstream": {
+        "gitBlob": "61d7aa96906f9f06ad97e6a876c292a5f19d55b7",
+        "path": "patches/JP08_PATCH12.PRM",
+        "sha256": "7f0adf2ae3a464c06b68b5e62765f61f6792de02a771a1a846340cb5c7a94c21"
+      }
+    },
+    {
+      "bytes": 1000,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH13.PRM",
+      "sha256": "c2061f271d753ea670c10f5819a7be87f50db2613470876b5610a82810be7628",
+      "upstream": {
+        "gitBlob": "e029c866df032d69724fcaa4c151168a98f9040c",
+        "path": "patches/JP08_PATCH13.PRM",
+        "sha256": "c2061f271d753ea670c10f5819a7be87f50db2613470876b5610a82810be7628"
+      }
+    },
+    {
+      "bytes": 997,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH14.PRM",
+      "sha256": "759d6bb9e37d50321f0fe8aa1e5b62925a38ac6fafe42a6bcedc9dab1c216804",
+      "upstream": {
+        "gitBlob": "98d66f0ddf5780583cb485e3bfe9ea90f0b97a64",
+        "path": "patches/JP08_PATCH14.PRM",
+        "sha256": "759d6bb9e37d50321f0fe8aa1e5b62925a38ac6fafe42a6bcedc9dab1c216804"
+      }
+    },
+    {
+      "bytes": 993,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH15.PRM",
+      "sha256": "4fceb88ec630246fad91c7f100e4e6b5df56370b0843ab51fd305508a1f3c604",
+      "upstream": {
+        "gitBlob": "4da42f9b5a03a329e3d2aa122d11880f9b057667",
+        "path": "patches/JP08_PATCH15.PRM",
+        "sha256": "4fceb88ec630246fad91c7f100e4e6b5df56370b0843ab51fd305508a1f3c604"
+      }
+    },
+    {
+      "bytes": 998,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH16.PRM",
+      "sha256": "5984d1f4eecfacf4abb54f9603228ee7496c480595afe213d8f1487965f12243",
+      "upstream": {
+        "gitBlob": "4ba4b98e36704dbfa2933b28f275d725e070ce5b",
+        "path": "patches/JP08_PATCH16.PRM",
+        "sha256": "5984d1f4eecfacf4abb54f9603228ee7496c480595afe213d8f1487965f12243"
+      }
+    },
+    {
+      "bytes": 1004,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH17.PRM",
+      "sha256": "654575536c833ba543aca8752bff4586e3aafffe03b077bb1914bb96c8142e91",
+      "upstream": {
+        "gitBlob": "ebcc627aa43e94b911fc239a582fc8df86cac4ab",
+        "path": "patches/JP08_PATCH17.PRM",
+        "sha256": "654575536c833ba543aca8752bff4586e3aafffe03b077bb1914bb96c8142e91"
+      }
+    },
+    {
+      "bytes": 999,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH18.PRM",
+      "sha256": "9011877f52dc4912f5273683df318e0bb3bcb84b0c08af920ea58fdb1ab1e64a",
+      "upstream": {
+        "gitBlob": "1dc421090c1c8b01818fd9fe3277071c3024e56c",
+        "path": "patches/JP08_PATCH18.PRM",
+        "sha256": "9011877f52dc4912f5273683df318e0bb3bcb84b0c08af920ea58fdb1ab1e64a"
+      }
+    },
+    {
+      "bytes": 1000,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH19.PRM",
+      "sha256": "d76c51823ec0715a5348829a336c3e1f1307f04c321b17cb7da61cc25697fa66",
+      "upstream": {
+        "gitBlob": "3f67e493bd0cb6a378181a82c33274853d54d53e",
+        "path": "patches/JP08_PATCH19.PRM",
+        "sha256": "d76c51823ec0715a5348829a336c3e1f1307f04c321b17cb7da61cc25697fa66"
+      }
+    },
+    {
+      "bytes": 995,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH2.PRM",
+      "sha256": "23ac58b872488b8a336ec45063e9843d62e44e809be4b4a070390a2750efe6b8",
+      "upstream": {
+        "gitBlob": "eea73257b451b68718e1eb2d081449e049d562ee",
+        "path": "patches/JP08_PATCH2.PRM",
+        "sha256": "23ac58b872488b8a336ec45063e9843d62e44e809be4b4a070390a2750efe6b8"
+      }
+    },
+    {
+      "bytes": 1007,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH20.PRM",
+      "sha256": "0ce047b9e66c40aaae8405b0e34f6470cdd5a1ea8d351b13e19317290ca5c64c",
+      "upstream": {
+        "gitBlob": "1e291044e1dc6675b5b3db18492bbd837a7af92b",
+        "path": "patches/JP08_PATCH20.PRM",
+        "sha256": "0ce047b9e66c40aaae8405b0e34f6470cdd5a1ea8d351b13e19317290ca5c64c"
+      }
+    },
+    {
+      "bytes": 1004,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH21.PRM",
+      "sha256": "a05c97c260c7ee06533867c8acdae5b4ec5d78b834694ca34a13ec2bad42c0f5",
+      "upstream": {
+        "gitBlob": "05433892fedebdf29fa913c8f339016130a294c8",
+        "path": "patches/JP08_PATCH21.PRM",
+        "sha256": "a05c97c260c7ee06533867c8acdae5b4ec5d78b834694ca34a13ec2bad42c0f5"
+      }
+    },
+    {
+      "bytes": 1003,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH22.PRM",
+      "sha256": "a3095944bc591f4cd1982dc55ce9cd3fe2e78ccd4112d4d2eec43c24e4c1649d",
+      "upstream": {
+        "gitBlob": "7a2e03ad2bec52c93bd856536185a850bf876b53",
+        "path": "patches/JP08_PATCH22.PRM",
+        "sha256": "a3095944bc591f4cd1982dc55ce9cd3fe2e78ccd4112d4d2eec43c24e4c1649d"
+      }
+    },
+    {
+      "bytes": 1003,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH23.PRM",
+      "sha256": "0b61f6e7ee0a9b61c819217281be337f55f1c99cffe2f57bdb972bd9c61ded8e",
+      "upstream": {
+        "gitBlob": "356bdd5567afd73905b32923cb123e94ec8cb497",
+        "path": "patches/JP08_PATCH23.PRM",
+        "sha256": "0b61f6e7ee0a9b61c819217281be337f55f1c99cffe2f57bdb972bd9c61ded8e"
+      }
+    },
+    {
+      "bytes": 1002,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH24.PRM",
+      "sha256": "4620d0175811d08eaca4245e508696f8022707a59579f43e53f30f23abb43e3d",
+      "upstream": {
+        "gitBlob": "024b514b1b407a334a4cc0a7714e2081849db9d6",
+        "path": "patches/JP08_PATCH24.PRM",
+        "sha256": "4620d0175811d08eaca4245e508696f8022707a59579f43e53f30f23abb43e3d"
+      }
+    },
+    {
+      "bytes": 1001,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH25.PRM",
+      "sha256": "c15408ea281523883c2a6a0516d3443c72481845bbb5f7097275a17a01fb28b1",
+      "upstream": {
+        "gitBlob": "936df06ce08eea84f968d1744e13986de8384c0f",
+        "path": "patches/JP08_PATCH25.PRM",
+        "sha256": "c15408ea281523883c2a6a0516d3443c72481845bbb5f7097275a17a01fb28b1"
+      }
+    },
+    {
+      "bytes": 1002,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH26.PRM",
+      "sha256": "9bbee5f9dc7989953bda42ee1790e2cf9174110ee908f8e9a8db57db46e71b7e",
+      "upstream": {
+        "gitBlob": "3644747236897a8f6ca49aefdfa183f931872cbd",
+        "path": "patches/JP08_PATCH26.PRM",
+        "sha256": "9bbee5f9dc7989953bda42ee1790e2cf9174110ee908f8e9a8db57db46e71b7e"
+      }
+    },
+    {
+      "bytes": 997,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH27.PRM",
+      "sha256": "62613fcff9568dea5b53fe4541fac125bfb9159917e6dcae5e702d26834d5e68",
+      "upstream": {
+        "gitBlob": "2367d49bf01cb43f7915259b12281cb133872ada",
+        "path": "patches/JP08_PATCH27.PRM",
+        "sha256": "62613fcff9568dea5b53fe4541fac125bfb9159917e6dcae5e702d26834d5e68"
+      }
+    },
+    {
+      "bytes": 1001,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH28.PRM",
+      "sha256": "8d669b44b5ba757facdb43c5f4b39885c138f9ab077d029f2a7e057081e4f7f6",
+      "upstream": {
+        "gitBlob": "0c838d671e528752ee7e4ae1e043e0b33883461d",
+        "path": "patches/JP08_PATCH28.PRM",
+        "sha256": "8d669b44b5ba757facdb43c5f4b39885c138f9ab077d029f2a7e057081e4f7f6"
+      }
+    },
+    {
+      "bytes": 996,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH29.PRM",
+      "sha256": "c92809744e03b4b00b6444dc94a797bf4565b83872e5e33982095bcedc32c9e0",
+      "upstream": {
+        "gitBlob": "ed12cb235a639b2a4a89ec54db0ab7082aa05005",
+        "path": "patches/JP08_PATCH29.PRM",
+        "sha256": "c92809744e03b4b00b6444dc94a797bf4565b83872e5e33982095bcedc32c9e0"
+      }
+    },
+    {
+      "bytes": 996,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH3.PRM",
+      "sha256": "dadc079ee9369300b34b4f2c8298ba743c42cde341c25b133829b7d4910983ae",
+      "upstream": {
+        "gitBlob": "9c932f122e56319cc102ce30db9e2c6a30fc509e",
+        "path": "patches/JP08_PATCH3.PRM",
+        "sha256": "dadc079ee9369300b34b4f2c8298ba743c42cde341c25b133829b7d4910983ae"
+      }
+    },
+    {
+      "bytes": 997,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH30.PRM",
+      "sha256": "65f46e457fe5ddbb608a9cb5f4ab282471b31fe66d34b968568e80b6eac019e0",
+      "upstream": {
+        "gitBlob": "888199542888c1e0e555fe7c77ea5e48460192d6",
+        "path": "patches/JP08_PATCH30.PRM",
+        "sha256": "65f46e457fe5ddbb608a9cb5f4ab282471b31fe66d34b968568e80b6eac019e0"
+      }
+    },
+    {
+      "bytes": 999,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH31.PRM",
+      "sha256": "f3791156d4d390acee1c6dd544fe75b76d8dce4195b665d64fd89ce3b1ed8a37",
+      "upstream": {
+        "gitBlob": "e13b5c5a1e5d855a4a262d82c7f66a2848de2dfd",
+        "path": "patches/JP08_PATCH31.PRM",
+        "sha256": "f3791156d4d390acee1c6dd544fe75b76d8dce4195b665d64fd89ce3b1ed8a37"
+      }
+    },
+    {
+      "bytes": 999,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH32.PRM",
+      "sha256": "89b95bf9268892ed72befef344833e508cf505c6038f39398337b6e208acec51",
+      "upstream": {
+        "gitBlob": "7c174cad24f9433b1c2410d6d85319eeed70fc17",
+        "path": "patches/JP08_PATCH32.PRM",
+        "sha256": "89b95bf9268892ed72befef344833e508cf505c6038f39398337b6e208acec51"
+      }
+    },
+    {
+      "bytes": 1006,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH33.PRM",
+      "sha256": "df40dc83346a859c08d43f3fbf5323f9fa8bc72d08f27ae46008761f68aae89d",
+      "upstream": {
+        "gitBlob": "2751989f2083fd6f7f9794146dfb194082203948",
+        "path": "patches/JP08_PATCH33.PRM",
+        "sha256": "df40dc83346a859c08d43f3fbf5323f9fa8bc72d08f27ae46008761f68aae89d"
+      }
+    },
+    {
+      "bytes": 1003,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH34.PRM",
+      "sha256": "32803a65745f709ce5646314207847ffcdc132c072d759316487e40b06b04b04",
+      "upstream": {
+        "gitBlob": "b46bf0de47529378efb6a56d4bfbb8e34ca8af44",
+        "path": "patches/JP08_PATCH34.PRM",
+        "sha256": "32803a65745f709ce5646314207847ffcdc132c072d759316487e40b06b04b04"
+      }
+    },
+    {
+      "bytes": 1002,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH35.PRM",
+      "sha256": "f5d2cd95d3f79be33d539acbead43b0b16c90cea2598769dd01e02917ec9fea3",
+      "upstream": {
+        "gitBlob": "ef1cdc478bc85d2797529b29ee102ca98248cd56",
+        "path": "patches/JP08_PATCH35.PRM",
+        "sha256": "f5d2cd95d3f79be33d539acbead43b0b16c90cea2598769dd01e02917ec9fea3"
+      }
+    },
+    {
+      "bytes": 1001,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH36.PRM",
+      "sha256": "303c58311cedfdbdde00c21b9f39a11829d19891119ad94ca0379dc829888794",
+      "upstream": {
+        "gitBlob": "f12e8750bff09cb3fa004eb9d93352b09850fe1d",
+        "path": "patches/JP08_PATCH36.PRM",
+        "sha256": "303c58311cedfdbdde00c21b9f39a11829d19891119ad94ca0379dc829888794"
+      }
+    },
+    {
+      "bytes": 1008,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH37.PRM",
+      "sha256": "5679fbd9f71ab86516253afea8af7b625095213d57c8efeff46ad36660e812dd",
+      "upstream": {
+        "gitBlob": "57a33310e89a46fe1759f7b76ed52cb3cb6a290a",
+        "path": "patches/JP08_PATCH37.PRM",
+        "sha256": "5679fbd9f71ab86516253afea8af7b625095213d57c8efeff46ad36660e812dd"
+      }
+    },
+    {
+      "bytes": 1000,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH38.PRM",
+      "sha256": "eb31f45dd3a35dd23cbf61a614e333c1b7ff29719e5415330721df67e52dfddb",
+      "upstream": {
+        "gitBlob": "de41d0cf60471decd33780f4828b69228978c53a",
+        "path": "patches/JP08_PATCH38.PRM",
+        "sha256": "eb31f45dd3a35dd23cbf61a614e333c1b7ff29719e5415330721df67e52dfddb"
+      }
+    },
+    {
+      "bytes": 999,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH39.PRM",
+      "sha256": "f8553514a4b39971f79546ce1cfa89ac28debfc12fba209cbb2260fc2e5f405e",
+      "upstream": {
+        "gitBlob": "91d4d90b289471e6476560113d94e2f4a8c401a6",
+        "path": "patches/JP08_PATCH39.PRM",
+        "sha256": "f8553514a4b39971f79546ce1cfa89ac28debfc12fba209cbb2260fc2e5f405e"
+      }
+    },
+    {
+      "bytes": 995,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH4.PRM",
+      "sha256": "1e29524b7feef71ab3cb1a715e0ef554d2cc0ed9cc44a64798bc4605563e4991",
+      "upstream": {
+        "gitBlob": "f10d0e036019f48eaa783531d4416931574010d5",
+        "path": "patches/JP08_PATCH4.PRM",
+        "sha256": "1e29524b7feef71ab3cb1a715e0ef554d2cc0ed9cc44a64798bc4605563e4991"
+      }
+    },
+    {
+      "bytes": 1006,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH40.PRM",
+      "sha256": "d3eb7675ad02d408bffc93e8535146c22790c4db809a84fee9f4cfd8a1c6505f",
+      "upstream": {
+        "gitBlob": "c8c736d55fb13fe2a4597c47a1d8ecc05b792d3c",
+        "path": "patches/JP08_PATCH40.PRM",
+        "sha256": "d3eb7675ad02d408bffc93e8535146c22790c4db809a84fee9f4cfd8a1c6505f"
+      }
+    },
+    {
+      "bytes": 1005,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH41.PRM",
+      "sha256": "570f8ac1c97eabbb6029677470418ada131061e9d9ac33467a8a7940cab7a08f",
+      "upstream": {
+        "gitBlob": "1589e6c915bb07d0702a6c98a7ac993efb2b9861",
+        "path": "patches/JP08_PATCH41.PRM",
+        "sha256": "570f8ac1c97eabbb6029677470418ada131061e9d9ac33467a8a7940cab7a08f"
+      }
+    },
+    {
+      "bytes": 1004,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH42.PRM",
+      "sha256": "aa8d46e080b020b61ca6c06b3f1643f1c0415e0aec35370002240e51a4cdfdc6",
+      "upstream": {
+        "gitBlob": "52ef25ebd45107fd56594cda3c5697a858b3f7ac",
+        "path": "patches/JP08_PATCH42.PRM",
+        "sha256": "aa8d46e080b020b61ca6c06b3f1643f1c0415e0aec35370002240e51a4cdfdc6"
+      }
+    },
+    {
+      "bytes": 1010,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH43.PRM",
+      "sha256": "72764a8b6363647381e54afac1a261f6bdee0d12fe026af9a1f0ab4f99eade1e",
+      "upstream": {
+        "gitBlob": "60c9852e85c0ff33616534b3bba995650d31898c",
+        "path": "patches/JP08_PATCH43.PRM",
+        "sha256": "72764a8b6363647381e54afac1a261f6bdee0d12fe026af9a1f0ab4f99eade1e"
+      }
+    },
+    {
+      "bytes": 1001,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH44.PRM",
+      "sha256": "fa8e5a6c8758bc8ceea23c16ef6b28d282de696e32371559d1340e389074295a",
+      "upstream": {
+        "gitBlob": "ef341574afa0421a4f7c622aa8b7a4076420391e",
+        "path": "patches/JP08_PATCH44.PRM",
+        "sha256": "fa8e5a6c8758bc8ceea23c16ef6b28d282de696e32371559d1340e389074295a"
+      }
+    },
+    {
+      "bytes": 1004,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH45.PRM",
+      "sha256": "839b05c99b86ed57d83eafaf1e5c1a4e7aefd3b914c562ad6fa63bcdc8f590e0",
+      "upstream": {
+        "gitBlob": "64e94da1509bb19153cda89731483a2b6ab07d34",
+        "path": "patches/JP08_PATCH45.PRM",
+        "sha256": "839b05c99b86ed57d83eafaf1e5c1a4e7aefd3b914c562ad6fa63bcdc8f590e0"
+      }
+    },
+    {
+      "bytes": 1009,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH46.PRM",
+      "sha256": "ea5974595a8ddb7a18d1606d1638b88b9a6ebc76cf067631605a959ce9383e16",
+      "upstream": {
+        "gitBlob": "a83d0a5a582ba01dee80e88bf69b8e37eaa9c86e",
+        "path": "patches/JP08_PATCH46.PRM",
+        "sha256": "ea5974595a8ddb7a18d1606d1638b88b9a6ebc76cf067631605a959ce9383e16"
+      }
+    },
+    {
+      "bytes": 1008,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH47.PRM",
+      "sha256": "d6b5cab65609d0f1ee7a164d34aa5fe47ffd531119b16a2156e5c65fde83b545",
+      "upstream": {
+        "gitBlob": "b6564271afe4f75736a840c85c4c43d858e9af05",
+        "path": "patches/JP08_PATCH47.PRM",
+        "sha256": "d6b5cab65609d0f1ee7a164d34aa5fe47ffd531119b16a2156e5c65fde83b545"
+      }
+    },
+    {
+      "bytes": 1000,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH48.PRM",
+      "sha256": "8f44124a9a413c3c54d9def4964ffd9b79c0e397a5612a078836c0ab4445cce6",
+      "upstream": {
+        "gitBlob": "8333e922f16b00b6bc79ef76f0f8a4e2f8d4eb7d",
+        "path": "patches/JP08_PATCH48.PRM",
+        "sha256": "8f44124a9a413c3c54d9def4964ffd9b79c0e397a5612a078836c0ab4445cce6"
+      }
+    },
+    {
+      "bytes": 1001,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH49.PRM",
+      "sha256": "aeef1a960dd93c79df66e244b4a998c71bed8f53e7febc412c776918070e2c29",
+      "upstream": {
+        "gitBlob": "2143db977841ddcb7278edb72dde8dc986735c01",
+        "path": "patches/JP08_PATCH49.PRM",
+        "sha256": "aeef1a960dd93c79df66e244b4a998c71bed8f53e7febc412c776918070e2c29"
+      }
+    },
+    {
+      "bytes": 997,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH5.PRM",
+      "sha256": "f4eb317bb8d60f6b2ffc73846bc8f5cb74f0ea1bf08608822e0ebc2d8f10d404",
+      "upstream": {
+        "gitBlob": "b1b177dbd7ec80e0ae8947ed37c9b096ca999349",
+        "path": "patches/JP08_PATCH5.PRM",
+        "sha256": "f4eb317bb8d60f6b2ffc73846bc8f5cb74f0ea1bf08608822e0ebc2d8f10d404"
+      }
+    },
+    {
+      "bytes": 1005,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH50.PRM",
+      "sha256": "ac7db34635a42a46a105b15b5b0a70bbb364428280dafac436fb6ec6cbecc34f",
+      "upstream": {
+        "gitBlob": "7dfb81165346fb6628de4b49947580efd696ebc5",
+        "path": "patches/JP08_PATCH50.PRM",
+        "sha256": "ac7db34635a42a46a105b15b5b0a70bbb364428280dafac436fb6ec6cbecc34f"
+      }
+    },
+    {
+      "bytes": 1004,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH51.PRM",
+      "sha256": "bcace581d29e747446eacd534a4b5722ccbf3850eb9095eeb1c47ed6d47cc9bb",
+      "upstream": {
+        "gitBlob": "f07cb5c2637618b82dd819c583136a00de98c472",
+        "path": "patches/JP08_PATCH51.PRM",
+        "sha256": "bcace581d29e747446eacd534a4b5722ccbf3850eb9095eeb1c47ed6d47cc9bb"
+      }
+    },
+    {
+      "bytes": 1003,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH52.PRM",
+      "sha256": "3482140152d96eb7135e2b943e7878f99ed066b3111117199473f9b06d8f9d65",
+      "upstream": {
+        "gitBlob": "e586e4217e21aacdccc762d5379e8fd4c8c43720",
+        "path": "patches/JP08_PATCH52.PRM",
+        "sha256": "3482140152d96eb7135e2b943e7878f99ed066b3111117199473f9b06d8f9d65"
+      }
+    },
+    {
+      "bytes": 1001,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH53.PRM",
+      "sha256": "c03e38c5c85b4eb6bf0e8aacbae631117e22edea4cf6450d0b7c0de94e5cb60f",
+      "upstream": {
+        "gitBlob": "0f6df94ef952a338ab0c7c005b1454cdbc0d2733",
+        "path": "patches/JP08_PATCH53.PRM",
+        "sha256": "c03e38c5c85b4eb6bf0e8aacbae631117e22edea4cf6450d0b7c0de94e5cb60f"
+      }
+    },
+    {
+      "bytes": 1002,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH54.PRM",
+      "sha256": "5fa58bc348ca241c415d4bb36ca0bdcfaf41cb60df0c929b9af2c80516c4843c",
+      "upstream": {
+        "gitBlob": "975cdcd4f5a2530b1f448a5ec8c5f30bafacf76b",
+        "path": "patches/JP08_PATCH54.PRM",
+        "sha256": "5fa58bc348ca241c415d4bb36ca0bdcfaf41cb60df0c929b9af2c80516c4843c"
+      }
+    },
+    {
+      "bytes": 1006,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH55.PRM",
+      "sha256": "8fb10d33ac99956f76b90c9eb2ab433c06120ff0d0b33969f34e7da0baaf2721",
+      "upstream": {
+        "gitBlob": "53e1f5aa11bdc61aab66d8db064d79cc202702b6",
+        "path": "patches/JP08_PATCH55.PRM",
+        "sha256": "8fb10d33ac99956f76b90c9eb2ab433c06120ff0d0b33969f34e7da0baaf2721"
+      }
+    },
+    {
+      "bytes": 1006,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH56.PRM",
+      "sha256": "b977b4beb5d4c72e1dca4596c517e3a1c08679a9cd23be6a813fc4f20fa0ca6d",
+      "upstream": {
+        "gitBlob": "56235ffacd44a2cac3473f5ce2b8da9de8bc46e4",
+        "path": "patches/JP08_PATCH56.PRM",
+        "sha256": "b977b4beb5d4c72e1dca4596c517e3a1c08679a9cd23be6a813fc4f20fa0ca6d"
+      }
+    },
+    {
+      "bytes": 996,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH57.PRM",
+      "sha256": "3b5741e8bd41d6df3d8a725ff3d122040584d5fd247749322bb7b7a447b4626e",
+      "upstream": {
+        "gitBlob": "fcf33aa911acf08e1650ef7afaad38373382ee7f",
+        "path": "patches/JP08_PATCH57.PRM",
+        "sha256": "3b5741e8bd41d6df3d8a725ff3d122040584d5fd247749322bb7b7a447b4626e"
+      }
+    },
+    {
+      "bytes": 997,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH58.PRM",
+      "sha256": "166c334555390a36f590b50383b47f5a306ea4c427e77738c88182bf7827e915",
+      "upstream": {
+        "gitBlob": "8a05ea7d429b6904c86063ec9a880cff327f4ddf",
+        "path": "patches/JP08_PATCH58.PRM",
+        "sha256": "166c334555390a36f590b50383b47f5a306ea4c427e77738c88182bf7827e915"
+      }
+    },
+    {
+      "bytes": 1000,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH59.PRM",
+      "sha256": "5b0177ea966dc2bd88203c3a296f11413a4e846a20e98416f9f2c6ffcfa8b013",
+      "upstream": {
+        "gitBlob": "f3b0ac07e05f3016f5931fa3fd15b4401da7935e",
+        "path": "patches/JP08_PATCH59.PRM",
+        "sha256": "5b0177ea966dc2bd88203c3a296f11413a4e846a20e98416f9f2c6ffcfa8b013"
+      }
+    },
+    {
+      "bytes": 997,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH6.PRM",
+      "sha256": "c2014b76c3a3f5a125662fc407842e2e136591ab2745903f637d2019fe2d3be3",
+      "upstream": {
+        "gitBlob": "4864426e78e4aa0e2631e9d0d5943f5d8277a6d2",
+        "path": "patches/JP08_PATCH6.PRM",
+        "sha256": "c2014b76c3a3f5a125662fc407842e2e136591ab2745903f637d2019fe2d3be3"
+      }
+    },
+    {
+      "bytes": 998,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH60.PRM",
+      "sha256": "434e13d2945e1c8a7ba95d64be9bc25c119bc1a117e6a738492c70687456b4cd",
+      "upstream": {
+        "gitBlob": "51adf4b54cb36b623b1655edeae22174d3895983",
+        "path": "patches/JP08_PATCH60.PRM",
+        "sha256": "434e13d2945e1c8a7ba95d64be9bc25c119bc1a117e6a738492c70687456b4cd"
+      }
+    },
+    {
+      "bytes": 997,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH61.PRM",
+      "sha256": "12ba8f481e936fa6f314b7ef44464696f36deb156ac5843d5d90008af35f03ed",
+      "upstream": {
+        "gitBlob": "c3e3cac37d151be8ce4d41d19f1dddf01a4640db",
+        "path": "patches/JP08_PATCH61.PRM",
+        "sha256": "12ba8f481e936fa6f314b7ef44464696f36deb156ac5843d5d90008af35f03ed"
+      }
+    },
+    {
+      "bytes": 1002,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH62.PRM",
+      "sha256": "756d93a89ea35969c0a3f7c40b430ae3a0e4828d30cfa596ec6a27888a9f69a9",
+      "upstream": {
+        "gitBlob": "5c26a3074b14d29da43778f38cf4c1d0b30bc6cf",
+        "path": "patches/JP08_PATCH62.PRM",
+        "sha256": "756d93a89ea35969c0a3f7c40b430ae3a0e4828d30cfa596ec6a27888a9f69a9"
+      }
+    },
+    {
+      "bytes": 1000,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH63.PRM",
+      "sha256": "bd9d64c032cb50b554c037b25caeef46373fd2c446d60aee8fee0aacdd841d3c",
+      "upstream": {
+        "gitBlob": "9ad289890152f87853677302c672380cc7894a39",
+        "path": "patches/JP08_PATCH63.PRM",
+        "sha256": "bd9d64c032cb50b554c037b25caeef46373fd2c446d60aee8fee0aacdd841d3c"
+      }
+    },
+    {
+      "bytes": 999,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH64.PRM",
+      "sha256": "625244f9fae0a185296b16db4de0db7238104649544c56d57bfef20d45cb6204",
+      "upstream": {
+        "gitBlob": "94aa6647ff3c01fe9bd2aec29470881d59dd5108",
+        "path": "patches/JP08_PATCH64.PRM",
+        "sha256": "625244f9fae0a185296b16db4de0db7238104649544c56d57bfef20d45cb6204"
+      }
+    },
+    {
+      "bytes": 998,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH7.PRM",
+      "sha256": "547b7121bc4e46d1c31308728dc3f846fe0a0a450342e4ac4b0095ffc3e8063c",
+      "upstream": {
+        "gitBlob": "960851cdd36d18f04025cec1e71491a78ddb8125",
+        "path": "patches/JP08_PATCH7.PRM",
+        "sha256": "547b7121bc4e46d1c31308728dc3f846fe0a0a450342e4ac4b0095ffc3e8063c"
+      }
+    },
+    {
+      "bytes": 994,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH8.PRM",
+      "sha256": "7d293699f624319392bd3988ccc6de4a1cbd34e5f518e055b2412f655ef4f5c8",
+      "upstream": {
+        "gitBlob": "fd2245b5eb1baa47e0ddc23f9d5f38edc4f32fbe",
+        "path": "patches/JP08_PATCH8.PRM",
+        "sha256": "7d293699f624319392bd3988ccc6de4a1cbd34e5f518e055b2412f655ef4f5c8"
+      }
+    },
+    {
+      "bytes": 996,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATCH9.PRM",
+      "sha256": "30f7db75989ab1683cdb0d7458d167e8972a581015a2161950ba9a8a078c9373",
+      "upstream": {
+        "gitBlob": "2efc8f4ab2f08532c4f73da1f56ef5546b880f87",
+        "path": "patches/JP08_PATCH9.PRM",
+        "sha256": "30f7db75989ab1683cdb0d7458d167e8972a581015a2161950ba9a8a078c9373"
+      }
+    },
+    {
+      "bytes": 83,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATPRE1.PRM",
+      "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5",
+      "upstream": {
+        "gitBlob": "40d0d34a886af00a69af2e7f7b58ac2a0b188dd3",
+        "path": "patches/JP08_PATPRE1.PRM",
+        "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5"
+      }
+    },
+    {
+      "bytes": 83,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATPRE2.PRM",
+      "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5",
+      "upstream": {
+        "gitBlob": "40d0d34a886af00a69af2e7f7b58ac2a0b188dd3",
+        "path": "patches/JP08_PATPRE2.PRM",
+        "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5"
+      }
+    },
+    {
+      "bytes": 83,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATPRE3.PRM",
+      "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5",
+      "upstream": {
+        "gitBlob": "40d0d34a886af00a69af2e7f7b58ac2a0b188dd3",
+        "path": "patches/JP08_PATPRE3.PRM",
+        "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5"
+      }
+    },
+    {
+      "bytes": 83,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATPRE4.PRM",
+      "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5",
+      "upstream": {
+        "gitBlob": "40d0d34a886af00a69af2e7f7b58ac2a0b188dd3",
+        "path": "patches/JP08_PATPRE4.PRM",
+        "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5"
+      }
+    },
+    {
+      "bytes": 83,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATPRE5.PRM",
+      "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5",
+      "upstream": {
+        "gitBlob": "40d0d34a886af00a69af2e7f7b58ac2a0b188dd3",
+        "path": "patches/JP08_PATPRE5.PRM",
+        "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5"
+      }
+    },
+    {
+      "bytes": 83,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATPRE6.PRM",
+      "sha256": "c56c3af1b651d210247f4b5317253f8a65c4cd23c71d80d87f0f97544827e3fe",
+      "upstream": {
+        "gitBlob": "1bd1d2f4b3f868339e6d81f08383cb0bf9776e28",
+        "path": "patches/JP08_PATPRE6.PRM",
+        "sha256": "c56c3af1b651d210247f4b5317253f8a65c4cd23c71d80d87f0f97544827e3fe"
+      }
+    },
+    {
+      "bytes": 83,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATPRE7.PRM",
+      "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5",
+      "upstream": {
+        "gitBlob": "40d0d34a886af00a69af2e7f7b58ac2a0b188dd3",
+        "path": "patches/JP08_PATPRE7.PRM",
+        "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5"
+      }
+    },
+    {
+      "bytes": 83,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/JP08_PATPRE8.PRM",
+      "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5",
+      "upstream": {
+        "gitBlob": "40d0d34a886af00a69af2e7f7b58ac2a0b188dd3",
+        "path": "patches/JP08_PATPRE8.PRM",
+        "sha256": "0481b958d5471574415d53bd54d3e17e9fcbda52425f334cd0e90695f74ffbd5"
+      }
+    },
+    {
+      "bytes": 2593,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PanelDialog.h",
+      "sha256": "01b8ad128bac7a754bb309d72e3c7f382b7a649c864344845f2c90b82c54e436",
+      "upstream": {
+        "gitBlob": "79885ef18fa45d36a8f72f9913df51b6cae0eb11",
+        "path": "src/PanelDialog.h",
+        "sha256": "01b8ad128bac7a754bb309d72e3c7f382b7a649c864344845f2c90b82c54e436"
+      }
+    },
+    {
+      "bytes": 8150,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PatchFolderIO.h",
+      "sha256": "5676e4b09bea8a0943cbc4b94ca8e6bf736e7244b81c5f5fbaff0d11387614bb",
+      "upstream": {
+        "gitBlob": "de12400cfd5d394fc2c105ba85adf2e5a1d793ca",
+        "path": "src/PatchFolderIO.h",
+        "sha256": "5676e4b09bea8a0943cbc4b94ca8e6bf736e7244b81c5f5fbaff0d11387614bb"
+      }
+    },
+    {
+      "bytes": 104115,
+      "executable": false,
+      "originKind": "modified-upstream",
+      "path": "src/PluginEditor.cpp",
+      "sha256": "f0dcafc15abd6f687e93ba3e917bd782c28409f0c01797d5e5e61eaac3646581",
+      "upstream": {
+        "gitBlob": "747c9657a2c6941a534adb9d4d294712d38591c5",
+        "path": "src/PluginEditor.cpp",
+        "sha256": "1539924eccdef3df9c766339a8bf520d252eb6ad56758a1b5562691cc3967740"
+      }
+    },
+    {
+      "bytes": 8052,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PluginEditor.h",
+      "sha256": "c5045c9f8c144ed865174f7e9f5547a98186c2d4525d5f2f4976ac2977dea4ab",
+      "upstream": {
+        "gitBlob": "9a08b94c8540c1ed19e4b801d4f323671aeff0d0",
+        "path": "src/PluginEditor.h",
+        "sha256": "c5045c9f8c144ed865174f7e9f5547a98186c2d4525d5f2f4976ac2977dea4ab"
+      }
+    },
+    {
+      "bytes": 67494,
+      "executable": false,
+      "originKind": "modified-upstream",
+      "path": "src/PluginProcessor.cpp",
+      "sha256": "bec6f4021e8a3eed52b43c712e4d7c7b92bdd1aa5d2bb5b8523c792af506f9c8",
+      "upstream": {
+        "gitBlob": "165759b39cc4027ead1d2ffecac66745c5371106",
+        "path": "src/PluginProcessor.cpp",
+        "sha256": "ccb910dadd2479a1ee080d4fec423eb0f7acfda1ece3734295049e085ad8dd6e"
+      }
+    },
+    {
+      "bytes": 9747,
+      "executable": false,
+      "originKind": "modified-upstream",
+      "path": "src/PluginProcessor.h",
+      "sha256": "6244687cd7a4cb1da502d48e30f1a7848ff41c7fa712244b24cc8d4eca0a923b",
+      "upstream": {
+        "gitBlob": "6f20134dc57c03c7c1ebd40c407b809716cf6815",
+        "path": "src/PluginProcessor.h",
+        "sha256": "bd45c2830e23a74a74fe7857d47d8260aac44c9f6fc37bde22577ea8d3649f81"
+      }
+    },
+    {
+      "bytes": 1061,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/WindowSize.h",
+      "sha256": "cdc21a8f06c5d88431522c32c0b0b1c5222a9afead0b3d91057e6dd7a713562b",
+      "upstream": {
+        "gitBlob": "a469d07cd3cc311bb417791ccafc2fd23ad93274",
+        "path": "src/WindowSize.h",
+        "sha256": "cdc21a8f06c5d88431522c32c0b0b1c5222a9afead0b3d91057e6dd7a713562b"
+      }
+    },
+    {
+      "bytes": 3444,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/AbSlots.h",
+      "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c",
+      "upstream": {
+        "gitBlob": "3a6464af65641aeb49b004edb82533d2a714d20e",
+        "path": "src/suite/AbSlots.h",
+        "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c"
+      }
+    },
+    {
+      "bytes": 36606,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/ExtendedSettings.h",
+      "sha256": "63fe1d1f7bbd53887863cce954869d6b34e6d5a2eb1346a7e135bae174a53981",
+      "upstream": {
+        "gitBlob": "d5ea71bb909ac5d6aa2d5d46589a74c2655308a9",
+        "path": "src/suite/ExtendedSettings.h",
+        "sha256": "63fe1d1f7bbd53887863cce954869d6b34e6d5a2eb1346a7e135bae174a53981"
+      }
+    },
+    {
+      "bytes": 37505,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/ExtendedSettingsDialog.h",
+      "sha256": "a26370764a925ad904cd2f0ce307c6439381a70a9c544ac94ffbd4b5e8f3d41d",
+      "upstream": {
+        "gitBlob": "4671557901e0365b3a71c37f81e773c5521866dc",
+        "path": "src/suite/ExtendedSettingsDialog.h",
+        "sha256": "a26370764a925ad904cd2f0ce307c6439381a70a9c544ac94ffbd4b5e8f3d41d"
+      }
+    },
+    {
+      "bytes": 12779,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/LastSessionState.h",
+      "sha256": "4ab0bd2739ae2fd004af180803f67494a130c0aaea55cf6c92d94de94738c82f",
+      "upstream": {
+        "gitBlob": "de8dd3c13291ebf219c7d04fd36e6441855f0b13",
+        "path": "src/suite/LastSessionState.h",
+        "sha256": "4ab0bd2739ae2fd004af180803f67494a130c0aaea55cf6c92d94de94738c82f"
+      }
+    },
+    {
+      "bytes": 3703,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "upstream": {
+        "gitBlob": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+        "path": "src/suite/LockFreeQueue.h",
+        "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034"
+      }
+    },
+    {
+      "bytes": 7207,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "upstream": {
+        "gitBlob": "f459672852494c6de21659d30562a76d7a3a4ee7",
+        "path": "src/suite/LowLatencyStandaloneApp.cpp",
+        "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81"
+      }
+    },
+    {
+      "bytes": 37354,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/MidiCcMapping.h",
+      "sha256": "fb83e2d96aa35802215549d6bcdf84c08d56c4b1d3b6666f8690e65922316913",
+      "upstream": {
+        "gitBlob": "1d0e923de1a3278a7acbf4b60c4e6e1cc443f1ac",
+        "path": "src/suite/MidiCcMapping.h",
+        "sha256": "fb83e2d96aa35802215549d6bcdf84c08d56c4b1d3b6666f8690e65922316913"
+      }
+    },
+    {
+      "bytes": 6293,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/MidiOutFramer.h",
+      "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a",
+      "upstream": {
+        "gitBlob": "ff953dbff96bdcaed95fef9608277c67cc2384e9",
+        "path": "src/suite/MidiOutFramer.h",
+        "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a"
+      }
+    },
+    {
+      "bytes": 2928,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/ParameterUndo.h",
+      "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc",
+      "upstream": {
+        "gitBlob": "a25e89bb99a26f3430d821c17035b202b4980550",
+        "path": "src/suite/ParameterUndo.h",
+        "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc"
+      }
+    },
+    {
+      "bytes": 50486,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/PatchBankManager.h",
+      "sha256": "a5cb1881bce749999209bb582d3cbff4bff194acd7137dff18f928747d182e46",
+      "upstream": {
+        "gitBlob": "5725a408807031aec84257d4b150bb9ec50bbe1a",
+        "path": "src/suite/PatchBankManager.h",
+        "sha256": "a5cb1881bce749999209bb582d3cbff4bff194acd7137dff18f928747d182e46"
+      }
+    },
+    {
+      "bytes": 56126,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/PatchBrowserComponent.h",
+      "sha256": "f1a3e394a8d2261cd64ceeb7613361049c4de239b1a58494bdb0ffd280d983fa",
+      "upstream": {
+        "gitBlob": "15c2d81ed08ba1e072a3dbb3df27254ba266d36d",
+        "path": "src/suite/PatchBrowserComponent.h",
+        "sha256": "f1a3e394a8d2261cd64ceeb7613361049c4de239b1a58494bdb0ffd280d983fa"
+      }
+    },
+    {
+      "bytes": 22711,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/PostFxRack.h",
+      "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907",
+      "upstream": {
+        "gitBlob": "0847b3003ad7d47912af2da54a194bef3a6f3fff",
+        "path": "src/suite/PostFxRack.h",
+        "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907"
+      }
+    },
+    {
+      "bytes": 10832,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/SafetyLimiter.h",
+      "sha256": "1c914265e22b512304d0dd03d76e9650a4912fe9e4387c72853f27beafdf5129",
+      "upstream": {
+        "gitBlob": "b62627f9a9b78b72d6825c7f54a1c95a7edea81c",
+        "path": "src/suite/SafetyLimiter.h",
+        "sha256": "1c914265e22b512304d0dd03d76e9650a4912fe9e4387c72853f27beafdf5129"
+      }
+    },
+    {
+      "bytes": 16640,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/SectionZoom.h",
+      "sha256": "ba83b69c473451edc643d7d4405224f657230cb7fec0d72f113db1c30aa4546e",
+      "upstream": {
+        "gitBlob": "8e423298d2d0ad02728cb53b8b329a93b18977d7",
+        "path": "src/suite/SectionZoom.h",
+        "sha256": "ba83b69c473451edc643d7d4405224f657230cb7fec0d72f113db1c30aa4546e"
+      }
+    },
+    {
+      "bytes": 8962,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "upstream": {
+        "gitBlob": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+        "path": "src/suite/StandaloneAudioBridge.h",
+        "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234"
+      }
+    },
+    {
+      "bytes": 21884,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/SuiteToolbar.h",
+      "sha256": "299029987e14258626d5e13c86888b9d3c07c98f83fd973634649d50666c276c",
+      "upstream": {
+        "gitBlob": "9bf44a53888169bea7327780e4968c4c399e0182",
+        "path": "src/suite/SuiteToolbar.h",
+        "sha256": "299029987e14258626d5e13c86888b9d3c07c98f83fd973634649d50666c276c"
+      }
+    },
+    {
+      "bytes": 6026,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/WavDragButton.h",
+      "sha256": "45288968f1fd1d05c70cf65c665be8a7c4156d02305a8522dd8448e58cc38c93",
+      "upstream": {
+        "gitBlob": "d60e7e22ec8bf9957558338bf263f00eaf1c7ae0",
+        "path": "src/suite/WavDragButton.h",
+        "sha256": "45288968f1fd1d05c70cf65c665be8a7c4156d02305a8522dd8448e58cc38c93"
+      }
+    },
+    {
+      "bytes": 8908,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/ui/LcdFont.h",
+      "sha256": "f048df09c72fb0a5458369f9d74741bc22440936d27bb34af2f3355707d9c94b",
+      "upstream": {
+        "gitBlob": "1a2dde22ec8f6e2dc7e7115daf54757160722b31",
+        "path": "src/ui/LcdFont.h",
+        "sha256": "f048df09c72fb0a5458369f9d74741bc22440936d27bb34af2f3355707d9c94b"
+      }
+    },
+    {
+      "bytes": 49949,
+      "executable": false,
+      "originKind": "modified-upstream",
+      "path": "src/ui/Look.cpp",
+      "sha256": "d9fa63b5834ad8c9f824b09e7356d0bac2e82ab48f9c72d403bdc448b58ba2cf",
+      "upstream": {
+        "gitBlob": "f4e531e7c54c1de623fdb1c77259288e8c6a9949",
+        "path": "src/ui/Look.cpp",
+        "sha256": "89661bb2b2bcb8fe3ea63e7e97f94f77b191959a0855782a25930849bd6954fc"
+      }
+    },
+    {
+      "bytes": 6328,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/ui/Look.h",
+      "sha256": "3abb91a1b2e73220fb65cd25feff513b67377318b7cf3bf93c98cac9f63b51e9",
+      "upstream": {
+        "gitBlob": "8bd671b3d0356b2ac12c23306f12b6bb8f2fe03d",
+        "path": "src/ui/Look.h",
+        "sha256": "3abb91a1b2e73220fb65cd25feff513b67377318b7cf3bf93c98cac9f63b51e9"
+      }
+    },
+    {
+      "bytes": 632,
+      "executable": false,
+      "originKind": "local-scalar-projection",
+      "path": "tools/make_scalar_factory.py",
+      "sha256": "0c7f567c8ac55c06917efc87486ff24c21497bfc661868c723b45ddf26b5c6bf"
+    }
+  ],
+  "openam01": [
+    {
+      "bytes": 4769,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "CMakeLists.txt",
+      "sha256": "b4951ef1e041d07b6f30e3ef85ea2c006c5782627e036810a7de3a872f7ab81a",
+      "upstream": {
+        "gitBlob": "6ed32a3c23ac9ffd4fee49ca466620a2207021fc",
+        "path": "CMakeLists.txt",
+        "sha256": "b4951ef1e041d07b6f30e3ef85ea2c006c5782627e036810a7de3a872f7ab81a"
+      }
+    },
+    {
+      "bytes": 16726,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "upstream": {
+        "gitBlob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+        "path": "LICENSE",
+        "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+      }
+    },
+    {
+      "bytes": 5619,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "README.md",
+      "sha256": "0fd897f4a0597ea1bc43df553b1ff2ac01600bbcf01206427c4db133fc140b10",
+      "upstream": {
+        "gitBlob": "7d3e02cc0c580fe06ccf69bea14a868661ef871b",
+        "path": "README.md",
+        "sha256": "0fd897f4a0597ea1bc43df553b1ff2ac01600bbcf01206427c4db133fc140b10"
+      }
+    },
+    {
+      "bytes": 6,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "VERSION",
+      "sha256": "73aa4675dddd44bf4786c5aeb312559637f69a4231f5951141e0f88cdfa8347e",
+      "upstream": {
+        "gitBlob": "e7c7d3cc3c89ada8384d34fee65534801993b979",
+        "path": "VERSION",
+        "sha256": "73aa4675dddd44bf4786c5aeb312559637f69a4231f5951141e0f88cdfa8347e"
+      }
+    },
+    {
+      "bytes": 4964,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250",
+      "upstream": {
+        "gitBlob": "9d0a720e7b35652381fa4a42e81f1757b120a0e1",
+        "path": "cmake/OpenAMSuite.cmake",
+        "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250"
+      }
+    },
+    {
+      "bytes": 7142,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/AnalogUnison.h",
+      "sha256": "c43ac4c02572c6c86910aea58de340f29c0fa421ccbf2119d895260c689919e1",
+      "upstream": {
+        "gitBlob": "67a968efa50675aadb450d8c0f200fafd737d1a6",
+        "path": "dsp/AnalogUnison.h",
+        "sha256": "c43ac4c02572c6c86910aea58de340f29c0fa421ccbf2119d895260c689919e1"
+      }
+    },
+    {
+      "bytes": 7740,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Dsp.h",
+      "sha256": "0ffee1438539296a58da92e5aa3493854635fca6d97e280d28214e98ee109bea",
+      "upstream": {
+        "gitBlob": "6591fe621897621b9635c11b6e2e1143d0a02eab",
+        "path": "dsp/Dsp.h",
+        "sha256": "0ffee1438539296a58da92e5aa3493854635fca6d97e280d28214e98ee109bea"
+      }
+    },
+    {
+      "bytes": 71833,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Engine.cpp",
+      "sha256": "0a6647c7e589a585c8ab019e9f5d17e2deac5fc4ccc68ba2829ca40b724f1c2f",
+      "upstream": {
+        "gitBlob": "85d9d7f2c7f0bc502f61636119b2198fca09a759",
+        "path": "dsp/Engine.cpp",
+        "sha256": "0a6647c7e589a585c8ab019e9f5d17e2deac5fc4ccc68ba2829ca40b724f1c2f"
+      }
+    },
+    {
+      "bytes": 11553,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Engine.h",
+      "sha256": "c987f9f6d4209f5cea4df734d766b5105f59c4436b633f7507c81c9ec6001c62",
+      "upstream": {
+        "gitBlob": "2e4774a8366f1cef69a71e7e57e74fb4e9a909b0",
+        "path": "dsp/Engine.h",
+        "sha256": "c987f9f6d4209f5cea4df734d766b5105f59c4436b633f7507c81c9ec6001c62"
+      }
+    },
+    {
+      "bytes": 41226,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/FactoryPatches.inc",
+      "sha256": "e444f8346b2dec8fefd9dc4ed67f14d5a915b552a0119c5a56427bb4d1f7c948",
+      "upstream": {
+        "gitBlob": "64a7b05c5f8673847debae4fe5f889f0462fed94",
+        "path": "dsp/FactoryPatches.inc",
+        "sha256": "e444f8346b2dec8fefd9dc4ed67f14d5a915b552a0119c5a56427bb4d1f7c948"
+      }
+    },
+    {
+      "bytes": 5862,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Params.cpp",
+      "sha256": "5facbc742675781ae15084a4afddc282fe8a543edfcdb7516e523627f31b1a21",
+      "upstream": {
+        "gitBlob": "3005a135b2d1457fd42b95b5996bda486c1ff973",
+        "path": "dsp/Params.cpp",
+        "sha256": "5facbc742675781ae15084a4afddc282fe8a543edfcdb7516e523627f31b1a21"
+      }
+    },
+    {
+      "bytes": 3540,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Params.h",
+      "sha256": "01904493e7b7c9b06efdc5be8034582babc4234f97b87a33e5d63476dea3690d",
+      "upstream": {
+        "gitBlob": "74338501374146f685b7586ceaf3db249abad95d",
+        "path": "dsp/Params.h",
+        "sha256": "01904493e7b7c9b06efdc5be8034582babc4234f97b87a33e5d63476dea3690d"
+      }
+    },
+    {
+      "bytes": 794,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Presets.cpp",
+      "sha256": "a03a5ba12bdcdb7b04ccef14288978441455bdda47d479afd88af6fc23e08f4f",
+      "upstream": {
+        "gitBlob": "40f42488d8f0dbf925e477497444052c868009a1",
+        "path": "dsp/Presets.cpp",
+        "sha256": "a03a5ba12bdcdb7b04ccef14288978441455bdda47d479afd88af6fc23e08f4f"
+      }
+    },
+    {
+      "bytes": 336,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Presets.h",
+      "sha256": "6ee1b7c903531af1303b74b8c76ffc205c698a041b4851c9e59c3fa8488697e0",
+      "upstream": {
+        "gitBlob": "33e0d5dae22f9ea5ebd42f187a75160082baa4bf",
+        "path": "dsp/Presets.h",
+        "sha256": "6ee1b7c903531af1303b74b8c76ffc205c698a041b4851c9e59c3fa8488697e0"
+      }
+    },
+    {
+      "bytes": 2425,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Prm.cpp",
+      "sha256": "770b5bae90911c6300e272f9cbca1923b0cd0bf61f8981fa7b5df0819e60f557",
+      "upstream": {
+        "gitBlob": "48d221abed0355516334849225a0609b40fefdbe",
+        "path": "dsp/Prm.cpp",
+        "sha256": "770b5bae90911c6300e272f9cbca1923b0cd0bf61f8981fa7b5df0819e60f557"
+      }
+    },
+    {
+      "bytes": 672,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Prm.h",
+      "sha256": "3707e30996ad9e3c081b7ec736b8fc77f5a8ac7eefa148948b20498bdfa5aceb",
+      "upstream": {
+        "gitBlob": "a958df0f4008e27eadffa0146733efc91a6662d5",
+        "path": "dsp/Prm.h",
+        "sha256": "3707e30996ad9e3c081b7ec736b8fc77f5a8ac7eefa148948b20498bdfa5aceb"
+      }
+    },
+    {
+      "bytes": 489028,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/FiraSans-SemiBold.ttf",
+      "sha256": "db0321f83eb3e9f527b8af384a1b3fefdc1039cf2b06fd39b3f61492bda9561c",
+      "upstream": {
+        "gitBlob": "8ea5aafa7bbdffe7c4f5d0b00c42ae8192802e10",
+        "path": "fonts/FiraSans-SemiBold.ttf",
+        "sha256": "db0321f83eb3e9f527b8af384a1b3fefdc1039cf2b06fd39b3f61492bda9561c"
+      }
+    },
+    {
+      "bytes": 4370,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/OFL-FiraSans.txt",
+      "sha256": "8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd",
+      "upstream": {
+        "gitBlob": "a2c1ae225f24bc345413e0764c0ddcf2a0e6d4da",
+        "path": "fonts/OFL-FiraSans.txt",
+        "sha256": "8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd"
+      }
+    },
+    {
+      "bytes": 4388,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/OFL-PublicSans.txt",
+      "sha256": "b65b05bffb9661387094d37ade631aff428630c2c13a42cd8b951ddc8ffc3816",
+      "upstream": {
+        "gitBlob": "b7a32aa21a14221b3521971bbb966d8b229193e7",
+        "path": "fonts/OFL-PublicSans.txt",
+        "sha256": "b65b05bffb9661387094d37ade631aff428630c2c13a42cd8b951ddc8ffc3816"
+      }
+    },
+    {
+      "bytes": 84744,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/PublicSans-Bold.ttf",
+      "sha256": "bddd96a0bcd49b292524b4beff57d770ce97482fb3f84b788959422e06b863a6",
+      "upstream": {
+        "gitBlob": "2cf641275d5506fe7d3790900fab87c672c22106",
+        "path": "fonts/PublicSans-Bold.ttf",
+        "sha256": "bddd96a0bcd49b292524b4beff57d770ce97482fb3f84b788959422e06b863a6"
+      }
+    },
+    {
+      "bytes": 562,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH1_01.PRM",
+      "sha256": "904a6b5c3741c089132b965e6c135e94c3f8270034223c3097c561f3af829d93",
+      "upstream": {
+        "gitBlob": "70de66d4794d8803fa4c824954f5b2d928752617",
+        "path": "patches/SH01A_PATCH1_01.PRM",
+        "sha256": "904a6b5c3741c089132b965e6c135e94c3f8270034223c3097c561f3af829d93"
+      }
+    },
+    {
+      "bytes": 561,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH1_02.PRM",
+      "sha256": "cd510cc77cf5c1d39fb8be922f633f3b588b4883d421ca572f89675935671b02",
+      "upstream": {
+        "gitBlob": "d68fffb031678f9d9b75cd5dabba2f3197bc2d65",
+        "path": "patches/SH01A_PATCH1_02.PRM",
+        "sha256": "cd510cc77cf5c1d39fb8be922f633f3b588b4883d421ca572f89675935671b02"
+      }
+    },
+    {
+      "bytes": 560,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH1_03.PRM",
+      "sha256": "82d3d104956cb682fcb5fb45b63abae8bd553e0c0e03226cf91e50afb8204e70",
+      "upstream": {
+        "gitBlob": "93f1c8252c1a2adf5298e1f3ee3c17d916244ce8",
+        "path": "patches/SH01A_PATCH1_03.PRM",
+        "sha256": "82d3d104956cb682fcb5fb45b63abae8bd553e0c0e03226cf91e50afb8204e70"
+      }
+    },
+    {
+      "bytes": 562,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH1_04.PRM",
+      "sha256": "48c099213d2786616a18ff79d5fb35b913c0726432b6ec4131a678f7f6d4b90e",
+      "upstream": {
+        "gitBlob": "c574eba9b47b2ae0b4b77236503fa875c068ea20",
+        "path": "patches/SH01A_PATCH1_04.PRM",
+        "sha256": "48c099213d2786616a18ff79d5fb35b913c0726432b6ec4131a678f7f6d4b90e"
+      }
+    },
+    {
+      "bytes": 561,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH1_05.PRM",
+      "sha256": "ff2bc1b4d0df1b8265a60a1f623efbf33a89e701274b32c937da44511b139f37",
+      "upstream": {
+        "gitBlob": "fd5f24687559ae2e775b4f42c754a2bbf7bd6659",
+        "path": "patches/SH01A_PATCH1_05.PRM",
+        "sha256": "ff2bc1b4d0df1b8265a60a1f623efbf33a89e701274b32c937da44511b139f37"
+      }
+    },
+    {
+      "bytes": 561,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH1_06.PRM",
+      "sha256": "6d8c7c15d7b85144e554c4df1f9ef83ea2740fa0132ec642bf0bb21697c1be7b",
+      "upstream": {
+        "gitBlob": "97067293fbde1585dad116cd51953adb5e33f106",
+        "path": "patches/SH01A_PATCH1_06.PRM",
+        "sha256": "6d8c7c15d7b85144e554c4df1f9ef83ea2740fa0132ec642bf0bb21697c1be7b"
+      }
+    },
+    {
+      "bytes": 560,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH1_07.PRM",
+      "sha256": "0b885dd80bbcdbefd5dd2e97be5de6da6168d64c95c48a815a718fd3001ca1b3",
+      "upstream": {
+        "gitBlob": "50dc825b4193d4d190f0a9504cb08587ccfe4818",
+        "path": "patches/SH01A_PATCH1_07.PRM",
+        "sha256": "0b885dd80bbcdbefd5dd2e97be5de6da6168d64c95c48a815a718fd3001ca1b3"
+      }
+    },
+    {
+      "bytes": 563,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH1_08.PRM",
+      "sha256": "87f1da797034cfc40e81ae4c85a1ecd17b7dd5d162553b2939fcb4d9b68efcb9",
+      "upstream": {
+        "gitBlob": "d510e0607637fbbd3487895b3ff3e09606197ebc",
+        "path": "patches/SH01A_PATCH1_08.PRM",
+        "sha256": "87f1da797034cfc40e81ae4c85a1ecd17b7dd5d162553b2939fcb4d9b68efcb9"
+      }
+    },
+    {
+      "bytes": 562,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH2_01.PRM",
+      "sha256": "9c3e491aded11e1dd3aff0d5a9bcc3f5b6a9052727b802a13a8c4acff204a2df",
+      "upstream": {
+        "gitBlob": "07cb7f99b7ad3037c94c5e6be551bfd8d4e52289",
+        "path": "patches/SH01A_PATCH2_01.PRM",
+        "sha256": "9c3e491aded11e1dd3aff0d5a9bcc3f5b6a9052727b802a13a8c4acff204a2df"
+      }
+    },
+    {
+      "bytes": 567,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH2_02.PRM",
+      "sha256": "fe308966497cd874cb58d197f592a31380ca4c419f4ad61e793f8a073905eef9",
+      "upstream": {
+        "gitBlob": "69d3fba85d00ad21386f1c60580986d3d0ec5e6a",
+        "path": "patches/SH01A_PATCH2_02.PRM",
+        "sha256": "fe308966497cd874cb58d197f592a31380ca4c419f4ad61e793f8a073905eef9"
+      }
+    },
+    {
+      "bytes": 561,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH2_03.PRM",
+      "sha256": "059491ae4686ae6255801f5c395b8276d3ad33a92add3391fbec889d752a5b06",
+      "upstream": {
+        "gitBlob": "fd71d1735d637ddce727ab2fb319ab6e5034f73d",
+        "path": "patches/SH01A_PATCH2_03.PRM",
+        "sha256": "059491ae4686ae6255801f5c395b8276d3ad33a92add3391fbec889d752a5b06"
+      }
+    },
+    {
+      "bytes": 564,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH2_04.PRM",
+      "sha256": "22a97236c1dfe78655372d42c7febd5ca7db58314dcabc13705b8d8fe274952e",
+      "upstream": {
+        "gitBlob": "c0011219372347ee6b732f32acebf3259354dc71",
+        "path": "patches/SH01A_PATCH2_04.PRM",
+        "sha256": "22a97236c1dfe78655372d42c7febd5ca7db58314dcabc13705b8d8fe274952e"
+      }
+    },
+    {
+      "bytes": 568,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH2_05.PRM",
+      "sha256": "49247fff7f3a1f1ba73ba7f56679b55cbf94ae5bc5f3bec6d0cca27e5a2fd2de",
+      "upstream": {
+        "gitBlob": "49870ffbe48c610442120142bcb388a5a0ff5ef0",
+        "path": "patches/SH01A_PATCH2_05.PRM",
+        "sha256": "49247fff7f3a1f1ba73ba7f56679b55cbf94ae5bc5f3bec6d0cca27e5a2fd2de"
+      }
+    },
+    {
+      "bytes": 569,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH2_06.PRM",
+      "sha256": "0669f502c52b25aaab25256057c0cb8541d1e6a0c115f3cc41386e659dd6f5db",
+      "upstream": {
+        "gitBlob": "3c84218cc6e08e56bec674fbcb0e0af9f3f8ed56",
+        "path": "patches/SH01A_PATCH2_06.PRM",
+        "sha256": "0669f502c52b25aaab25256057c0cb8541d1e6a0c115f3cc41386e659dd6f5db"
+      }
+    },
+    {
+      "bytes": 567,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH2_07.PRM",
+      "sha256": "9754061e20cef0018747bc03df472322257a118c73eb7d4be5c85626f5b424ab",
+      "upstream": {
+        "gitBlob": "85e58cb4d91b638f19eeaac15aadece280d3fa90",
+        "path": "patches/SH01A_PATCH2_07.PRM",
+        "sha256": "9754061e20cef0018747bc03df472322257a118c73eb7d4be5c85626f5b424ab"
+      }
+    },
+    {
+      "bytes": 564,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH2_08.PRM",
+      "sha256": "068a108055f8b2fa82a4dea0c3ca7290accd082b9dc7e2b14108fbb674d26162",
+      "upstream": {
+        "gitBlob": "ceb8f8e7c3c1d00b913088ceebdd959957911f25",
+        "path": "patches/SH01A_PATCH2_08.PRM",
+        "sha256": "068a108055f8b2fa82a4dea0c3ca7290accd082b9dc7e2b14108fbb674d26162"
+      }
+    },
+    {
+      "bytes": 563,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH3_01.PRM",
+      "sha256": "d05d618bfb17b2f7c88b6640fbef5ca5b76b80f63b86b18e86a64644fa93e007",
+      "upstream": {
+        "gitBlob": "1c59fd0af86b2b77efcd98a85d2c529a6a8cbff3",
+        "path": "patches/SH01A_PATCH3_01.PRM",
+        "sha256": "d05d618bfb17b2f7c88b6640fbef5ca5b76b80f63b86b18e86a64644fa93e007"
+      }
+    },
+    {
+      "bytes": 569,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH3_02.PRM",
+      "sha256": "c14b9084ddd1ec4e728e47126f4c7100ef4febd030038ffeb3b62af45645a04e",
+      "upstream": {
+        "gitBlob": "f1b977ce13bc9100f9a7fedf2aceb6413e666be3",
+        "path": "patches/SH01A_PATCH3_02.PRM",
+        "sha256": "c14b9084ddd1ec4e728e47126f4c7100ef4febd030038ffeb3b62af45645a04e"
+      }
+    },
+    {
+      "bytes": 560,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH3_03.PRM",
+      "sha256": "27fae4d3ae09c0dbf689d1c4e84d2222faf6982b758943808ff29f99098052a0",
+      "upstream": {
+        "gitBlob": "3adbe3a57e22f97c7bcc725fd6e097fe59efe144",
+        "path": "patches/SH01A_PATCH3_03.PRM",
+        "sha256": "27fae4d3ae09c0dbf689d1c4e84d2222faf6982b758943808ff29f99098052a0"
+      }
+    },
+    {
+      "bytes": 559,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH3_04.PRM",
+      "sha256": "2de0d74306a9d1b2c46bc74122b32906d6df2946578bbd0a43d902a03b125521",
+      "upstream": {
+        "gitBlob": "0f0bdbb0166b99faf84f2bec08e6957efcb6b081",
+        "path": "patches/SH01A_PATCH3_04.PRM",
+        "sha256": "2de0d74306a9d1b2c46bc74122b32906d6df2946578bbd0a43d902a03b125521"
+      }
+    },
+    {
+      "bytes": 567,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH3_05.PRM",
+      "sha256": "f2652f8f8da78a09d4264adf6c261c5ed4fb27d2d2d799a975680041fbc4ea73",
+      "upstream": {
+        "gitBlob": "66093c2d94cc1087968ee04117d0b7324aa4dc16",
+        "path": "patches/SH01A_PATCH3_05.PRM",
+        "sha256": "f2652f8f8da78a09d4264adf6c261c5ed4fb27d2d2d799a975680041fbc4ea73"
+      }
+    },
+    {
+      "bytes": 563,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH3_06.PRM",
+      "sha256": "b71bd8ec9611c8c02f67ac66215ba23bae456a53a34cf041883851762d9d6974",
+      "upstream": {
+        "gitBlob": "dcf7de819218bb901faabf751ba0c00876802d09",
+        "path": "patches/SH01A_PATCH3_06.PRM",
+        "sha256": "b71bd8ec9611c8c02f67ac66215ba23bae456a53a34cf041883851762d9d6974"
+      }
+    },
+    {
+      "bytes": 560,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH3_07.PRM",
+      "sha256": "8650509e49e8e5aebdb81d8683487c6280d565d348a72d6c1ac8a710730965a6",
+      "upstream": {
+        "gitBlob": "270a381d8cf6e91d13c1bfed22065867bd80b517",
+        "path": "patches/SH01A_PATCH3_07.PRM",
+        "sha256": "8650509e49e8e5aebdb81d8683487c6280d565d348a72d6c1ac8a710730965a6"
+      }
+    },
+    {
+      "bytes": 564,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH3_08.PRM",
+      "sha256": "981c07f5ac6271aa9ed335dc6f64d653971cd242770950e4cb73abe522f7a8f9",
+      "upstream": {
+        "gitBlob": "c8896b4ed435d0e9dfbf69ac3ac94a96445e7b34",
+        "path": "patches/SH01A_PATCH3_08.PRM",
+        "sha256": "981c07f5ac6271aa9ed335dc6f64d653971cd242770950e4cb73abe522f7a8f9"
+      }
+    },
+    {
+      "bytes": 565,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH4_01.PRM",
+      "sha256": "dea99e490dae9f21895363fe8ed62872f9ef2190492a82652e4dbb307b8caf67",
+      "upstream": {
+        "gitBlob": "00a0b4f060f16c1a2300536f18065c462c7e5a3d",
+        "path": "patches/SH01A_PATCH4_01.PRM",
+        "sha256": "dea99e490dae9f21895363fe8ed62872f9ef2190492a82652e4dbb307b8caf67"
+      }
+    },
+    {
+      "bytes": 566,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH4_02.PRM",
+      "sha256": "f9638e725f0f8f6af40343b198133cc1f1de881c0fdf2832ec4a3b93534d43fd",
+      "upstream": {
+        "gitBlob": "f4919ffb9b9941f466b571eac6321f50c2d67a65",
+        "path": "patches/SH01A_PATCH4_02.PRM",
+        "sha256": "f9638e725f0f8f6af40343b198133cc1f1de881c0fdf2832ec4a3b93534d43fd"
+      }
+    },
+    {
+      "bytes": 562,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH4_03.PRM",
+      "sha256": "25d8cc47c319a1b72a443e81c09ea2cb6fd3651ce49810de3d53c6fb0e450c81",
+      "upstream": {
+        "gitBlob": "ff9484e6bd200367b58d10406c68eb7151c0cb46",
+        "path": "patches/SH01A_PATCH4_03.PRM",
+        "sha256": "25d8cc47c319a1b72a443e81c09ea2cb6fd3651ce49810de3d53c6fb0e450c81"
+      }
+    },
+    {
+      "bytes": 564,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH4_04.PRM",
+      "sha256": "99058aa7c17b01e562423de9a3ea991d84911f92d2a24e199f54b39156a61cb1",
+      "upstream": {
+        "gitBlob": "dadab94337a1edfce25deb2272157e879c523bac",
+        "path": "patches/SH01A_PATCH4_04.PRM",
+        "sha256": "99058aa7c17b01e562423de9a3ea991d84911f92d2a24e199f54b39156a61cb1"
+      }
+    },
+    {
+      "bytes": 566,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH4_05.PRM",
+      "sha256": "aafc20785ac6fca167dd58a49880b9ee9278833847431165e0dafef9a808d6f6",
+      "upstream": {
+        "gitBlob": "823d9d2fd0d61b29cca5329f1c4ca1944e72ef5c",
+        "path": "patches/SH01A_PATCH4_05.PRM",
+        "sha256": "aafc20785ac6fca167dd58a49880b9ee9278833847431165e0dafef9a808d6f6"
+      }
+    },
+    {
+      "bytes": 565,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH4_06.PRM",
+      "sha256": "344c0d71954f6ccdf9a6aad71890901fcf1b9c134932f9b1f9fac08e735ef6ab",
+      "upstream": {
+        "gitBlob": "194f0ad6b0d3679fec5d1cc2585ad5a28147da91",
+        "path": "patches/SH01A_PATCH4_06.PRM",
+        "sha256": "344c0d71954f6ccdf9a6aad71890901fcf1b9c134932f9b1f9fac08e735ef6ab"
+      }
+    },
+    {
+      "bytes": 563,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH4_07.PRM",
+      "sha256": "e1006316baf0de0e13d9163d64bc6011aa436c6d0bf4bf2fcace56fd50a90d23",
+      "upstream": {
+        "gitBlob": "e8a1fcbe0c664865fcf270ce33cecc686108363f",
+        "path": "patches/SH01A_PATCH4_07.PRM",
+        "sha256": "e1006316baf0de0e13d9163d64bc6011aa436c6d0bf4bf2fcace56fd50a90d23"
+      }
+    },
+    {
+      "bytes": 565,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH4_08.PRM",
+      "sha256": "2c7c94c2aabe1cfcd020f8ba4d1f6520979a511a9e74597db7ef933a2510899a",
+      "upstream": {
+        "gitBlob": "f9bc22b869e4d98294572ac279890a8ccdbb071b",
+        "path": "patches/SH01A_PATCH4_08.PRM",
+        "sha256": "2c7c94c2aabe1cfcd020f8ba4d1f6520979a511a9e74597db7ef933a2510899a"
+      }
+    },
+    {
+      "bytes": 565,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH5_01.PRM",
+      "sha256": "f4e2a80e08e475eaf2e72de97b9dc6be665806925901839b58f7371579a27a67",
+      "upstream": {
+        "gitBlob": "c94fa7d361c7eb5326df0834ac720a977cf01baa",
+        "path": "patches/SH01A_PATCH5_01.PRM",
+        "sha256": "f4e2a80e08e475eaf2e72de97b9dc6be665806925901839b58f7371579a27a67"
+      }
+    },
+    {
+      "bytes": 566,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH5_02.PRM",
+      "sha256": "a7dddbf11d4d36e13426450fa268f07f09d3c48e532274a65720bf09ef08835b",
+      "upstream": {
+        "gitBlob": "b4d7213da7ad2202115789b510af0fa58c33144a",
+        "path": "patches/SH01A_PATCH5_02.PRM",
+        "sha256": "a7dddbf11d4d36e13426450fa268f07f09d3c48e532274a65720bf09ef08835b"
+      }
+    },
+    {
+      "bytes": 563,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH5_03.PRM",
+      "sha256": "9017228cc8373fda4ff9665e95827ecf8ca472250d0dcfbab896599613040151",
+      "upstream": {
+        "gitBlob": "811a9d90a7a703d6cd8945451ce5379085254862",
+        "path": "patches/SH01A_PATCH5_03.PRM",
+        "sha256": "9017228cc8373fda4ff9665e95827ecf8ca472250d0dcfbab896599613040151"
+      }
+    },
+    {
+      "bytes": 562,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH5_04.PRM",
+      "sha256": "c1be3d74c5ac7d9415d76110313f742f2def60a97b08a557bb227ef795a36115",
+      "upstream": {
+        "gitBlob": "8d6ed2d8cfb92f58e20a05f05d751538b8fb322f",
+        "path": "patches/SH01A_PATCH5_04.PRM",
+        "sha256": "c1be3d74c5ac7d9415d76110313f742f2def60a97b08a557bb227ef795a36115"
+      }
+    },
+    {
+      "bytes": 564,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH5_05.PRM",
+      "sha256": "600b4894b5f2a192bc29f7b5d7b0728d5ad9bdfa20dac3ff2a4b867e131a73d9",
+      "upstream": {
+        "gitBlob": "a3ef0492c1ca14978da3218447391fe6c8e629ef",
+        "path": "patches/SH01A_PATCH5_05.PRM",
+        "sha256": "600b4894b5f2a192bc29f7b5d7b0728d5ad9bdfa20dac3ff2a4b867e131a73d9"
+      }
+    },
+    {
+      "bytes": 561,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH5_06.PRM",
+      "sha256": "5baa2ee722521ee211aa282ef158bdb52c0217a9d801987714e929365fc9524e",
+      "upstream": {
+        "gitBlob": "5d45057994048d18b8316fcb3dda4c12ca134a2e",
+        "path": "patches/SH01A_PATCH5_06.PRM",
+        "sha256": "5baa2ee722521ee211aa282ef158bdb52c0217a9d801987714e929365fc9524e"
+      }
+    },
+    {
+      "bytes": 567,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH5_07.PRM",
+      "sha256": "bb1112a827f490499b06adde116e992fc157872cbabeb16e083635aabf229d0b",
+      "upstream": {
+        "gitBlob": "3d9b566fdb4732a48d19cd2bc44f8ce46f011f3c",
+        "path": "patches/SH01A_PATCH5_07.PRM",
+        "sha256": "bb1112a827f490499b06adde116e992fc157872cbabeb16e083635aabf229d0b"
+      }
+    },
+    {
+      "bytes": 561,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH5_08.PRM",
+      "sha256": "b972e341dbfa46957618a5731c443e3bac1f89afac740229eb7eadb5c58e02f4",
+      "upstream": {
+        "gitBlob": "4b8e7a879cf0e54b7dea1a810a163f861acfbb17",
+        "path": "patches/SH01A_PATCH5_08.PRM",
+        "sha256": "b972e341dbfa46957618a5731c443e3bac1f89afac740229eb7eadb5c58e02f4"
+      }
+    },
+    {
+      "bytes": 565,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH6_01.PRM",
+      "sha256": "6f7cbf082e7716ba570b01384e513109e97f1d9f7c2829b9e4c89cbd3fec24d0",
+      "upstream": {
+        "gitBlob": "974ae56a24b892478d8bb7c84b4d588d3fd6181c",
+        "path": "patches/SH01A_PATCH6_01.PRM",
+        "sha256": "6f7cbf082e7716ba570b01384e513109e97f1d9f7c2829b9e4c89cbd3fec24d0"
+      }
+    },
+    {
+      "bytes": 563,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH6_02.PRM",
+      "sha256": "b31f09b23626569b3248782a6d650973a8f52fc4e56e455ee6d072ea9c95ac7e",
+      "upstream": {
+        "gitBlob": "0c60badfc066cc3b5b21d1a9e2ef4062cb9771af",
+        "path": "patches/SH01A_PATCH6_02.PRM",
+        "sha256": "b31f09b23626569b3248782a6d650973a8f52fc4e56e455ee6d072ea9c95ac7e"
+      }
+    },
+    {
+      "bytes": 564,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH6_03.PRM",
+      "sha256": "65e43713e45f069f2d88b46db7d13a4d2a93f45ca2a6164ce63e9c8346c888f8",
+      "upstream": {
+        "gitBlob": "5360941fd02bc64445f6a2258fbbf2c339f1c7a0",
+        "path": "patches/SH01A_PATCH6_03.PRM",
+        "sha256": "65e43713e45f069f2d88b46db7d13a4d2a93f45ca2a6164ce63e9c8346c888f8"
+      }
+    },
+    {
+      "bytes": 571,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH6_04.PRM",
+      "sha256": "cba0347e48f7eb0d335483276b961a20a182fefd8ca9e1a97a124e5f4da0aa77",
+      "upstream": {
+        "gitBlob": "022d2a7a2d4ccaee96205b0ec04d523f5a4da670",
+        "path": "patches/SH01A_PATCH6_04.PRM",
+        "sha256": "cba0347e48f7eb0d335483276b961a20a182fefd8ca9e1a97a124e5f4da0aa77"
+      }
+    },
+    {
+      "bytes": 568,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH6_05.PRM",
+      "sha256": "8150bd0db8ef9cb51e395386715badbef62337e94460a25e31641900fd61f667",
+      "upstream": {
+        "gitBlob": "a863e0d28e3652d1fae719275794f138aa865235",
+        "path": "patches/SH01A_PATCH6_05.PRM",
+        "sha256": "8150bd0db8ef9cb51e395386715badbef62337e94460a25e31641900fd61f667"
+      }
+    },
+    {
+      "bytes": 570,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH6_06.PRM",
+      "sha256": "8ebc3c1a5aaf27d0cc8f49cc6b1559aafbf81b4095e772ef134e4805ef39cec0",
+      "upstream": {
+        "gitBlob": "88da6badbc57e24ba09f07f565ea0b220da8566e",
+        "path": "patches/SH01A_PATCH6_06.PRM",
+        "sha256": "8ebc3c1a5aaf27d0cc8f49cc6b1559aafbf81b4095e772ef134e4805ef39cec0"
+      }
+    },
+    {
+      "bytes": 566,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH6_07.PRM",
+      "sha256": "e468ab61baacb45fc82b486dd6db97a67b108dc9eeb72c35172e7694528e056b",
+      "upstream": {
+        "gitBlob": "253517edd8dfbf865d4b502c485033d1eaa5e4fb",
+        "path": "patches/SH01A_PATCH6_07.PRM",
+        "sha256": "e468ab61baacb45fc82b486dd6db97a67b108dc9eeb72c35172e7694528e056b"
+      }
+    },
+    {
+      "bytes": 567,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH6_08.PRM",
+      "sha256": "ceb56d3d6fdf1add1f8010edae6f10c8fcbe908e528cabc5a3c1560c2b303dac",
+      "upstream": {
+        "gitBlob": "9075d9101cb09e401cf2f0f99d41bf24292d2cb9",
+        "path": "patches/SH01A_PATCH6_08.PRM",
+        "sha256": "ceb56d3d6fdf1add1f8010edae6f10c8fcbe908e528cabc5a3c1560c2b303dac"
+      }
+    },
+    {
+      "bytes": 569,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH7_01.PRM",
+      "sha256": "211ba24911cdcf9e2ece980150b2ca7e545852c77e4e450dc6adeba577b70743",
+      "upstream": {
+        "gitBlob": "b03b8b0484e134e215869657c11c9610c4f692bd",
+        "path": "patches/SH01A_PATCH7_01.PRM",
+        "sha256": "211ba24911cdcf9e2ece980150b2ca7e545852c77e4e450dc6adeba577b70743"
+      }
+    },
+    {
+      "bytes": 571,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH7_02.PRM",
+      "sha256": "e9fda43c2d8255218369b84e4070679b2c999b604ef22e8f68c14773f2459396",
+      "upstream": {
+        "gitBlob": "58b4e120cac6f0dd3382a4d1cb21fd84cd54b1ba",
+        "path": "patches/SH01A_PATCH7_02.PRM",
+        "sha256": "e9fda43c2d8255218369b84e4070679b2c999b604ef22e8f68c14773f2459396"
+      }
+    },
+    {
+      "bytes": 569,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH7_03.PRM",
+      "sha256": "aecd5a707a1277e20e0d8f81a212251a5628205f2483e5b6e0c45819c0af66bc",
+      "upstream": {
+        "gitBlob": "d4a6a317e03f1e5b1ea552eec66de5412f7af67e",
+        "path": "patches/SH01A_PATCH7_03.PRM",
+        "sha256": "aecd5a707a1277e20e0d8f81a212251a5628205f2483e5b6e0c45819c0af66bc"
+      }
+    },
+    {
+      "bytes": 567,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH7_04.PRM",
+      "sha256": "19ecf4e6d611bb524fa9230593c6ecccb929192217d8aa2bcf7714fade8d351d",
+      "upstream": {
+        "gitBlob": "1e60156595d23c5fca3239fefb36a7916ab2b1c4",
+        "path": "patches/SH01A_PATCH7_04.PRM",
+        "sha256": "19ecf4e6d611bb524fa9230593c6ecccb929192217d8aa2bcf7714fade8d351d"
+      }
+    },
+    {
+      "bytes": 569,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH7_05.PRM",
+      "sha256": "7b173a1998fb01cfeaf486bc3ac1be9bf0b138c342d4a8fdfe9603cb2e61429a",
+      "upstream": {
+        "gitBlob": "3d77ead4a4edc9f6ce10a3f2aeb2a1eefe35fde0",
+        "path": "patches/SH01A_PATCH7_05.PRM",
+        "sha256": "7b173a1998fb01cfeaf486bc3ac1be9bf0b138c342d4a8fdfe9603cb2e61429a"
+      }
+    },
+    {
+      "bytes": 568,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH7_06.PRM",
+      "sha256": "db2bef4da5060c88721945c4fce28fbb33526a685085add0d770fcedb520e038",
+      "upstream": {
+        "gitBlob": "186ef4d013b871ae7a89a718b364502920643374",
+        "path": "patches/SH01A_PATCH7_06.PRM",
+        "sha256": "db2bef4da5060c88721945c4fce28fbb33526a685085add0d770fcedb520e038"
+      }
+    },
+    {
+      "bytes": 564,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH7_07.PRM",
+      "sha256": "fd9d4fe559e81035b1712294a4b0da89920c9bb9a305bab993dcea2f48d56de6",
+      "upstream": {
+        "gitBlob": "79626af324c4fada6b00c2bbcd2284f3d1be6f87",
+        "path": "patches/SH01A_PATCH7_07.PRM",
+        "sha256": "fd9d4fe559e81035b1712294a4b0da89920c9bb9a305bab993dcea2f48d56de6"
+      }
+    },
+    {
+      "bytes": 565,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH7_08.PRM",
+      "sha256": "9c52289c192b38b616404f3de311fcad89b3578e9cd1070c305534d549a36662",
+      "upstream": {
+        "gitBlob": "6314ff8a1b0e8ce3583d76772b96ac0a864c41ea",
+        "path": "patches/SH01A_PATCH7_08.PRM",
+        "sha256": "9c52289c192b38b616404f3de311fcad89b3578e9cd1070c305534d549a36662"
+      }
+    },
+    {
+      "bytes": 559,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH8_01.PRM",
+      "sha256": "cc16e4cd2e2cf5104c279bc927b57fd0b1bd2f37309c950e906e98101ee2e492",
+      "upstream": {
+        "gitBlob": "3ff736d74239c6e26668ec5a748707b62a326e6b",
+        "path": "patches/SH01A_PATCH8_01.PRM",
+        "sha256": "cc16e4cd2e2cf5104c279bc927b57fd0b1bd2f37309c950e906e98101ee2e492"
+      }
+    },
+    {
+      "bytes": 563,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH8_02.PRM",
+      "sha256": "a5043c005a8f68ed4f3cb1d4a1df8893a02586dd5b7d9da7765c5ac960c8abf3",
+      "upstream": {
+        "gitBlob": "c17049b276a479e735c3a6c0d6233b34b863fbab",
+        "path": "patches/SH01A_PATCH8_02.PRM",
+        "sha256": "a5043c005a8f68ed4f3cb1d4a1df8893a02586dd5b7d9da7765c5ac960c8abf3"
+      }
+    },
+    {
+      "bytes": 563,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH8_03.PRM",
+      "sha256": "e8d24874764d2cf615260355d84df921d397ae7d1ae5f3f375e49bdea5b844c3",
+      "upstream": {
+        "gitBlob": "49144902bd36618a21e23295d1fc28d7760fdc94",
+        "path": "patches/SH01A_PATCH8_03.PRM",
+        "sha256": "e8d24874764d2cf615260355d84df921d397ae7d1ae5f3f375e49bdea5b844c3"
+      }
+    },
+    {
+      "bytes": 560,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH8_04.PRM",
+      "sha256": "69281f3e645de8b26b1a66203952b01b7290c2d4f72b1b403f499f34931ed492",
+      "upstream": {
+        "gitBlob": "4286710a479a9800a0f1187f828bdbfc5058b08d",
+        "path": "patches/SH01A_PATCH8_04.PRM",
+        "sha256": "69281f3e645de8b26b1a66203952b01b7290c2d4f72b1b403f499f34931ed492"
+      }
+    },
+    {
+      "bytes": 562,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH8_05.PRM",
+      "sha256": "6586de4335b902d22a296eed86462bd775452c0ae7d8dee03837abafdca64725",
+      "upstream": {
+        "gitBlob": "6779377c4e28e00f93f3308442f4b1a6f40d2ffc",
+        "path": "patches/SH01A_PATCH8_05.PRM",
+        "sha256": "6586de4335b902d22a296eed86462bd775452c0ae7d8dee03837abafdca64725"
+      }
+    },
+    {
+      "bytes": 560,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH8_06.PRM",
+      "sha256": "c50b0531e066e704b7c292c0da41250670a57bcf8a332db6f9ce97d86765a7c3",
+      "upstream": {
+        "gitBlob": "f654f2b8649d58079cc25f5a5d4a860a62a5030a",
+        "path": "patches/SH01A_PATCH8_06.PRM",
+        "sha256": "c50b0531e066e704b7c292c0da41250670a57bcf8a332db6f9ce97d86765a7c3"
+      }
+    },
+    {
+      "bytes": 559,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH8_07.PRM",
+      "sha256": "62a4395df0cda78e1f27e0c05092cd0f70ebe8ef29ce482e8af22ad014577015",
+      "upstream": {
+        "gitBlob": "d99b395faf9857bde12939f8ebc1ee9be728765f",
+        "path": "patches/SH01A_PATCH8_07.PRM",
+        "sha256": "62a4395df0cda78e1f27e0c05092cd0f70ebe8ef29ce482e8af22ad014577015"
+      }
+    },
+    {
+      "bytes": 563,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "patches/SH01A_PATCH8_08.PRM",
+      "sha256": "fcaa18ac1fa075136d86bfd0236f4b322fe00c18724f1ae584165322696000ed",
+      "upstream": {
+        "gitBlob": "5be20c66c7fb69557219a122869f9fc5eccc8966",
+        "path": "patches/SH01A_PATCH8_08.PRM",
+        "sha256": "fcaa18ac1fa075136d86bfd0236f4b322fe00c18724f1ae584165322696000ed"
+      }
+    },
+    {
+      "bytes": 2059,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "scripts/package_notices.py",
+      "sha256": "2a5684ab57fe7b28cfab6272a5bfa837a941b4dbc9d2e876b1a1187e672a1397",
+      "upstream": {
+        "gitBlob": "0fd1879aaa49c0ba3ded52b5da9e4c3ba39034d6",
+        "path": "scripts/package_notices.py",
+        "sha256": "2a5684ab57fe7b28cfab6272a5bfa837a941b4dbc9d2e876b1a1187e672a1397"
+      }
+    },
+    {
+      "bytes": 948,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PanelColour.h",
+      "sha256": "d82a74d02997091da9a4ca4f1bdaa5fcaacd9da103ff86d19aedf2327d32bec7",
+      "upstream": {
+        "gitBlob": "abaa7f8f37852b23f7288e9ad0192fb91df85ca2",
+        "path": "src/PanelColour.h",
+        "sha256": "d82a74d02997091da9a4ca4f1bdaa5fcaacd9da103ff86d19aedf2327d32bec7"
+      }
+    },
+    {
+      "bytes": 2593,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PanelDialog.h",
+      "sha256": "01b8ad128bac7a754bb309d72e3c7f382b7a649c864344845f2c90b82c54e436",
+      "upstream": {
+        "gitBlob": "79885ef18fa45d36a8f72f9913df51b6cae0eb11",
+        "path": "src/PanelDialog.h",
+        "sha256": "01b8ad128bac7a754bb309d72e3c7f382b7a649c864344845f2c90b82c54e436"
+      }
+    },
+    {
+      "bytes": 8150,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PatchFolderIO.h",
+      "sha256": "5676e4b09bea8a0943cbc4b94ca8e6bf736e7244b81c5f5fbaff0d11387614bb",
+      "upstream": {
+        "gitBlob": "de12400cfd5d394fc2c105ba85adf2e5a1d793ca",
+        "path": "src/PatchFolderIO.h",
+        "sha256": "5676e4b09bea8a0943cbc4b94ca8e6bf736e7244b81c5f5fbaff0d11387614bb"
+      }
+    },
+    {
+      "bytes": 103357,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PluginEditor.cpp",
+      "sha256": "a0d5e796cdf9bcf5da63edd80ff68c8d271cd849da855c10b338a674acf849aa",
+      "upstream": {
+        "gitBlob": "cd7bf10216d29b26acf8ff09027289eef09fb3b7",
+        "path": "src/PluginEditor.cpp",
+        "sha256": "a0d5e796cdf9bcf5da63edd80ff68c8d271cd849da855c10b338a674acf849aa"
+      }
+    },
+    {
+      "bytes": 8054,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PluginEditor.h",
+      "sha256": "b174da38d5d6bdcc4808960441219e5434dbfcace72eb368051b0f1f06325fb6",
+      "upstream": {
+        "gitBlob": "125d94d26cd0762cd8681f0997f87fb4701e32f3",
+        "path": "src/PluginEditor.h",
+        "sha256": "b174da38d5d6bdcc4808960441219e5434dbfcace72eb368051b0f1f06325fb6"
+      }
+    },
+    {
+      "bytes": 55692,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PluginProcessor.cpp",
+      "sha256": "7f887a879fe01e56854eb0ba70fac9bdc47cd85984fc8138f0adbc8692e9d40b",
+      "upstream": {
+        "gitBlob": "f36fa71100f3dce126b7d8bacaa2398975a13b27",
+        "path": "src/PluginProcessor.cpp",
+        "sha256": "7f887a879fe01e56854eb0ba70fac9bdc47cd85984fc8138f0adbc8692e9d40b"
+      }
+    },
+    {
+      "bytes": 8379,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PluginProcessor.h",
+      "sha256": "55833e39c135acc060997c288a21035649be09dbb7a782d83dd9bdc421a06172",
+      "upstream": {
+        "gitBlob": "f938ae31a46edaeb596d704f4b9d57c6eafea3e0",
+        "path": "src/PluginProcessor.h",
+        "sha256": "55833e39c135acc060997c288a21035649be09dbb7a782d83dd9bdc421a06172"
+      }
+    },
+    {
+      "bytes": 1061,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/WindowSize.h",
+      "sha256": "cdc21a8f06c5d88431522c32c0b0b1c5222a9afead0b3d91057e6dd7a713562b",
+      "upstream": {
+        "gitBlob": "a469d07cd3cc311bb417791ccafc2fd23ad93274",
+        "path": "src/WindowSize.h",
+        "sha256": "cdc21a8f06c5d88431522c32c0b0b1c5222a9afead0b3d91057e6dd7a713562b"
+      }
+    },
+    {
+      "bytes": 3444,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/AbSlots.h",
+      "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c",
+      "upstream": {
+        "gitBlob": "3a6464af65641aeb49b004edb82533d2a714d20e",
+        "path": "src/suite/AbSlots.h",
+        "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c"
+      }
+    },
+    {
+      "bytes": 36641,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/ExtendedSettings.h",
+      "sha256": "5508d30f23a1e02e7ffca3dec71dd99ede179494f1f480dab7407bfc7f9c6fbe",
+      "upstream": {
+        "gitBlob": "7ccd88feb23fe1affc8df1f6cb07bd6ccf243e10",
+        "path": "src/suite/ExtendedSettings.h",
+        "sha256": "5508d30f23a1e02e7ffca3dec71dd99ede179494f1f480dab7407bfc7f9c6fbe"
+      }
+    },
+    {
+      "bytes": 37505,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/ExtendedSettingsDialog.h",
+      "sha256": "65997fcddb0a9d5b9dd309e711590200bc267aeddc84ad148e77dbfa29747c6a",
+      "upstream": {
+        "gitBlob": "1dd6b82488656ad21f97105c2b6f6c1eea5e3fd9",
+        "path": "src/suite/ExtendedSettingsDialog.h",
+        "sha256": "65997fcddb0a9d5b9dd309e711590200bc267aeddc84ad148e77dbfa29747c6a"
+      }
+    },
+    {
+      "bytes": 12890,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/LastSessionState.h",
+      "sha256": "d37de7a0b0174a47ff2ddb0b13f2fa691e3a6bed80ef6bbb3571deccd700ce99",
+      "upstream": {
+        "gitBlob": "9e073a2380b5973922b445b795457394ade5a3c7",
+        "path": "src/suite/LastSessionState.h",
+        "sha256": "d37de7a0b0174a47ff2ddb0b13f2fa691e3a6bed80ef6bbb3571deccd700ce99"
+      }
+    },
+    {
+      "bytes": 3703,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "upstream": {
+        "gitBlob": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+        "path": "src/suite/LockFreeQueue.h",
+        "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034"
+      }
+    },
+    {
+      "bytes": 37354,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/MidiCcMapping.h",
+      "sha256": "fb83e2d96aa35802215549d6bcdf84c08d56c4b1d3b6666f8690e65922316913",
+      "upstream": {
+        "gitBlob": "1d0e923de1a3278a7acbf4b60c4e6e1cc443f1ac",
+        "path": "src/suite/MidiCcMapping.h",
+        "sha256": "fb83e2d96aa35802215549d6bcdf84c08d56c4b1d3b6666f8690e65922316913"
+      }
+    },
+    {
+      "bytes": 2928,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/ParameterUndo.h",
+      "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc",
+      "upstream": {
+        "gitBlob": "a25e89bb99a26f3430d821c17035b202b4980550",
+        "path": "src/suite/ParameterUndo.h",
+        "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc"
+      }
+    },
+    {
+      "bytes": 50486,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/PatchBankManager.h",
+      "sha256": "a5cb1881bce749999209bb582d3cbff4bff194acd7137dff18f928747d182e46",
+      "upstream": {
+        "gitBlob": "5725a408807031aec84257d4b150bb9ec50bbe1a",
+        "path": "src/suite/PatchBankManager.h",
+        "sha256": "a5cb1881bce749999209bb582d3cbff4bff194acd7137dff18f928747d182e46"
+      }
+    },
+    {
+      "bytes": 56126,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/PatchBrowserComponent.h",
+      "sha256": "f1a3e394a8d2261cd64ceeb7613361049c4de239b1a58494bdb0ffd280d983fa",
+      "upstream": {
+        "gitBlob": "15c2d81ed08ba1e072a3dbb3df27254ba266d36d",
+        "path": "src/suite/PatchBrowserComponent.h",
+        "sha256": "f1a3e394a8d2261cd64ceeb7613361049c4de239b1a58494bdb0ffd280d983fa"
+      }
+    },
+    {
+      "bytes": 23574,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/PostFxRack.h",
+      "sha256": "834ca04e1d4dc2b9b05b8294767f9ed2e2c66725a0838e338aef5a8c0facf7c6",
+      "upstream": {
+        "gitBlob": "6c00f56ced420d0a1c39e0ff70ad70786d179a9b",
+        "path": "src/suite/PostFxRack.h",
+        "sha256": "834ca04e1d4dc2b9b05b8294767f9ed2e2c66725a0838e338aef5a8c0facf7c6"
+      }
+    },
+    {
+      "bytes": 10832,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/SafetyLimiter.h",
+      "sha256": "1c914265e22b512304d0dd03d76e9650a4912fe9e4387c72853f27beafdf5129",
+      "upstream": {
+        "gitBlob": "b62627f9a9b78b72d6825c7f54a1c95a7edea81c",
+        "path": "src/suite/SafetyLimiter.h",
+        "sha256": "1c914265e22b512304d0dd03d76e9650a4912fe9e4387c72853f27beafdf5129"
+      }
+    },
+    {
+      "bytes": 8962,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "upstream": {
+        "gitBlob": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+        "path": "src/suite/StandaloneAudioBridge.h",
+        "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234"
+      }
+    },
+    {
+      "bytes": 21884,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/SuiteToolbar.h",
+      "sha256": "299029987e14258626d5e13c86888b9d3c07c98f83fd973634649d50666c276c",
+      "upstream": {
+        "gitBlob": "9bf44a53888169bea7327780e4968c4c399e0182",
+        "path": "src/suite/SuiteToolbar.h",
+        "sha256": "299029987e14258626d5e13c86888b9d3c07c98f83fd973634649d50666c276c"
+      }
+    },
+    {
+      "bytes": 6026,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/WavDragButton.h",
+      "sha256": "45288968f1fd1d05c70cf65c665be8a7c4156d02305a8522dd8448e58cc38c93",
+      "upstream": {
+        "gitBlob": "d60e7e22ec8bf9957558338bf263f00eaf1c7ae0",
+        "path": "src/suite/WavDragButton.h",
+        "sha256": "45288968f1fd1d05c70cf65c665be8a7c4156d02305a8522dd8448e58cc38c93"
+      }
+    },
+    {
+      "bytes": 8908,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/ui/LcdFont.h",
+      "sha256": "f048df09c72fb0a5458369f9d74741bc22440936d27bb34af2f3355707d9c94b",
+      "upstream": {
+        "gitBlob": "1a2dde22ec8f6e2dc7e7115daf54757160722b31",
+        "path": "src/ui/LcdFont.h",
+        "sha256": "f048df09c72fb0a5458369f9d74741bc22440936d27bb34af2f3355707d9c94b"
+      }
+    },
+    {
+      "bytes": 57251,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/ui/Look.cpp",
+      "sha256": "14dd3226ca10d1303e1f0d3466067bef98078dda3282f77093ce66c85caa0acc",
+      "upstream": {
+        "gitBlob": "1c62f575081672bc59c7aa5fbf518cc26432b7da",
+        "path": "src/ui/Look.cpp",
+        "sha256": "14dd3226ca10d1303e1f0d3466067bef98078dda3282f77093ce66c85caa0acc"
+      }
+    },
+    {
+      "bytes": 7113,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/ui/Look.h",
+      "sha256": "9b01a7377fbd1db795d01d0e5a08b8ea2106efe2fd4cb315a9a45810538ed232",
+      "upstream": {
+        "gitBlob": "948536474735e4427e96e59ba27dc2f590f4a9ea",
+        "path": "src/ui/Look.h",
+        "sha256": "9b01a7377fbd1db795d01d0e5a08b8ea2106efe2fd4cb315a9a45810538ed232"
+      }
+    },
+    {
+      "bytes": 1157,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "tools/make_factory.py",
+      "sha256": "f86ef98be9532af5114136a1e57c2db565b84fc662940805084a0fb459f97324",
+      "upstream": {
+        "gitBlob": "031657f718f0cf790cbf5b42c200939775bfe638",
+        "path": "tools/make_factory.py",
+        "sha256": "f86ef98be9532af5114136a1e57c2db565b84fc662940805084a0fb459f97324"
+      }
+    }
+  ],
+  "openamsp": [
+    {
+      "bytes": 5695,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "CMakeLists.txt",
+      "sha256": "9ff41ab49751b0ef5b40e053a513c375c0000ff289c49e8527b58136ecbdffa2",
+      "upstream": {
+        "gitBlob": "ab620a87a8a9a9249ef9071e19504ee3d2f98605",
+        "path": "CMakeLists.txt",
+        "sha256": "9ff41ab49751b0ef5b40e053a513c375c0000ff289c49e8527b58136ecbdffa2"
+      }
+    },
+    {
+      "bytes": 16726,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "LICENSE",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "upstream": {
+        "gitBlob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+        "path": "LICENSE",
+        "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+      }
+    },
+    {
+      "bytes": 7853,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "README.md",
+      "sha256": "31e368b954d4d83e563f18e85f61c208980a1f193c633af472251a01943c5df0",
+      "upstream": {
+        "gitBlob": "21eec14a6013f79e0251d06ed1cdc6b74febf249",
+        "path": "README.md",
+        "sha256": "31e368b954d4d83e563f18e85f61c208980a1f193c633af472251a01943c5df0"
+      }
+    },
+    {
+      "bytes": 7,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "VERSION",
+      "sha256": "a7630cf27d7d338f77cd356decbbb9a8012caad51612c6c1ec981d1606ac2f46",
+      "upstream": {
+        "gitBlob": "5503126d59f898eaa66ed1495e94a83143f902c0",
+        "path": "VERSION",
+        "sha256": "a7630cf27d7d338f77cd356decbbb9a8012caad51612c6c1ec981d1606ac2f46"
+      }
+    },
+    {
+      "bytes": 4964,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250",
+      "upstream": {
+        "gitBlob": "9d0a720e7b35652381fa4a42e81f1757b120a0e1",
+        "path": "cmake/OpenAMSuite.cmake",
+        "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250"
+      }
+    },
+    {
+      "bytes": 11421,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "docs/SYSEX.md",
+      "sha256": "3a79d111d07957ee0de2eaa71990cafc976fa6d08eb4c3b8bb6e57637f0c1cc3",
+      "upstream": {
+        "gitBlob": "b7d6d7835cc36ef42f5f8deb95e11058c38a7b79",
+        "path": "docs/SYSEX.md",
+        "sha256": "3a79d111d07957ee0de2eaa71990cafc976fa6d08eb4c3b8bb6e57637f0c1cc3"
+      }
+    },
+    {
+      "bytes": 6640,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/AnalogUnison.h",
+      "sha256": "49fef2f5567b23c97d04350d8ddf5f31ed6f0749f227d027f96b5effed523394",
+      "upstream": {
+        "gitBlob": "c1f8e6361e7d15c588a57e57114becba2ac925c2",
+        "path": "dsp/AnalogUnison.h",
+        "sha256": "49fef2f5567b23c97d04350d8ddf5f31ed6f0749f227d027f96b5effed523394"
+      }
+    },
+    {
+      "bytes": 62502,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Engine.cpp",
+      "sha256": "7fd40f7f83ba5be3430cbeb850d707a02282da27d2f85aae462fea6b99d209c0",
+      "upstream": {
+        "gitBlob": "2b8ff99825ce17cd3c5d817c9ef69789b8dc9c09",
+        "path": "dsp/Engine.cpp",
+        "sha256": "7fd40f7f83ba5be3430cbeb850d707a02282da27d2f85aae462fea6b99d209c0"
+      }
+    },
+    {
+      "bytes": 8268,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Engine.h",
+      "sha256": "20b23507b05d71cbb26f8d46a34f513f45cb064801f25c3845098c3975d59a86",
+      "upstream": {
+        "gitBlob": "0b979025a21ac90a1718e455eae684686d173392",
+        "path": "dsp/Engine.h",
+        "sha256": "20b23507b05d71cbb26f8d46a34f513f45cb064801f25c3845098c3975d59a86"
+      }
+    },
+    {
+      "bytes": 12827,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Params.cpp",
+      "sha256": "d5597ba6448023f8bcd6b45a7fd8b2099eaaa10c4af4276118d77ee01197676a",
+      "upstream": {
+        "gitBlob": "c9702aa108ccb1494ae91d4cec76cd2dd47645c2",
+        "path": "dsp/Params.cpp",
+        "sha256": "d5597ba6448023f8bcd6b45a7fd8b2099eaaa10c4af4276118d77ee01197676a"
+      }
+    },
+    {
+      "bytes": 4482,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/Params.h",
+      "sha256": "90363b05c3b674b4eaad064b5d92cc4365a1e9a94bd9bf29f6ba1c11f524ecb8",
+      "upstream": {
+        "gitBlob": "814993b08d7ef6aa616014ec14c0e4837c2d2b22",
+        "path": "dsp/Params.h",
+        "sha256": "90363b05c3b674b4eaad064b5d92cc4365a1e9a94bd9bf29f6ba1c11f524ecb8"
+      }
+    },
+    {
+      "bytes": 9151,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/sysex.c",
+      "sha256": "cca9414931fb9edf0311f865a1ccff085c03763ccc359b1f24f11bd87eb89d3b",
+      "upstream": {
+        "gitBlob": "c8ebfd09ab1662987aaa01af748851a2a86956f7",
+        "path": "dsp/sysex.c",
+        "sha256": "cca9414931fb9edf0311f865a1ccff085c03763ccc359b1f24f11bd87eb89d3b"
+      }
+    },
+    {
+      "bytes": 3278,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "dsp/sysex.h",
+      "sha256": "52c775c8306c2e2e42cc6f24fedd7c87fcd3b29bd1ec3c0618a23b5b44a4c182",
+      "upstream": {
+        "gitBlob": "9492bfe232be638d93009379a5ac150056a64fa3",
+        "path": "dsp/sysex.h",
+        "sha256": "52c775c8306c2e2e42cc6f24fedd7c87fcd3b29bd1ec3c0618a23b5b44a4c182"
+      }
+    },
+    {
+      "bytes": 489028,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/FiraSans-SemiBold.ttf",
+      "sha256": "db0321f83eb3e9f527b8af384a1b3fefdc1039cf2b06fd39b3f61492bda9561c",
+      "upstream": {
+        "gitBlob": "8ea5aafa7bbdffe7c4f5d0b00c42ae8192802e10",
+        "path": "fonts/FiraSans-SemiBold.ttf",
+        "sha256": "db0321f83eb3e9f527b8af384a1b3fefdc1039cf2b06fd39b3f61492bda9561c"
+      }
+    },
+    {
+      "bytes": 61116,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/Jost-Bold.ttf",
+      "sha256": "800a5b8d9e7047a3854f3a46c0295ed22b52dae61c399b18572dc4ac2d95cb3e",
+      "upstream": {
+        "gitBlob": "7b6b3903ad14fa915cd8314d25ba748dff3b066c",
+        "path": "fonts/Jost-Bold.ttf",
+        "sha256": "800a5b8d9e7047a3854f3a46c0295ed22b52dae61c399b18572dc4ac2d95cb3e"
+      }
+    },
+    {
+      "bytes": 61176,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/Jost-Medium.ttf",
+      "sha256": "847a629bf8bd4579d19f1779219410ef49bc6de5c98623551c64721fef54f6c0",
+      "upstream": {
+        "gitBlob": "a23ec26054ede31b3b073f21baf1f8cd5321d2d9",
+        "path": "fonts/Jost-Medium.ttf",
+        "sha256": "847a629bf8bd4579d19f1779219410ef49bc6de5c98623551c64721fef54f6c0"
+      }
+    },
+    {
+      "bytes": 61176,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/Jost-SemiBold.ttf",
+      "sha256": "51e3c529fad34a2769f7d4f58312ce0d286bd162b69aee74a65c0848d9c86f94",
+      "upstream": {
+        "gitBlob": "696edcba37985cb98f96e58de7a05a81803ed84a",
+        "path": "fonts/Jost-SemiBold.ttf",
+        "sha256": "51e3c529fad34a2769f7d4f58312ce0d286bd162b69aee74a65c0848d9c86f94"
+      }
+    },
+    {
+      "bytes": 4370,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/OFL-FiraSans.txt",
+      "sha256": "8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd",
+      "upstream": {
+        "gitBlob": "a2c1ae225f24bc345413e0764c0ddcf2a0e6d4da",
+        "path": "fonts/OFL-FiraSans.txt",
+        "sha256": "8f24842e9174beda18a556c2ae7d54f5dc444340c19a3a9ef77e23bca366adbd"
+      }
+    },
+    {
+      "bytes": 4388,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "fonts/OFL-Jost.txt",
+      "sha256": "78d701b31d17b61f6edc97e9bc4b9ca1f7514d358882f03db3d7bc574742b8bc",
+      "upstream": {
+        "gitBlob": "efaf2b10e7d631894af4b41ad053bbddc2a8b28b",
+        "path": "fonts/OFL-Jost.txt",
+        "sha256": "78d701b31d17b61f6edc97e9bc4b9ca1f7514d358882f03db3d7bc574742b8bc"
+      }
+    },
+    {
+      "bytes": 17346,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "presets/Alan-M_Slim_Phatty_Rev1.syx",
+      "sha256": "af7e09c0275d393b37664014da60af79eb4c3f38fde3114248e133c73722cf9c",
+      "upstream": {
+        "gitBlob": "13c2c8c39e670528063f69a49b49196c9beba3d7",
+        "path": "presets/Alan-M_Slim_Phatty_Rev1.syx",
+        "sha256": "af7e09c0275d393b37664014da60af79eb4c3f38fde3114248e133c73722cf9c"
+      }
+    },
+    {
+      "bytes": 2593,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PanelDialog.h",
+      "sha256": "01b8ad128bac7a754bb309d72e3c7f382b7a649c864344845f2c90b82c54e436",
+      "upstream": {
+        "gitBlob": "79885ef18fa45d36a8f72f9913df51b6cae0eb11",
+        "path": "src/PanelDialog.h",
+        "sha256": "01b8ad128bac7a754bb309d72e3c7f382b7a649c864344845f2c90b82c54e436"
+      }
+    },
+    {
+      "bytes": 8150,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PatchFolderIO.h",
+      "sha256": "5676e4b09bea8a0943cbc4b94ca8e6bf736e7244b81c5f5fbaff0d11387614bb",
+      "upstream": {
+        "gitBlob": "de12400cfd5d394fc2c105ba85adf2e5a1d793ca",
+        "path": "src/PatchFolderIO.h",
+        "sha256": "5676e4b09bea8a0943cbc4b94ca8e6bf736e7244b81c5f5fbaff0d11387614bb"
+      }
+    },
+    {
+      "bytes": 97718,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PluginEditor.cpp",
+      "sha256": "7c0a8d8d12fd1097e5f8968fd89f1a83e94f2a67cccf9115f312fb791de0375c",
+      "upstream": {
+        "gitBlob": "23ea0bed408cf689a938881a14549d0194a63c10",
+        "path": "src/PluginEditor.cpp",
+        "sha256": "7c0a8d8d12fd1097e5f8968fd89f1a83e94f2a67cccf9115f312fb791de0375c"
+      }
+    },
+    {
+      "bytes": 6966,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PluginEditor.h",
+      "sha256": "e8851c6c90751d22778cefa63fc86ad856601f168c325770b55c8b43607c7e35",
+      "upstream": {
+        "gitBlob": "7a14c8d6796829f3d8faada79e4ec8541111b5b0",
+        "path": "src/PluginEditor.h",
+        "sha256": "e8851c6c90751d22778cefa63fc86ad856601f168c325770b55c8b43607c7e35"
+      }
+    },
+    {
+      "bytes": 61945,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PluginProcessor.cpp",
+      "sha256": "a91bdf62ac13f5f462523a17862a39e0c473d18e576e4f972f4ee9995c95f94d",
+      "upstream": {
+        "gitBlob": "e26411f68df19f4ba8877cd8d3d21794e79d0cfe",
+        "path": "src/PluginProcessor.cpp",
+        "sha256": "a91bdf62ac13f5f462523a17862a39e0c473d18e576e4f972f4ee9995c95f94d"
+      }
+    },
+    {
+      "bytes": 11534,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/PluginProcessor.h",
+      "sha256": "d0970487b9060134a6a07417deb2f5c71683e26dc0e22fad026d613d9e7c63ec",
+      "upstream": {
+        "gitBlob": "b23bbf1f8b7dd609e47a887f46b4837f5e2adb96",
+        "path": "src/PluginProcessor.h",
+        "sha256": "d0970487b9060134a6a07417deb2f5c71683e26dc0e22fad026d613d9e7c63ec"
+      }
+    },
+    {
+      "bytes": 1061,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/WindowSize.h",
+      "sha256": "cdc21a8f06c5d88431522c32c0b0b1c5222a9afead0b3d91057e6dd7a713562b",
+      "upstream": {
+        "gitBlob": "a469d07cd3cc311bb417791ccafc2fd23ad93274",
+        "path": "src/WindowSize.h",
+        "sha256": "cdc21a8f06c5d88431522c32c0b0b1c5222a9afead0b3d91057e6dd7a713562b"
+      }
+    },
+    {
+      "bytes": 3444,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/AbSlots.h",
+      "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c",
+      "upstream": {
+        "gitBlob": "3a6464af65641aeb49b004edb82533d2a714d20e",
+        "path": "src/suite/AbSlots.h",
+        "sha256": "cd16b672c4d58d1b42a6495f56b8240b670830d2286f697400c644c9432cc73c"
+      }
+    },
+    {
+      "bytes": 36607,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/ExtendedSettings.h",
+      "sha256": "4c5c3b335e4a2c22df6b30b1d832e5881e2084d924c10f9ff815dd5268624b55",
+      "upstream": {
+        "gitBlob": "d39f7c16980cd9f98671b78e6de04133a0828fe9",
+        "path": "src/suite/ExtendedSettings.h",
+        "sha256": "4c5c3b335e4a2c22df6b30b1d832e5881e2084d924c10f9ff815dd5268624b55"
+      }
+    },
+    {
+      "bytes": 37582,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/ExtendedSettingsDialog.h",
+      "sha256": "de8da2627ba5a9c136006766adad585943ac0cb216d9971209b08dd538ddc43e",
+      "upstream": {
+        "gitBlob": "528ca27e25d54e626389efe23b074887430d7555",
+        "path": "src/suite/ExtendedSettingsDialog.h",
+        "sha256": "de8da2627ba5a9c136006766adad585943ac0cb216d9971209b08dd538ddc43e"
+      }
+    },
+    {
+      "bytes": 12890,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/LastSessionState.h",
+      "sha256": "d37de7a0b0174a47ff2ddb0b13f2fa691e3a6bed80ef6bbb3571deccd700ce99",
+      "upstream": {
+        "gitBlob": "9e073a2380b5973922b445b795457394ade5a3c7",
+        "path": "src/suite/LastSessionState.h",
+        "sha256": "d37de7a0b0174a47ff2ddb0b13f2fa691e3a6bed80ef6bbb3571deccd700ce99"
+      }
+    },
+    {
+      "bytes": 3703,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "upstream": {
+        "gitBlob": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+        "path": "src/suite/LockFreeQueue.h",
+        "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034"
+      }
+    },
+    {
+      "bytes": 7207,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "upstream": {
+        "gitBlob": "f459672852494c6de21659d30562a76d7a3a4ee7",
+        "path": "src/suite/LowLatencyStandaloneApp.cpp",
+        "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81"
+      }
+    },
+    {
+      "bytes": 37401,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/MidiCcMapping.h",
+      "sha256": "6b936cd1221de7214c9d261dafcdab2b51764d2c1dc4a3633e537164f1baa451",
+      "upstream": {
+        "gitBlob": "590bf10571c6eb4c3d2207ef8afef11291338af5",
+        "path": "src/suite/MidiCcMapping.h",
+        "sha256": "6b936cd1221de7214c9d261dafcdab2b51764d2c1dc4a3633e537164f1baa451"
+      }
+    },
+    {
+      "bytes": 6293,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/MidiOutFramer.h",
+      "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a",
+      "upstream": {
+        "gitBlob": "ff953dbff96bdcaed95fef9608277c67cc2384e9",
+        "path": "src/suite/MidiOutFramer.h",
+        "sha256": "5d0dff0883b16fe853d23ceabe480ca16be3c8ad7428570143c08f11a208583a"
+      }
+    },
+    {
+      "bytes": 2928,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/ParameterUndo.h",
+      "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc",
+      "upstream": {
+        "gitBlob": "a25e89bb99a26f3430d821c17035b202b4980550",
+        "path": "src/suite/ParameterUndo.h",
+        "sha256": "c9b87f02eaae34922d7cf0c1359ae88a8c5e04ac4dae14ec2d71eeed84a318cc"
+      }
+    },
+    {
+      "bytes": 50523,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/PatchBankManager.h",
+      "sha256": "fa8f5f5d0b5dfa030b0a377d14e1711dff58ab74df3e29f2d65847de3c6510f2",
+      "upstream": {
+        "gitBlob": "57e80874c4ecbc8f046354fde1b91b3802306e9c",
+        "path": "src/suite/PatchBankManager.h",
+        "sha256": "fa8f5f5d0b5dfa030b0a377d14e1711dff58ab74df3e29f2d65847de3c6510f2"
+      }
+    },
+    {
+      "bytes": 56273,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/PatchBrowserComponent.h",
+      "sha256": "827959703bfea1357943cdb51272116f2326b31def0268de9498d497eff55bf7",
+      "upstream": {
+        "gitBlob": "80f32a6e2b4a3707be5a6916172a36fb32e3a553",
+        "path": "src/suite/PatchBrowserComponent.h",
+        "sha256": "827959703bfea1357943cdb51272116f2326b31def0268de9498d497eff55bf7"
+      }
+    },
+    {
+      "bytes": 22711,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/PostFxRack.h",
+      "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907",
+      "upstream": {
+        "gitBlob": "0847b3003ad7d47912af2da54a194bef3a6f3fff",
+        "path": "src/suite/PostFxRack.h",
+        "sha256": "40673551011543f6883cdaa00762c227d86b34c223fa879eb7cee7abb27c0907"
+      }
+    },
+    {
+      "bytes": 10947,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/SafetyLimiter.h",
+      "sha256": "958b6abe4bfde89f270b49b0ef0c7aabe699f186c61c5ee2cf4952cdfb7c7a3a",
+      "upstream": {
+        "gitBlob": "3dfc4daa2ffb30e554f33e1b4b60831bd4781ce7",
+        "path": "src/suite/SafetyLimiter.h",
+        "sha256": "958b6abe4bfde89f270b49b0ef0c7aabe699f186c61c5ee2cf4952cdfb7c7a3a"
+      }
+    },
+    {
+      "bytes": 16640,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/SectionZoom.h",
+      "sha256": "ba83b69c473451edc643d7d4405224f657230cb7fec0d72f113db1c30aa4546e",
+      "upstream": {
+        "gitBlob": "8e423298d2d0ad02728cb53b8b329a93b18977d7",
+        "path": "src/suite/SectionZoom.h",
+        "sha256": "ba83b69c473451edc643d7d4405224f657230cb7fec0d72f113db1c30aa4546e"
+      }
+    },
+    {
+      "bytes": 8962,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "upstream": {
+        "gitBlob": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+        "path": "src/suite/StandaloneAudioBridge.h",
+        "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234"
+      }
+    },
+    {
+      "bytes": 21990,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/SuiteToolbar.h",
+      "sha256": "78b7c1678a4e7f03f261a714ad2649ddd81a0dc2dbc1e2e9c304bd581a54933c",
+      "upstream": {
+        "gitBlob": "3f9631c6ea413d0b552d1d77aa99e233fcbf2aa9",
+        "path": "src/suite/SuiteToolbar.h",
+        "sha256": "78b7c1678a4e7f03f261a714ad2649ddd81a0dc2dbc1e2e9c304bd581a54933c"
+      }
+    },
+    {
+      "bytes": 6026,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/suite/WavDragButton.h",
+      "sha256": "45288968f1fd1d05c70cf65c665be8a7c4156d02305a8522dd8448e58cc38c93",
+      "upstream": {
+        "gitBlob": "d60e7e22ec8bf9957558338bf263f00eaf1c7ae0",
+        "path": "src/suite/WavDragButton.h",
+        "sha256": "45288968f1fd1d05c70cf65c665be8a7c4156d02305a8522dd8448e58cc38c93"
+      }
+    },
+    {
+      "bytes": 8915,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/ui/LcdFont.h",
+      "sha256": "89e32ba0bb5d0170b191c4ba25aef8266b42c7276b3ed3879613bf922e562dc7",
+      "upstream": {
+        "gitBlob": "8b2da61185c5081d9bf3599a459a0b198b8fcc09",
+        "path": "src/ui/LcdFont.h",
+        "sha256": "89e32ba0bb5d0170b191c4ba25aef8266b42c7276b3ed3879613bf922e562dc7"
+      }
+    },
+    {
+      "bytes": 54192,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/ui/Look.cpp",
+      "sha256": "6a6ea97458d6ad14025febfc56a9a8c2c5ebfb9a5bae3270a79322431d44f9d9",
+      "upstream": {
+        "gitBlob": "a331ab3ea410f3a409d6da30104544f1e79766fa",
+        "path": "src/ui/Look.cpp",
+        "sha256": "6a6ea97458d6ad14025febfc56a9a8c2c5ebfb9a5bae3270a79322431d44f9d9"
+      }
+    },
+    {
+      "bytes": 6698,
+      "executable": false,
+      "originKind": "exact-upstream",
+      "path": "src/ui/Look.h",
+      "sha256": "6024c7f3437518a5bcadc83323e18fa32902ed39cba250080e337af639da63a1",
+      "upstream": {
+        "gitBlob": "6c24380c1c2fcb73e963831204f48eb6762efa2e",
+        "path": "src/ui/Look.h",
+        "sha256": "6024c7f3437518a5bcadc83323e18fa32902ed39cba250080e337af639da63a1"
+      }
+    }
+  ]
+}

@@ -25,7 +25,7 @@ is provenance of the requested dependency, not proof the artifact was fetched.
 
 ## Backend and model disposition
 
-| Tuple | Source status | Campaign integration |
+| Tuple | Source status | Package integration |
 | --- | --- | --- |
 | macOS / arm64 / CPU / onnxruntime-cpu | implemented | not-packaged |
 | Linux / unknown / CPU / onnxruntime-cpu | port-required | not-packaged |
@@ -43,5 +43,5 @@ an independently audited model grant. Model acquisition remains `not-requested`.
 Freeze SwiftF0 bytes/provenance, replace mutable fetching, and establish the macOS
 CPU baseline or explicitly port ORT discovery/linkage to Linux. Then evaluate
 whether a GPU provider is beneficial for this small worker workload.
-All six campaign stages are `not-run`; upstream test targets are not campaign
+All six validation stages are `not-run`; upstream test targets are not local test
 success evidence. No models/download scripts/builds/hardware tests were executed.

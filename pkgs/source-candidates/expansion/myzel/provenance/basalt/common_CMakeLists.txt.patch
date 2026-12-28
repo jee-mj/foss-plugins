@@ -1,0 +1,56 @@
+--- a/common/CMakeLists.txt
++++ b/common/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-# Modified 2026-12-28: explicit compressor sources; default fonts only.
++# Modified 2026-12-28: explicit compressor sources; original verified upstream fonts.
+ # Code shared by every plugin. All targets are source-only (INTERFACE): each plugin compiles
+ # them with its own JUCE configuration, the same way it compiles its own sources, so JUCE is
+ # never linked twice. Includes read "common/<area>/<File>.h".
+@@ -43,6 +43,17 @@
+ target_include_directories(MyzelManualKeep PRIVATE ${PROJECT_SOURCE_DIR})
+ target_compile_features(MyzelManualKeep PRIVATE cxx_std_20)
+ 
++juce_add_binary_data(MyzelUiAssets
++    HEADER_NAME MyzelAssets.h
++    NAMESPACE MyzelAssets
++    SOURCES
++        ${CMAKE_CURRENT_SOURCE_DIR}/ui/assets/fonts/Inter-Medium.otf
++        ${CMAKE_CURRENT_SOURCE_DIR}/ui/assets/fonts/Inter-SemiBold.otf
++        ${CMAKE_CURRENT_SOURCE_DIR}/ui/assets/fonts/InterDisplay-Black.otf
++        ${CMAKE_CURRENT_SOURCE_DIR}/ui/assets/fonts/JetBrainsMono-Regular.ttf)
++set_target_properties(MyzelUiAssets PROPERTIES POSITION_INDEPENDENT_CODE ON)
++
++
+ # The UI kit: theme, fonts and the shared widgets.
+ set(MYZEL_UI_SOURCES
+     "${CMAKE_CURRENT_SOURCE_DIR}/ui/Drawing.cpp"
+@@ -73,10 +84,22 @@
+     MyzelCommon
+     MyzelPlugin
+     MyzelManual
++    MyzelUiAssets
+     juce::juce_gui_extra
+     melatonin_blur)
+ 
+-# Workbench uses the host system faces, not embedded fonts.
++juce_add_binary_data(MyzelWorkbenchAssets
++    HEADER_NAME WorkbenchAssets.h
++    NAMESPACE WorkbenchAssets
++    SOURCES
++        ${CMAKE_CURRENT_SOURCE_DIR}/ui/workbench/assets/fonts/Inter-Regular.ttf
++        ${CMAKE_CURRENT_SOURCE_DIR}/ui/workbench/assets/fonts/Inter-Medium.ttf
++        ${CMAKE_CURRENT_SOURCE_DIR}/ui/workbench/assets/fonts/Inter-SemiBold.ttf
++        ${CMAKE_CURRENT_SOURCE_DIR}/ui/workbench/assets/fonts/JetBrainsMono-Medium.ttf)
++set_target_properties(MyzelWorkbenchAssets PROPERTIES POSITION_INDEPENDENT_CODE ON EXCLUDE_FROM_ALL ON)
++
++
++# Workbench uses original embedded faces.
+ set(MYZEL_WORKBENCH_SOURCES
+     "${CMAKE_CURRENT_SOURCE_DIR}/ui/workbench/Bindings.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/ui/workbench/Controller.cpp"
+@@ -93,4 +116,4 @@
+     "${CMAKE_CURRENT_SOURCE_DIR}/ui/workbench/WorkbenchLook.cpp")
+ add_library(MyzelWorkbench INTERFACE)
+ target_sources(MyzelWorkbench INTERFACE ${MYZEL_WORKBENCH_SOURCES})
+-target_link_libraries(MyzelWorkbench INTERFACE MyzelUi)
++target_link_libraries(MyzelWorkbench INTERFACE MyzelUi MyzelWorkbenchAssets)

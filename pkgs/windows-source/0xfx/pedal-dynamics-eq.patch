@@ -1,0 +1,264 @@
+diff --git a/src/engine/internal/pedals.c b/src/engine/internal/pedals.c
+index 8967f7b..72e27d2 100644
+--- a/src/engine/internal/pedals.c
++++ b/src/engine/internal/pedals.c
+@@ -877,6 +877,206 @@ static void squeeze_box_process(fx_pedal_instance_t *p, float *buf, int n, float
+     }
+ }
+
++/* Glass Comp, Punch Comp, Precision EQ and Noise Gate. The preset reader
++ * derives its keys from these labels. Only the DSP copy of a knob is clamped. */
++typedef struct {
++    int count;
++    const char *names[6];
++    float defaults[6];
++} dyn_layout_t;
++
++static const dyn_layout_t glass_comp = {
++    4, { "Threshold", "Ratio", "Blend", "Output" }, { 0.45f, 0.3f, 0.5f, 0.5f }
++};
++static const dyn_layout_t punch_comp = {
++    4, { "Input", "Output", "Attack", "Release" }, { 0.5f, 0.5f, 0.25f, 0.4f }
++};
++static const dyn_layout_t precision_eq = {
++    6, { "Low", "Low Mid", "Mid", "High Mid", "High", "Mid Freq" },
++    { 0.5f, 0.5f, 0.5f, 0.5f, 0.5f, 0.5f }
++};
++static const dyn_layout_t pedal_gate = {
++    4, { "Threshold", "Attack", "Release", "Hold" }, { 0.375f, 0.1f, 0.5f, 0.1f }
++};
++
++static void dyn_init(fx_pedal_instance_t *p, const dyn_layout_t *layout, size_t bytes) {
++    for (int j = 0; j < layout->count; ++j) p->params[j] = layout->defaults[j];
++    p->state = calloc(1, bytes);  /* Common dispatch handles NULL and free. */
++}
++
++static void dyn_controls(const fx_pedal_instance_t *p, const dyn_layout_t *layout, double *u) {
++    for (int j = 0; j < layout->count; ++j) {
++        float v = p->params[j];
++        u[j] = isfinite(v) ? fminf(1.0f, fmaxf(0.0f, v)) : layout->defaults[j];
++    }
++}
++
++static double dyn_rate(float sr) {
++    return sr >= 8000.0f && sr <= 384000.0f ? sr : 48000.0;
++}
++
++/* Leave headroom for boosts without passing unbounded levels downstream. */
++static inline double dyn_audio(double x) {
++    if (!isfinite(x)) return 0.0;
++    return x < -8.0 ? -8.0 : (x > 8.0 ? 8.0 : x);
++}
++
++static inline double dyn_memory(double x) {
++    return isfinite(x) && fabs(x) >= 1e-24 ? x : 0.0;
++}
++
++static double dyn_gain(double db) { return pow(10.0, db / 20.0); }
++static double dyn_step(double ms, double sr) { return 1.0 - exp(-1000.0 / (ms * sr)); }
++
++static inline double dyn_follow(double y, double x, double attack, double release) {
++    return dyn_memory(y + (x - y) * (x > y ? attack : release));
++}
++
++/* Glass: follow power (10/180 ms), compress in dB, blend before trim. */
++typedef struct { double power; } glass_comp_state_t;
++
++static void glass_comp_process(fx_pedal_instance_t *p, float *buf, int n, double sr) {
++    glass_comp_state_t *s = p->state;
++    double u[4];
++    dyn_controls(p, &glass_comp, u);
++    double threshold = dyn_gain(-48.0 + 42.0 * u[0]);
++    double threshold_sq = threshold * threshold;
++    double slope = 0.5 * (1.0 - 1.0 / (1.0 + 7.0 * u[1]));
++    double trim = dyn_gain(24.0 * (u[3] - 0.5));
++    double attack = dyn_step(10.0, sr), release = dyn_step(180.0, sr);
++    for (int i = 0; i < n; ++i) {
++        double x = dyn_audio(buf[i]);
++        s->power = dyn_follow(s->power, x * x, attack, release);
++        /* (threshold/level)^(1-1/R), expressed in power. Never divide at silence. */
++        double gain = s->power > threshold_sq ? pow(threshold_sq / s->power, slope) : 1.0;
++        buf[i] = (float)dyn_audio(x * (1.0 + u[2] * (gain - 1.0)) * trim);
++    }
++}
++
++/* Punch: full-band audio, 80 Hz first-order high-pass on the detector only. */
++typedef struct { double low, envelope; } punch_comp_state_t;
++
++static void punch_comp_process(fx_pedal_instance_t *p, float *buf, int n, double sr) {
++    punch_comp_state_t *s = p->state;
++    double u[4];
++    dyn_controls(p, &punch_comp, u);
++    double drive = dyn_gain(-12.0 + 30.0 * u[0]);
++    double trim = dyn_gain(24.0 * (u[1] - 0.5));
++    double attack = dyn_step(0.2 * pow(50.0, u[2]), sr);
++    double release = dyn_step(25.0 * pow(20.0, u[3]), sr);
++    double g = tan(M_PI * 80.0 / sr), norm = 1.0 / (1.0 + g);
++    double threshold = dyn_gain(-18.0);
++    for (int i = 0; i < n; ++i) {
++        double x = dyn_audio(buf[i]) * drive;
++        double hp = (x - s->low) * norm;
++        s->low = dyn_memory(s->low + 2.0 * g * hp);
++        s->envelope = dyn_follow(s->envelope, fabs(hp), attack, release);
++        /* Fixed 4:1 dB slope above threshold, no lookahead. */
++        double gain = s->envelope > threshold ? pow(threshold / s->envelope, 0.75) : 1.0;
++        buf[i] = (float)dyn_audio(x * gain * trim);
++    }
++}
++
++/* Precision EQ: two shelves and three bells. Use trapezoidal state-variable
++ * sections so a sweep retains integrator states, not old direct-form delays.
++ * Ramp positive tuning and damping, not arbitrary denominator coefficients. */
++typedef struct {
++    double g, k, band, edge;  /* tuning, damping, BP mix, LP or HP mix */
++} precision_coeff_t;
++
++typedef struct {
++    double z1, z2;
++    precision_coeff_t current, target;
++} precision_section_t;
++
++typedef struct {
++    precision_section_t section[5];
++    double last[6], rate;
++    int ramp;
++} pedal_eq_state_t;
++
++static void precision_tune(pedal_eq_state_t *s, const double *u, double sr) {
++    double hz[5] = { 120.0, 350.0, 500.0 * pow(4.0, u[5]), 3000.0, 6000.0 };
++    s->ramp = s->rate == 0.0 ? 0 : (int)(0.002 * sr);  /* 2 ms; instant at init */
++    for (int j = 0; j < 5; ++j) {
++        precision_section_t *b = &s->section[j];
++        double a = dyn_gain(12.0 * (u[j] - 0.5));  /* square root of band gain */
++        double g = tan(M_PI * fmin(hz[j], 0.45 * sr) / sr);
++        if (j == 0 || j == 4) {
++            /* Monotone shelf with half the requested dB at the corner. */
++            g *= j == 0 ? 1.0 / sqrt(a) : sqrt(a);
++            double k = sqrt(2.0);
++            b->target = (precision_coeff_t){ g, k, k * (a - 1.0), a * a - 1.0 };
++        } else {
++            double q = j == 2 ? 1.2 : 1.0;
++            double k = 1.0 / (q * a);
++            b->target = (precision_coeff_t){ g, k, k * (a * a - 1.0), 0.0 };
++        }
++        if (!s->ramp) b->current = b->target;
++    }
++    memcpy(s->last, u, sizeof(s->last));
++    s->rate = sr;
++}
++
++static void pedal_eq_process(fx_pedal_instance_t *p, float *buf, int n, double sr) {
++    if (n <= 0) return;
++    pedal_eq_state_t *s = p->state;
++    double u[6];
++    dyn_controls(p, &precision_eq, u);
++    if (sr != s->rate || memcmp(u, s->last, sizeof(u))) precision_tune(s, u, sr);
++    for (int i = 0; i < n; ++i) {
++        double x = dyn_audio(buf[i]);
++        double step = s->ramp ? 1.0 / s->ramp : 0.0;
++        for (int j = 0; j < 5; ++j) {
++            precision_section_t *b = &s->section[j];
++            precision_coeff_t *c = &b->current;
++            if (s->ramp == 1) *c = b->target;
++            else if (s->ramp) {
++                c->g    += step * (b->target.g    - c->g);
++                c->k    += step * (b->target.k    - c->k);
++                c->band += step * (b->target.band - c->band);
++                c->edge += step * (b->target.edge - c->edge);
++            }
++            double g = c->g, k = c->k;
++            double hp = (x - (g + k) * b->z1 - b->z2) / (1.0 + g * (g + k));
++            double bp = b->z1 + g * hp;
++            double lp = b->z2 + g * bp;
++            b->z1 = dyn_memory(2.0 * bp - b->z1);
++            b->z2 = dyn_memory(2.0 * lp - b->z2);
++            x += c->band * bp + c->edge * (j == 0 ? lp : hp);
++        }
++        if (s->ramp) --s->ramp;
++        buf[i] = (float)dyn_audio(x);
++    }
++}
++
++/* Noise Gate: independent of the input-stage gate. A 1/20 ms detector,
++ * retriggerable hold and separate gain envelope; no second threshold. */
++typedef struct { double envelope, gain; int remaining; } pedal_gate_state_t;
++
++static void pedal_gate_process(fx_pedal_instance_t *p, float *buf, int n, double sr) {
++    pedal_gate_state_t *s = p->state;
++    double u[4];
++    dyn_controls(p, &pedal_gate, u);
++    double threshold = dyn_gain(-80.0 + 80.0 * u[0]);
++    double attack = dyn_step(0.1 * pow(500.0, u[1]), sr);
++    double release = dyn_step(5.0 * pow(100.0, u[2]), sr);
++    int hold = (int)(0.1 * u[3] * sr + 0.5);
++    double rise = dyn_step(1.0, sr), fall = dyn_step(20.0, sr);
++    for (int i = 0; i < n; ++i) {
++        double x = dyn_audio(buf[i]);
++        s->envelope = dyn_follow(s->envelope, fabs(x), rise, fall);
++        bool open = s->envelope > threshold;
++        if (open) s->remaining = hold;
++        else if (s->remaining > 0) {
++            --s->remaining;
++            open = true;
++        }
++        s->gain = dyn_follow(s->gain, open ? 1.0 : 0.0, attack, release);
++        buf[i] = (float)(x * s->gain);
++    }
++}
++
+ /* ══════════════════════════════════════════════════════════════════
+  * DRIP VERB — spring reverb
+  * Allpass diffusion + short comb filters with spring-like resonance
+@@ -2658,7 +2858,10 @@ int fx_pedal_get_param_count(fx_pedal_type_t type) {
+         case FX_PEDAL_PHASE_SWEEP:   return 4;
+         case FX_PEDAL_PULSE_TREM:    return 3;
+         case FX_PEDAL_SQUEEZE_BOX:   return 2;
+-        case FX_PEDAL_NOISE_GATE:      return 4;
++        case FX_PEDAL_GLASS_COMP:      return glass_comp.count;
++        case FX_PEDAL_PUNCH_COMP:      return punch_comp.count;
++        case FX_PEDAL_PRECISION_EQ:    return precision_eq.count;
++        case FX_PEDAL_NOISE_GATE:      return pedal_gate.count;
+         case FX_PEDAL_TONE_SCULPTOR:   return 8;
+         case FX_PEDAL_MAMMOTH_FUZZ:    return 3;
+         case FX_PEDAL_ROUND_FUZZ:      return 2;
+@@ -2708,6 +2911,18 @@ const char *fx_pedal_get_param_name(fx_pedal_type_t type, int param) {
+         case FX_PEDAL_SQUEEZE_BOX:
+             if (param < 2) return squeeze_box_params[param];
+             break;
++        case FX_PEDAL_GLASS_COMP:
++            if (param < glass_comp.count) return glass_comp.names[param];
++            break;
++        case FX_PEDAL_PUNCH_COMP:
++            if (param < punch_comp.count) return punch_comp.names[param];
++            break;
++        case FX_PEDAL_PRECISION_EQ:
++            if (param < precision_eq.count) return precision_eq.names[param];
++            break;
++        case FX_PEDAL_NOISE_GATE:
++            if (param < pedal_gate.count) return pedal_gate.names[param];
++            break;
+         case FX_PEDAL_DRIP_VERB:
+             if (param < 3) return drip_verb_params[param];
+             break;
+@@ -2816,6 +3031,10 @@ void fx_pedal_init_state(fx_pedal_instance_t *p, float sr) {
+         case FX_PEDAL_ECHO_DELAY:    echo_delay_init(p, sr);    break;
+         case FX_PEDAL_HALL_VERB:     hall_verb_init(p, sr);     break;
+         case FX_PEDAL_SQUEEZE_BOX:   squeeze_box_init(p, sr);   break;
++        case FX_PEDAL_GLASS_COMP:    dyn_init(p, &glass_comp, sizeof(glass_comp_state_t));     break;
++        case FX_PEDAL_PUNCH_COMP:    dyn_init(p, &punch_comp, sizeof(punch_comp_state_t));     break;
++        case FX_PEDAL_PRECISION_EQ:  dyn_init(p, &precision_eq, sizeof(pedal_eq_state_t));     break;
++        case FX_PEDAL_NOISE_GATE:    dyn_init(p, &pedal_gate, sizeof(pedal_gate_state_t));     break;
+         case FX_PEDAL_DRIP_VERB:     drip_verb_init(p, sr);     break;
+         case FX_PEDAL_CARBON_DELAY:  carbon_delay_init(p, sr);  break;
+         case FX_PEDAL_TAPE_MACHINE:  tape_machine_init(p, sr);  break;
+@@ -2883,6 +3102,10 @@ void fx_pedal_process(fx_pedal_instance_t *p, float *buf, int n, float sr) {
+         case FX_PEDAL_ECHO_DELAY:    echo_delay_process(p, buf, n, sr);    break;
+         case FX_PEDAL_HALL_VERB:     hall_verb_process(p, buf, n, sr);     break;
+         case FX_PEDAL_SQUEEZE_BOX:   squeeze_box_process(p, buf, n, sr);   break;
++        case FX_PEDAL_GLASS_COMP:    glass_comp_process(p, buf, n, dyn_rate(sr));    break;
++        case FX_PEDAL_PUNCH_COMP:    punch_comp_process(p, buf, n, dyn_rate(sr));    break;
++        case FX_PEDAL_PRECISION_EQ:  pedal_eq_process(p, buf, n, dyn_rate(sr));      break;
++        case FX_PEDAL_NOISE_GATE:    pedal_gate_process(p, buf, n, dyn_rate(sr));    break;
+         case FX_PEDAL_DRIP_VERB:     drip_verb_process(p, buf, n, sr);     break;
+         case FX_PEDAL_CARBON_DELAY:  carbon_delay_process(p, buf, n, sr);  break;
+         case FX_PEDAL_TAPE_MACHINE:  tape_machine_process(p, buf, n, sr);  break;

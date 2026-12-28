@@ -22,4 +22,4 @@ Component `eight-by-eight` is recorded as an application whose DSP classificatio
 
 ## Validation and next action
 
-No evaluation/build/load/execution/host tests ran. Request the editable HISE project/preset graph and exact HISE commit, inspect processors and dependency code statically, and then determine CPU/inference requirements and platform tuples. Do not inherit every possible HISE feature as an implemented 8x8 backend. Future AMD hardware model/provider/host validation remains `not-run-policy` by campaign policy.
+No evaluation/build/load/execution/host tests ran. Request the editable HISE project/preset graph and exact HISE commit, inspect processors and dependency code statically, and then determine CPU/inference requirements and platform tuples. Do not inherit every possible HISE feature as an implemented 8x8 backend. Future AMD hardware model/provider/host validation remains `not-run-policy` by validation scope.

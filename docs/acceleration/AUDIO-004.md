@@ -24,5 +24,5 @@ the uninspected Gumroad download.
 
 One non-neural DSP component; no model/runtime/provider requirement. Inspect
 Signalsmith/JUCE dependency pins and Windows or Linux build portability before
-packaging. Native Windows availability would not prove Wine behavior. All campaign
+packaging. Native Windows availability would not prove Wine behavior. All validation
 validation stages were not run.

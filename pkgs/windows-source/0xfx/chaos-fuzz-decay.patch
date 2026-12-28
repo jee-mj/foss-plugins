@@ -1,0 +1,47 @@
+diff --git a/src/engine/internal/pedals.c b/src/engine/internal/pedals.c
+index c8e8f5b..4c8e08d 100644
+--- a/src/engine/internal/pedals.c
++++ b/src/engine/internal/pedals.c
+@@ -1869,7 +1869,7 @@
+
+ /* ══════════════════════════════════════════════════════════════════
+  * CHAOS FUZZ — gated/sputtery fuzz
+- * Hard clip + noise gate + oscillation feedback
++ * Soft clip + noise gate + regenerative feedback
+  * Params: [0] volume, [1] gate (threshold 0-1), [2] drive (gain), [3] stab (0-1)
+  * ══════════════════════════════════════════════════════════════════ */
+
+@@ -1895,11 +1895,20 @@ static void chaos_fuzz_process(fx_pedal_instance_t *p, float *buf, int n, float sr) {
+     float gate      = p->params[1];                   /* gate sensitivity — higher = more gated decay */
+     float drive    = 1.0f + p->params[2] * 9.0f;     /* 1x-10x (was 1-30x — way too hot) */
+     float stab     = p->params[3];
+-    /* Low stab = strong feedback (self-oscillation) */
++    /* Drive also amplifies the return. Above unity the old loop could
++     * hold DC through silence, keeping the gate open. Roll off the loop
++     * gain smoothly rather than flattening the low end of Stab. */
+     float fb_amount = (1.0f - stab) * 0.4f;
++    const float decay = 0.95f;
++    const float loop = drive * fb_amount * decay;
++    const float knee = 0.8f;  /* leave default Stab unchanged at every Drive */
++    if (loop > knee) {
++        float excess = loop - knee;
++        float limited = knee + excess / (1.0f + excess / (1.0f - knee));
++        fb_amount *= limited / loop;  /* max 3.8 becomes 0.9875 */
++    }
+
+     for (int i = 0; i < n; i++) {
+-        /* Inject feedback from previous output (oscillation) */
+         float x = buf[i] + s->feedback_z1 * fb_amount;
+
+         /* Drive with soft clipping (tanh — sounds like transistor saturation) */
+@@ -1916,7 +1925,9 @@ static void chaos_fuzz_process(fx_pedal_instance_t *p, float *buf, int n, float sr) {
+             x *= fade * fade;  /* quadratic fade for smooth cutoff */
+         }
+
+-        s->feedback_z1 = x * 0.95f;  /* slight decay on feedback to prevent runaway */
++        /* With Gate off, retire the return below -240 dB instead of
++         * letting it linger at the floating-point noise floor. */
++        s->feedback_z1 = (gate == 0.0f && fabsf(x) < 1e-12f) ? 0.0f : x * decay;
+
+         /* Volume as output gain */
+         buf[i] = x * (0.5f + volume * 2.5f);

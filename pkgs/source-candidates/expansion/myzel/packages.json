@@ -1,0 +1,17 @@
+{
+  "galena": {
+    "sourceNar": "sha256-sSE7kwxdDS0oW4BFp+W3d7CgkT4ptcFKSBSYt+b01E4=",
+    "stem": "Galena",
+    "version": "0.2.0"
+  },
+  "halite": {
+    "sourceNar": "sha256-f+cCiq/fb4po/woEVWMo15BrY8LRn5fUixupR760VOw=",
+    "stem": "Halite",
+    "version": "0.3.0"
+  },
+  "umber": {
+    "sourceNar": "sha256-DrcQs+qDtCgQYzZevMmvxW3M3CMTFT54iMH2DtZWZPU=",
+    "stem": "Umber",
+    "version": "0.3.0"
+  }
+}

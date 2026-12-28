@@ -1,0 +1,128 @@
+--- a/multosis/src/engine.rs
++++ b/multosis/src/engine.rs
+@@ -49,7 +49,7 @@
+     /// Steps since the last reset — for the editor's status readout.
+     step: u64,
+     clock: StepClock,
+-    effects: [EffectInstance; ROWS],
++    effects: Box<[EffectInstance; ROWS]>,
+     /// Per-track effect configuration — kept so the modulation engine can read
+     /// each effect's base parameter values when computing assignable targets.
+     track_effects: [TrackEffect; ROWS],
+@@ -96,14 +96,14 @@
+             playhead: Playhead::new(),
+             step: 0,
+             clock: StepClock::new(),
+-            effects: std::array::from_fn(|r| {
++            effects: (0..ROWS).map(|r| {
+                 let cfg = TrackEffect::default_for_row(r);
+                 let mut e = EffectInstance::new(cfg.kind);
+                 for (i, &param) in cfg.params[..e.parameters().len()].iter().enumerate() {
+                     e.set_param(i, param);
+                 }
+                 e
+-            }),
++            }).collect::<Vec<_>>().into_boxed_slice().try_into().ok().expect("fixed row count"),
+             track_effects: std::array::from_fn(TrackEffect::default_for_row),
+             modulation: Modulation::new(),
+             last_active: 0,
+@@ -204,7 +204,7 @@
+             line.reset();
+         }
+         self.audition.reserve(16 * (4096 + reserve));
+-        for e in &mut self.effects {
++        for e in self.effects.iter_mut() {
+             e.set_sample_rate(sample_rate);
+         }
+         self.compressor.set_sample_rate(sample_rate);
+@@ -233,7 +233,7 @@
+     }
+
+     fn flush_effects(&mut self) {
+-        for effect in &mut self.effects {
++        for effect in self.effects.iter_mut() {
+             effect.reset();
+         }
+         self.compressor.reset();
+@@ -565,7 +565,7 @@
+         // their per-sample work from a stable BPM. Effects that don't care
+         // about tempo use the trait's default no-op.
+         let bpm_f32 = bpm as f32;
+-        for e in &mut self.effects {
++        for e in self.effects.iter_mut() {
+             e.set_bpm(bpm_f32);
+         }
+
+--- a/multosis/src/modulation.rs
++++ b/multosis/src/modulation.rs
+@@ -7,8 +7,8 @@
+
+ /// Sixteen independent modulation states, with sequencer trigger dispatch.
+ pub struct Modulation {
+-    config: [TrackModulation; ROWS],
+-    states: [ModulationState; ROWS],
++    config: Box<[TrackModulation; ROWS]>,
++    states: Box<[ModulationState; ROWS]>,
+     smooth_rows: [usize; ROWS],
+     smooth_count: usize,
+     precise_rows: [usize; ROWS],
+@@ -56,14 +56,14 @@
+         )
+     }
+     pub fn set_host_position(&mut self, position: HostPosition) {
+-        for state in &mut self.states {
++        for state in self.states.iter_mut() {
+             state.set_host_position(position);
+         }
+     }
+     pub fn new() -> Self {
+         Self {
+-            config: std::array::from_fn(TrackModulation::default_for_row),
+-            states: std::array::from_fn(|_| ModulationState::default()),
++            config: (0..ROWS).map(TrackModulation::default_for_row).collect::<Vec<_>>().into_boxed_slice().try_into().ok().expect("fixed row count"),
++            states: (0..ROWS).map(|_| ModulationState::default()).collect::<Vec<_>>().into_boxed_slice().try_into().ok().expect("fixed row count"),
+             smooth_rows: [0; ROWS],
+             smooth_count: 0,
+             precise_rows: [0; ROWS],
+@@ -75,7 +75,9 @@
+
+     /// Replace configuration while preserving envelope and detector state.
+     pub fn set_config(&mut self, config: &[TrackModulation; ROWS]) {
+-        self.config = config.clone();
++        for (current, replacement) in self.config.iter_mut().zip(config) {
++            current.clone_from(replacement);
++        }
+     }
+
+     pub fn swap_rows(&mut self, a: usize, b: usize) {
+@@ -93,18 +95,18 @@
+
+     pub fn reset(&mut self) {
+         self.pending_wave_rows = 0;
+-        for state in &mut self.states {
++        for state in self.states.iter_mut() {
+             state.reset();
+         }
+     }
+     pub fn reset_smoothing(&mut self) {
+-        for s in &mut self.states {
++        for s in self.states.iter_mut() {
+             s.reset_smoothing();
+         }
+         self.smooth_count = 0;
+     }
+     pub fn restart_clock(&mut self) {
+-        for (state, config) in self.states.iter_mut().zip(&self.config) {
++        for (state, config) in self.states.iter_mut().zip(self.config.iter()) {
+             state.restart_clock(config);
+         }
+     }
+@@ -220,7 +222,7 @@
+     pub fn begin_block(&mut self, left: &[f32], right: &[f32], sample_rate: f64) {
+         self.precise_count = 0;
+         self.pending_wave_rows = 0;
+-        for (row, (state, config)) in self.states.iter_mut().zip(&self.config).enumerate() {
++        for (row, (state, config)) in self.states.iter_mut().zip(self.config.iter()).enumerate() {
+             if !left.is_empty()
+                 && !right.is_empty()
+                 && state.prepare_wave_bank(config, &self.wave_bank)

@@ -1,0 +1,206 @@
+--- a/Source/Plugin/Panels.h
++++ b/Source/Plugin/Panels.h
+@@ -4,6 +4,7 @@
+ #include "PluginProcessor.h"
+ #include <array>
+ #include <vector>
++#include "UiRefreshGate.h"
+ 
+ namespace openedm::ui {
+ 
+@@ -26,7 +27,8 @@
+                                                              juce::Rectangle<float> plot, juce::Rectangle<float> other);
+ 
+ private:
+-    void timerCallback() override { repaint(); }
++    void timerCallback() override;
++    UiRefreshGate<20 + OpenEdmFilterProcessor::kSpectrumDisplayBins> refreshGate_;
+     void endDrag();
+     [[nodiscard]] juce::Rectangle<float> plotArea() const;
+     [[nodiscard]] float xForHz(double hz) const;
+@@ -64,7 +66,8 @@
+         ResEnd
+     };
+ 
+-    void timerCallback() override { repaint(); }
++    void timerCallback() override;
++    UiRefreshGate<19> refreshGate_;
+     [[nodiscard]] static const char* parameterIdForHandle(Handle handle) noexcept;
+     [[nodiscard]] juce::Rectangle<float> plotArea() const;
+     [[nodiscard]] float yForHz(float hz) const;
+--- a/Source/Plugin/Panels.cpp
++++ b/Source/Plugin/Panels.cpp
+@@ -207,6 +207,33 @@
+         return beside;
+     const float below = other.getBottom() + pad;
+     return beside.withY(below + height <= maxBottom ? below : std::max(plot.getY(), other.getY() - height - pad));
++}
++
++void ResponseView::timerCallback() {
++    if (!isShowing()) {
++        refreshGate_.invalidate();
++        return;
++    }
++    UiRefreshGate<20 + OpenEdmFilterProcessor::kSpectrumDisplayBins>::Snapshot snapshot{};
++    size_t i = 0;
++    const auto sweep = processor_.currentSweepSettings();
++    for (int band = 0; band < 2; ++band) {
++        for (auto* suffix : { params::kBypass, params::kType, params::kExtendedType, params::kSlope, params::kWidth })
++            snapshot[i++] = processor_.midiCc.valueFor(params::bandId(band, suffix));
++        snapshot[i++] = displayCutoff(band);
++        snapshot[i++] = displayResonance(band);
++        snapshot[i++] = core::AutoSweep::appliesToBand(sweep, band) ? 1.0 : 0.0;
++    }
++    snapshot[i++] = processor_.midiCc.valueFor("routing");
++    snapshot[i++] = processor_.midiCc.valueFor("parallel_blend");
++    snapshot[i++] = processor_.getSampleRate();
++    const bool showSpectrum = processor_.spectrumVisible.load(std::memory_order_relaxed);
++    snapshot[i++] = showSpectrum ? 1.0 : 0.0;
++    if (showSpectrum)
++        for (const auto& magnitude : processor_.displaySpectrum)
++            snapshot[i++] = magnitude.load(std::memory_order_relaxed);
++    if (refreshGate_.changed(snapshot))
++        repaint();
+ }
+ 
+ void ResponseView::paint(juce::Graphics& g) {
+@@ -547,6 +574,25 @@
+         param->setValueNotifyingHost(param->convertTo0to1(0.0f));
+         param->endChangeGesture();
+     }
++}
++
++void SweepSlopeEditor::timerCallback() {
++    if (!isShowing()) {
++        refreshGate_.invalidate();
++        return;
++    }
++    const auto settings = processor_.currentSweepSettings();
++    const UiRefreshGate<19>::Snapshot snapshot{
++        settings.enabled ? 1.0 : 0.0, static_cast<double>(settings.target),
++        static_cast<double>(settings.bars), static_cast<double>(settings.mode),
++        settings.cutoffStartHz, settings.cutoffEndHz, settings.cutoffSlope,
++        settings.resonanceStart, settings.resonanceEnd, settings.resonanceSlope,
++        settings.crush.start, settings.crush.end, settings.crush.slope, settings.crush.onset,
++        settings.glitch.start, settings.glitch.end, settings.glitch.slope, settings.glitch.onset,
++        processor_.displaySweepPhase.load(std::memory_order_relaxed)
++    };
++    if (refreshGate_.changed(snapshot))
++        repaint();
+ }
+ 
+ void SweepSlopeEditor::paint(juce::Graphics& g) {
+@@ -1297,6 +1343,7 @@
+ }
+ 
+ void EffectsPanel::timerCallback() {
++    if (!isShowing()) return;
+     inputMeter_.update();
+     outputMeter_.update();
+     const auto raw = [this](const char* id) { return processor_.midiCc.valueFor(id); };
+--- a/Source/Plugin/PluginEditor.h
++++ b/Source/Plugin/PluginEditor.h
+@@ -33,6 +33,9 @@
+     std::unique_ptr<suite::PresetBrowser> presetBrowser_;
+     bool presetBrowserVisible_ = false;
+     bool applyingStateSize_ = false;
++    int attemptedWidth_ = -1;
++    int attemptedHeight_ = -1;
++    int lastPulseFrame_ = -1;
+     juce::ComboBox presetBox_;
+     ParameterContextControl<juce::TextButton> advancedButton_{"MODULATION"};
+     ParameterContextControl<juce::TextButton> spectrumButton_{"SPECTRUM"};
+--- a/Source/Plugin/PluginEditor.cpp
++++ b/Source/Plugin/PluginEditor.cpp
+@@ -162,18 +162,20 @@
+ }
+ 
+ void OpenEdmFilterEditor::timerCallback() {
++    if (!isShowing()) { lastPulseFrame_ = -1; return; }
+     if (const auto shown = processor_.presetDisplayName(); presetBox_.getText() != shown) {
+         presetBox_.setText(shown, juce::dontSendNotification);
+         presetBrowser_->selectPreset(processor_.presetName());
+     }
+     suiteBar_.setHistoryEnabled(processor_.canUndoEdit(), processor_.canRedoEdit());
+     suiteBar_.setActiveSlot(processor_.abSlot());
+-    const auto sweep = processor_.currentSweepSettings();
+-    bandA_.refresh(openedm::core::AutoSweep::appliesToBand(sweep, 0), &processor_.midiCc);
+-    bandB_.refresh(openedm::core::AutoSweep::appliesToBand(sweep, 1), &processor_.midiCc);
+-    sweep_.refreshMidiCc();
+-    sweep_.refresh();
+-    modulationPage_.refresh(&processor_.midiCc);
++    if (bandA_.isVisible() || bandB_.isVisible() || sweep_.isVisible()) {
++        const auto sweep = processor_.currentSweepSettings();
++        if (bandA_.isVisible()) bandA_.refresh(openedm::core::AutoSweep::appliesToBand(sweep, 0), &processor_.midiCc);
++        if (bandB_.isVisible()) bandB_.refresh(openedm::core::AutoSweep::appliesToBand(sweep, 1), &processor_.midiCc);
++        if (sweep_.isVisible()) { sweep_.refreshMidiCc(); sweep_.refresh(); }
++    }
++    if (modulationPage_.isVisible()) modulationPage_.refresh(&processor_.midiCc);
+     using namespace openedm::ui;
+     const auto refreshCc = [this](auto&& self, juce::Component& control) -> void {
+         if (!control.isVisible()) return;
+@@ -189,13 +191,25 @@
+     if (modulationPage_.isVisible() != processor_.modulationPageVisible.load())
+         resized();
+ 
+-    if (!applyingStateSize_
+-        && (getWidth() != processor_.editorWidth() || getHeight() != processor_.editorHeight())) {
++    const int savedWidth = processor_.editorWidth();
++    const int savedHeight = processor_.editorHeight();
++    if (getWidth() == savedWidth && getHeight() == savedHeight) {
++        attemptedWidth_ = attemptedHeight_ = -1;
++    } else if (!applyingStateSize_ && (attemptedWidth_ != savedWidth || attemptedHeight_ != savedHeight)) {
++        // An embedding host may reject or constrain the request. Do not retry the
++        // same rejected dimensions on every timer tick; accept new state sizes.
++        attemptedWidth_ = savedWidth;
++        attemptedHeight_ = savedHeight;
+         applyingStateSize_ = true;
+-        setSize(processor_.editorWidth(), processor_.editorHeight());
++        setSize(savedWidth, savedHeight);
+         applyingStateSize_ = false;
+     }
+-    repaint(pulseArea_);
++    const float beat = processor_.animationBeatPhase(juce::Time::getMillisecondCounterHiRes() * 0.001);
++    const int pulseFrame = juce::roundToInt(std::exp(-5.0f * beat) * 64.0f);
++    if (pulseFrame != lastPulseFrame_) {
++        lastPulseFrame_ = pulseFrame;
++        repaint(pulseArea_);
++    }
+ }
+ 
+ void OpenEdmFilterEditor::paint(juce::Graphics& g) {
+--- /dev/null
++++ b/Source/Plugin/UiRefreshGate.h
+@@ -0,0 +1,32 @@
++#pragma once
++#include <array>
++#include <cmath>
++#include <cstddef>
++
++namespace openedm::ui {
++// UI only: exact comparison of inputs to expensive plot painting.
++// Hidden plots invalidate, so reopening always refreshes at least once.
++template <std::size_t N>
++class UiRefreshGate {
++public:
++    using Snapshot = std::array<double, N>;
++    [[nodiscard]] bool changed(const Snapshot& next) noexcept {
++        bool dirty = !valid_;
++        if (!dirty) {
++            for (std::size_t i = 0; i < N; ++i) {
++                if (next[i] != previous_[i] && !(std::isnan(next[i]) && std::isnan(previous_[i]))) {
++                    dirty = true;
++                    break;
++                }
++            }
++        }
++        previous_ = next;
++        valid_ = true;
++        return dirty;
++    }
++    void invalidate() noexcept { valid_ = false; }
++private:
++    Snapshot previous_{};
++    bool valid_ = false;
++};
++}

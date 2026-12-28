@@ -1,0 +1,79 @@
+--- a/EQ12/clap/ToneShiftEQClap.cpp
++++ b/EQ12/clap/ToneShiftEQClap.cpp
+@@ -30,4 +30,5 @@
+  */
+
++#define TONESHIFT_CLAP_STATE
+ #include "ToneShiftEQ.cc"
+
+@@ -37,6 +38,4 @@
+     const clap_host_t *host;
+     ToneShiftEQ *r;
+-    std::string state;
+-    bool isInited;
+     bool guiIsCreated;
+     uint32_t latency;
+@@ -216,6 +215,7 @@
+ static bool toneshifteq_state_save(const clap_plugin_t *plugin, const clap_ostream_t *stream) {
+     toneshifteq_plugin_t *plug = (toneshifteq_plugin_t *)plugin->plugin_data;
+-    plug->r->saveState(&plug->state);
+-    stream->write(stream, plug->state.c_str(), strlen(plug->state.c_str()));
++    std::string state;
++    plug->r->saveState(&state);
++    stream->write(stream, state.data(), state.size());
+     return true;
+ }
+@@ -227,6 +227,6 @@
+     if (thisread <= 0) return false;
+     _state[thisread] = '\0';
+-    plug->state = _state;
+-    if (plug->isInited) plug->r->readState(plug->state);
++    // Controls and instance name exist before activation. Restore exactly once.
++    plug->r->readState(_state);
+     return true;
+ }
+@@ -458,15 +458,14 @@
+                              uint32_t                  max_frames_count) {
+     toneshifteq_plugin_t *plug = (toneshifteq_plugin_t *)plugin->plugin_data;
++    // GainStereo::init resets these controls. Keep the latest edits, not a snapshot.
++    const float outGain = plug->r->vu.gain;
++    const float inGain = plug->r->vuin.gain;
+     plug->r->initEngine(sample_rate, 25, 1);
+-    plug->isInited = true;
+-    if(!plug->state.empty()) plug->r->readState(plug->state);
++    plug->r->vu.setGain(outGain);
++    plug->r->vuin.setGain(inGain);
+     return true;
+ }
+
+-// clear the state string when we get deactivated
+-static void toneshifteq_deactivate(const struct clap_plugin *plugin) {
+-    toneshifteq_plugin_t *plug = (toneshifteq_plugin_t *)plugin->plugin_data;
+-    if(!plug->state.empty()) plug->state.clear();
+-}
++static void toneshifteq_deactivate(const struct clap_plugin *plugin) {}
+
+ static bool toneshifteq_start_processing(const struct clap_plugin *plugin) { return true; }
+@@ -510,5 +509,4 @@
+     plug->r = new ToneShiftEQ();
+     plug->guiIsCreated = false;
+-    plug->isInited = false;
+     plug->width = WINDOW_WIDTH;
+     plug->height = WINDOW_HEIGHT;
+--- a/EQ12/clap/ToneShiftEQ.cc
++++ b/EQ12/clap/ToneShiftEQ.cc
+@@ -285,2 +285,7 @@
+             if (key.compare("[NAME]") == 0) {
++#ifdef TONESHIFT_CLAP_STATE
++                // The writer supplies one space; the rest belongs to the name.
++                const std::string prefix = "[NAME] ";
++                if (line.rfind(prefix, 0) == 0) value = line.substr(prefix.size());
++#endif
+                 uint32_t id = engine.getInstanceID();
+@@ -303,2 +308,6 @@
+         buffer << "[CONTROLS] ";
++#ifdef TONESHIFT_CLAP_STATE
++        // Seven digits cover 0.01 Hz steps at five-digit frequencies.
++        buffer.precision(7);
++#endif
+         for (int i = 0; i < param->getParamCount(); i++) {

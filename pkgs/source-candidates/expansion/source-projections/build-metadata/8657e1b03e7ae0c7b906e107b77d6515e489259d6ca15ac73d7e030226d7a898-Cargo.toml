@@ -1,0 +1,19 @@
+[package]
+name = "keyboard-types"
+version = "0.6.2"
+authors = [ "Pyfisch <pyfisch@posteo.org>",]
+description = "Contains types to define keyboard related events."
+readme = "README.md"
+keywords = [ "keyboard", "input", "event", "webdriver",]
+license = "MIT/Apache-2.0"
+repository = "https://github.com/pyfisch/keyboard-types"
+
+[features]
+default = [ "webdriver",]
+webdriver = []
+
+[dependencies.bitflags]
+version = "1.0.0"
+
+[badges.travis-ci]
+repository = "pyfisch/keyboard-types"

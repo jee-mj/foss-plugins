@@ -1,0 +1,676 @@
+Space Dust 1.0.18 (708714eb48762bd45dfbc7c8729536b8b162d365), Linux
+Use the pinned factory root alongside the normal user folder. Keep the
+factory schema out of user files, incremental edits and JUCE host chunks.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -139,4 +139,10 @@
+ )
+
++# The same shared code runs inside the host and in the standalone app.
++if(NOT IS_ABSOLUTE "${SPACEDUST_FACTORY_PRESETS}")
++    message(FATAL_ERROR "Expected an absolute Space Dust factory preset root")
++endif()
++target_compile_definitions(SpaceDust PRIVATE SPACEDUST_FACTORY_PRESETS="${SPACEDUST_FACTORY_PRESETS}")
++
+ # Disable VST2 replacement compatibility for VST3-only plugin
+ target_compile_definitions(SpaceDust
+--- /dev/null
++++ b/Source/PresetFiles.h
+@@ -0,0 +1,77 @@
++#pragma once
++
++#include <fcntl.h>
++#include <string>
++#include <sys/stat.h>
++#include <unistd.h>
++
++// Only the explicit Save action creates a preset. Linux linkat publishes the
++// complete file or fails without replacing even a dangling symlink. Never
++// fall back to overwriting, or removing a visible temporary name on error.
++namespace PresetFiles
++{
++    struct Fd
++    {
++        explicit Fd(int fd) : value(fd) {}
++        ~Fd() { if (value >= 0) ::close(value); }
++        Fd(const Fd&) = delete;
++        Fd& operator=(const Fd&) = delete;
++        int value;
++    };
++
++    inline bool sameFolder(const char* a, const char* b)
++    {
++        struct stat first {}, second {};
++        return ::stat(a, &first) == 0 && ::stat(b, &second) == 0
++            && first.st_dev == second.st_dev && first.st_ino == second.st_ino;
++    }
++
++    inline bool regular(const char* path)
++    {
++        struct stat st {};
++        return ::lstat(path, &st) == 0 && S_ISREG(st.st_mode);
++    }
++
++    inline bool publish(const std::string& folder, const std::string& stem, const std::string& text)
++    {
++        const auto leaf = stem + ".sdpreset";
++        if (folder.size() < 2 || folder.front() != '/' || stem.empty() || stem == "." || stem == ".."
++            || stem.front() == '~' || stem.find_first_of("/\\") != std::string::npos
++            || leaf.size() > 255 || text.empty())
++            return false;
++        for (unsigned char c : stem)
++            if (c < 32 || c == 127)
++                return false;
++
++        const auto flags = O_RDONLY | O_CLOEXEC | O_DIRECTORY | O_NOFOLLOW;
++        Fd dir(::open("/", flags));
++        for (size_t start = 1; start < folder.size();)
++        {
++            const auto end = folder.find('/', start);
++            const auto part = folder.substr(start, end - start);
++            if (dir.value < 0 || part.empty() || part == "." || part == "..")
++                return false;
++            const int next = ::openat(dir.value, part.c_str(), flags);
++            ::close(dir.value);
++            dir.value = next;
++            if (end == std::string::npos)
++                break;
++            start = end + 1;
++        }
++        if (dir.value < 0)
++            return false;
++        const Fd temp(::openat(dir.value, ".", O_TMPFILE | O_WRONLY | O_CLOEXEC, 0600));
++        if (temp.value < 0)
++            return false;
++        for (size_t pos = 0; pos < text.size();)
++        {
++            const auto n = ::write(temp.value, text.data() + pos, text.size() - pos);
++            if (n <= 0)
++                return false;
++            pos += static_cast<size_t>(n);
++        }
++        const auto handle = "/proc/self/fd/" + std::to_string(temp.value);
++        return ::fsync(temp.value) == 0
++            && ::linkat(AT_FDCWD, handle.c_str(), dir.value, leaf.c_str(), AT_SYMLINK_FOLLOW) == 0;
++    }
++}
+--- a/Source/PresetManager.h
++++ b/Source/PresetManager.h
+@@ -4,13 +4,47 @@
+ #include <juce_core/juce_core.h>
+
++struct PresetEntry
++{
++    juce::String name { "Init" };
++    juce::String source;
++    juce::File file; // Never serialized or reconstructed from a host label.
++
++    juce::String label() const
++    {
++        if (source.isEmpty())
++            return name;
++        if (source == "User" && file != juce::File{} && file.getFileExtension() != ".sdpreset")
++            return source + " (" + file.getFileExtension() + "): " + name;
++        return source + ": " + name;
++    }
++};
++
++class PresetSelection
++{
++public:
++    PresetEntry get() const { const juce::ScopedLock guard(lock); return current; }
++    unsigned revision() const { return generation.load(); }
++    void set(const PresetEntry& entry)
++    {
++        const juce::ScopedLock guard(lock);
++        current = entry;
++        ++generation;
++    }
++
++private:
++    juce::CriticalSection lock;
++    std::atomic<unsigned> generation { 0 };
++    PresetEntry current;
++};
++
+ class PresetManager
+ {
+ public:
+-    PresetManager(juce::AudioProcessorValueTreeState& apvts);
++    PresetManager(juce::AudioProcessorValueTreeState& apvts, PresetSelection& selection);
+
+     //==============================================================================
+     // Preset Operations
+-    void savePreset(const juce::String& presetName);
+-    void loadPreset(const juce::File& presetFile);
++    bool savePreset(const juce::String& presetName);
++    bool loadPreset(const PresetEntry& preset);
+     void loadInitPreset();
+
+@@ -18,11 +52,6 @@
+     // Folder Management
+-    void setPresetFolder(const juce::File& folder);
++    bool setPresetFolder(const juce::File& folder);
+     juce::File getPresetFolder() const;
+-    juce::Array<juce::File> getAvailablePresets() const;
+-
+-    //==============================================================================
+-    // Current State
+-    juce::String getCurrentPresetName() const { return currentPresetName; }
+-    void setCurrentPresetName(const juce::String& name) { currentPresetName = name; }
++    std::vector<PresetEntry> getAvailablePresets(bool& incomplete) const;
+
+     //==============================================================================
+@@ -42,7 +71,7 @@
+     juce::AudioProcessorValueTreeState& valueTreeState;
++    PresetSelection& selected;
+     juce::File presetFolder;
+-    juce::String currentPresetName { "Init" };
+
+     static juce::File getDefaultPresetFolder();
+-    void savePresetFolderConfig() const;
++    bool savePresetFolderConfig(const juce::File& folder) const;
+     void loadPresetFolderConfig();
+--- a/Source/PresetManager.cpp
++++ b/Source/PresetManager.cpp
+@@ -1,6 +1,19 @@
+ #include "PresetManager.h"
++#include "PresetFiles.h"
++#include "PresetState.h"
+
+-PresetManager::PresetManager(juce::AudioProcessorValueTreeState& apvts)
+-    : valueTreeState(apvts)
++namespace
++{
++    juce::File factoryFolder() { return juce::File(SPACEDUST_FACTORY_PRESETS); }
++
++    bool isFactory(const juce::File& folder)
++    {
++        return folder == factoryFolder() || PresetFiles::sameFolder(
++            folder.getFullPathName().toRawUTF8(), SPACEDUST_FACTORY_PRESETS);
++    }
++}
++
++PresetManager::PresetManager(juce::AudioProcessorValueTreeState& apvts, PresetSelection& selection)
++    : valueTreeState(apvts), selected(selection)
+ {
+     // Load saved preset folder from config, or use default
+@@ -15,41 +28,61 @@
+-void PresetManager::savePreset(const juce::String& presetName)
++bool PresetManager::savePreset(const juce::String& presetName)
+ {
+-    if (presetName.isEmpty())
+-        return;
++    if (presetName.trim() != presetName || isFactory(presetFolder)
++        || (presetName == "current" && PresetFiles::sameFolder(
++            presetFolder.getFullPathName().toRawUTF8(), appDataFolder().getFullPathName().toRawUTF8())))
++        return false;
+
+     auto state = valueTreeState.copyState();
+     std::unique_ptr<juce::XmlElement> xml(state.createXml());
+
+     if (xml == nullptr)
+-        return;
++        return false;
+
+     // Add preset name as an attribute on the root element
+     xml->setAttribute("presetName", presetName);
++    xml->removeAttribute("presetSource");
++    if (!PresetFiles::publish(presetFolder.getFullPathName().toStdString(),
++                              presetName.toStdString(), xml->toString().toStdString()))
++        return false;
+
+-    auto presetFile = presetFolder.getChildFile(presetName + presetExtension);
+-    xml->writeTo(presetFile);
+-
+-    currentPresetName = presetName;
++    selected.set({presetName, "User", presetFolder.getChildFile(presetName + presetExtension)});
++    return true;
+ }
+
+ //==============================================================================
+-void PresetManager::loadPreset(const juce::File& presetFile)
++bool PresetManager::loadPreset(const PresetEntry& preset)
+ {
+-    if (!presetFile.existsAsFile())
+-        return;
+-
+-    auto xml = juce::XmlDocument::parse(presetFile);
+-    if (xml == nullptr)
+-        return;
+-
+-    // Verify tag matches APVTS state type
+-    if (!xml->hasTagName(valueTreeState.state.getType()))
+-        return;
+-
+-    // Extract preset name from XML attribute, or use filename
+-    auto name = xml->getStringAttribute("presetName",
+-                    presetFile.getFileNameWithoutExtension());
+-
+-    valueTreeState.replaceState(juce::ValueTree::fromXml(*xml));
+-    currentPresetName = name;
++    const bool factory = preset.source == "Factory";
++    const auto& file = preset.file;
++    if (file.getParentDirectory() != (factory ? factoryFolder() : presetFolder)
++        || (!factory && (preset.source != "User" || isFactory(presetFolder)))
++        || file.getFileNameWithoutExtension() != preset.name
++        || !PresetFiles::regular(file.getFullPathName().toRawUTF8()))
++        return false;
++
++    juce::ValueTree state;
++    if (factory)
++    {
++        // The root is a closed, verified store tree. Never infer factory
++        // status from a user-supplied filename or an XML attribute.
++        juce::MemoryBlock bytes;
++        if (file.getSize() > PresetState::maxBytes || !file.loadFileAsData(bytes)
++            || bytes.getSize() > PresetState::maxBytes)
++            return false;
++        const auto xml = PresetState::parse(static_cast<const char*>(bytes.getData()),
++                                            static_cast<int>(bytes.getSize()));
++        if (xml == nullptr || xml->getStringAttribute("presetName") != preset.name)
++            return false;
++        state = PresetState::complete(valueTreeState, *xml);
++    }
++    else if (const auto xml = juce::XmlDocument::parse(file))
++    {
++        if (xml->hasTagName(valueTreeState.state.getType()))
++            state = juce::ValueTree::fromXml(*xml);
++    }
++    if (!state.isValid())
++        return false;
++    valueTreeState.replaceState(state);
++    selected.set(preset);
++    return true;
+ }
+@@ -73,15 +106,15 @@
+     }
+
+-    currentPresetName = "Init";
++    selected.set({});
+ }
+
+ //==============================================================================
+-void PresetManager::setPresetFolder(const juce::File& folder)
++bool PresetManager::setPresetFolder(const juce::File& folder)
+ {
++    if (!folder.isDirectory() || isFactory(folder) || !savePresetFolderConfig(folder))
++        return false;
+     presetFolder = folder;
+-    if (!presetFolder.exists())
+-        presetFolder.createDirectory();
+-    savePresetFolderConfig();
++    return true;
+ }
+
+ juce::File PresetManager::getPresetFolder() const
+@@ -92,11 +125,31 @@
+-juce::Array<juce::File> PresetManager::getAvailablePresets() const
++std::vector<PresetEntry> PresetManager::getAvailablePresets(bool& incomplete) const
+ {
++    std::vector<PresetEntry> rows;
++    const auto factory = factoryFolder();
++    // Bounded, flat scan. The recipe checks all names, sizes and digests.
++    for (const auto& item : juce::RangedDirectoryIterator(factory, false, "*", juce::File::findFiles))
++    {
++        const auto file = item.getFile();
++        if (rows.size() >= 52 || file.getFileExtension() != presetExtension
++            || !PresetFiles::regular(file.getFullPathName().toRawUTF8()))
++        {
++            rows.clear();
++            break;
++        }
++        rows.push_back({file.getFileNameWithoutExtension(), "Factory", file});
++    }
++    incomplete = rows.size() != 52;
++    std::sort(rows.begin(), rows.end(), [](const auto& a, const auto& b) { return a.file < b.file; });
++
++    // Preserve ordinary, non-recursive JUCE discovery independently of stock.
+     juce::Array<juce::File> presets;
+-    if (presetFolder.exists())
++    if (presetFolder.exists() && !isFactory(presetFolder))
+     {
+         presetFolder.findChildFiles(presets, juce::File::findFiles, false, presetWildcard);
+-        // Sort alphabetically by name
+         presets.sort();
++        for (const auto& file : presets)
++            if (PresetFiles::regular(file.getFullPathName().toRawUTF8()))
++                rows.push_back({file.getFileNameWithoutExtension(), "User", file});
+     }
+-    return presets;
++    return rows;
+ }
+@@ -151,11 +204,12 @@
+-void PresetManager::savePresetFolderConfig() const
++bool PresetManager::savePresetFolderConfig(const juce::File& folder) const
+ {
+     // Always write to the user location: the plugin runs at user privileges and cannot
+     // write to ProgramData. On load, the user config takes precedence over the system one.
+     auto configFile = getUserConfigFile();
+-    configFile.getParentDirectory().createDirectory();
++    if (configFile.isSymbolicLink() || configFile.getParentDirectory().createDirectory().failed())
++        return false;
+
+     juce::XmlElement config("SpaceDustConfig");
+-    config.setAttribute("presetFolder", presetFolder.getFullPathName());
+-    config.writeTo(configFile);
++    config.setAttribute("presetFolder", folder.getFullPathName());
++    return config.writeTo(configFile);
+ }
+--- a/Source/PresetHotReload.h
++++ b/Source/PresetHotReload.h
+@@ -3,4 +3,6 @@
+ #include <juce_audio_processors/juce_audio_processors.h>
+
++class PresetSelection;
++
+ /**
+     Keeps the plugin in step with preset files edited outside it.
+@@ -22,5 +24,5 @@
+     PresetHotReload(juce::AudioProcessor& processorToUse,
+                     juce::AudioProcessorValueTreeState& stateToUse,
+-                    const juce::String& currentPresetNameRef);
++                    const PresetSelection& selection);
+     ~PresetHotReload() override;
+
+@@ -40,5 +42,5 @@
+     juce::AudioProcessor& processor;
+     juce::AudioProcessorValueTreeState& valueTreeState;
+-    const juce::String& currentPresetName;
++    const PresetSelection& selected;
+
+     juce::MemoryBlock lastPublishedValues;
+--- a/Source/PresetHotReload.cpp
++++ b/Source/PresetHotReload.cpp
+@@ -2,11 +2,8 @@
+
+ #include "PresetManager.h"
++#include "PresetFiles.h"
+
+ namespace
+ {
+-    // The name PresetManager gives a preset that has never been saved. There's no file
+-    // behind it, so there's nothing to watch.
+-    const juce::String initPresetName { "Init" };
+-
+     juce::File liveStateFile()
+     {
+@@ -17,8 +14,8 @@
+ PresetHotReload::PresetHotReload(juce::AudioProcessor& processorToUse,
+                                  juce::AudioProcessorValueTreeState& stateToUse,
+-                                 const juce::String& currentPresetNameRef)
++                                 const PresetSelection& selection)
+     : processor(processorToUse),
+       valueTreeState(stateToUse),
+-      currentPresetName(currentPresetNameRef)
++      selected(selection)
+ {
+ }
+@@ -41,9 +38,10 @@
+ juce::File PresetHotReload::currentPresetFile() const
+ {
+-    if (currentPresetName.isEmpty() || currentPresetName == initPresetName)
++    const auto entry = selected.get();
++    if (entry.source != "User" || entry.file == juce::File{}
++        || entry.file.getParentDirectory() != PresetManager::configuredPresetFolder()
++        || !PresetFiles::regular(entry.file.getFullPathName().toRawUTF8()))
+         return {};
+-
+-    return PresetManager::configuredPresetFolder()
+-        .getChildFile(currentPresetName + PresetManager::presetExtension);
++    return entry.file;
+ }
+
+@@ -74,8 +72,11 @@
+         return;
+
+-    xml->setAttribute("presetName", currentPresetName);
++    xml->setAttribute("presetName", selected.get().name);
+
+     auto target = liveStateFile();
++    if (target.isSymbolicLink() || PresetFiles::sameFolder(target.getParentDirectory().getFullPathName().toRawUTF8(),
++                                                          PresetManager::configuredPresetFolder().getFullPathName().toRawUTF8()))
++        return;
+     target.getParentDirectory().createDirectory();
+     if (xml->writeTo(target))
+         lastPublishedValues = snapshot.getMemoryBlock();
+--- a/Source/PluginProcessor.h
++++ b/Source/PluginProcessor.h
+@@ -22,4 +22,5 @@
+ #include "SpaceDustTransient.h"
+ #include "SpaceDustFinalEQ.h"
++#include "PresetManager.h"
+ #include "PresetHotReload.h"
+
+@@ -144,5 +145,5 @@
+
+     // Persistent UI state (survives editor close/reopen, saved in DAW session)
+-    juce::String currentPresetName { "Init" };
++    PresetSelection currentPreset;
+     bool cheezeGuyActivated = false;
+     // Last tab the user had open, so reopening the editor returns to it instead of Main.
+@@ -164,5 +165,5 @@
+     // Publishes the live sound and re-applies presets edited on disk. Declared after
+     // apvts so it is destroyed first — its timer reads apvts on every tick.
+-    PresetHotReload presetHotReload { *this, apvts, currentPresetName };
++    PresetHotReload presetHotReload { *this, apvts, currentPreset };
+
+     //==============================================================================
+--- a/Source/PluginProcessor.cpp
++++ b/Source/PluginProcessor.cpp
+@@ -2971,5 +2971,7 @@
+         {
+             // Save persistent UI state alongside parameters
+-            xml->setAttribute("presetName", currentPresetName);
++            const auto preset = currentPreset.get();
++            xml->setAttribute("presetName", preset.name);
++            xml->setAttribute("presetSource", preset.source);
+             xml->setAttribute("cheezeGuyActivated", cheezeGuyActivated);
+             xml->setAttribute("lastActiveTabIndex", lastActiveTabIndex);
+@@ -3011,5 +3013,9 @@
+         {
+             // Restore persistent UI state
+-            currentPresetName = xmlState->getStringAttribute("presetName", "Init");
++            // Host metadata is a label, not a path or permission to watch one.
++            auto source = xmlState->getStringAttribute("presetSource");
++            if (source != "Factory" && source != "User")
++                source.clear();
++            currentPreset.set({xmlState->getStringAttribute("presetName", "Init"), source, {}});
+             cheezeGuyActivated = xmlState->getBoolAttribute("cheezeGuyActivated", false);
+             lastActiveTabIndex = xmlState->getIntAttribute("lastActiveTabIndex", 0);
+--- a/Source/PluginEditor.h
++++ b/Source/PluginEditor.h
+@@ -368,5 +368,19 @@
+     // -- Preset Management --
+     std::unique_ptr<PresetManager> presetManager;
+-    juce::ComboBox presetCombo;
++    struct PresetCombo : juce::ComboBox
++    {
++        std::function<void()> refresh;
++        void showPopup() override
++        {
++            refresh();
++            // An explicit re-pick must reload even after editing the sound.
++            setSelectedId(0, juce::dontSendNotification);
++            juce::ComboBox::showPopup();
++        }
++    } presetCombo;
++    std::vector<PresetEntry> presetRows;
++    int firstPresetId = 1;
++    unsigned displayedRevision = 0;
++    void showCurrentPreset();
+     juce::TextButton savePresetButton { "Save Preset" };
+     juce::TextButton initPresetButton { "Initialize Preset" };
+--- a/Source/PluginEditor.cpp
++++ b/Source/PluginEditor.cpp
+@@ -3124,19 +3124,20 @@
+     //==============================================================================
+     // -- Preset Manager Setup --
+-    presetManager = std::make_unique<PresetManager>(audioProcessor.getValueTreeState());
+-    presetManager->setCurrentPresetName(audioProcessor.currentPresetName);
+-
+-    presetCombo.setTextWhenNothingSelected(audioProcessor.currentPresetName);
+-    presetCombo.setTooltip("Select a preset");
++    presetManager = std::make_unique<PresetManager>(audioProcessor.getValueTreeState(), audioProcessor.currentPreset);
++    presetCombo.refresh = [this] { refreshPresetList(); };
+     presetCombo.onChange = [this]()
+     {
+-        auto presets = presetManager->getAvailablePresets();
+-        int idx = presetCombo.getSelectedItemIndex();
+-        if (idx >= 0 && idx < presets.size())
+-        {
+-            presetManager->loadPreset(presets[idx]);
+-            audioProcessor.currentPresetName = presetManager->getCurrentPresetName();
++        // Use the menu snapshot, not a second directory listing.
++        const int row = presetCombo.getSelectedId() - firstPresetId;
++        if (row < 0 || static_cast<size_t>(row) >= presetRows.size())
++            return;
++        const auto entry = presetRows[static_cast<size_t>(row)];
++        const bool ok = presetManager->loadPreset(entry);
++        if (ok)
+             audioProcessor.updateVoicesWithParameters();
+-        }
++        showCurrentPreset();
++        if (!ok)
++            juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,
++                "Preset not loaded", "The selected preset is unavailable or invalid.");
+     };
+     addAndMakeVisible(presetCombo);
+@@ -3150,26 +3151,27 @@
+     {
+         presetManager->loadInitPreset();
+-        audioProcessor.currentPresetName = "Init";
+         audioProcessor.updateVoicesWithParameters();
+-        presetCombo.setSelectedId(0, juce::dontSendNotification);
+-        presetCombo.setTextWhenNothingSelected("Init");
++        showCurrentPreset();
+     };
+     addAndMakeVisible(initPresetButton);
+
+-    folderPresetButton.setTooltip("Select folder for presets");
++    folderPresetButton.setTooltip("Select folder for user presets");
+     folderPresetButton.onClick = [this]()
+     {
+         auto chooser = std::make_shared<juce::FileChooser>(
+-            "Select Preset Folder",
++            "Select User Preset Folder",
+             presetManager->getPresetFolder(),
+             "");
+         chooser->launchAsync(juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories,
+-            [this, chooser](const juce::FileChooser& fc)
++            [self = juce::Component::SafePointer<SpaceDustAudioProcessorEditor>(this), chooser](const juce::FileChooser& fc)
+             {
+                 auto result = fc.getResult();
+-                if (result.exists() && result.isDirectory())
++                if (self != nullptr && result != juce::File{})
+                 {
+-                    presetManager->setPresetFolder(result);
+-                    refreshPresetList();
++                    if (self->presetManager->setPresetFolder(result))
++                        self->refreshPresetList();
++                    else
++                        juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,
++                            "Folder unchanged", "Choose a user folder and check configuration permissions.");
+                 }
+             });
+@@ -5629,26 +5631,45 @@
+ {
+     presetCombo.clear(juce::dontSendNotification);
+-    auto presets = presetManager->getAvailablePresets();
+-    for (int i = 0; i < presets.size(); ++i)
+-        presetCombo.addItem(presets[i].getFileNameWithoutExtension(), i + 1);
++    // New IDs invalidate a stale popup result, even if a folder changed.
++    firstPresetId = firstPresetId > std::numeric_limits<int>::max() / 2
++                  ? 1 : firstPresetId + static_cast<int>(presetRows.size()) + 1;
++    bool incomplete = false;
++    presetRows = presetManager->getAvailablePresets(incomplete);
++    int id = firstPresetId;
++    for (const auto& entry : presetRows)
++        presetCombo.addItem(entry.label(), id++);
++    if (incomplete)
++    {
++        presetCombo.addItem("Factory presets unavailable or incomplete", id);
++        presetCombo.setItemEnabled(id, false);
++    }
++    showCurrentPreset();
++}
+
+-    // Try to select current preset by name
+-    auto currentName = presetManager->getCurrentPresetName();
+-    for (int i = 0; i < presets.size(); ++i)
++void SpaceDustAudioProcessorEditor::showCurrentPreset()
++{
++    displayedRevision = audioProcessor.currentPreset.revision();
++    const auto current = audioProcessor.currentPreset.get();
++    const auto label = current.label();
++    presetCombo.setTextWhenNothingSelected(label);
++    presetCombo.setTooltip(label);
++    int id = firstPresetId;
++    for (const auto& entry : presetRows)
+     {
+-        if (presets[i].getFileNameWithoutExtension() == currentName)
++        if (entry.file == current.file && entry.source == current.source)
+         {
+-            presetCombo.setSelectedId(i + 1, juce::dontSendNotification);
++            presetCombo.setSelectedId(id, juce::dontSendNotification);
+             return;
+         }
++        ++id;
+     }
+-    presetCombo.setTextWhenNothingSelected(currentName);
++    presetCombo.setSelectedId(0, juce::dontSendNotification);
+ }
+
+ void SpaceDustAudioProcessorEditor::showSavePresetDialog()
+ {
+-    auto currentName = presetManager->getCurrentPresetName();
++    auto currentName = audioProcessor.currentPreset.get().name;
+     auto* alertWindow = new juce::AlertWindow("Save Preset",
+-        "Enter a name for this preset:",
++        "Enter a new name (existing user presets are never replaced):",
+         juce::AlertWindow::NoIcon, this);
+     alertWindow->addTextEditor("presetName", currentName, "Preset Name:");
+@@ -5657,15 +5678,14 @@
+
+     alertWindow->enterModalState(true, juce::ModalCallbackFunction::create(
+-        [this, alertWindow](int result)
++        [self = juce::Component::SafePointer<SpaceDustAudioProcessorEditor>(this), alertWindow](int result)
+         {
+-            if (result == 1)
++            if (result == 1 && self != nullptr)
+             {
+-                auto name = alertWindow->getTextEditorContents("presetName").trim();
+-                if (name.isNotEmpty())
+-                {
+-                    presetManager->savePreset(name);
+-                    audioProcessor.currentPresetName = presetManager->getCurrentPresetName();
+-                    refreshPresetList();
+-                }
++                const auto name = alertWindow->getTextEditorContents("presetName");
++                if (self->presetManager->savePreset(name))
++                    self->refreshPresetList();
++                else
++                    juce::AlertWindow::showMessageBoxAsync(juce::MessageBoxIconType::WarningIcon,
++                        "Preset not saved", "Use a new filename and check the user folder and permissions.");
+             }
+             delete alertWindow;
+@@ -5847,4 +5867,8 @@
+         return;
+
++    // An open editor can receive a host label without binding a file.
++    if (audioProcessor.currentPreset.revision() != displayedRevision)
++        showCurrentPreset();
++
+     // Remember the active tab so closing/reopening the editor returns here, not Main.
+     if (tabbedComponent.getNumTabs() > 0)
+--- a/tools/hotreload/hotreload_test.cpp
++++ b/tools/hotreload/hotreload_test.cpp
+@@ -109,6 +109,6 @@
+     //    take its baseline reading of the file.
+     writePreset (presetFile, apvts, 1234.0f);
+-    processor->currentPresetName = testPresetName;
++    processor->currentPreset.set({testPresetName, "User", presetFile});
+     pumpMessages (PresetHotReload::pollIntervalMs / 1000.0 * 2.5);
+
+     bool ok = true;

@@ -1,0 +1,22 @@
+[package]
+edition = "2018"
+rust-version = "1.36"
+name = "anymap3"
+version = "1.0.1"
+authors = [ "Olivier 'reivilibre' (fork maintainer) <contact@librepush.net>", "Chris Morgan (original author) <rust@chrismorgan.info>",]
+include = [ "/README.md", "/COPYING", "/CHANGELOG.md", "/src",]
+description = "A safe and convenient store for one value of each type"
+readme = "README.md"
+keywords = [ "container", "any", "map",]
+categories = [ "rust-patterns", "data-structures", "no-std",]
+license = "BlueOak-1.0.0 OR MIT OR Apache-2.0"
+repository = "https://github.com/reivilibre/anymap3"
+
+[dependencies]
+
+[features]
+default = [ "std",]
+std = []
+
+[package.metadata.docs.rs]
+all-features = true

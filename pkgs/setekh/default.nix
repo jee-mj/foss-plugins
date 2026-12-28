@@ -3,6 +3,7 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   patchelf,
@@ -11,16 +12,10 @@
 }:
 
 let
-  juce-src = fetchFromGitHub {
-    owner = "juce-framework";
-    repo = "JUCE";
-    rev = "8.0.8";
-    hash = "sha256-kp3rMaHWBbEh4UaRMxcLo/DiSJV942OY+LYxh6W7dFc=";
-  };
   clap-juce-extensions-src = fetchFromGitHub {
     owner = "free-audio";
     repo = "clap-juce-extensions";
-    rev = "02f91b7";
+    rev = "02f91b7988298f7f1f05c706da16e1d9da852a87";
     hash = "sha256-cPi+prl+jLq/KvjZ5M2MxxZVLSKCiJB9SQHK8psW2OU=";
     fetchSubmodules = true;
   };
@@ -43,6 +38,7 @@ gccStdenv.mkDerivation {
     patchelf
   ];
 
+  passthru = { inherit juceSource; };
   buildInputs = juceRuntime.runtimeLibs;
 
   dontPatchELF = true;
@@ -77,8 +73,16 @@ gccStdenv.mkDerivation {
 
     # Inject pre-fetched dependency sources
     mkdir -p libs
-    cp -r ${juce-src} libs/juce
+    cp -rT ${juceSource} libs/juce
     cp -r ${clap-juce-extensions-src} libs/clap-juce-extensions
+
+    # JUCE moved integer text measurement from Font to GlyphArrangement.
+    substituteInPlace plugin/source/ui/CustomSliderLNF.cpp \
+      --replace-fail 'g.getCurrentFont().getStringWidth(labelText)' \
+      'juce::GlyphArrangement::getStringWidthInt(g.getCurrentFont(), labelText)'
+    substituteInPlace plugin/source/ui/CustomSplashScreen.cpp \
+      --replace-fail 'static_cast<int>(logoFont.getStringWidth(logoText))' \
+      'juce::GlyphArrangement::getStringWidthInt(logoFont, logoText)'
 
     # Disable JUCE post-build copy (tries to write to system VST3/CLAP dirs)
     substituteInPlace plugin/CMakeLists.txt \
@@ -142,10 +146,12 @@ gccStdenv.mkDerivation {
     runHook postInstall
   '';
 
+  postInstall = (import ../../lib/native-notices.nix { inherit lib juceSource; }).setekh clap-juce-extensions-src;
+
   meta = {
     description = "Minimalistic multi-format distortion plugin (VST3, LV2, CLAP)";
     homepage = "https://fullfxmedia.com/plugins/setekh/";
-    license = lib.licenses.gpl3Only;
+    license = [ lib.licenses.gpl3Only lib.licenses.agpl3Only ];
     platforms = lib.platforms.linux;
   };
 }

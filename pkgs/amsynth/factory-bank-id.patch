@@ -1,0 +1,91 @@
+amsynth 2.0.1 (Linux), 2026-12-27: keep the stock and user entries
+separate even for identical bank names. For the existing bank-name property
+use a path-independent factory key, never an absolute store path. Retain
+legacy display-name lookup and user values. Guard Save and Clear too;
+file permissions alone do not protect the in-memory bank.
+
+--- a/src/core/synth/PresetController.h
++++ b/src/core/synth/PresetController.h
+@@ -35 +35,2 @@ struct BankInfo
+-	std::string name;
++	std::string name;
++	std::string selection_key;
+--- a/src/core/synth/PresetController.cpp
++++ b/src/core/synth/PresetController.cpp
+@@ -84,4 +84,10 @@
+ }
+
++static bool factoryBank(const std::string &path)
++{
++	const auto &root = filesystem::get().factory_banks;
++	return !root.empty() && path.rfind(root + "/", 0) == 0;
++}
++
+ void
+ PresetController::saveCurrentPreset	()
+@@ -89 +95,2 @@ PresetController::saveCurrentPreset
+-	loadPresets(); // in case another instance has changed any of the other presets
++	if (factoryBank(bank_file) || loadPresets() != 0)
++		return;
+@@ -97 +104,2 @@ PresetController::clearPreset
+-	loadPresets();
++	if (factoryBank(bank_file) || loadPresets() != 0)
++		return;
+@@ -216,2 +224,4 @@ PresetController::savePresets
+-	if (filename == nullptr)
+-		filename = bank_file.c_str();
++	if (!filename)
++		filename = bank_file.c_str();
++	if (factoryBank(filename))
++		return -1;
+@@ -434 +444,4 @@ static void scan_preset_bank
+-	bank_info.name = bank_name;
++	// Display names lose the extension and replace underscores. A slash
++	// cannot occur in a user's bank filename, even after that conversion.
++	bank_info.selection_key = read_only ? "factory/" + file_name : bank_name;
++	bank_info.name = bank_name;
+--- a/src/core/synth/Synthesizer.cpp
++++ b/src/core/synth/Synthesizer.cpp
+@@ -52 +52 @@ Synthesizer::Synthesizer()
+-			propertyStore_[PROP_NAME(preset_bank_name)] = bank.name;
++			propertyStore_[PROP_NAME(preset_bank_name)] = bank.selection_key;
+--- a/src/core/gui/MainComponent.cpp
++++ b/src/core/gui/MainComponent.cpp
+@@ -189,3 +189,5 @@ void propertyChanged
+-				if (bank.name == value) {
+-					bankCombo_.setSelectedItemIndex(bankNumber, juce::NotificationType::dontSendNotification);
+-					presetController_->loadPresets(bank.file_path.c_str());
++				if (bank.selection_key == value || bank.name == value) {
++					if (presetController_->loadPresets(bank.file_path.c_str()) != 0)
++						return;
++					bankCombo_.setSelectedItemIndex(bankNumber, juce::NotificationType::dontSendNotification);
++					currentBankIsWritable_ = !bank.read_only && juce::File(bank.file_path).hasWriteAccess();
+@@ -435 +437 @@ void populateBankCombo
+-				currentBankIsWritable_ = juce::File(bank.file_path).hasWriteAccess();
++				currentBankIsWritable_ = !bank.read_only && juce::File(bank.file_path).hasWriteAccess();
+@@ -442,4 +444,5 @@ void populateBankCombo
+-			presetController_->loadPresets(bank.file_path.c_str());
+-			selectPreset(presetNumber);
+-			setProperty(PROP_NAME(preset_bank_name), bank.name.c_str());
+-			currentBankIsWritable_ = juce::File(bank.file_path).hasWriteAccess();
++			if (presetController_->loadPresets(bank.file_path.c_str()) != 0)
++				return;
++			selectPreset(presetNumber);
++			setProperty(PROP_NAME(preset_bank_name), bank.selection_key.c_str());
++			currentBankIsWritable_ = !bank.read_only && juce::File(bank.file_path).hasWriteAccess();
+--- a/src/core/gui/ControlPanel.cpp
++++ b/src/core/gui/ControlPanel.cpp
+@@ -194 +194 @@ void ControlPanel::paint
+-		g.drawFittedText("Error: could not load "  + impl_->skinDir_ + "/default/layout.ini",
++		g.drawFittedText("Error: could not load "  + impl_->skinDir_ + "/layout.ini",
+--- a/src/standalone/main.cpp
++++ b/src/standalone/main.cpp
+@@ -390 +390,7 @@ MainWindow()
+-			mainComponent->propertyChanged(it.first.c_str(), it.second.c_str());
++			// Unlike the LV2 UI, this window already shares the live controller.
++			// Don't replay the constructor's first bank over the default or -b.
++			if (it.first == PROP_NAME(preset_bank_name) ||
++				it.first == PROP_NAME(preset_name) ||
++				it.first == PROP_NAME(preset_number))
++				continue;
++			mainComponent->propertyChanged(it.first.c_str(), it.second.c_str());

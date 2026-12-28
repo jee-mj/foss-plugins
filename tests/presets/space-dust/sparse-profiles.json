@@ -1,0 +1,141 @@
+[
+  {
+    "absent": [
+      "filterKeyTrack",
+      "filterOversample",
+      "modFilter1KeyTrack",
+      "modFilter2KeyTrack",
+      "noiseType"
+    ],
+    "valueless": [],
+    "files": [
+      "808 Da Juice.sdpreset",
+      "All the Things She Didn't Say.sdpreset",
+      "Long Boi.sdpreset",
+      "Sunset Beach.sdpreset",
+      "The Simplest Sub Imaginable.sdpreset",
+      "The Single Cigarette.sdpreset"
+    ]
+  },
+  {
+    "absent": [],
+    "valueless": [
+      "filterOversample",
+      "modFilter1KeyTrack",
+      "modFilter2KeyTrack",
+      "noiseType"
+    ],
+    "files": [
+      "Acid Beach.sdpreset",
+      "Bang Yoy.sdpreset",
+      "Blow Key.sdpreset",
+      "Bow Bow Baw.sdpreset",
+      "Bubble Key.sdpreset",
+      "Classic Yoy.sdpreset",
+      "Crunch Bus.sdpreset",
+      "Crunchy as Hell.sdpreset",
+      "DNB Attitude.sdpreset",
+      "Dub Mew Bass.sdpreset",
+      "Fax Machine Bass.sdpreset",
+      "G Organ.sdpreset",
+      "Initial D.sdpreset",
+      "Major Blue.sdpreset",
+      "Major Rave.sdpreset",
+      "Minor Blue.sdpreset",
+      "Minor Rave Stab in the Heart.sdpreset",
+      "Old School Dubstepp.sdpreset",
+      "Saw Digital.sdpreset",
+      "Space Baka.sdpreset",
+      "Space Bellz.sdpreset",
+      "Space Pad.sdpreset",
+      "rUBBAH BAHNd Bass.sdpreset"
+    ]
+  },
+  {
+    "absent": [],
+    "valueless": [
+      "filterKeyTrack",
+      "filterOversample",
+      "modFilter1KeyTrack",
+      "modFilter2KeyTrack",
+      "noiseType"
+    ],
+    "files": [
+      "Blow Key Degraded.sdpreset",
+      "Bubble Gum.sdpreset",
+      "Crunchy as Hell 2.sdpreset",
+      "Lights Go In.sdpreset",
+      "Long Square.sdpreset",
+      "Low Skanka Bass.sdpreset",
+      "Mesonance.sdpreset",
+      "Pad Floatsome.sdpreset",
+      "Pluk Key.sdpreset",
+      "Prog Synth.sdpreset",
+      "Roboto.sdpreset",
+      "Simple Seventh Saw Bass.sdpreset",
+      "Simple White Noize.sdpreset",
+      "Slow P.sdpreset",
+      "Square Dancing.sdpreset",
+      "Square Ringa.sdpreset"
+    ]
+  },
+  {
+    "absent": [],
+    "valueless": [
+      "filterOversample",
+      "modFilter2KeyTrack",
+      "noiseType"
+    ],
+    "files": [
+      "Dew Doo Doo Bass.sdpreset"
+    ]
+  },
+  {
+    "absent": [],
+    "valueless": [
+      "filterOversample",
+      "modFilter1KeyTrack",
+      "modFilter2KeyTrack",
+      "mpeMode",
+      "mpePitchBendRange",
+      "mpePressureDepth",
+      "mpeTimbreDepth",
+      "noiseType"
+    ],
+    "files": [
+      "Event Horizon - Nailsonchalkboard.sdpreset",
+      "Space Skis.sdpreset",
+      "Speed House Coppa Pumpin Bass.sdpreset",
+      "Speed House Coppa.sdpreset"
+    ]
+  },
+  {
+    "absent": [
+      "filterKeyTrack",
+      "filterOversample",
+      "modFilter1KeyTrack",
+      "modFilter2KeyTrack"
+    ],
+    "valueless": [],
+    "files": [
+      "Sleepy Bells.sdpreset"
+    ]
+  },
+  {
+    "absent": [],
+    "valueless": [
+      "filterKeyTrack",
+      "filterOversample",
+      "modFilter1KeyTrack",
+      "modFilter2KeyTrack",
+      "mpeMode",
+      "mpePitchBendRange",
+      "mpePressureDepth",
+      "mpeTimbreDepth",
+      "noiseType"
+    ],
+    "files": [
+      "Space Dust.sdpreset"
+    ]
+  }
+]

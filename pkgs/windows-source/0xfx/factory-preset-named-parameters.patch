@@ -1,0 +1,271 @@
+diff --git a/src/engine/internal/engine_internal.h b/src/engine/internal/engine_internal.h
+index 79ba9e9..6c849df 100644
+--- a/src/engine/internal/engine_internal.h
++++ b/src/engine/internal/engine_internal.h
+@@ -25,6 +25,12 @@
+
+ #define FX_MAX_PARAMS 12
+
++/* Unbound .0xfx numbers travel with their instance, never in DSP/host slots. */
++typedef struct {
++    double value;
++    bool   present;
++} fx_preset_number_t;
++
+ typedef struct {
+     fx_pedal_type_t type;
+     fx_pedal_id     id;
+@@ -33,6 +39,7 @@ typedef struct {
+     void           *state;          /* heap-allocated DSP state */
+     fx_chain_pos_t  position;       /* pre or post */
+     int             order;          /* index within position */
++    fx_preset_number_t preset_extra; /* key selected by pedal type */
+ } fx_pedal_instance_t;
+
+ /* ── Biquad filter (shared DSP primitive) ─────────────────────── */
+@@ -154,6 +161,7 @@ typedef struct {
+     float            params[FX_STUDIO_MAX_PARAMS];
+     void            *state;          /* heap-allocated DSP state */
+     int              order;          /* index in studio chain */
++    fx_preset_number_t preset_tone, preset_mix; /* Reel Warmth metadata only */
+ } fx_studio_instance_t;
+
+ /* ── Tuner state ──────────────────────────────────────────────── */
+diff --git a/src/engine/internal/preset.c b/src/engine/internal/preset.c
+index 96d3975..0a71666 100644
+--- a/src/engine/internal/preset.c
++++ b/src/engine/internal/preset.c
+@@ -43,6 +43,37 @@ static const char *pedal_type_keys[FX_PEDAL_TYPE_COUNT] = {
+     "infinite_hold", "grain_cloud",
+ };
+
++/* Factory v1 spelling -> existing control. NULL target = preserve as data
++ * only: no equivalent knob or no established direction/transfer. */
++typedef struct {
++    const char *source, *target;
++} pedal_factory_key_t;
++
++static const pedal_factory_key_t pedal_factory_keys[FX_PEDAL_TYPE_COUNT] = {
++    [FX_PEDAL_MAMMOTH_FUZZ]  = { "fuzz",      "sustain" }, /* clipping drive */
++    [FX_PEDAL_DRIP_VERB]     = { "decay",     "dwell" },   /* comb feedback */
++    [FX_PEDAL_PULSE_TREM]    = { "speed",     "rate" },
++    [FX_PEDAL_RING_TONE]     = { "frequency", "freq" },
++    [FX_PEDAL_CLOUD_VERB]    = { "damping",   NULL }, /* internal damping != wet filter */
++    [FX_PEDAL_WARM_TAPE]     = { "tone",      NULL },
++    [FX_PEDAL_DRIFT_VIBRATO] = { "mix",       NULL },
++    [FX_PEDAL_INFINITE_HOLD] = { "tone",      NULL },
++    [FX_PEDAL_ROUND_FUZZ]    = { "tone",      NULL },
++};
++
++/* Separate namespace from pedals (notably precision_eq). */
++static const char *const studio_type_keys[FX_STUDIO_COUNT] = {
++    [FX_STUDIO_IRON_SQUEEZE] = "iron_squeeze",
++    [FX_STUDIO_GLASS_EQ]     = "glass_eq",
++    [FX_STUDIO_REEL_WARMTH]  = "reel_warmth",
++    [FX_STUDIO_BRICK_WALL]   = "brick_wall",
++    [FX_STUDIO_VELVET_PRESS] = "velvet_press",
++    [FX_STUDIO_GLUE_BUS]     = "glue_bus",
++    [FX_STUDIO_VALVE_COLOR]  = "valve_color",
++    [FX_STUDIO_PRECISION_EQ] = "precision_eq",
++    [FX_STUDIO_ROOM_ENGINE]  = "room_engine",
++};
++
+ static const char *amp_type_keys[FX_AMP_COUNT] = {
+     "fullerton_clean",
+     "brit_crunch",
+@@ -94,6 +125,25 @@ static float clampf(float v, float lo, float hi) {
+     return v;
+ }
+
++/* Keep the original v1 pedal key conversion for both read and write. */
++static void preset_param_key(char key[64], const char *name) {
++    int k = 0;
++    for (; name[k] && k < 62; ++k) {
++        char c = name[k];
++        if (c == ' ') c = '_';
++        else if (c >= 'A' && c <= 'Z') c = (char)(c + 32);
++        key[k] = c;
++    }
++    key[k] = '\0';
++}
++
++static fx_preset_number_t preset_metadata(const cJSON *params, const char *key) {
++    const cJSON *item = cJSON_GetObjectItemCaseSensitive(params, key);
++    if (cJSON_IsNumber(item) && item->valuedouble >= 0 && item->valuedouble <= 1)
++        return (fx_preset_number_t){item->valuedouble, true};
++    return (fx_preset_number_t){0};
++}
++
+ /* ── Serialize helpers ──────────────────────────────────────────── */
+
+ static cJSON *serialize_pedal(fx_pedal_instance_t *p) {
+@@ -107,26 +157,43 @@ static cJSON *serialize_pedal(fx_pedal_instance_t *p) {
+     if (params) {
+         int pc = fx_pedal_get_param_count(p->type);
+         for (int i = 0; i < pc; i++) {
+-            const char *pname = fx_pedal_get_param_name(p->type, i);
+-            /* Convert display name to lowercase key */
+             char key[64];
+-            int k = 0;
+-            for (int j = 0; pname[j] && k < 62; j++) {
+-                if (pname[j] == ' ')
+-                    key[k++] = '_';
+-                else if (pname[j] >= 'A' && pname[j] <= 'Z')
+-                    key[k++] = (char)(pname[j] + 32);
+-                else
+-                    key[k++] = pname[j];
+-            }
+-            key[k] = '\0';
++            preset_param_key(key, fx_pedal_get_param_name(p->type, i));
+             cJSON_AddNumberToObject(params, key, (double)p->params[i]);
+         }
++        if (p->preset_extra.present)
++            cJSON_AddNumberToObject(params, pedal_factory_keys[p->type].source,
++                                    p->preset_extra.value);
+     }
+
+     return obj;
+ }
+
++static bool serialize_studio(cJSON *sc, const fx_engine_t *engine) {
++    cJSON *rack = cJSON_AddArrayToObject(sc, "studio");
++    if (!rack) return false;
++    for (int i = 0; i < engine->num_studio; ++i) {
++        const fx_studio_instance_t *p = &engine->studio[i];
++        cJSON *obj = cJSON_CreateObject();
++        if (!cJSON_AddItemToArray(rack, obj)) { cJSON_Delete(obj); return false; }
++        if (!cJSON_AddStringToObject(obj, "type", studio_type_keys[p->type]) ||
++            !cJSON_AddBoolToObject(obj, "bypass", p->bypass)) return false;
++        cJSON *params = cJSON_AddObjectToObject(obj, "params");
++        if (!params) return false;
++        int count = fx_studio_get_param_count(p->type);
++        for (int j = 0; j < count; ++j) {
++            char key[64];
++            preset_param_key(key, fx_studio_get_param_name(p->type, j));
++            if (!cJSON_AddNumberToObject(params, key, p->params[j])) return false;
++        }
++        if (p->preset_tone.present &&
++            !cJSON_AddNumberToObject(params, "tone", p->preset_tone.value)) return false;
++        if (p->preset_mix.present &&
++            !cJSON_AddNumberToObject(params, "mix", p->preset_mix.value)) return false;
++    }
++    return true;
++}
++
+ static const char *cab_type_keys[] = {
+     "1x12_open", "2x12_closed", "4x12_straight", "4x12_slant"
+ };
+@@ -249,6 +316,9 @@ bool fx_preset_save(fx_engine_t *engine, const char *path) {
+         }
+     }
+
++    /* Include [] so a new empty rack is distinguishable from legacy saves. */
++    if (!serialize_studio(sc, engine)) { cJSON_Delete(root); return false; }
++
+     /* Master volume */
+     cJSON_AddNumberToObject(sc, "master_volume", (double)engine->master_volume);
+
+@@ -292,23 +362,19 @@ static bool load_pedal_from_json(fx_engine_t *engine, cJSON *obj,
+     bool named = false;
+     cJSON *params = cJSON_GetObjectItem(obj, "params");
+     if (cJSON_IsObject(params)) {
++        const pedal_factory_key_t *field = &pedal_factory_keys[type];
++        if (field->source && !field->target) {
++            fx_pedal_instance_t *p = &engine->pedals[engine->num_pedals - 1];
++            p->preset_extra = preset_metadata(params, field->source);
++        }
+         int pc = fx_pedal_get_param_count(type);
+         for (int i = 0; i < pc; i++) {
+-            const char *pname = fx_pedal_get_param_name(type, i);
+-            /* Convert display name to lowercase key */
+             char key[64];
+-            int k = 0;
+-            for (int j = 0; pname[j] && k < 62; j++) {
+-                if (pname[j] == ' ')
+-                    key[k++] = '_';
+-                else if (pname[j] >= 'A' && pname[j] <= 'Z')
+-                    key[k++] = (char)(pname[j] + 32);
+-                else
+-                    key[k++] = pname[j];
+-            }
+-            key[k] = '\0';
+-
++            preset_param_key(key, fx_pedal_get_param_name(type, i));
+             cJSON *val = cJSON_GetObjectItem(params, key);
++            /* Only absence permits fallback. A saved zero is authoritative. */
++            if (!val && field->target && !strcmp(key, field->target))
++                val = cJSON_GetObjectItemCaseSensitive(params, field->source);
+             if (cJSON_IsNumber(val)) {
+                 float v = clampf((float)val->valuedouble, 0.0f, 1.0f);
+                 fx_pedal_set_param(engine, id, i, v);
+@@ -325,6 +391,61 @@ static bool load_pedal_from_json(fx_engine_t *engine, cJSON *obj,
+     return true;
+ }
+
++static void load_studio_from_json(fx_engine_t *engine, const cJSON *root, const cJSON *sc) {
++    const cJSON *rack = cJSON_GetObjectItem(sc, "studio");
++    if (!rack) {
++        /* Old application saves never included a rack: keep their policy.
++         * A v1 factory rig without studio has an empty rack, not the last
++         * factory preset's compressor. */
++        const char *author = cJSON_GetStringValue(cJSON_GetObjectItem(root, "author"));
++        const char *version = cJSON_GetStringValue(cJSON_GetObjectItem(root, "version"));
++        if (!author || strcmp(author, "0xFX Factory") ||
++            !version || strcmp(version, "1.0")) return;
++    } else if (!cJSON_IsArray(rack)) return;
++
++    while (engine->num_studio)
++        fx_studio_remove(engine, engine->studio[engine->num_studio - 1].id);
++
++    const cJSON *obj;
++    cJSON_ArrayForEach(obj, rack) {
++        const char *key = cJSON_GetStringValue(cJSON_GetObjectItem(obj, "type"));
++        if (!key) continue;
++        int t = 0;
++        while (t < FX_STUDIO_COUNT && strcmp(key, studio_type_keys[t])) ++t;
++        if (t == FX_STUDIO_COUNT) continue;
++
++        fx_studio_type_t type = (fx_studio_type_t)t;
++        fx_studio_id id = fx_studio_add(engine, type);
++        if (id < 0) break;
++        const cJSON *params = cJSON_GetObjectItem(obj, "params");
++        bool named = false;
++        int count = fx_studio_get_param_count(type);
++        for (int j = 0; j < count; ++j) {
++            char name[64];
++            preset_param_key(name, fx_studio_get_param_name(type, j));
++            const cJSON *val = cJSON_GetObjectItem(params, name);
++            if (cJSON_IsNumber(val)) {
++                fx_studio_set_param(engine, id, j, (float)val->valuedouble);
++                named = true;
++            }
++        }
++        if (type == FX_STUDIO_REEL_WARMTH) {
++            fx_studio_instance_t *p = &engine->studio[engine->num_studio - 1];
++            p->preset_tone = preset_metadata(params, "tone");
++            p->preset_mix = preset_metadata(params, "mix");
++            /* Input is explicitly tape drive. There is no blend knob: never
++             * turn a drive/tone/mix-only recipe into a fully wet insert. */
++            const cJSON *drive = cJSON_GetObjectItemCaseSensitive(params, "drive");
++            if (!cJSON_GetObjectItem(params, "input") && cJSON_IsNumber(drive)) {
++                fx_studio_set_param(engine, id, 0, (float)drive->valuedouble);
++                if (!p->preset_mix.present && !p->preset_tone.present) named = true;
++            }
++        }
++        bool bypass = cJSON_IsTrue(cJSON_GetObjectItem(obj, "bypass"));
++        fx_studio_set_bypass(engine, id, !named || bypass);
++    }
++}
++
+ static bool load_chain_from_json(fx_engine_t *engine, cJSON *obj,
+                                   int chain_idx) {
+     /* Amp model */
+@@ -515,6 +636,8 @@ bool fx_preset_load(fx_engine_t *engine, const char *path) {
+         }
+     }
+
++    load_studio_from_json(engine, root, sc);
++
+     /* ── Master volume ────────────────────────────────────────── */
+     cJSON *mvol = cJSON_GetObjectItem(sc, "master_volume");
+     if (cJSON_IsNumber(mvol))

@@ -1,0 +1,30 @@
+[[test]]
+name = "issues"
+path = "tests/issues.rs"
+
+[package]
+edition = "2021"
+name = "ab_glyph_rasterizer"
+version = "0.1.10"
+authors = [ "Alex Butler <alexheretic@gmail.com>",]
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "Coverage rasterization for lines, quadratic & cubic beziers"
+readme = "README.md"
+keywords = [ "text", "ttf", "otf", "font",]
+license = "Apache-2.0"
+repository = "https://github.com/alexheretic/ab-glyph"
+
+[features]
+default = [ "std",]
+std = []
+
+[lib]
+name = "ab_glyph_rasterizer"
+path = "src/lib.rs"
+
+[dependencies]

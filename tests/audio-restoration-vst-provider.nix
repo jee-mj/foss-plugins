@@ -1,4 +1,4 @@
-{ callPackage, runCommand, lib, gccStdenv, python3, binutils, archiveAudit ? false, cudaLoad ? false
+{ callPackage, runCommand, lib, gccStdenv, python3, binutils, patchelf, archiveAudit ? false, cudaLoad ? false
 , audio-restoration-vst ? callPackage ../pkgs/audio-restoration-vst {
     juceRuntime = callPackage ../lib/juce-runtime.nix { };
     pluginArtifacts = callPackage ../lib/plugin-artifacts.nix { };
@@ -9,7 +9,9 @@ let
   cuda = cpu.override { provider = "cuda"; };
   rejected = provider: !(builtins.tryEval ((cpu.override { inherit provider; }).drvPath)).success;
 in
-if cudaLoad then runCommand "audio-restoration-vst-cuda-load" {
+if cudaLoad then
+assert lib.versions.major cuda.runtime.cudaCudartVersion == "12";
+runCommand "audio-restoration-vst-cuda-load" {
   plugin = cuda;
   runtime = cuda.runtime;
   nativeBuildInputs = [ python3 binutils gccStdenv.cc ];
@@ -65,10 +67,12 @@ if cudaLoad then runCommand "audio-restoration-vst-cuda-load" {
     -L${cuda.runtime}/lib -Wl,-rpath,${cuda.runtime}/lib -lonnxruntime -ldl -o load-provider
   ./load-provider "$runtime/lib/libonnxruntime_providers_cuda.so"
   touch "$out"
-'' else if archiveAudit then runCommand "audio-restoration-vst-cuda-archive-audit" {
+'' else if archiveAudit then
+assert lib.versions.major cuda.runtime.cudaCudartVersion == "12";
+runCommand "audio-restoration-vst-cuda-archive-audit" {
   src = cuda.runtime.src;
   pname = cuda.runtime.pname;
-  nativeBuildInputs = [ python3 binutils ];
+  nativeBuildInputs = [ python3 binutils patchelf ];
 } ''
   python3 ${cuda.runtime.archiveAuditScript} "$src" > archive-members.txt
   mkdir runtime
@@ -93,12 +97,16 @@ assert cuda.cudaSupport;
 assert cuda.providerCmakeFlag == "-DONNXRUNTIME_USE_CUDA=ON";
 assert (cpu.override {
   provider = "cuda";
-  cudaPackages = throw "Provider mode inspection must not force the CUDA package set";
+  cudaPackages_12_9 = throw "Provider mode inspection must not force the CUDA package set";
 }).providerCmakeFlag == "-DONNXRUNTIME_USE_CUDA=ON";
 assert cpu.src == cuda.src;
 assert builtins.isString ((cpu.override {
-  cudaPackages = throw "CPU evaluation must not force the CUDA package set";
+  cudaPackages_12_9 = throw "CPU evaluation must not force the CUDA package set";
 }).drvPath);
+assert !(builtins.tryEval ((cpu.override {
+  provider = "cuda";
+  cudaPackages_12_9 = { cuda_cudart.version = "13.5"; };
+}).drvPath)).success;
 assert rejected "rocm";
 assert rejected "migraphx";
 assert rejected "hip";

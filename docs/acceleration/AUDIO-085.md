@@ -22,7 +22,7 @@ The assistant's default model strings (including `llama3.1` and the source's `cl
 
 Hands and Skeleton use different MediaPipe-derived model pairs. Upstream READMEs attribute Apache-2.0 to the respective MediaPipe Hands and BlazePose GHUM model cards. Source distributions omit the generated models. CMake can automatically download Google's task bundles, convert them to `.humnet`, check declared hashes, and on macOS generate CoreML packages. **No configure step was run and no model was downloaded here.** This behavior must be isolated before any later evaluation/build.
 
-| Asset | Upstream-declared SHA-256 (not campaign-acquired bytes) |
+| Asset | Upstream-declared SHA-256 (not independently verified bytes) |
 | --- | --- |
 | Google hand_landmarker.task | `fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1` |
 | Converted hands.humnet | `29f7f8ab9e50dc1eb82cc904262198edb150c7473a856b79352e4b85c7976b85` |

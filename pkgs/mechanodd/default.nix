@@ -3,6 +3,7 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   patchelf,
@@ -11,13 +12,6 @@
 }:
 
 let
-  juceSrc = fetchFromGitHub {
-    owner = "juce-framework";
-    repo = "JUCE";
-    rev = "46c2a95905abffe41a7aa002c70fb30bd3b626ef";
-    hash = "sha256-2Bx3QHRcYRPrnw2zZzwleUQ+Q1zOKr4bl8cmsT7vUNs=";
-  };
-
   fxmeFX = fetchFromGitHub {
     owner = "odoare";
     repo = "FxmeFX";
@@ -42,6 +36,7 @@ in
 gccStdenv.mkDerivation {
   pname = "mechanodd";
   version = "0.1.0";
+  passthru = { inherit juceSource; };
 
   src = fetchFromGitHub {
     owner = "odoare";
@@ -73,21 +68,8 @@ gccStdenv.mkDerivation {
     cp -r --no-preserve=mode ${wdlSrc} lib/FxmeFX/lib/FxmeTools/WDL
 
     substituteInPlace CMakeLists.txt \
-      --replace-fail 'add_subdirectory(../JUCE JUCE)' "add_subdirectory(${juceSrc} JUCE)" \
+      --replace-fail 'add_subdirectory(../JUCE JUCE)' "add_subdirectory(${juceSource} JUCE)" \
       --replace-fail 'COPY_PLUGIN_AFTER_BUILD     TRUE' 'COPY_PLUGIN_AFTER_BUILD     FALSE'
-
-    substituteInPlace lib/FxmeFX/lib/FxmeTools/FxmeTools/components/SpectrumDisplay.cpp \
-      --replace-fail \
-      'juce::GlyphArrangement::getStringWidth (juce::Font (10.0f), txt)' \
-      'juce::Font (10.0f).getStringWidth (txt)' \
-      --replace-fail \
-      'juce::GlyphArrangement::getStringWidth (juce::Font (11.0f), label)' \
-      'juce::Font (11.0f).getStringWidth (label)'
-
-    substituteInPlace lib/FxmeFX/lib/FxmeTools/FxmeTools/components/PresetComponent.cpp \
-      --replace-fail \
-      'juce::GlyphArrangement::getStringWidthInt (g.getCurrentFont(), row.text)' \
-      'g.getCurrentFont().getStringWidth (row.text)'
 
     cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_AR=${gccStdenv.cc.cc}/bin/gcc-ar \
@@ -133,6 +115,8 @@ gccStdenv.mkDerivation {
 
     runHook postInstall
   '';
+
+  postInstall = (import ../../lib/native-notices.nix { inherit lib juceSource; }).mechanodd fxmeFX;
 
   meta = {
     description = "Physical-modelling synthesizer audio plugin";

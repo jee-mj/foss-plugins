@@ -1,5 +1,7 @@
 { lib, callPackage, gccStdenv, fetchgit, fetchFromGitHub, cmake, ninja, pkg-config
-, patchelf, cudaPackages, lame, mpg123, juceRuntime, pluginArtifacts
+, juceSource ? let pin = (builtins.fromJSON (builtins.readFile ../../flake.lock)).nodes.juce8.locked;
+               in fetchFromGitHub { inherit (pin) owner repo rev; hash = pin.narHash; }
+, patchelf, cudaPackages_12_9, lame, mpg123, juceRuntime, pluginArtifacts
 , provider ? "cpu"
 }:
 assert lib.assertMsg (builtins.elem provider [ "cpu" "cuda" ])
@@ -10,13 +12,7 @@ let
   providerCmakeFlag = "-DONNXRUNTIME_USE_CUDA=${if cudaSupport then "ON" else "OFF"}";
   # Deliberate runtime binary dependency: full ORT source includes test models.
   # Plugin/JUCE remain source-built; no ORT/ONNX source is fetched transitively.
-  runtime = callPackage ./runtime.nix { inherit provider cudaPackages; };
-  juceSource = fetchFromGitHub {
-    owner = "juce-framework";
-    repo = "JUCE";
-    rev = "c352e2489000ffeb9e397051377d75eef2efe641"; # 8.0.11, upstream submodule
-    hash = "sha256-sUxPFxQ/Q1ESlp6tdGI8hGkc3szYkFwBO8xARg2JiR4=";
-  };
+  runtime = callPackage ./runtime.nix { inherit provider cudaPackages_12_9; };
   bundle = "Vinyl Restoration Suite v1.6.35";
 in
 gccStdenv.mkDerivation {
@@ -35,6 +31,8 @@ gccStdenv.mkDerivation {
   nativeBuildInputs = [ cmake ninja pkg-config patchelf ];
   buildInputs = juceRuntime.runtimeLibs ++ [ runtime lame mpg123 ];
   dontPatchELF = true;
+  patches = [ ./juce-font-width.patch ];
+  patchFlags = [ "-p1" "--fuzz=0" ];
   postPatch = ''
     substituteInPlace CMakeLists.txt \
       --replace-fail 'add_subdirectory(JUCE)' 'add_subdirectory(${juceSource} JUCE)' \

@@ -26,4 +26,4 @@ native acquisition lead, not a verified payload or host result.
 One conventional vocal-chain component, no inference/GPU backend or model pins.
 Inspect JUCE submodule provenance and establish the Linux CPU baseline. Do not
 add CUDA/ROCm dependencies because of development-tool authorship claims.
-All campaign validation stages were not run.
+All validation stages were not run.

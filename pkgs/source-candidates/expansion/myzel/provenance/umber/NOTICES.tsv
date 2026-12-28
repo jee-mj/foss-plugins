@@ -1,0 +1,82 @@
+scope	key	terms	file	first	last	bytes	sha256	origin
+all	myzel	AGPL-3.0-only	source/LICENSE	1	661	34523	8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef	MANIFEST.tsv
+all	myzel	AGPL-3.0-only	source/NOTICE	1	71	4171	5c84856a1b4c0af4d814a15d318176bee6add7d24053c32b71fb066992aa7461	MANIFEST.tsv
+all	ofl	OFL-1.1 notice / provenance	source/common/ui/assets/fonts/OFL.txt	1	191	8889	0a480d3f3034a3ef4c16a8e74d21c2616836e9dc87b2af2e3ace48e16a127175	MANIFEST.tsv
+all	ofl	OFL-1.1 notice / provenance	source/common/ui/workbench/assets/fonts/ATTRIBUTION.md	1	23	2173	17d3ca7befa869f0c6bc2e682039bd7e3e620a0e383ff6e85b53da60d260343a	MANIFEST.tsv
+all	clapext	MIT-style	source/deps/clap-juce-extensions/LICENSE.md	1	9	1059	ee3bd73591efbb9272e28d066fc430790a1e9eeb75b6658864f4377fe79dc558	MANIFEST.tsv
+all	helpers	MIT	source/deps/clap-juce-extensions/clap-libs/clap-helpers/LICENSE	1	21	1072	ced49f9ef950277afdb56199369ea6e8165ebfdbfbb37ebfe1827e0de892088d	MANIFEST.tsv
+all	clap	MIT	source/deps/clap-juce-extensions/clap-libs/clap/LICENSE	1	21	1072	ced49f9ef950277afdb56199369ea6e8165ebfdbfbb37ebfe1827e0de892088d	MANIFEST.tsv
+all	juce	AGPL-3.0-only	source/deps/juce/LICENSE.md	1	53	2718	6318e8f9bfcd5471de3608ea1ed10953279e912b9c76b78d55575b90f6bf1bf2	MANIFEST.tsv
+all	vst3	MIT	source/deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/JUCE_UPSTREAM.txt	1	9	328	8f35d780c42fcbcd3b0f6c4a291e88947c05976194f2c820fb66ada0e651028f	MANIFEST.tsv
+all	vst3	MIT	source/deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/LICENSE.txt	1	24	1257	d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca	MANIFEST.tsv
+all	vst3	MIT	source/deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/base/LICENSE.txt	1	24	1257	d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca	MANIFEST.tsv
+all	vst3	MIT	source/deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/pluginterfaces/LICENSE.txt	1	24	1257	d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca	MANIFEST.tsv
+all	vst3	MIT	source/deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/LICENSE.txt	1	24	1257	d6115b263faa1cdf8c7372d70889c833dde1cec95252e7ee93e4f7d599ec96ca	MANIFEST.tsv
+all	zlib	Zlib	source/deps/juce/modules/juce_core/zip/zlib/JUCE_UPSTREAM.txt	1	6	150	4f017be6c0347ffb2f49e9da025cc899c482f4bc763ef00f2396671f4c2a2734	MANIFEST.tsv
+all	zlib	Zlib	source/deps/juce/modules/juce_core/zip/zlib/LICENSE	1	22	1002	e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2	MANIFEST.tsv
+all	zlib	Zlib	source/deps/juce/modules/juce_core/zip/zlib/README	1	115	5291	4026d921213bb2e311d8d42b44ef53361c102d5d45ae32f93f8e52eaee8d068f	MANIFEST.tsv
+all	luna	MIT	source/deps/juce/modules/juce_graphics/drawables/lunasvg/JUCE_UPSTREAM.txt	1	96	3486	38a15ccf20d093e7351614f25973c33ed843f0d82a968fbd4734f85d1442364e	MANIFEST.tsv
+all	luna	MIT	source/deps/juce/modules/juce_graphics/drawables/lunasvg/LICENSE	1	21	1104	e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4	MANIFEST.tsv
+all	pluto	MIT	source/deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/LICENSE	1	21	1104	e008ab9f8b36ec517cc47be20e776e68d69f5ba75f8f774d506ae4696d0e50c4	MANIFEST.tsv
+all	ftl	FTL	source/deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/FTL.TXT	1	166	6718	e60d07dfb2c5264f9f405fa52bf0d4f85429dd9ae1bc2ffcff8af1924ef720d1	MANIFEST.tsv
+all	harfbuzz	MIT-Modern-Variant	source/deps/juce/modules/juce_graphics/fonts/harfbuzz/COPYING	1	42	1971	ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64	MANIFEST.tsv
+all	ijg	IJG	source/deps/juce/modules/juce_graphics/image_formats/jpglib/JUCE_UPSTREAM.txt	1	23	906	9d51c8b59470ba0c0a0d315df25ddf76f913432b082d2a5ffe9fc795f8d2d944	MANIFEST.tsv
+all	ijg	IJG	source/deps/juce/modules/juce_graphics/image_formats/jpglib/README	1	374	18711	913af09f785683accdf660b85dcf27fdd567d4ad649daa95cb8771b040db79d1	MANIFEST.tsv
+all	png	libpng-2.0	source/deps/juce/modules/juce_graphics/image_formats/pnglib/JUCE_UPSTREAM.txt	1	9	338	a5d6fa574dfc8e766fae85e151093b4ecae0470f9ab861adb97c8a60bb802801	MANIFEST.tsv
+all	png	libpng-2.0	source/deps/juce/modules/juce_graphics/image_formats/pnglib/LICENSE	1	134	5345	bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526	MANIFEST.tsv
+all	sheen	Apache-2.0	source/deps/juce/modules/juce_graphics/unicode/sheenbidi/JUCE_UPSTREAM.txt	1	4	193	783e2c4a1652d07833816aded26f2da795e5cefd377510ca45b69064b5769009	MANIFEST.tsv
+all	sheen	Apache-2.0	source/deps/juce/modules/juce_graphics/unicode/sheenbidi/LICENSE	1	202	11358	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30	MANIFEST.tsv
+all	blur	MIT	source/deps/melatonin_blur/LICENSE	1	21	1072	0acd36467031826fafdd0dfeba73524acd50c5cc9a5dea8611102cb29dca0270	MANIFEST.tsv
+all	juce	AGPL-3.0-only	source/deps/juce/modules/juce_core/juce_core.h	1	33	1527	fb7b00dbf19099d32f51611c6f3c81aa1329fff4104be4094820f547527991f3	MANIFEST.tsv
+all	clap	MIT	source/deps/clap-juce-extensions/clap-libs/clap/include/clap/clap.h	1	24	1218	207af2322f427a6e72df6f436b4365238638fad834d00ba41b843b18e41d832f	MANIFEST.tsv
+all	gin	BSD-3-Clause	source/deps/melatonin_blur/melatonin/implementations/gin.h	1	36	1763	1d7943cae19292cc64f0319d5de98420e643425d3625196f01254c566157dec8	MANIFEST.tsv
+all	json	Unlicense	source/deps/juce/modules/juce_audio_processors_headless/format_types/VST3_SDK/public.sdk/source/vst/moduleinfo/json.h	1	31	1386	7ea6f0525ad288401919173c09571e82bf2eb933c97d0b7129ff22725dc613fe	MANIFEST.tsv
+all	psl	public-domain + disclaimer	source/deps/juce/modules/juce_audio_processors_headless/format_types/pslextensions/ipslviewembedding.h	1	17	860	1f466959f81496c3222475ac35cb8e1c8cfac4a3aa726da2d7318758515ed980	MANIFEST.tsv
+all	hb-tan	MIT	source/deps/juce/modules/juce_graphics/fonts/harfbuzz/hb-algs.hh	421	444	1154	12dffc8d88e81ef2fda9bb2142599751cced9564ec87cea683538980b1c42d75	MANIFEST.tsv
+all	hb-ucd	ISC	source/deps/juce/modules/juce_graphics/fonts/harfbuzz/hb-ucd.cc	1	15	795	cb95728cc2b4a3502bb8e69c019e0e5f01c0a218a855168e9c19d4df51582cd5	MANIFEST.tsv
+all	sheen	Apache-2.0	source/deps/juce/modules/juce_graphics/unicode/sheenbidi/Source/SheenBidi.c	1	15	615	877dfe81a412251e56b51c972ceeeebc6646f45491102b298bb3c4fe73e440eb	MANIFEST.tsv
+all	ftl	FTL	source/deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/plutovg-ft-types.h	1	16	553	438be3ce5b870c658d9be5e6dc701008b0065001e7f5b57cefae4b98ca6b65cd	MANIFEST.tsv
+all	stb	MIT option	source/deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/plutovg-stb-image-write.h	1684	1724	2674	7587efcca32db8f95bf5860dea6dfa4be410ee723e1964db3689c8ddf2a2e4a9	MANIFEST.tsv
+all	stb	MIT option	source/deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/plutovg-stb-image.h	7948	7988	2674	7587efcca32db8f95bf5860dea6dfa4be410ee723e1964db3689c8ddf2a2e4a9	MANIFEST.tsv
+all	stb	MIT option	source/deps/juce/modules/juce_graphics/drawables/lunasvg/plutovg/source/plutovg-stb-truetype.h	5037	5077	2674	7587efcca32db8f95bf5860dea6dfa4be410ee723e1964db3689c8ddf2a2e4a9	MANIFEST.tsv
+all	unicode	Unicode-3.0	notices/Unicode-3.0.txt	1	39	1995	e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96	https://www.unicode.org/license.txt
+all	spdx	CC0-1.0 (metadata)	source/deps/juce/JUCE.spdx.json	1	1584	76874	b0e711d2ea5e6872e83f515dae4e4322db0bee7349757461f254499135ee889e	MANIFEST.tsv
+all	lilv	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lilv/COPYING	1	13	751	e06562d6bcf0341b2ac2ad0f0ca36801d2ebf388d5ef297011625e4c36e963f0	MANIFEST.tsv
+all	lilv	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lilv/JUCE_UPSTREAM.txt	1	16	657	5c7593eba889271d71d6e33c6671e7f99b035dc073c6e7f1e6da3b7f5530579d	MANIFEST.tsv
+all	lilv	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lilv/lilv/lilv.h	1	15	780	f7c06ecb71c405ccd3be5e87f0d44dbeda4c4265a34ad11154f1792b51635077	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/COPYING	1	16	846	0b0b07d852e3ce7fa04986e141f73001bd7f260683968f0a19e02dbcc4131aa6	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/JUCE_UPSTREAM.txt	1	5	180	b50c653bc24dbfb14a7f7ed68235a639de917fe981185a43b2b7b9b510b2341e	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/atom/atom.h	1	15	780	58f19c5ba749ca74381b42624df0d25e871c0238670f4ee8bb55f80da6225e43	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/atom/forge.h	1	15	780	58f19c5ba749ca74381b42624df0d25e871c0238670f4ee8bb55f80da6225e43	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/atom/util.h	1	15	780	37071f8befe112c5c00d7b8eab5b7033b8bf7946286491583b086e95b501076a	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/buf-size/buf-size.h	1	15	780	169bc2ccb4eff9f9250094f66ed3fd9234199cd9260d42a6186e9f91393bfa66	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/core/attributes.h	1	15	775	075e25af41e2346ddcc9f2dd460b67a4e740695f5ebbf67e2bca52524cb603fb	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/core/lv2.h	1	19	927	5bcc7c3f4d66838c73e86ebf53b40b508ac82f3b4c4880f802fe1c7341a4fa55	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/data-access/data-access.h	1	15	780	58f19c5ba749ca74381b42624df0d25e871c0238670f4ee8bb55f80da6225e43	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/dynmanifest/dynmanifest.h	1	16	828	62c70d7edcd68dff823843a534153b7980e53ca792cf43c43f9d9bfcfa12e74a	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/instance-access/instance-access.h	1	15	780	58f19c5ba749ca74381b42624df0d25e871c0238670f4ee8bb55f80da6225e43	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/log/log.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/midi/midi.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/options/options.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/parameters/parameters.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/patch/patch.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/port-groups/port-groups.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/port-props/port-props.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/presets/presets.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/resize-port/resize-port.h	1	15	780	169bc2ccb4eff9f9250094f66ed3fd9234199cd9260d42a6186e9f91393bfa66	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/state/state.h	1	16	830	51521f9b234f55792e606f0baa7ba312f5520af3cb118214027e371d7f5bdb0f	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/time/time.h	1	15	780	7ed694cd4767803f4218ab95f13c1456cd0e767019a9fea47f271c690f16aeb4	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/ui/ui.h	1	17	859	0ce1eb02371ad22d31ae8d27133b4d8000f59ba7787a862472557713b63b8506	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/units/units.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/uri-map/uri-map.h	1	15	780	58f19c5ba749ca74381b42624df0d25e871c0238670f4ee8bb55f80da6225e43	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/urid/urid.h	1	16	842	70673b885bdfdf26435d8661e72cb800254d3ed4579995c6df28ea5aa6bc97a9	MANIFEST.tsv
+all	lv2	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/lv2/lv2/worker/worker.h	1	15	780	8339fdb401514fabadb98d8152d7fac9454cbd62e1f01308bdbd6d214b98f36c	MANIFEST.tsv
+all	serd	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/serd/COPYING	1	13	751	e06562d6bcf0341b2ac2ad0f0ca36801d2ebf388d5ef297011625e4c36e963f0	MANIFEST.tsv
+all	serd	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/serd/JUCE_UPSTREAM.txt	1	8	405	a9944cad9248ce7b57c9e0e1d5759868b28efc2f74a4248a786cb42267b638d0	MANIFEST.tsv
+all	serd	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/serd/serd/serd.h	1	15	780	2ca402f7ecf9dce7aa5606363d4852c9e4f7d721c21a4f728cde13e8b2c2c46b	MANIFEST.tsv
+all	sord	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/sord/COPYING	1	13	751	e06562d6bcf0341b2ac2ad0f0ca36801d2ebf388d5ef297011625e4c36e963f0	MANIFEST.tsv
+all	sord	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/sord/JUCE_UPSTREAM.txt	1	8	404	3383ca1fc472d6fad6658e151c9e9497bd9d008a4d55b2bd422c481d998b6cbe	MANIFEST.tsv
+all	sratom	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/sratom/COPYING	1	13	752	3fc429d6b944fa20306357196a28bb4dd7c25e2d67edebec771f44de5bd7f9e8	MANIFEST.tsv
+all	sratom	ISC / vendoring record	source/deps/juce/modules/juce_audio_processors_headless/format_types/LV2_SDK/sratom/JUCE_UPSTREAM.txt	1	7	330	3cb05c96c1caa7af847917178b002885fadd92b36dcbeac779611e155835162f	MANIFEST.tsv
+umber	wdf	BSD-3-Clause	source/deps/chowdsp_wdf/LICENSE	1	29	1521	3990df161087ddd598c03723f72d4d130505e5257bf59ba677fabe82db829377	MANIFEST.tsv
+umber	omega	MIT + change credit	source/deps/chowdsp_wdf/include/chowdsp_wdf/math/omega.h	1	23	1190	57c4ecfe6feedb3baf0299ccd0e88408655743f271dd5222b87b5e4830e95fc8	MANIFEST.tsv

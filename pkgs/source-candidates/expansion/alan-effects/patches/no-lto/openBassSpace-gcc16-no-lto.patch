@@ -1,0 +1,12 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -87,7 +87,8 @@
+             juce::juce_gui_basics
+         PUBLIC
+             juce::juce_recommended_config_flags
+-            juce::juce_recommended_lto_flags
++            # FOSS-Plugins GCC16/Linux: do not emit slim LTO archives with the
++            # default Nix archiver; preserve regular optimized Release objects.
+             juce::juce_recommended_warning_flags)
+     if(APPLE)
+         # The JUCE build steps leave the bundle signatures invalid. Sign each bundle again last.

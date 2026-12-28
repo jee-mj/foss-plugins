@@ -1,0 +1,821 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "82c5969335d9377b11dd59894e0ac80db193eedc",
+        "path": "CHANGELOG.md",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "CHANGELOG.md",
+      "sha256": "3f03ac64651a246f593cadd39d0cf6ec36a7a9af7deaca31afa9a65349f18923",
+      "size": 6250
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "65797cf4f516f79ef965b8ee4bb53cb191c8c481",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "b61f0ee5a45beef64abc450c7c94a74b9d7a29d7fbb1b9ff9cfc50d0ed87fc46",
+      "size": 4342
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "96e8360bc1d83a23c34550ad0ef7588325583139",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "README.md",
+      "sha256": "b2d01af0c1ae87a47572ff04b222ca9ca84a6e5b36bcc62b4b65010f33dbe748",
+      "size": 5708
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "2748b7e5227bec2ed117dd50e2241e4333680cf6",
+        "path": "Source/Core/ClapEngine.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Core/ClapEngine.cpp",
+      "sha256": "0b36283f19399045395e8ab5c69feb37537080c1b8dbf5dd3bb1f8e1e0d42941",
+      "size": 19639
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "86e03dd06d7c5e98857b2cf3340e2506639867bb",
+        "path": "Source/Core/ClapEngine.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Core/ClapEngine.h",
+      "sha256": "c542498aa8232c8e51fbb96052a0908973b5f2e3bb10bce899775bd61ff42c01",
+      "size": 5682
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5143f7bffb2b1268620cf2b5e1ce9c0260ff7a42",
+        "path": "Source/Core/ClapSynth.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Core/ClapSynth.cpp",
+      "sha256": "e37241802612f2e8a67d45f43ef012c39dd914c29b5f116af71f4aaa3b33fbe8",
+      "size": 44673
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1693a48389940aae53a861bffa6c348b3affe132",
+        "path": "Source/Core/ClapSynth.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Core/ClapSynth.h",
+      "sha256": "6fe080b22eea2d523e06a57d71e8dc507664d242a979c70c0fb3db5c923b8331",
+      "size": 12429
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4206ca18c4cda62390fe3e58bbe9a5960e60229f",
+        "path": "Source/Core/Effects.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Core/Effects.cpp",
+      "sha256": "e7479706bbf3686a66d2197e897f65ee7d0e69952f9e22eff815f49c5297aef8",
+      "size": 19880
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "d4552315807c0f8ca40ca63c7e0a24f275bfc4bc",
+        "path": "Source/Core/Effects.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Core/Effects.h",
+      "sha256": "13f17b0ef8444061ecfc5723c386064fb40433eebdbfa659fbbbc3d27609d32a",
+      "size": 8733
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b0a8c1885ebdc37a88e1e23ed2721ee32dd39a81",
+        "path": "Source/Plugin/Controls.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/Controls.cpp",
+      "sha256": "17b74cfd48908400fd6d9b6df5f3add9233e82f39ff2bea00ec1de2d8f77cb68",
+      "size": 23586
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0ae6c23605e41ac4968b734914f745a9dcc3548a",
+        "path": "Source/Plugin/Controls.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/Controls.h",
+      "sha256": "acf39f55165bdd3510d723b4006138b20e3690ed6bf3844b63d273c513099bd3",
+      "size": 3287
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "823574428cfc48a5034fd8029d652b2932db2951",
+        "path": "Source/Plugin/EdmLookAndFeel.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/EdmLookAndFeel.cpp",
+      "sha256": "bf0ec668ded6f6661e3d81e9ade0ae543b4fe3f7e7c969ca5fd282a69801d9d0",
+      "size": 5984
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ed2f8effe5fb45a120b0149412c9cfdc0b1964f3",
+        "path": "Source/Plugin/EdmLookAndFeel.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/EdmLookAndFeel.h",
+      "sha256": "eb056ab6798cb83f02fe88867f5319ba2ba30401584d7289c49e4d31aa081fa9",
+      "size": 810
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "2e849754443bea1becee0ceb0987072cc3885379",
+        "path": "Source/Plugin/Panels.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/Panels.cpp",
+      "sha256": "f70adf5030af80eb644d2ae4d2f502af74a26a2b6b496b3e787c69ba3e07b1e4",
+      "size": 34081
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "37cfbcbb091e2108ec6f7ce45d86b9a7cc8115a8",
+        "path": "Source/Plugin/Panels.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/Panels.h",
+      "sha256": "e35e989ca6a2d5cef612b96075f17d2324d334930e83040d289590e57cd254a0",
+      "size": 4445
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b1040d078bec514dd9a37cdae43f2e99fa569b7e",
+        "path": "Source/Plugin/Parameters.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/Parameters.cpp",
+      "sha256": "aba95c898092385afa5a70ea1d9561d8fa439be54f30d203fdc89fd81c436a50",
+      "size": 25638
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8f404e5723eda191ab1c4ef5af2418bc5eada435",
+        "path": "Source/Plugin/Parameters.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/Parameters.h",
+      "sha256": "ea17c0846061319a64806ee321b496a4d6b55885a67b9cd0f3fb3e9816e76367",
+      "size": 6501
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f665990bac3cb73a1d5e3c57462212fa4e1448ba",
+        "path": "Source/Plugin/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/PluginEditor.cpp",
+      "sha256": "665023690fea1256d9b88c758b532039c40813d3bb42dd78a725317b46744b33",
+      "size": 26874
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "398ea3c82f8aece1e462ee7b5fe736aa121fe506",
+        "path": "Source/Plugin/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/PluginEditor.h",
+      "sha256": "5072a6a3639929aac880efdec737f70fc16ae48137ceb4d26a62b50fc007b654",
+      "size": 3429
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bb77906223b8dcf0c483c6fa1df45e89d81d1dad",
+        "path": "Source/Plugin/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/PluginProcessor.cpp",
+      "sha256": "f98b76f74e2e0356d35fd20f307e45fbb5555fda30f359349cd42a3f6fe2547f",
+      "size": 58035
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3286d6ea7383ae168daed41b4420f59935fcac92",
+        "path": "Source/Plugin/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/PluginProcessor.h",
+      "sha256": "cbbaa0c2f5920b446eb3eeb4363b5858456d0be4b04556df2f95379a6f8bea56",
+      "size": 8754
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5728ed62a0a025a72d20ef2531b3fd038a2e91a5",
+        "path": "Source/Plugin/Presets.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/Presets.cpp",
+      "sha256": "33eb6232c4f96c96a4fb865558c4e15514f1e1fc701a25ae2bffcd27d4cda4bf",
+      "size": 27302
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "1d4901db8d7a39afec62b3cd302b5abf64516aaf",
+        "path": "Source/Plugin/Presets.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/Presets.h",
+      "sha256": "8dc43061afaa80fa97b365daae2ff1a5bd4a1e43a36b6caf0a140f1b46c670df",
+      "size": 590
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "678bd45236b2c9e75cdf57df6f5ebb7549488083",
+        "path": "Source/Plugin/Theme.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/Plugin/Theme.h",
+      "sha256": "6a91e3a022fcaf1df5fa02b905288a0c9344b9a85fea43ee7b210e806fe36377",
+      "size": 713
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "be30b510063a640726b78d5b9a7d106f235348d6",
+        "path": "Source/suite/AbSlots.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/AbSlots.h",
+      "sha256": "8c85792a4f5433740fbe1997ea013ba2186da27ca617a76099057936540c6d1c",
+      "size": 1776
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b81d779d65a7442b50624adb4f7d9ae71be6edc0",
+        "path": "Source/suite/EqNotes.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/EqNotes.h",
+      "sha256": "2269bdfd0f04c40947572d75cee8fe67583b9dc45ae060bc73186a44259ea8cc",
+      "size": 5131
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3e172ef90e7b9e8d571df92999eb73dbbd4a6f03",
+        "path": "Source/suite/ExtendedSettings.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/ExtendedSettings.h",
+      "sha256": "8ae34c6165127aba35fe503f47ee594d44b9a956018bc68bcba132c8cde16364",
+      "size": 35476
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0028",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b3ae75a0f93eecd3853bfe12851a3e6ab2dfa7ed",
+        "path": "Source/suite/ExtendedSettingsDialog.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/ExtendedSettingsDialog.h",
+      "sha256": "0afe81f9e3954176b1ec738e4252575770c43cec8348db8b01d6fad9b2aa742b",
+      "size": 43504
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0029",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "07c0bedf38912fa508b6e067cceffe14d4d24588",
+        "path": "Source/suite/FamilyLayout.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/FamilyLayout.h",
+      "sha256": "31659f7306ce2cf6555665d69df7f43ca3be3f6e7abae5743e5a569dcc4d54e4",
+      "size": 282
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0030",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3981458dae35c1371a2a2f79fc5eb3ca6cb14597",
+        "path": "Source/suite/LastSessionState.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/LastSessionState.h",
+      "sha256": "62a2385f865f5666c7f62b43d3f3469ffd6dd36248216d3420301d172f164313",
+      "size": 12215
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0031",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bd90c492808c8570382990dfe6d9beeb65fa0bf7",
+        "path": "Source/suite/LockFreeQueue.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/LockFreeQueue.h",
+      "sha256": "93e2e389a11c72095a9254b403bc358ff8c0b8250f4f6e6f780b8db288969034",
+      "size": 3703
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0032",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f459672852494c6de21659d30562a76d7a3a4ee7",
+        "path": "Source/suite/LowLatencyStandaloneApp.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/LowLatencyStandaloneApp.cpp",
+      "sha256": "45fdd40e4ba5ed6ed6a01a53af9b31a85b7bf4363273f5cc329d1ac842eacd81",
+      "size": 7207
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0033",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "069c5b484638af9e2000374d8270648d52b3fb5b",
+        "path": "Source/suite/MidiCcControls.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/MidiCcControls.h",
+      "sha256": "8ad4109fd5ed0af2e819e051dd4f8f8e64d3e0fa1fd2f62965488ed57f3253c1",
+      "size": 5445
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0034",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "29da7ed5f5bc19d83f0e1d1e308d2179a554f002",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "5edfbd6ad8a2156a33c700bda70116a14843536c92b531625d065e5a25dd3654",
+      "size": 29892
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0035",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "654b58db2498f519098159f9fc90fe0e1c19b1f0",
+        "path": "Source/suite/MidiCcSpans.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/MidiCcSpans.h",
+      "sha256": "1b2671f07477d1b232d8100eb84b2c6318c188f1fcab93ee27fc83c1d84cbd64",
+      "size": 856
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0036",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7c08a36b468808d494ba5ac839ca3f1c4fc6ccff",
+        "path": "Source/suite/ParameterUndo.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/ParameterUndo.cpp",
+      "sha256": "5e550a79423e4f7a253fa708884e479df94da727553bae7943b4b744914b185d",
+      "size": 2451
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0037",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "15d855ed10c2ebc75a46087c129c3776ea9ee695",
+        "path": "Source/suite/ParameterUndo.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/ParameterUndo.h",
+      "sha256": "6b4f69630869b9e223b210dcce6b48431fa974d4ab531b004bb8c984fc38123d",
+      "size": 2217
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0038",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "feca4e930a2e76f5d2e8ab9b80e58397114ac041",
+        "path": "Source/suite/PatchBankManager.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/PatchBankManager.h",
+      "sha256": "06d5c4d5135f1b18299240e71013fdbc59d565425d3a154150c0a40f6af07ad0",
+      "size": 28557
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0039",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "0aec215d74a0ef891257bec9a5e3dc11a1eec79d",
+        "path": "Source/suite/PatchBrowserComponent.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/PatchBrowserComponent.h",
+      "sha256": "07753a609122ec3c1fe25b9f3de96f22d4f7d110681249f05428a3c7e9d0ad04",
+      "size": 29379
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0040",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "86f556023ac26d213e7addcbe78540e9a51dc4e6",
+        "path": "Source/suite/PostFxRack.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/PostFxRack.h",
+      "sha256": "7f9b64d22b991f3ecbbac6ea13b4a827f94901261a139ca7dfc2e07d30678021",
+      "size": 20343
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0041",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c0b5a7ad4209156e939d530b9f341c91440ec6f7",
+        "path": "Source/suite/PresetBrowser.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/PresetBrowser.cpp",
+      "sha256": "2bfe7b2cd8b5af7a5f5cd47f12acaf901dc0dba49d49dc19ebf49c34a5316936",
+      "size": 11928
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0042",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "df187f49271e144ae5d0b26431ccf3a0cac61a0b",
+        "path": "Source/suite/PresetBrowser.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/PresetBrowser.h",
+      "sha256": "1bd1fe93724bbf652fe767c6a6a55acc019c9c58ee010807cbd55731f6f08fda",
+      "size": 3254
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0043",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f1de24fa7662737efdfbb558cee9e627b0949d1c",
+        "path": "Source/suite/SafetyLimiter.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/SafetyLimiter.h",
+      "sha256": "1a55b736451e89edec991ac10e1a017a77aa8e7570b8083453b427b75dc2fac4",
+      "size": 7912
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0044",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "95ef2517a419af81d4369bed96daf35b9f888b8e",
+        "path": "Source/suite/StandaloneAudioBridge.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/StandaloneAudioBridge.h",
+      "sha256": "0a81a344640c72391a61e7e6aa8ed448485bb808ec7bb2b56f27e6e9b86b6234",
+      "size": 8962
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0045",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "074cb02f53adaca3d6e570752c7dd999228d463f",
+        "path": "Source/suite/SuiteBar.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/SuiteBar.cpp",
+      "sha256": "14b0e2c9baa99431d4e5a3286be10a70db4fdfb3bb19e10b85c9c3f9fc08481a",
+      "size": 3333
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0046",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "3d50d7833f6476385adf9ffe43e9f4ec7ff86c03",
+        "path": "Source/suite/SuiteBar.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/SuiteBar.h",
+      "sha256": "62a29160981f34952ac9255487463ef0bfd6ff30aa92611a5127d752d3786e4f",
+      "size": 946
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0047",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "5bbadd4de904a4ceb7e837fd1bc6c4dbc6a59932",
+        "path": "Source/suite/SuiteToolbar.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/SuiteToolbar.h",
+      "sha256": "4d95297eb6955a72de8fd2de2ac8fb069b7b60d0091d4cac6cad5a342cf3416c",
+      "size": 4436
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0048",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "6847f0aa52dee005de6a9f39a68f82d5cbc0b1ec",
+        "path": "Source/suite/UserPresets.cpp",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/UserPresets.cpp",
+      "sha256": "a9190f9240ac0c11a52eb39d99422b69a94e88cc23ecf4930855afd610368ad1",
+      "size": 5862
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0049",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "2cb9bb16131aa1234bb9c9a0ec1733ac3b37409e",
+        "path": "Source/suite/UserPresets.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/UserPresets.h",
+      "sha256": "fb46302c65c504c15d3cb29b831f68d6655bf625395315f0cda36dd6b91d0bb7",
+      "size": 1574
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0050",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "4525373e1bc3de3bc11e19cdded1f3a62fb9d8b7",
+        "path": "Source/suite/WavDragButton.h",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "Source/suite/WavDragButton.h",
+      "sha256": "1505689f75dc32e3505f029a79cb22731582fb37e428e0f1a5ca8d5d143fea9c",
+      "size": 1324
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0053",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9d0a720e7b35652381fa4a42e81f1757b120a0e1",
+        "path": "cmake/OpenAMSuite.cmake",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "cmake/OpenAMSuite.cmake",
+      "sha256": "0bf204d8589ca825a18f21f696b546059f36462c6a02ec6f789447383a2bf250",
+      "size": 4964
+    }
+  ],
+  "fullProjectionId": "alan-effects-openClapper",
+  "fullSourceNar": "sha256-w42JX0BmmLjpJsIOPPrI+jLYAFSW0GVK/zU7k/ECAmE=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "0a13e4bbf74e9a097655730735640065ca17ace5",
+        "path": "assets/clap-hand.svg",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "assets/clap-hand.svg",
+      "sha256": "695d4069d9ce849eddefb0bb769f03dbc919029483b9fe479962d8f469ea063d",
+      "size": 441
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "9f9c456ef08bdf08ac195ee0b745f3612138dbdb",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openClapper",
+        "revision": "130a61f94ba7ccc9387f25c00e1e113c2c646b70"
+      },
+      "path": "assets/icon.png",
+      "sha256": "3eb678b03387d376ef34e1f5c30a994e892131a386a866570761fef5faa63afe",
+      "size": 1344177
+    }
+  ],
+  "projectionId": "alan-effects-openClapper-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-/1cH04xie17DvcJNVWf5p+8fl3Zpb10E1juzZx8jSeM="
+}

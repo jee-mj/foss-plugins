@@ -1,0 +1,623 @@
+{
+  "emptyDirs": [],
+  "files": [
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0000",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "8e5a37a44d95d86ded3ada87f1c2e3fd9f7379be",
+        "path": "CMakeLists.txt",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "CMakeLists.txt",
+      "sha256": "9474aa87499f392d314e06b89e29e8003a58075543a0d9d31bb55bfa72756776",
+      "size": 3620
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0001",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+        "path": "LICENSE",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "LICENSE",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "size": 34520
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0002",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "9e9aa92ca09a788f18c68cbf3e30f13afa4467a9",
+        "path": "README.md",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "README.md",
+      "sha256": "2f20ab47c44024a58ef255b0b0db9e7dcc42ece636e976182412ac52848ffc48",
+      "size": 5213
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0003",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "33c062122bbd0960eca3f3f33c1cca718fa23ae2",
+        "path": "Source/Core/Crossover.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Core/Crossover.h",
+      "sha256": "70445264c14eedfafe94592d430ac94bd8bb9b5a9a4850bedde6212b30d44296",
+      "size": 3879
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0004",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f749461e69695359ee3455514bf12ae5e4972765",
+        "path": "Source/Core/Curves.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Core/Curves.cpp",
+      "sha256": "a9bd66fba8cb02aa866a59d47813ffa504ad9b6186935219861d5dd1f5069868",
+      "size": 5008
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0005",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "a5543da2faa8bf093716a8e84ddcc89023d3fa8e",
+        "path": "Source/Core/Curves.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Core/Curves.h",
+      "sha256": "376362ca54b0a693e3e7a1c1cdd2bffbc7c41998c31e4c0ccd82dc90267afa59",
+      "size": 526
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0006",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "87f059ddc3c872d55e3a592a26e53cc24a05621f",
+        "path": "Source/Core/Ducker.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Core/Ducker.cpp",
+      "sha256": "f1ce3a10b421d0dd32e4dce635085c42cb3dc8a4554ae6e6a77a139c27c946fd",
+      "size": 6636
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0007",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "efe916395da804a80da39a4d48de10530d201bb3",
+        "path": "Source/Core/Ducker.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Core/Ducker.h",
+      "sha256": "6975ba851eee77bc49beba81ede4cddce58f86b19d429c94f91f9c156bfbdf8c",
+      "size": 2271
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0008",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "44ecb820fc1dacbd0288a72d2d0fd85381a917e0",
+        "path": "Source/Core/Effects.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Core/Effects.cpp",
+      "sha256": "5e734e3aefc44fe77ee96c45f37cc6dead0d83f55b8e8b233e8811de3233f612",
+      "size": 19780
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0009",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "c727c097b9dace5addc6c1b87b14140a1af63880",
+        "path": "Source/Core/Effects.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Core/Effects.h",
+      "sha256": "51edb987f6bc5e3b063918707979b092cf8ae1c6261dac6c7310da47fc49b1da",
+      "size": 3303
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0010",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e150134978c873b9afe3de7adf04d3d8110eba9c",
+        "path": "Source/Core/SidechainFilter.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Core/SidechainFilter.h",
+      "sha256": "b14598816d9a5219abd58ae6fef98b2f22b2809a66508d6ca61a826ddf97ae3c",
+      "size": 4653
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0011",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f12614dfa84a26a5a7ab81c67f6b22cee2c0a85f",
+        "path": "Source/Core/TransientDetector.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Core/TransientDetector.h",
+      "sha256": "8be21ce60e362b5e564b80e22768ec67bc796ee7b81fd263be775642d4b08568",
+      "size": 4509
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0012",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "26acda356a3aaf409e49c8c1ee42a1630b5dfa74",
+        "path": "Source/Plugin/ArtworkBeatClock.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Plugin/ArtworkBeatClock.h",
+      "sha256": "0a157667591ad3863cf852c3bd60f23ccbddb54924d13c43160060c789be67c1",
+      "size": 1276
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0013",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "72a0dd3d87bc770fd740a8550d9657098a307e05",
+        "path": "Source/Plugin/EffectsPanel.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Plugin/EffectsPanel.cpp",
+      "sha256": "1808f7afd2094f76768a65aeeb80af3d96ceffb78bceac0f2b7ef17b3421b568",
+      "size": 12481
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0014",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "2b6e075983e4b55ecde3a6fdf3a654eb4a01103d",
+        "path": "Source/Plugin/EffectsPanel.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Plugin/EffectsPanel.h",
+      "sha256": "14b3de877d37e4038eff60a2c26b17e94f313185770b54c149fd66efa4ea6344",
+      "size": 1771
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0015",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8acccc5d93cdfe6e026d28c69b2affc01d305774",
+        "path": "Source/Plugin/FactoryPresets.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Plugin/FactoryPresets.cpp",
+      "sha256": "6ecddd6224d4349852c6f5a059e57be2d106f036826d3843474a295678f545e3",
+      "size": 3151
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0016",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "f475b283e9151fea7824b6d05b81a73adc5a4c4b",
+        "path": "Source/Plugin/FactoryPresets.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Plugin/FactoryPresets.h",
+      "sha256": "12e1d43d01d36449f0672986d284aef2a3c16770d1b5937e489c1fd237e13c3b",
+      "size": 226
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0017",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "e6d484645972b1f37b4c6711312d3419bc6eef32",
+        "path": "Source/Plugin/PluginEditor.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Plugin/PluginEditor.cpp",
+      "sha256": "20766c6d58b04a143985ccdfb7e148e61ea4b708fbcfcc30d8c93781a166c1d4",
+      "size": 62446
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0018",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "ee05bfc8d75912e4486a65342b22c304a20fc0f1",
+        "path": "Source/Plugin/PluginEditor.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Plugin/PluginEditor.h",
+      "sha256": "78697eb85f874dd339bf4e69b5bdc44346a8e84f99bdc48e80bc6e90b05624f5",
+      "size": 6354
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0019",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "22d5414a64f51a7ca1cab14173e8bcdd9fc86e34",
+        "path": "Source/Plugin/PluginProcessor.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Plugin/PluginProcessor.cpp",
+      "sha256": "4e8327b862548c599f0b90406ba5d0b3bc8f927b7ae23b03bcdfffee1b981a13",
+      "size": 39491
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0020",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "464c041e7f2555e8437c36df681bfbd8e415baa1",
+        "path": "Source/Plugin/PluginProcessor.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/Plugin/PluginProcessor.h",
+      "sha256": "0d564e0331e9595f67c25b475f51609df5abdf179747315a3f182eb3b6e138de",
+      "size": 6968
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0021",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "02a3f2e53f1dfb82512503803bea835f13ee4d92",
+        "path": "Source/suite/ABCompare.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/ABCompare.cpp",
+      "sha256": "5b5892d2fd2fddd1e6663e4861452c6e0f2503d989f621e31c4e04574deb7b53",
+      "size": 2768
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0022",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "cb65b0ea83adac26fcba2d476470f0329510cac9",
+        "path": "Source/suite/ABCompare.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/ABCompare.h",
+      "sha256": "d77409621b755c5621b6e60603511f4b72f601563ff9d42265eb08cc24062c07",
+      "size": 847
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0023",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b82dd3c413278e35da9142b93836232c3f4c4870",
+        "path": "Source/suite/MidiCcControls.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/MidiCcControls.h",
+      "sha256": "e94890b7a2636406f473e9f7329294b0bc55575c7f009a6cb9d48c7eda1eaee0",
+      "size": 5632
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0024",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "7c6a1d1511267c0e49fe7bb7cbc5aa9a4e363b08",
+        "path": "Source/suite/MidiCcMapping.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/MidiCcMapping.h",
+      "sha256": "eeb5ee45a24382de0eb07444be2d4af19c070e3181153d53ebfd757c5256fad3",
+      "size": 11983
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0025",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "654b58db2498f519098159f9fc90fe0e1c19b1f0",
+        "path": "Source/suite/MidiCcSpans.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/MidiCcSpans.h",
+      "sha256": "1b2671f07477d1b232d8100eb84b2c6318c188f1fcab93ee27fc83c1d84cbd64",
+      "size": 856
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0026",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8a9e0dfce6bc484bf606abd8ae586e5eb09fb7ce",
+        "path": "Source/suite/ParameterUndo.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/ParameterUndo.cpp",
+      "sha256": "f17146ea3776bdf783e2a7b741136a77d4ecd61ced42aa62e57860d95ccc57dd",
+      "size": 3351
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0027",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "33291520b5ecb3c7893f82972ca760c10e7f7c4d",
+        "path": "Source/suite/ParameterUndo.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/ParameterUndo.h",
+      "sha256": "07504ddfac5309f854eccd34c3e380dbe3b04fb736fec6ed09bfdbb734ca4470",
+      "size": 1547
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0028",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "8b3ea98d294b3993c8033b8691060a6f4b9c2454",
+        "path": "Source/suite/PresetLibrary.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/PresetLibrary.cpp",
+      "sha256": "f8610cdeae9f853984c17788cddabc09904c43d03f1b6a12cf9035a0adb4c50b",
+      "size": 7480
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0029",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "b43de029fe9a39568a7d77cccf36c451ec3b1953",
+        "path": "Source/suite/PresetLibrary.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/PresetLibrary.h",
+      "sha256": "778b57c67d80d3f7786453b1c949bc8b7525129a3e9bc28f9ad21f411d8ec880",
+      "size": 2060
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0030",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "bb2329e2dd4779b535d7ee57f87fceb5a1794803",
+        "path": "Source/suite/SuiteBar.cpp",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/SuiteBar.cpp",
+      "sha256": "17d939244d7320a352ccab4edfa3d59c93fd4f05cb75e858c7a4435294513754",
+      "size": 15455
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0031",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "52912681b623171f6df9e02b4bc048000e2b7736",
+        "path": "Source/suite/SuiteBar.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/SuiteBar.h",
+      "sha256": "bcb1c1328acc2f95a8474c65a7c0185b81d00057e3b49483c9ef444825a15b27",
+      "size": 1605
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0032",
+      "kind": "code",
+      "origin": {
+        "gitBlobSha1": "9a3f4e64f416e84d276f9a229fd06d93f8c301e3",
+        "path": "Source/suite/SuiteHost.h",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "Source/suite/SuiteHost.h",
+      "sha256": "e07f2690664393e9b72d54985c5f137e36e1504f52a36e02253f161f25984f9f",
+      "size": 957
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0033",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "183a845efc4736d51841dd757701237a6ede6a41",
+        "path": "THIRD_PARTY.md",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "THIRD_PARTY.md",
+      "sha256": "733d234f5775c82cd3c316f09cf575a84498690bfdbd064b98215707d00d73ad",
+      "size": 648
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0034",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "19edf715c836eeae496a92627716b718422e14c9",
+        "path": "assets/ANALOG-CYBER.md",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "assets/ANALOG-CYBER.md",
+      "sha256": "0a38269daee75ccf65b30031993f88bb25e298b5893d1018161508111c243f9d",
+      "size": 2141
+    },
+    {
+      "disposition": "approved-local",
+      "executable": false,
+      "inputId": "leaf-0035",
+      "kind": "meta",
+      "origin": {
+        "gitBlobSha1": "bfc516ac72a1a3c02013e04fcc7f6a0c276adfd7",
+        "path": "assets/ARTWORK.md",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "assets/ARTWORK.md",
+      "sha256": "5ca9dc98218bf17bd64e3be4460e06c9cf1ed078a6915339453c031cbd07cd43",
+      "size": 2019
+    }
+  ],
+  "fullProjectionId": "alan-effects-openDucker",
+  "fullSourceNar": "sha256-GZ03B+3LA5D4CzN3LWnTGBNMd7jSUxnBtL3oMtqF8Zk=",
+  "heldArtwork": [
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "ab943f9c0c6fdcdcec38bc4e586ba7a6472b6772",
+        "path": "assets/analog-cyber-faceplate.png",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "assets/analog-cyber-faceplate.png",
+      "sha256": "2f8e18ef3b43776d8b8813c3db31744da34ca02ce87714c3ca7ebadd52754dc7",
+      "size": 1759935
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "9555d9c5f3c7d3bbee8b841c10c62c69a4c78fc4",
+        "path": "assets/booth-speaker.svg",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "assets/booth-speaker.svg",
+      "sha256": "5304b3d8ad393fdd924bd2b0b55c81501f875388e78b723e7785b5785350eeb8",
+      "size": 564
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "9d19c1bed7c21232d07bca08d62bd09a7700396a",
+        "path": "assets/cyber-duck-hero.png",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "assets/cyber-duck-hero.png",
+      "sha256": "a3da381fb6b12f4c25a7c0e67a2de15c4c76e9d4162b467a3c91cdf7e4b49939",
+      "size": 882888
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "2994135d435deff7ee5ac9a23735ae16aa93d7ac",
+        "path": "assets/dj-duck.png",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "assets/dj-duck.png",
+      "sha256": "5abada7e890b55612782866762491ff22a3710cfb212e3d955e614a7a25bc75f",
+      "size": 1268415
+    },
+    {
+      "disposition": "rights-held-no-copy",
+      "executable": false,
+      "kind": "art",
+      "origin": {
+        "gitBlobSha1": "ae854bfd0929abc2d71d0ff5a371a969a37d8a8a",
+        "path": "assets/icon.png",
+        "repository": "https://github.com/alanmarcero/openDucker",
+        "revision": "52faa151ad22a536c3ac71ffe095c53b6a180415"
+      },
+      "path": "assets/icon.png",
+      "sha256": "6f5ef9f5997d9e663665ee37125831889ab82fae9275981efa895dba30be6997",
+      "size": 1261504
+    }
+  ],
+  "projectionId": "alan-effects-openDucker-partial-no-art",
+  "schema": "approved-local-projection/1",
+  "scope": "Code and metadata partial local replay only; original held artwork not included; not a build input or public rights grant",
+  "sourceNar": "sha256-C4P2mnMLxIOR7EMmiVJ2RE0CdOBycUiyoZqGHDCakHQ="
+}

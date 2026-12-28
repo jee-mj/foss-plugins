@@ -1,0 +1,91 @@
+diff --git a/src/engine/internal/pedals.c b/src/engine/internal/pedals.c
+index 4c8e08d..03f9c53 100644
+--- a/src/engine/internal/pedals.c
++++ b/src/engine/internal/pedals.c
+@@ -273,7 +273,7 @@ typedef struct {
+     float buffer[HOLD_BUF_LEN];
+     int   position;      /* looping playback position */
+     int   capture_pos;   /* samples captured so far during fill */
+-    int   frozen;        /* 0 = passthrough / capturing, 1 = looping */
++    enum { HOLD_OFF, HOLD_FILLING, HOLD_FROZEN } phase;
+     float amplitude;     /* current amplitude of frozen signal (decay) */
+ } infinite_hold_state_t;
+
+@@ -2636,10 +2636,12 @@ static void loop_station_process(fx_pedal_instance_t *p, float *buf, int n, float sr) {
+     /* feedback: 0-1 param → 0.9-1.0 decay per loop iteration */
+     float feedback = 0.9f + p->params[2] * 0.1f;
+
+-    /* Detect transition from record to play: lock loop length */
+-    if (s->prev_mode == 1 && mode != 1) {
+-        /* End of recording: lock the loop length */
+-        if (s->length == 0) s->length = s->position;
++    /* Record replaces the take; overdub keeps the existing loop and cursor. */
++    if (mode == 1 && s->prev_mode != 1) {
++        s->length = 0;
++        s->position = 0;
++    } else if (s->prev_mode == 1 && mode != 1) {
++        /* Length grew during recording. Cue the first sample of the take. */
+         s->position = 0;
+     }
+     s->prev_mode = mode;
+@@ -2704,7 +2706,7 @@ static void loop_station_free(fx_pedal_instance_t *p) {
+ /* ══════════════════════════════════════════════════════════════════
+  * INFINITE HOLD — freeze / drone pedal
+  * Captures HOLD_BUF_LEN samples then loops them continuously.
+- * Params: [0] hold  (0-0.5=passthrough, 0.5-1.0=frozen)
++ * Params: [0] hold  (<0.5=passthrough, >=0.5=capture then loop)
+  *         [1] decay (frozen signal amplitude decay per sample, 0-1 → 0.999-1.0)
+  *         [2] mix   (dry/wet)
+  * ══════════════════════════════════════════════════════════════════ */
+@@ -2717,7 +2719,7 @@ static void infinite_hold_init(fx_pedal_instance_t *p, float sr) {
+
+     s->position    = 0;
+     s->capture_pos = 0;
+-    s->frozen      = 0;
++    s->phase       = HOLD_OFF;
+     s->amplitude   = 1.0f;
+
+     p->state      = s;
+@@ -2732,13 +2734,13 @@ static void infinite_hold_process(fx_pedal_instance_t *p, float *buf, int n,
+     infinite_hold_state_t *s = (infinite_hold_state_t *)p->state;
+     if (!s) return;
+
+-    /* Decode hold param: below 0.5 = off, 0.5+ = frozen */
+-    int want_frozen = (p->params[0] >= 0.5f);
+-
+-    /* Transition: entering frozen mode — reset capture */
+-    if (want_frozen && !s->frozen) {
++    /* Only a new press starts capture. Release cancels even a partial fill. */
++    int held = (p->params[0] >= 0.5f);
++    if (!held) {
++        s->phase = HOLD_OFF;
++    } else if (s->phase == HOLD_OFF) {
++        s->phase       = HOLD_FILLING;
+         s->capture_pos = 0;
+-        s->frozen      = 0;  /* not yet fully frozen — still filling */
+         s->amplitude   = 1.0f;
+     }
+
+@@ -2750,19 +2752,18 @@ static void infinite_hold_process(fx_pedal_instance_t *p, float *buf, int n,
+         float dry = buf[i];
+         float wet = 0.0f;
+
+-        if (!want_frozen) {
++        if (s->phase == HOLD_OFF) {
+             /* Passthrough mode — also continuously record into buffer */
+             s->buffer[s->capture_pos % HOLD_BUF_LEN] = dry;
+             s->capture_pos = (s->capture_pos + 1) % HOLD_BUF_LEN;
+-            s->frozen = 0;
+             wet = dry;
+-        } else if (!s->frozen) {
++        } else if (s->phase == HOLD_FILLING) {
+             /* Filling the capture buffer */
+             s->buffer[s->capture_pos] = dry;
+             s->capture_pos++;
+             if (s->capture_pos >= HOLD_BUF_LEN) {
+                 /* Buffer full: start looping */
+-                s->frozen   = 1;
++                s->phase    = HOLD_FROZEN;
+                 s->position = 0;
+             }
+             wet = dry;  /* pass through while capturing */

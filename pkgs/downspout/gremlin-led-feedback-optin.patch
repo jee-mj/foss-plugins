@@ -1,0 +1,356 @@
+diff --git a/plugins/gremlin/README.md b/plugins/gremlin/README.md
+index f42e116..8a584a0 100644
+--- a/plugins/gremlin/README.md
++++ b/plugins/gremlin/README.md
+@@ -55,7 +55,7 @@ buttons. Gremlin follows the original `flues` factory-style mapping:
+ - solo/mute combinations trigger actions such as reseed, burst, randomise, and
+   panic
+ 
+-Gremlin sends MIDImix LED feedback from its VST3 MIDI output. Reaper needs the
++Gremlin can send MIDImix LED feedback from its VST3 MIDI output. It is off by default; enable the MIDI LEDs control (host parameter LED Feedback) only for a dedicated hardware feedback route. Controller inputs and musical audio remain available when feedback is disabled. Fresh instances loading old sessions without the new optional setting start with LED feedback off. Reaper needs the
+ track hosting Gremlin to route MIDI hardware output back to the MIDImix; see
+ [docs/reaper-midimix.md](docs/reaper-midimix.md) for a suggested track, send,
+ and receive layout.
+diff --git a/plugins/gremlin/docs/reaper-midimix.md b/plugins/gremlin/docs/reaper-midimix.md
+index fa6e79b..4834a65 100644
+--- a/plugins/gremlin/docs/reaper-midimix.md
++++ b/plugins/gremlin/docs/reaper-midimix.md
+@@ -1,6 +1,6 @@
+ # Gremlin Reaper MIDImix setup
+ 
+-Gremlin can send Akai MIDImix LED feedback from the VST3 MIDI output. The
++Gremlin can send Akai MIDImix LED feedback from the VST3 MIDI output. Hardware LED feedback is off by default; explicitly enable the MIDI LEDs control after configuring the dedicated hardware output. Do not route the hardware feedback stream into musical instruments. The
+ controller still sends its normal factory-style note and CC messages into
+ Gremlin; Gremlin sends note messages back to the MIDImix for button LEDs.
+ 
+diff --git a/plugins/gremlin/include/gremlin_dpf_shared.hpp b/plugins/gremlin/include/gremlin_dpf_shared.hpp
+index d1c84be..ec5c8dd 100644
+--- a/plugins/gremlin/include/gremlin_dpf_shared.hpp
++++ b/plugins/gremlin/include/gremlin_dpf_shared.hpp
+@@ -16,7 +16,9 @@ inline constexpr std::uint32_t kParamSceneTriggerStart = kParamActionStart + 6;
+ inline constexpr std::uint32_t kParamStatusStart = kParamSceneTriggerStart + static_cast<std::uint32_t>(kSceneCount);
+ inline constexpr std::uint32_t kParamStatusScene = kParamStatusStart + static_cast<std::uint32_t>(kEffectiveParamCount);
+ inline constexpr std::uint32_t kParamStatusActivity = kParamStatusScene + 1;
+-inline constexpr std::uint32_t kGremlinParameterCount = kParamStatusActivity + 1;
++// Append after the complete original parameter range; no old VST3 ID shifts.
++inline constexpr std::uint32_t kParamLedFeedback = kParamStatusActivity + 1;
++inline constexpr std::uint32_t kGremlinParameterCount = kParamLedFeedback + 1;
+ 
+ inline constexpr std::uint32_t kActionReseed = kParamActionStart + 0;
+ inline constexpr std::uint32_t kActionBurst = kParamActionStart + 1;
+diff --git a/plugins/gremlin/include/gremlin_processor.hpp b/plugins/gremlin/include/gremlin_processor.hpp
+index ef2aa64..03a504c 100644
+--- a/plugins/gremlin/include/gremlin_processor.hpp
++++ b/plugins/gremlin/include/gremlin_processor.hpp
+@@ -33,12 +33,14 @@ public:
+     void setMacro(MacroId id, float value);
+     void setMomentary(MomentaryId id, bool enabled);
+     void setMasterTrim(float value);
++    void setLedFeedback(bool enabled) noexcept;
+ 
+     [[nodiscard]] float getLiveParameter(LiveParamId id) const noexcept;
+     [[nodiscard]] float getHiddenParameter(HiddenParamId id) const noexcept;
+     [[nodiscard]] float getMacro(MacroId id) const noexcept;
+     [[nodiscard]] bool getMomentary(MomentaryId id) const noexcept;
+     [[nodiscard]] float getMasterTrim() const noexcept;
++    [[nodiscard]] bool getLedFeedback() const noexcept { return ledFeedback_; }
+     [[nodiscard]] const Status& getStatus() const noexcept;
+ 
+     void loadScene(SceneId scene);
+@@ -68,7 +70,7 @@ private:
+                          std::uint32_t outputEventCapacity,
+                          std::uint32_t frame,
+                          bool force);
+-    void appendLedNote(MidiMessage* outputEvents,
++    bool appendLedNote(MidiMessage* outputEvents,
+                        std::uint32_t* outputEventCount,
+                        std::uint32_t outputEventCapacity,
+                        std::uint32_t frame,
+@@ -98,6 +100,7 @@ private:
+     float postGain_ = 1.0f;
+     bool soloHeld_ = false;
+     bool ledInitialized_ = false;
++    bool ledFeedback_ = false; // Persistent explicit hardware opt-in, not reset by activation.
+ };
+ 
+ }  // namespace downspout::gremlin
+diff --git a/plugins/gremlin/src/dpf/GremlinPlugin.cpp b/plugins/gremlin/src/dpf/GremlinPlugin.cpp
+index 14d9f8a..66517d3 100644
+--- a/plugins/gremlin/src/dpf/GremlinPlugin.cpp
++++ b/plugins/gremlin/src/dpf/GremlinPlugin.cpp
+@@ -43,6 +43,7 @@ using downspout::gremlin::kParamMasterTrim;
+ using downspout::gremlin::kParamMomentaryStart;
+ using downspout::gremlin::kParamSceneTriggerStart;
+ using downspout::gremlin::kParamStatusActivity;
++using downspout::gremlin::kParamLedFeedback;
+ using downspout::gremlin::kParamStatusScene;
+ using downspout::gremlin::kParamStatusStart;
+ using downspout::gremlin::kSceneCount;
+@@ -291,6 +292,17 @@ protected:
+             return;
+         }
+ 
++        if (index == kParamLedFeedback)
++        {
++            parameter.name = "LED Feedback";
++            parameter.symbol = "led_feedback";
++            parameter.hints |= kParameterIsBoolean | kParameterIsInteger;
++            parameter.ranges.min = 0.0f;
++            parameter.ranges.max = 1.0f;
++            parameter.ranges.def = 0.0f;
++            return;
++        }
++
+         parameter.name = "Controller Activity";
+         parameter.symbol = "status_controller_activity";
+         parameter.hints = kParameterIsOutput;
+@@ -319,6 +331,9 @@ protected:
+         if (index >= kParamActionStart && index < kParamStatusStart)
+             return 0.0f;
+ 
++        if (index == kParamLedFeedback)
++            return processor_.getLedFeedback() ? 1.0f : 0.0f;
++
+         const downspout::gremlin::Status& status = processor_.getStatus();
+         if (index >= kParamStatusStart && index < kParamStatusScene)
+             return status.effective[index - kParamStatusStart];
+@@ -331,6 +346,12 @@ protected:
+ 
+     void setParameterValue(uint32_t index, float value) override
+     {
++        if (index == kParamLedFeedback)
++        {
++            processor_.setLedFeedback(value >= 0.5f);
++            return;
++        }
++
+         if (index >= kParamInputLiveStart && index < kParamInputHiddenStart)
+         {
+             processor_.setLiveParameter(static_cast<LiveParamId>(index - kParamInputLiveStart), value);
+diff --git a/plugins/gremlin/src/dpf/GremlinUI.cpp b/plugins/gremlin/src/dpf/GremlinUI.cpp
+index 7d6abc6..64e796d 100644
+--- a/plugins/gremlin/src/dpf/GremlinUI.cpp
++++ b/plugins/gremlin/src/dpf/GremlinUI.cpp
+@@ -34,6 +34,7 @@ using downspout::gremlin::kParamMasterTrim;
+ using downspout::gremlin::kParamMomentaryStart;
+ using downspout::gremlin::kParamSceneTriggerStart;
+ using downspout::gremlin::kParamStatusActivity;
++using downspout::gremlin::kParamLedFeedback;
+ using downspout::gremlin::kParamStatusScene;
+ using downspout::gremlin::kParamStatusStart;
+ using downspout::gremlin::kSceneNames;
+@@ -233,6 +234,12 @@ protected:
+             return false;
+         }
+ 
++        if (ledRect_.contains(x, y))
++        {
++            setBooleanParameter(kParamLedFeedback, values_[kParamLedFeedback] < 0.5f);
++            return true;
++        }
++
+         for (std::size_t i = 0; i < modeRects_.size(); ++i)
+         {
+             if (modeRects_[i].contains(x, y))
+@@ -322,6 +329,7 @@ private:
+     std::array<Rect, 4> sceneRects_ {};
+     std::array<Rect, 6> actionRects_ {};
+     std::array<Rect, 8> momentaryRects_ {};
++    Rect ledRect_ {};
+     int activeSlider_ = -1;
+     int activeMomentary_ = -1;
+ 
+@@ -369,6 +377,11 @@ private:
+         fc(t_.textDim);
+         text(x + 24.0f, y + 50.0f, "Chaotic malfunction instrument and gesture-driven glitch box", nullptr);
+ 
++        // New explicit hardware control uses previously empty header space.
++        ledRect_ = {x + w - 430.0f, y + 18.0f, 128.0f, 28.0f};
++        const bool leds = values_[kParamLedFeedback] >= 0.5f;
++        drawButton(ledRect_, {kParamLedFeedback, leds ? "MIDI LEDs On" : "MIDI LEDs Off", 95, 188, 150}, leds, false);
++
+         const std::string modeLabel = formatMode(displayValue(kParamStatusStart, 0));
+         drawPill(x + w - 290.0f, y + 18.0f, 128.0f, 28.0f, modeLabel.c_str(), 228, 163, 81);
+         drawPill(x + w - 146.0f, y + 18.0f, 122.0f, 28.0f, kSceneNames[sceneIndex()], 102, 170, 215);
+diff --git a/plugins/gremlin/src/gremlin_processor.cpp b/plugins/gremlin/src/gremlin_processor.cpp
+index bf36091..188b6be 100644
+--- a/plugins/gremlin/src/gremlin_processor.cpp
++++ b/plugins/gremlin/src/gremlin_processor.cpp
+@@ -288,6 +288,15 @@ void Processor::triggerAction(const ActionId action)
+     }
+ }
+ 
++void Processor::setLedFeedback(const bool enabled) noexcept
++{
++    if (ledFeedback_ == enabled)
++        return;
++    ledFeedback_ = enabled;
++    ledInitialized_ = false;
++    ledRefreshSamples_ = 0;
++}
++
+ void Processor::processBlock(float* outLeft,
+                              float* outRight,
+                              const std::uint32_t frameCount,
+@@ -312,9 +321,12 @@ void Processor::processBlock(float* outLeft,
+         std::memset(outRight, 0, frameCount * sizeof(float));
+ 
+     applyLiveState();
+-    const bool forceLedRefresh = !ledInitialized_ || ledRefreshSamples_ >= static_cast<std::uint32_t>(sampleRate_ * 0.75);
+-    emitLedFeedback(outputEvents, outputEventCount, outputEventCapacity, 0, forceLedRefresh);
+-    ledRefreshSamples_ = forceLedRefresh ? 0u : ledRefreshSamples_ + frameCount;
++    if (ledFeedback_)
++    {
++        const bool forceLedRefresh = !ledInitialized_ || ledRefreshSamples_ >= static_cast<std::uint32_t>(sampleRate_ * 0.75);
++        emitLedFeedback(outputEvents, outputEventCount, outputEventCapacity, 0, forceLedRefresh);
++        ledRefreshSamples_ = forceLedRefresh ? 0u : ledRefreshSamples_ + frameCount;
++    }
+ 
+     std::uint32_t frame = 0;
+     for (std::uint32_t i = 0; i < midiEventCount; ++i)
+@@ -327,7 +339,10 @@ void Processor::processBlock(float* outLeft,
+         if (handleMidiMessage(event))
+         {
+             applyLiveState();
+-            emitLedFeedback(outputEvents, outputEventCount, outputEventCapacity, eventFrame, true);
++            // Controller CCs can arrive every block from the Driver.
++            // Only changed LED state needs sending; do not force a 27-note burst for each input.
++            if (ledFeedback_)
++                emitLedFeedback(outputEvents, outputEventCount, outputEventCapacity, eventFrame, false);
+         }
+     }
+ 
+@@ -773,7 +788,7 @@ void Processor::emitLedFeedback(MidiMessage* outputEvents,
+                                 const std::uint32_t frame,
+                                 const bool force)
+ {
+-    if (outputEvents == nullptr || outputEventCount == nullptr || outputEventCapacity == 0u)
++    if (!ledFeedback_ || outputEvents == nullptr || outputEventCount == nullptr || outputEventCapacity == 0u)
+         return;
+ 
+     std::array<std::uint8_t, 8> muteLeds {};
+@@ -812,18 +827,18 @@ void Processor::emitLedFeedback(MidiMessage* outputEvents,
+     {
+         if (force || lastMuteLeds_[i] != muteLeds[i])
+         {
+-            appendLedNote(outputEvents, outputEventCount, outputEventCapacity, frame, kMuteNotes[i], muteLeds[i] != 0u);
+-            lastMuteLeds_[i] = muteLeds[i];
++            lastMuteLeds_[i] = appendLedNote(outputEvents, outputEventCount, outputEventCapacity, frame, kMuteNotes[i], muteLeds[i] != 0u)
++                                ? muteLeds[i] : 255u;
+         }
+         if (force || lastSoloMuteLeds_[i] != soloMuteLeds[i])
+         {
+-            appendLedNote(outputEvents, outputEventCount, outputEventCapacity, frame, kSoloMuteNotes[i], soloMuteLeds[i] != 0u);
+-            lastSoloMuteLeds_[i] = soloMuteLeds[i];
++            lastSoloMuteLeds_[i] = appendLedNote(outputEvents, outputEventCount, outputEventCapacity, frame, kSoloMuteNotes[i], soloMuteLeds[i] != 0u)
++                                ? soloMuteLeds[i] : 255u;
+         }
+         if (force || lastRecArmLeds_[i] != recArmLeds[i])
+         {
+-            appendLedNote(outputEvents, outputEventCount, outputEventCapacity, frame, kRecArmNotes[i], recArmLeds[i] != 0u);
+-            lastRecArmLeds_[i] = recArmLeds[i];
++            lastRecArmLeds_[i] = appendLedNote(outputEvents, outputEventCount, outputEventCapacity, frame, kRecArmNotes[i], recArmLeds[i] != 0u)
++                                ? recArmLeds[i] : 255u;
+         }
+     }
+ 
+@@ -832,15 +847,15 @@ void Processor::emitLedFeedback(MidiMessage* outputEvents,
+     {
+         if (force || lastBankLeds_[i] != bankLeds[i])
+         {
+-            appendLedNote(outputEvents, outputEventCount, outputEventCapacity, frame, kBankNotes[i], bankLeds[i] != 0u);
+-            lastBankLeds_[i] = bankLeds[i];
++            lastBankLeds_[i] = appendLedNote(outputEvents, outputEventCount, outputEventCapacity, frame, kBankNotes[i], bankLeds[i] != 0u)
++                                ? bankLeds[i] : 255u;
+         }
+     }
+ 
+     ledInitialized_ = true;
+ }
+ 
+-void Processor::appendLedNote(MidiMessage* outputEvents,
++bool Processor::appendLedNote(MidiMessage* outputEvents,
+                               std::uint32_t* outputEventCount,
+                               const std::uint32_t outputEventCapacity,
+                               const std::uint32_t frame,
+@@ -848,7 +863,7 @@ void Processor::appendLedNote(MidiMessage* outputEvents,
+                               const bool lit)
+ {
+     if (outputEvents == nullptr || outputEventCount == nullptr || *outputEventCount >= outputEventCapacity)
+-        return;
++        return false;
+ 
+     MidiMessage& event = outputEvents[(*outputEventCount)++];
+     event.frame = frame;
+@@ -857,6 +872,7 @@ void Processor::appendLedNote(MidiMessage* outputEvents,
+     event.data[1] = note;
+     event.data[2] = lit ? 127u : 0u;
+     event.data[3] = 0u;
++    return true;
+ }
+ 
+ void Processor::renderRange(float* outLeft,
+diff --git a/plugins/gremlin/tests/gremlin_core_tests.cpp b/plugins/gremlin/tests/gremlin_core_tests.cpp
+index 2fac7bf..0942024 100644
+--- a/plugins/gremlin/tests/gremlin_core_tests.cpp
++++ b/plugins/gremlin/tests/gremlin_core_tests.cpp
+@@ -228,9 +228,24 @@ int main()
+ 
+     std::array<MidiMessage, Processor::kMaxOutputMidiEvents> ledEvents {};
+     std::uint32_t ledEventCount = 0;
++    require(!processor.getLedFeedback(), "Gremlin LED feedback defaults off");
+     processor.processBlock(left, right, 16, nullptr, 0, ledEvents.data(), &ledEventCount, ledEvents.size());
++    require(ledEventCount == 0, "fresh default hardware output must be silent");
++    for (int i = 0; i < 5000; ++i)
++    {
++        processor.processBlock(left, right, 16, &cc, 1, ledEvents.data(), &ledEventCount, ledEvents.size());
++        require(ledEventCount == 0, "macro CC and periodic refresh must not emit disabled LEDs");
++    }
++    processor.setLedFeedback(true);
++    processor.processBlock(left, right, 16, nullptr, 0, ledEvents.data(), &ledEventCount, ledEvents.size());
++    require(ledEventCount == 27, "explicit opt-in initial full refresh");
+     require(containsMidi(ledEvents.data(), ledEventCount, 0x90, downspout::gremlin::kRecArmNotes[2], 127),
+             "gremlin LED feedback should light current mode");
++    processor.processBlock(left, right, 16, &cc, 1, ledEvents.data(), &ledEventCount, ledEvents.size());
++    require(ledEventCount == 0, "unchanged LEDs must not be force-refreshed for ordinary macro CCs");
++    processor.setLedFeedback(true);
++    processor.processBlock(left, right, 16, nullptr, 0, ledEvents.data(), &ledEventCount, ledEvents.size());
++    require(ledEventCount == 0, "same-value LED update must not force hardware refresh");
+ 
+     MidiMessage muteDown {};
+     muteDown.size = 3;
+@@ -248,6 +263,34 @@ int main()
+     require(containsMidi(ledEvents.data(), ledEventCount, 0x90, downspout::gremlin::kBankLeftNote, 127),
+             "gremlin LED feedback should indicate extended mode on bank LED");
+ 
++    // Tight sink: retry only unsent entries over successive blocks, without replaying
++    // already accepted hardware updates. No silent cache loss at capacity.
++    {
++        Processor limited;
++        limited.init(48000.0);
++        limited.setLedFeedback(true);
++        std::array<bool, 128> seen {};
++        for (int i = 0; i < 27; ++i)
++        {
++            limited.processBlock(left, right, 16, nullptr, 0, ledEvents.data(), &ledEventCount, 1);
++            require(ledEventCount == 1, "bounded LED sink must keep pending updates");
++            const auto key = ledEvents[0].data[1];
++            require(!seen[key], "bounded sink replayed accepted LED instead of pending update");
++            seen[key] = true;
++        }
++        limited.processBlock(left, right, 16, nullptr, 0, ledEvents.data(), &ledEventCount, 1);
++        require(ledEventCount == 0, "bounded sink should finish all 27 updates");
++        limited.activate();
++        require(limited.getLedFeedback(), "activation must preserve explicit opt-in");
++        limited.processBlock(left, right, 16, nullptr, 0, ledEvents.data(), &ledEventCount, ledEvents.size());
++        require(ledEventCount == 27, "reactivation refreshes explicitly enabled hardware");
++        limited.setLedFeedback(false);
++        limited.activate();
++        require(!limited.getLedFeedback(), "activation preserves explicit disabled setting");
++        limited.processBlock(left, right, 16, &cc, 1, ledEvents.data(), &ledEventCount, ledEvents.size());
++        require(ledEventCount == 0, "disabling immediately suppresses hardware feedback");
++    }
++
+     MidiMessage noteOn {};
+     noteOn.size = 3;
+     noteOn.data[0] = 0x90;

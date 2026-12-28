@@ -1,0 +1,29 @@
+--- a/src/PluginProcessor.h
++++ b/src/PluginProcessor.h
+@@ -35,7 +35,7 @@
+ 
+     juce::AudioProcessorEditor *createEditor() override;
+     bool hasEditor() const override { return true; }
+-    const juce::String getName() const override { return "OpenAM-08"; }
++    const juce::String getName() const override { return "FOSS AM08 Scalar"; }
+     bool acceptsMidi() const override { return true; }
+     bool producesMidi() const override { return true; }
+     bool isMidiEffect() const override { return false; }
+@@ -210,7 +210,7 @@
+     suite::ExtendedSettings extendedSettings_;
+     suite::MtsEspClient mtsClient_;
+     suite::TuningTable tuningTable_;
+-    suite::PatchBankManager patchManager_{"OpenAM-08"};
++    suite::PatchBankManager patchManager_{"FOSS AM08 Scalar"};
+     suite::StateUndoManager undoMgr_;
+     suite::AbCompareSlots abSlots_;
+     juce::MemoryBlock patchClipboard_;
+@@ -236,7 +236,7 @@
+     const am::Program *storedProgram(int index) const;
+     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
+ 
+-    suite::LastSessionState lastSession{*this, "OpenAM-08"};
++    suite::LastSessionState lastSession{*this, "FOSS AM08 Scalar"};
+ 
+     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Am08Processor)
+ };

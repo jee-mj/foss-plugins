@@ -1,0 +1,65 @@
+--- a/src/engine/internal/pedals.c
++++ b/src/engine/internal/pedals.c
+@@ -1695,11 +1695,13 @@
+     for (int i = 0; i < PLATE_NUM_ALLPASS; i++) {
+         s->ap_len[i] = (int)((float)plate_ap_lens_44k[i] * scale) + 1;
+         s->ap_buf[i] = (float *)calloc((size_t)s->ap_len[i], sizeof(float));
++        if (!s->ap_buf[i]) goto allocation_failed;
+         s->ap_pos[i] = 0;
+     }
+     for (int i = 0; i < PLATE_NUM_DELAYS; i++) {
+         s->dl_len[i] = (int)((float)plate_dl_lens_44k[i] * scale) + 1;
+         s->dl_buf[i] = (float *)calloc((size_t)s->dl_len[i], sizeof(float));
++        if (!s->dl_buf[i]) goto allocation_failed;
+         s->dl_pos[i] = 0;
+         s->dl_filt[i] = 0.0f;
+         s->dl_fb[i]   = 0.0f;
+@@ -1709,6 +1711,13 @@
+     p->params[0] = 0.6f;  /* decay */
+     p->params[1] = 0.5f;  /* damping */
+     p->params[2] = 0.3f;  /* mix */
++    return;
++
++allocation_failed:
++    for (int i = 0; i < PLATE_NUM_ALLPASS; ++i) free(s->ap_buf[i]);
++    for (int i = 0; i < PLATE_NUM_DELAYS; ++i) free(s->dl_buf[i]);
++    free(s);
++    // A failed preparation leaves the pedal transparent.
+ }
+ 
+ static void plate_verb_process(fx_pedal_instance_t *p, float *buf, int n, float sr) {
+@@ -1716,15 +1725,21 @@
+     if (!s) return;
+     (void)sr;
+ 
+-    float decay  = 0.5f + p->params[0] * 0.48f; /* 0.5-0.98 */
+-    float damp   = p->params[1] * 0.5f;          /* 0-0.5 LP coefficient */
+-    float mix    = p->params[2];
++    float decay_control = isfinite(p->params[0]) ? fminf(1.0f, fmaxf(0.0f, p->params[0])) : 0.6f;
++    float damp_control = isfinite(p->params[1]) ? fminf(1.0f, fmaxf(0.0f, p->params[1])) : 0.5f;
++    float mix = isfinite(p->params[2]) ? fminf(1.0f, fmaxf(0.0f, p->params[2])) : 0.3f;
++    float decay = 0.5f + decay_control * 0.48f;    /* total feedback 0.5–0.98 */
++    float damp = damp_control * 0.5f;
++    // Split the feedback budget between the allpass cross path and local
++    // damped delay feedback. At every decay setting their sum stays < 1.
++    float cross = decay * 0.25f;
++    float local = decay * 0.5f;
+ 
+     for (int i = 0; i < n; i++) {
+         float dry = buf[i];
+ 
+         /* Feed input + cross-feedback from both delay lines into diffusers */
+-        float x = dry + s->dl_fb[0] * 0.5f + s->dl_fb[1] * 0.5f;
++        float x = dry + cross * (s->dl_fb[0] + s->dl_fb[1]);
+ 
+         /* 4 series allpass diffusers (coefficient 0.5) */
+         for (int a = 0; a < PLATE_NUM_ALLPASS; a++) {
+@@ -1746,7 +1761,7 @@
+ 
+             /* LP damp in feedback */
+             s->dl_filt[d] = out * (1.0f - damp) + s->dl_filt[d] * damp;
+-            db[pos] = x + s->dl_filt[d] * decay;
++            db[pos] = x + s->dl_filt[d] * local;
+             s->dl_pos[d] = (pos + 1) % s->dl_len[d];
+ 
+             s->dl_fb[d] = out;

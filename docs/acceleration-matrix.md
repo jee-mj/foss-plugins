@@ -4,17 +4,17 @@
 
 Source: [schema-2 catalog](../catalog/audio-104.json); identity/order checked against the [independent fixture](../tests/audio-catalog-identities.json). No network, Nix evaluation, model acquisition or hardware probing occurs during rendering.
 
-**104** canonical repositories; **99** complete assessments; **5** blocked-evidence; **0** pending; **98** backend records; **4** packaged and **100** catalog-only repositories.
+**104** canonical repositories; **99** complete assessments; **5** blocked-evidence; **0** pending; **98** backend records; **3** packaged and **101** catalog-only repository records in the release catalogue.
 
 AI roles (computed from the authoritative catalog, not inferred from product names): `external-service`: 2; `inference`: 6; `mixed`: 5; `none`: 86; `unknown`: 5.
 
 Backend records are component/platform/architecture/vendor/provider assessments, not delivered accelerated packages and not all neural inference. They also cover non-neural GPU DSP, unsupported routes and port work. Repository-level catalog-only counts must not be read as a count of neural plugins awaiting acceleration.
 
-Published package attributes and backend package attributes are separate. A `null` backend attribute does not publish a GPU alias, even when a private recipe override evaluated. Evaluation, linked build and shared-library load do not establish model execution, provider placement or host/audio acceptance. AMD hardware stages are policy-skipped. See [validation and limitations](acceleration-validation.md).
+Repository attributes also include native recipes and inherited Nixpkgs selections. See the [current inventory](release/INVENTORY.md). A `null` backend attribute names no package. Stage results do not constitute release qualification or redistribution approval. Evaluation, linked build and shared-library load do not establish model execution, provider placement or host/audio acceptance. AMD hardware stages are outside the release validation scope. See [validation and limitations](acceleration-validation.md).
 
 ## Canonical repository rows
 
-| ID | Repository | Assessment | AI role / execution | Distribution | Published package attribute | Build / runtime | Source note |
+| ID | Repository | Assessment | AI role / execution | Distribution | Catalog package attribute | Build / runtime | Source note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | AUDIO-001 | `Chmod666music/Fuimadane-DrumCloud` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-001.md) |
 | AUDIO-002 | `kanxshk/SmoothieVST` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-002.md) |
@@ -28,7 +28,7 @@ Published package attributes and backend package attributes are separate. A `nul
 | AUDIO-010 | `frankknebeljanssen-create/SmartComp` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-010.md) |
 | AUDIO-011 | `sammythayermusic-ship-it/Mahogany` | complete | inference / worker-thread | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-011.md) |
 | AUDIO-012 | `dan-k-k/vocal-gate` | complete | mixed / mixed | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-012.md) |
-| AUDIO-013 | `flarkflarkflark/AudioRestorationVST` | complete | inference / audio-callback | packaged | `packages.x86_64-linux.audio-restoration-vst` | passed / not-tested | [source assessment](acceleration/AUDIO-013.md) |
+| AUDIO-013 | `flarkflarkflark/AudioRestorationVST` | complete | inference / audio-callback | packaged | `packages.x86_64-linux.audio-restoration-vst` | not-tested / not-tested | [source assessment](acceleration/AUDIO-013.md) |
 | AUDIO-014 | `chalkwalk/arps-euclidya` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-014.md) |
 | AUDIO-015 | `Emmet-Hayes/HayesPlugins` | blocked-evidence | unknown / unknown | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-015.md) |
 | AUDIO-016 | `masseyis/plaits-vst` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-016.md) |
@@ -62,10 +62,10 @@ Published package attributes and backend package attributes are separate. A `nul
 | AUDIO-044 | `GareBear99/Therum_JUCE-Plugin` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-044.md) |
 | AUDIO-045 | `GareBear99/FreeVox8` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-045.md) |
 | AUDIO-046 | `affinedsp/suppressor` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-046.md) |
-| AUDIO-047 | `hariel1985/InstaWidth` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-047.md) |
+| AUDIO-047 | `hariel1985/InstaWidth` | complete | none / not-applicable | catalog-only | `packages.x86_64-linux.instawidth` | not-tested / not-tested | [source assessment](acceleration/AUDIO-047.md) |
 | AUDIO-048 | `EiffelBS/OpenVoxTuner` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-048.md) |
 | AUDIO-049 | `conjius-dp/wet-diaper` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-049.md) |
-| AUDIO-050 | `echoeslabmusic/Sub-Orbit` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-050.md) |
+| AUDIO-050 | `echoeslabmusic/Sub-Orbit` | complete | none / not-applicable | catalog-only | `packages.x86_64-linux.sub-orbit` | not-tested / not-tested | [source assessment](acceleration/AUDIO-050.md) |
 | AUDIO-051 | `melinteflxrin/DISTROAR-Distortion-Plugin` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-051.md) |
 | AUDIO-052 | `biferdou/Caravan` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-052.md) |
 | AUDIO-053 | `DatanoiseTV/jove` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-053.md) |
@@ -79,11 +79,11 @@ Published package attributes and backend package attributes are separate. A `nul
 | AUDIO-061 | `sneed-and-feed/braun_rb-26` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-061.md) |
 | AUDIO-062 | `sneed-and-feed/braun_as-42` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-062.md) |
 | AUDIO-063 | `sneed-and-feed/braun_mr-16` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-063.md) |
-| AUDIO-064 | `vvvar/PeakEater` | complete | none / not-applicable | packaged | `packages.x86_64-linux.peakeater` | passed / not-tested | [source assessment](acceleration/AUDIO-064.md) |
-| AUDIO-065 | `tucktuckg00se/INTERSECT` | complete | inference / background-job | packaged | `packages.x86_64-linux.intersect` | passed / not-tested | [source assessment](acceleration/AUDIO-065.md) |
-| AUDIO-066 | `tiagolr/reevr` | complete | none / not-applicable | catalog-only | `reevr` | not-tested / not-tested | [source assessment](acceleration/AUDIO-066.md) |
-| AUDIO-067 | `wolf-plugins/wolf-shaper` | complete | none / not-applicable | catalog-only | `wolf-shaper` | not-tested / not-tested | [source assessment](acceleration/AUDIO-067.md) |
-| AUDIO-068 | `VASTDynamics/Vaporizer2` | complete | none / not-applicable | catalog-only | `vaporizer2` | not-tested / not-tested | [source assessment](acceleration/AUDIO-068.md) |
+| AUDIO-064 | `vvvar/PeakEater` | complete | none / not-applicable | packaged | `packages.x86_64-linux.peakeater` | not-tested / not-tested | [source assessment](acceleration/AUDIO-064.md) |
+| AUDIO-065 | `tucktuckg00se/INTERSECT` | complete | inference / background-job | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-065.md) |
+| AUDIO-066 | `tiagolr/reevr` | complete | none / not-applicable | catalog-only | `packages.x86_64-linux.reevr` | not-tested / not-tested | [source assessment](acceleration/AUDIO-066.md) |
+| AUDIO-067 | `wolf-plugins/wolf-shaper` | complete | none / not-applicable | catalog-only | `packages.x86_64-linux.wolf-shaper` | not-tested / not-tested | [source assessment](acceleration/AUDIO-067.md) |
+| AUDIO-068 | `VASTDynamics/Vaporizer2` | complete | none / not-applicable | catalog-only | `packages.x86_64-linux.vaporizer2` | not-tested / not-tested | [source assessment](acceleration/AUDIO-068.md) |
 | AUDIO-069 | `sjoerdvankreel/firefly-synth-2` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-069.md) |
 | AUDIO-070 | `igorski/fogpad` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-070.md) |
 | AUDIO-071 | `Dimethoxy/Plasma` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-071.md) |
@@ -112,7 +112,7 @@ Published package attributes and backend package attributes are separate. A `nul
 | AUDIO-094 | `yonie/WetEQ` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-094.md) |
 | AUDIO-095 | `yonie/WetCompressor` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-095.md) |
 | AUDIO-096 | `PyDevices/mpvst` | blocked-evidence | unknown / unknown | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-096.md) |
-| AUDIO-097 | `brummer10/ToneShiftEQ` | complete | none / not-applicable | packaged | `packages.x86_64-linux.toneshifteq` | passed / not-tested | [source assessment](acceleration/AUDIO-097.md) |
+| AUDIO-097 | `brummer10/ToneShiftEQ` | complete | none / not-applicable | packaged | `packages.x86_64-linux.toneshifteq` | not-tested / not-tested | [source assessment](acceleration/AUDIO-097.md) |
 | AUDIO-098 | `neglectware/ax330g` | complete | none / not-applicable | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-098.md) |
 | AUDIO-099 | `zephvibez-lab/AfroVocal-Presets` | complete | external-service / external-service | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-099.md) |
 | AUDIO-100 | `bogggare567/abcTrain` | complete | mixed / mixed | catalog-only | `null` | not-tested / not-tested | [source assessment](acceleration/AUDIO-100.md) |
@@ -133,8 +133,8 @@ Stage columns preserve catalog values in this order: evaluation / build / load a
 | [AUDIO-012](acceleration/AUDIO-012.md) / speech-gate-inference | linux / x86_64 | cpu / onnxruntime-cpu | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
 | [AUDIO-012](acceleration/AUDIO-012.md) / speech-gate-inference | windows / x86_64 | cpu / onnxruntime-cpu | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
 | [AUDIO-012](acceleration/AUDIO-012.md) / speech-gate-inference | macos / arm64 | cpu / onnxruntime-cpu | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
-| [AUDIO-013](acceleration/AUDIO-013.md) / onnx-denoiser | linux / x86_64 | cpu / onnxruntime-cpu | implemented / packaged | `audio-restoration-vst` | passed / passed / passed | not-run / not-run / not-run | supported |
-| [AUDIO-013](acceleration/AUDIO-013.md) / onnx-denoiser | linux / x86_64 | nvidia / onnxruntime-cuda | implemented / packaged | `audio-restoration-vst-cuda` | passed / passed / passed | not-run / not-run / not-run | supported |
+| [AUDIO-013](acceleration/AUDIO-013.md) / onnx-denoiser | linux / x86_64 | cpu / onnxruntime-cpu | implemented / packaged | `audio-restoration-vst` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
+| [AUDIO-013](acceleration/AUDIO-013.md) / onnx-denoiser | linux / x86_64 | nvidia / onnxruntime-cuda | implemented / blocked | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
 | [AUDIO-013](acceleration/AUDIO-013.md) / onnx-denoiser | linux / x86_64 | amd / onnxruntime-rocm-legacy | experimental / not-packaged | `null` | not-run / not-run / not-run | not-run-policy / not-run-policy / not-run-policy | supported |
 | [AUDIO-013](acceleration/AUDIO-013.md) / onnx-denoiser | linux / x86_64 | amd / onnxruntime-migraphx | port-required / not-packaged | `null` | not-run / not-run / not-run | not-run-policy / not-run-policy / not-run-policy | unknown |
 | [AUDIO-013](acceleration/AUDIO-013.md) / onnx-denoiser | windows / x86_64 | nvidia / onnxruntime-directml | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
@@ -167,10 +167,10 @@ Stage columns preserve catalog values in this order: evaluation / build / load a
 | [AUDIO-052](acceleration/AUDIO-052.md) / vocal-chain | linux / unknown | cpu / juce-cpp-vocal-dsp | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
 | [AUDIO-055](acceleration/AUDIO-055.md) / offline-controller | macos / arm64 | cpu / onnxruntime-cpu | experimental / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
 | [AUDIO-056](acceleration/AUDIO-056.md) / video-export | windows / x86_64 | nvidia / ffmpeg-nvenc-cuda-interop | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | unknown |
-| [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | linux / x86_64 | cpu / onnxruntime-cpu | implemented / packaged | `intersect` | passed / passed / passed | not-run / not-run / not-run | supported |
+| [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | linux / x86_64 | cpu / onnxruntime-cpu | implemented / blocked | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
 | [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | linux / aarch64 | cpu / onnxruntime-cpu | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
-| [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | linux / x86_64 | nvidia / onnxruntime-cuda | implemented / packaged | `intersect-cuda12` | passed / passed / passed | not-run / not-run / not-run | supported |
-| [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | linux / x86_64 | amd / onnxruntime-migraphx | experimental / packaged | `intersect-migraphx` | passed / passed / passed | not-run-policy / not-run-policy / not-run-policy | supported |
+| [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | linux / x86_64 | nvidia / onnxruntime-cuda | implemented / blocked | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
+| [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | linux / x86_64 | amd / onnxruntime-migraphx | experimental / blocked | `null` | not-run / not-run / not-run | not-run-policy / not-run-policy / not-run-policy | supported |
 | [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | windows / x86_64 | cpu / onnxruntime-cpu | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
 | [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | windows / arm64 | cpu / onnxruntime-cpu | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
 | [AUDIO-065](acceleration/AUDIO-065.md) / stem-separation | windows / x86_64 | nvidia / onnxruntime-directml | implemented / not-packaged | `null` | not-run / not-run / not-run | not-run / not-run / not-run | supported |
@@ -228,15 +228,15 @@ Stage columns preserve catalog values in this order: evaluation / build / load a
 
 ## Rights, evidence and next actions
 
-Rights metadata is informational and not a technical implementation gate. Consumers own use/distribution decisions; AI labels grant no copyright exemption. Models and drivers are user-owned: no automatic model downloads or driver activation are implied. Native packaging is independent of any custom Wine/installer framework.
+Implementation gate fields describe discovery only. They never override the [pre-import holds](release/INVENTORY.md#held-candidates) or [notice ledger](release/NOTICE-LEDGER.md). All Windows selections are held. AI labels grant no copyright exemption. Models and drivers are user-owned: no automatic model downloads or driver activation are implied. Native packaging is independent of any custom Wine/installer framework.
 
 ### AUDIO-001 — Chmod666music/Fuimadane-DrumCloud
 
-[Pinned source assessment](acceleration/AUDIO-001.md). License evidence: Custom permission to download/install/use releases; no verified standard open-source license. Review: `not-audited`; implementation gate: `false`; consumer judgement required: `true`.
+[Pinned source assessment](acceleration/AUDIO-001.md). License evidence: Permission to download, install and use releases; project code, artwork and branding reserved. No verified redistribution grant. Review: `not-audited`; implementation gate: `false`; consumer judgement required: `true`.
 
 Concerns: General modification and redistribution rights are unclear.
 
-Next action: Inspect DPF/submodule pins and sample handling for a CPU baseline package; no inference acceleration indicated.
+Next action: Link only to upstream v1.9.0. Modification and redistribution rights are unclear; no package or inference acceleration claim.
 
 - [upstream: assessment](https://github.com/Chmod666music/Fuimadane-DrumCloud/blob/294ed7fb3116f1f16c7430e5df7e1954349405c6/Makefile) — DPF build lists plugin, AudioFileLoader, PitchDetector and FilteredStereoDelay; no neural runtime dependency in the build. (revision: `294ed7fb3116f1f16c7430e5df7e1954349405c6`).
 - [upstream: assessment](https://github.com/Chmod666music/Fuimadane-DrumCloud/blob/294ed7fb3116f1f16c7430e5df7e1954349405c6/SendNoteExamplePlugin.cpp) — Grain stepping/envelopes, sample pitch estimation and conventional delay/reverb implement the inspected processing path, not NN inference. (revision: `294ed7fb3116f1f16c7430e5df7e1954349405c6`).
@@ -360,7 +360,7 @@ Next action: Pin SwiftF0 source bytes/terms and ORT artifact hash before impleme
 
 **swiftf0-pitch: linux/unknown, cpu/onnxruntime-cpu**
 
-Source revision: `de61262778e1490d5425bf12bd275762320f32d0`; runtime ID: `null`. Validation reason: No Linux neural port or campaign execution; runtime/model tuple is unresolved..
+Source revision: `de61262778e1490d5425bf12bd275762320f32d0`; runtime ID: `null`. Validation reason: No Linux neural port or source review execution; runtime/model tuple is unresolved..
 
 Next action: Port ORT discovery/linkage and model pinning to an explicit Linux architecture before proposing a package or GPU variant.
 
@@ -368,7 +368,7 @@ Next action: Port ORT discovery/linkage and model pinning to an explicit Linux a
 
 **swiftf0-pitch: windows/unknown, cpu/onnxruntime-cpu**
 
-Source revision: `de61262778e1490d5425bf12bd275762320f32d0`; runtime ID: `null`. Validation reason: No Windows neural port or campaign execution; native Windows and Wine remain unverified..
+Source revision: `de61262778e1490d5425bf12bd275762320f32d0`; runtime ID: `null`. Validation reason: No Windows neural port or source review execution; native Windows and Wine remain unverified..
 
 Next action: Implement an explicit Windows ORT/model integration before assessing native Windows or separate Wine compatibility.
 
@@ -388,7 +388,7 @@ Next action: Establish Linux CPU baseline with pinned model/ORT hashes and recon
 - [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/ml_pipeline/train.py) — Separate training loop selects MPS, cuda or CPU and writes checkpoints. CUDA API spelling does not identify a pinned NVIDIA versus HIP PyTorch build; plugin GPU inference is not implied. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
 - [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/ml_pipeline/export_onnx.py) — Exports the trained model and dynamically quantizes to plugin/vocalgate_int8.onnx; source metadata reports bundled file size 93056 bytes, not an acquired-byte SHA-256. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
 - [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/ml_pipeline/requirements.txt) — Training torch/torchaudio/onnx dependencies are unversioned; exact training GPU runtime tuple remains unknown. Current source differs from v1.0.5 commit 7393d6508e979a08dcc6250ffe8eb184ef10c231. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
-- [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/README.md) — Platform requirements explicitly name macOS M-series, Windows x64 and Linux x64. Architecture claims complement inspected build/inference code, not campaign hardware validation. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
+- [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/README.md) — Platform requirements explicitly name macOS M-series, Windows x64 and Linux x64. Architecture claims complement inspected build/inference code, not source review hardware validation. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
 
 **speech-gate-inference: linux/x86_64, cpu/onnxruntime-cpu**
 
@@ -397,7 +397,7 @@ Source revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`; runtime ID: `null`.
 Next action: Freeze ORT/model hashes and establish native Linux CPU packaging before assessing accelerated-provider porting.
 
 - [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/plugin/Source/InferenceEngine.cpp) — Default ORT session uses CPU tensor memory and embedded INT8 model; no GPU provider append. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
-- [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/.github/workflows/main.yml) — Linux job requests ORT 1.24.2 linux-x64 CPU artifact; upstream workflow is not campaign execution evidence. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
+- [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/.github/workflows/main.yml) — Linux job requests ORT 1.24.2 linux-x64 CPU artifact; upstream workflow is not source review execution evidence. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
 
 **speech-gate-inference: windows/x86_64, cpu/onnxruntime-cpu**
 
@@ -415,7 +415,7 @@ Source revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`; runtime ID: `null`.
 Next action: Resolve exact arm64 dylib provenance/hash and baseline packaging independently of training MPS support.
 
 - [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/plugin/CMakeLists.txt) — Apple branch links/deploys ORT 1.24.2 dylib; plugin inference code does not append CoreML or MPS. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
-- [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/.github/workflows/main.yml) — macos-14 build/validation jobs are upstream configuration, not campaign acceptance. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
+- [upstream: assessment](https://github.com/dan-k-k/vocal-gate/blob/30b58b6af9affb715f2c71f5f401b87d9304e393/.github/workflows/main.yml) — macos-14 build/validation jobs are upstream configuration, not source review acceptance. (revision: `30b58b6af9affb715f2c71f5f401b87d9304e393`).
 
 ### AUDIO-013 — flarkflarkflark/AudioRestorationVST
 
@@ -423,7 +423,7 @@ Next action: Resolve exact arm64 dylib provenance/hash and baseline packaging in
 
 Concerns: Backend/model/dependency terms not audited.
 
-Next action: CPU and experimental CUDA packages have linked build/load evidence. Obtain explicit model-acquisition authorization and verify model contract, actual graph execution and host behavior; keep legacy ROCm/MIGraphX port work and incomplete GPU DSP distinct.
+Next action: Verify CPU runtime notice, model and host scope separately. CUDA and legacy GPU alternatives require distinct archive, ABI, device and model verification.
 
 - [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/CMakeLists.txt) — ORT 1.17.3 inference flags and GPU DSP menu are independent. Current v1.6.36 and catalog v1.6.35 tag lookups both resolve to this source pin; release archives were not inspected. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
 - [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/Source/PluginProcessor.cpp) — Plugin processBlock invokes OnnxDenoiser processing when AI denoise is enabled; conventional restoration stages are separate. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
@@ -432,35 +432,30 @@ Next action: CPU and experimental CUDA packages have linked build/load evidence.
 - [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/Source/GPU/GPUBackend.cpp) — OpenCL FFT is unimplemented and Vulkan/oneAPI initialization is TODO; CMake menu names are not completed integrations. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
 - [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/tree/df7bf68c764095634b45d79f3a40839f0ff39306/models) — Official tree metadata reports generic RNNoise model 1020606 bytes and DML-optimized model 1314085 bytes; model bodies were not fetched, SHA-256/provenance/terms remain unresolved. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
 - [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/models/README.txt) — Lists generic/provider-optimized RNNoise filenames and manual model placement/download helper; filename lists do not establish bundled CUDA/ROCm/CoreML/QNN models. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
-- [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/.github/workflows/release.yml) — Release configuration explicitly sets macOS arm64;x86_64 with ONNX/CoreML enabled. Workflow text establishes configured architectures, not campaign build or execution success. CMake project version remains 1.6.35 despite latest release tag v1.6.36. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
+- [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/.github/workflows/release.yml) — Release configuration explicitly sets macOS arm64;x86_64 with ONNX/CoreML enabled. Workflow text establishes configured architectures, not release build or execution success. CMake project version remains 1.6.35 despite latest release tag v1.6.36. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
 
 **onnx-denoiser: linux/x86_64, cpu/onnxruntime-cpu**
 
-Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `audio-restoration-vst-ort-1.24.4-official-cpu-OiEfvqJSweZikGWPG3NbdyBWFJ8oMh5xwwiULNtUt0c`. Validation reason: Reviewed source-built CPU VST3 with official model-free ORT 1.24.4 binary runtime; evaluation/build and model-free RTLD_NOW/GetPluginFactory checks passed. No model acquired, no model/session inference or GUI/DAW host acceptance. Parent owns public CPU export integration..
+Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `audio-restoration-vst-ort-1.24.4-official-cpu-nixpkgs-6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957`. Validation reason: CPU source selector is available; exact clean-machine build, model inference and host acceptance remain release gates..
 
-Next action: Parent exports CPU audio-restoration-vst with this exact reviewed runtime subject. Acquire and hash an authorized compatible model only in a separate campaign, then test model contract, callback behavior and DAW acceptance; build/library load alone do not validate inference.
+Next action: CPU is the default. Model contract, callback behavior and DAW acceptance require separate authorization and compatible model evidence; build/library load alone do not validate inference.
 
 - [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/CMakeLists.txt) — Linux CPU ORT 1.17.3 artifact recipe is distinct from optional GPU flags; configuration may download and was not run. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
 - [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/Source/DSP/OnnxDenoiser.cpp) — CPU tensors and session.Run implement local inference; model search includes generic RNNoise file and fallback order includes CPU. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
-- [verification: evaluation](../docs/acceleration/audio-restoration-vst-build.md) — Evaluated actual CPU derivation /nix/store/dqqf80smjpj7qv6q2mkn28li4a0kk88l-audio-restoration-vst-1.6.35.drv with the reviewed official ORT 1.24.4 CPU runtime; CPU metadata does not force CUDA. Subject binds the resulting built output, not the superseded nixpkgs ORT tuple. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
-- [verification: build](../docs/acceleration/audio-restoration-vst-build.md) — Source-built VST3 against official model-free CPU runtime /nix/store/i2d1z5kbmmjkdyc9jc89w51flvii8h54-audio-restoration-onnxruntime-cpu-bin-1.24.4. Artifact check /nix/store/pdxzsh03jlk6ixzp8as74ca37l1nm5il-audio-restoration-vst-artifacts passes, including transitive GPU-closure isolation and no bundled models. CPU defaults and checked CUDA registration-status patch are included; no model inference acceptance. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
-- [verification: load](../docs/acceleration/audio-restoration-vst-build.md) — Model-free RTLD_NOW of the VST3 shared object and GetPluginFactory resolution passed, including JUCE X11/OpenGL runtime sonames. This is shared-library load evidence only: no audio-processor/model-session creation, model execution, GPU placement or DAW/GUI acceptance. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
+- [verification: assessment](../pkgs/audio-restoration-vst/runtime.nix) — Source recipe pins the official CPU runtime and validates archive membership and notices. (revision: `null`).
 
 **onnx-denoiser: linux/x86_64, nvidia/onnxruntime-cuda**
 
-Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `audio-restoration-vst-ort-1.24.4-official-cuda12-xfgE-10jm0NvpZ6fL7KIo59-uVUvamNsi3HnkukaiAg-nixpkgs-fd1462031fdee08f65fd0b4c6b64e22239a77870`. Validation reason: Actual linked CUDA VST3 and official ORT runtime packaging passed; autoPatchelf resolves all dependencies with no ignore list. VST3/core and CUDA EP library load passed through ORT's options-serialization host handshake, without creating a CUDA factory, model session or invoking device operations. Parent registered experimental conditional-unfree audio-restoration-vst-cuda; explicit per-command opt-in evaluation matches the tested derivation. Model/provider/host execution remains not-run..
+Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: Withheld: exact runtime archive/ABI and notice closure must be verified before any package selector or provider execution..
 
-Next action: Use experimental audio-restoration-vst-cuda only with explicit per-command unfree opt-in; choose CPU or CUDA rather than co-installing their identical plugin identity. Preserve the model-free closure gate. Any later model acquisition, device/provider execution or DAW validation needs separate authorization; build/load success is not accelerator acceptance.
+Next action: Complete archive provenance, notices and exact ABI review before activation or separately authorised model/provider execution. Do not co-install identical plugin identities.
 
 - [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/Source/DSP/OnnxDenoiser.cpp) — ONNX_RUNTIME_USE_CUDA guards OrtSessionOptionsAppendExecutionProvider_CUDA; session.Run executes the graph. CUDA-optimized model filename is searched, not proof of bundled compatible model bytes. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
 - [upstream: assessment](https://github.com/flarkflarkflark/AudioRestorationVST/blob/df7bf68c764095634b45d79f3a40839f0ff39306/CMakeLists.txt) — Optional Linux CUDA ORT archive/definition path is implemented separately from non-neural CUDA DSP. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
-- [verification: evaluation](../docs/acceleration/audio-restoration-vst-build.md) — Evaluated actual official-ORT CUDA derivation /nix/store/zlidy382gb88mc0bnkx8hikzm177wdaw-audio-restoration-vst-cuda-1.6.35.drv and runtime derivation /nix/store/ng1c3y1b1wqag78pmsknh7f4q4yhk97s-audio-restoration-onnxruntime-cuda-bin-1.24.4.drv, now bound to the resulting built plugin output. Explicit NIXPKGS_ALLOW_UNFREE=1 --impure evaluation of parent-registered public audio-restoration-vst-cuda matches this exact derivation. Recursive acquisition graph inspected before fetch: 1884 derivations, no ORT/ONNX source fetch. Framework inputs passed cache-only realization with max-jobs 0. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
-- [verification: build](../docs/acceleration/audio-restoration-vst-build.md) — Actual source-built CUDA VST3 and official ORT runtime /nix/store/0ba84agrr76dhgcxl61kr9ly828lhv9k-audio-restoration-onnxruntime-cuda-bin-1.24.4 succeeded with one Nix job/four cores. autoPatchelf reports zero unsatisfied dependencies and ignore_missing empty; no driver exception or packaging workaround added. All eight vendor archive metadata audits found no model member names. CPU pure check/output unchanged. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
-- [verification: load](../docs/acceleration/audio-restoration-vst-build.md) — Model-free test /nix/store/m7kgj2y41sky8sscvsypgbwkk5yj8j4w-audio-restoration-vst-cuda-load passes VST3 RTLD_NOW/GetPluginFactory, ORT core export and CUDA EP RTLD_NOW/GetProvider export after the real bridge host handshake via GetCUDAProviderOptionsAsString. Initial direct-dlopen harness attempts failed (missing Provider_GetHost, then uninitialized host); corrected supported loader path passes. No factory creation, session/model/device calls or provider node execution; shared-library load is not accelerator acceptance. (revision: `df7bf68c764095634b45d79f3a40839f0ff39306`).
 
 **onnx-denoiser: linux/x86_64, amd/onnxruntime-rocm-legacy**
 
-Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately outside this campaign. No evaluation/build/load was performed; legacy artifact/ABI remains unresolved..
+Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately not supported by the release scope. No evaluation/build/load was performed; legacy artifact/ABI remains unresolved..
 
 Next action: Resolve legacy runtime artifact/ROCm ABI and maintenance constraints; do not rename this path to MIGraphX. AMD execution stays policy-skipped.
 
@@ -469,7 +464,7 @@ Next action: Resolve legacy runtime artifact/ROCm ABI and maintenance constraint
 
 **onnx-denoiser: linux/x86_64, amd/onnxruntime-migraphx**
 
-Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately outside this campaign. No MIGraphX source port/runtime/model tuple has been implemented or tested..
+Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately not supported by the release scope. No MIGraphX source port/runtime/model tuple has been implemented or tested..
 
 Next action: Implement and pin a genuine MIGraphX provider/build integration and model contract separately from legacy ROCm; retain AMD execution policy.
 
@@ -477,7 +472,7 @@ Next action: Implement and pin a genuine MIGraphX provider/build integration and
 
 **onnx-denoiser: windows/x86_64, nvidia/onnxruntime-directml**
 
-Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: No native Windows NVIDIA execution or campaign build; DML integration is not provider acceptance..
+Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: No native Windows NVIDIA execution or release build; DML integration is not provider acceptance..
 
 Next action: Pin DirectML runtime/model tuple and verify native Windows NVIDIA provider execution separately from other vendors and Wine.
 
@@ -485,7 +480,7 @@ Next action: Pin DirectML runtime/model tuple and verify native Windows NVIDIA p
 
 **onnx-denoiser: windows/x86_64, amd/onnxruntime-directml**
 
-Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately outside this campaign. No Windows evaluation/build/load was performed..
+Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately not supported by the release scope. No Windows evaluation/build/load was performed..
 
 Next action: Pin DirectML/model packaging independently of NVIDIA results; AMD model/provider/host execution remains policy-skipped.
 
@@ -526,7 +521,7 @@ Next action: Investigate Wine DLL/DirectML translation and a specific vendor tup
 
 **gpu-dsp: linux/unknown, amd/hip-dsp**
 
-Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately outside this campaign. This is non-neural incomplete DSP; no evaluation/build/load was run..
+Source revision: `df7bf68c764095634b45d79f3a40839f0ff39306`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately not supported by the release scope. This is non-neural incomplete DSP; no evaluation/build/load was run..
 
 Next action: Complete/audit HIP kernel compilation, DSP wiring and fallback before any package exposure; pin HIP/rocFFT tuple, keeping AMD execution policy.
 
@@ -615,7 +610,7 @@ Next action: Investigate Windows CPU plugin packaging and separate Wine host com
 
 [Pinned source assessment](acceleration/AUDIO-020.md). License evidence: GPL-3.0 metadata; README specifies GPL-3.0-or-later and third-party notices. Review: `not-audited`; implementation gate: `false`; consumer judgement required: `true`.
 
-Concerns: Surge wavetable attribution and dependency terms require review.
+Concerns: Review Surge wavetable attribution and dependencies. The separate 0.4.0 review found GPL README versus proprietary RPM metadata; factory content remains held.
 
 Next action: Freeze Cycfi Q and other dependency inputs, then investigate native Linux CPU packaging and host audio behavior.
 
@@ -738,13 +733,13 @@ Next action: Freeze optional RTNeural revision/hash, review user model provenanc
 
 **valvra: macos/arm64, cpu/rtneural-stl**
 
-Source revision: `10bdcb6db0d0cb8f5dd243dbedce74ea73e61393`; runtime ID: `null`. Validation reason: Source assessment only; no campaign execution. Optional RTNeural enablement has not been built or tested..
+Source revision: `10bdcb6db0d0cb8f5dd243dbedce74ea73e61393`; runtime ID: `null`. Validation reason: Source assessment only; no source review execution. Optional RTNeural enablement has not been built or tested..
 
 Next action: Pin RTNeural revision/hash and model provenance, check converted JSON, then evaluate optional CPU plugin packaging and macOS host behavior.
 
 - [upstream: assessment](https://github.com/hwangtab/valvra/blob/10bdcb6db0d0cb8f5dd243dbedce74ea73e61393/src/dsp/NeuralResidualLayer.h) — JSON loader and ModelT forward implement optional CPU inference; missing/disabled model falls back to built-in fixed-weight tanh MLP. (revision: `10bdcb6db0d0cb8f5dd243dbedce74ea73e61393`).
 - [upstream: assessment](https://github.com/hwangtab/valvra/blob/10bdcb6db0d0cb8f5dd243dbedce74ea73e61393/CMakeLists.txt) — Optional RTNeural is fetched from main with STL backend, not CUDA/ROCm. (revision: `10bdcb6db0d0cb8f5dd243dbedce74ea73e61393`).
-- [upstream: assessment](https://github.com/hwangtab/valvra/blob/10bdcb6db0d0cb8f5dd243dbedce74ea73e61393/.github/workflows/build.yml) — macOS arm64 is the plugin workflow platform; Linux/Windows DSP jobs disable plugin builds. Workflow definition is not campaign verification. (revision: `10bdcb6db0d0cb8f5dd243dbedce74ea73e61393`).
+- [upstream: assessment](https://github.com/hwangtab/valvra/blob/10bdcb6db0d0cb8f5dd243dbedce74ea73e61393/.github/workflows/build.yml) — macOS arm64 is the plugin workflow platform; Linux/Windows DSP jobs disable plugin builds. Workflow definition is not source review verification. (revision: `10bdcb6db0d0cb8f5dd243dbedce74ea73e61393`).
 
 **valvra-compressor: macos/arm64, cpu/rtneural-stl**
 
@@ -803,7 +798,7 @@ Next action: Pin JUCE and resolve per-OS target handling, then establish CPU plu
 Next action: Pin JUCE and establish CPU platform portability, numerical meter calibration and separate native/Wine host behavior.
 
 - [upstream: assessment](https://github.com/GareBear99/MeterMaid/blob/48f06f7f8288dca777889afc7d5a6bddf4537382/MeterMaid/Source/MeterEngine.h) — Meter engine uses K-weighting, energy/gating, oversampling and JUCE FFT rather than neural inference. (revision: `48f06f7f8288dca777889afc7d5a6bddf4537382`).
-- [upstream: assessment](https://github.com/GareBear99/MeterMaid/blob/48f06f7f8288dca777889afc7d5a6bddf4537382/MeterMaid/CMakeLists.txt) — Caller-supplied JUCE modules build AU/VST3/Standalone and optional reference-tone test; no GPU/inference dependency. Test source is not campaign validation. (revision: `48f06f7f8288dca777889afc7d5a6bddf4537382`).
+- [upstream: assessment](https://github.com/GareBear99/MeterMaid/blob/48f06f7f8288dca777889afc7d5a6bddf4537382/MeterMaid/CMakeLists.txt) — Caller-supplied JUCE modules build AU/VST3/Standalone and optional reference-tone test; no GPU/inference dependency. Test source is not release validation. (revision: `48f06f7f8288dca777889afc7d5a6bddf4537382`).
 
 ### AUDIO-032 — GareBear99/MultiMaid
 
@@ -1029,7 +1024,7 @@ Next action: Preserve CPU processing and validate latency/state/GUI independentl
 
 **stereo-width: linux/unknown, cpu/juce-iir-fir-dsp**
 
-Source revision: `fcefc76077b7ec8f03d1a52deef475146cf67fd1`; runtime ID: `null`. Validation reason: No campaign builds/host tests; CMake does not fix architecture..
+Source revision: `fcefc76077b7ec8f03d1a52deef475146cf67fd1`; runtime ID: `null`. Validation reason: No release builds/host tests; CMake does not fix architecture..
 
 Next action: Resolve sibling JUCE revision and platform-specific formats before native Linux build/host checks.
 
@@ -1220,8 +1215,8 @@ Blocked reason: Public repository contains distribution/site tooling but private
 
 Next action: Obtain authorized exact-release DSP/build dependency disclosure or reviewable source subset from upstream; retain unknown CPU/GPU/Wine support until then.
 
-- [upstream: assessment](https://github.com/masarray/vst-enhancer/blob/9722ea02cb8bd291d4e03c945414ba0e0f0c0e65/.github/workflows/build-macos-and-publish.yml) — Public workflow fetches private masarray/askp-vst via secret, validates private source/helper commits and publishes a source-free handoff; product inference path unavailable publicly. (revision: `9722ea02cb8bd291d4e03c945414ba0e0f0c0e65`).
-- [upstream: assessment](https://github.com/masarray/vst-enhancer/blob/9722ea02cb8bd291d4e03c945414ba0e0f0c0e65/RELEASE-PROVENANCE.md) — Documents v0.5.24 private source 2c764f82b0fc99eaff04d918cef4f839db7509e5 and JUCE 8.0.14, not reviewable product source or verification of catalog v0.5.26 inference dependencies. (revision: `9722ea02cb8bd291d4e03c945414ba0e0f0c0e65`).
+- [upstream: assessment](https://github.com/masarray/vst-enhancer/blob/9722ea02cb8bd291d4e03c945414ba0e0f0c0e65/.github/workflows/build-macos-and-publish.yml) — The public workflow depends on non-public product code and distributes binaries without source; the inference path is not reviewable. (revision: `9722ea02cb8bd291d4e03c945414ba0e0f0c0e65`).
+- [upstream: assessment](https://github.com/masarray/vst-enhancer/blob/9722ea02cb8bd291d4e03c945414ba0e0f0c0e65/RELEASE-PROVENANCE.md) — The public v0.5.24 provenance mentions JUCE 8.0.14 but does not establish inference dependencies for catalog release v0.5.26. (revision: `9722ea02cb8bd291d4e03c945414ba0e0f0c0e65`).
 
 ### AUDIO-060 — yumasansansan/ADLplug-Next
 
@@ -1278,10 +1273,10 @@ Next action: Retain existing source-build/package verification fields and separa
 
 Concerns: Optional model/dependency terms not audited.
 
-Next action: CPU, CUDA12 and experimental MIGraphX packages have linked build and core-load evidence. Follow the cache-only dependency gate; acquire a model only with authorization, then validate actual provider execution and host behavior. AMD hardware stays policy-skipped; native Windows/Wine routes are separate.
+Next action: Verify exact runtime provenance, notice obligations, dependency ABI, compatible device and model-free load before any provider selector. Native Windows/Wine are separate.
 
 - [upstream: assessment](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/CMakeLists.txt) — ORT 1.24.2 headers at build time; runtime dynamically loaded on demand. macOS x86_64 explicitly disables stem inference, separate from non-neural sampler. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [upstream: assessment](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/StemSeparationJob.cpp) — Background thread constructs sessions, appends actual CUDA/MIGraphX/DML/named CoreML providers and calls Session::Run on waveform chunks. Configuration errors attempt CPU; no campaign execution occurred. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
+- [upstream: assessment](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/StemSeparationJob.cpp) — Background thread constructs sessions, appends actual CUDA/MIGraphX/DML/named CoreML providers and calls Session::Run on waveform chunks. Configuration errors attempt CPU; no source review execution occurred. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
 - [upstream: assessment](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/StemSeparation.cpp) — Explicit CPU/CUDA12/CUDA13/MIGraphX/DirectML/CoreML platform bundle catalog, one six-stem model and mutable manifest URLs. Bundle naming is not proof of GPU graph execution. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
 - [upstream: assessment](https://github.com/tucktuckg00se/intersect-ort-providers/blob/033694837dccf898bc8195de02953f71ab8b5490/.github/workflows/build.yml) — Current workflow uses ROCm 7.2.2 and skips tests; release-tag workflow 0378a91edd1f0b18d1dcf507d93804788ea0a9a8 used mutable latest. Asset replacement supported, so exact producing provenance remains unresolved. (revision: `033694837dccf898bc8195de02953f71ab8b5490`).
 - [upstream: assessment](https://github.com/tucktuckg00se/intersect-stem-models/blob/d3edeb0fb0e48df544ce5ceb53e4478bba065e55/models/manifest.json) — Records jarredou BS-ROFO-SW-Fixed checkpoint/config sources, their hashes and exported ONNX hash; 44100 Hz stereo, 131072-sample chunks, six outputs. Upstream source URLs use mutable main; no model bytes acquired. (revision: `d3edeb0fb0e48df544ce5ceb53e4478bba065e55`).
@@ -1290,16 +1285,12 @@ Next action: CPU, CUDA12 and experimental MIGraphX packages have linked build an
 
 **stem-separation: linux/x86_64, cpu/onnxruntime-cpu**
 
-Source revision: `f89e556d074ee46d88717ddfe92a84d3df824879`; runtime ID: `intersect-ort-1.24.2-linux-x64-cpu`. Validation reason: Native Linux source package compiled and headless VST3/ORT library checks passed. No model was requested or downloaded; no inference, graph-node placement, audio-host or hardware execution was performed..
+Source revision: `f89e556d074ee46d88717ddfe92a84d3df824879`; runtime ID: `null`. Validation reason: Withheld: exact runtime archive/ABI and notice closure must be verified before any package selector or provider execution..
 
-Next action: Parent exports CPU intersect only. Model/provider/audio-host acceptance remains not-run; any later model acquisition requires separate authorization and matching acquired-model evidence.
+Next action: Complete archive provenance, notices and exact ABI review before activation or separately authorised model/provider execution. Do not co-install identical plugin identities.
 
 - [upstream: assessment](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/StemSeparationJob.cpp) — CPU selection appends no EP; background thread constructs ORT session and runs waveform chunks. API initialization verifies requested ORT API. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
 - [upstream: assessment](https://api.github.com/repos/tucktuckg00se/intersect-ort-providers/releases/tags/ort-1.24.2) — Official asset metadata supplies CPU x64 archive identity; separate local verification below records acquisition/build/load, not inference. (revision: `null`).
-- [verification: evaluation](../docs/acceleration/intersect-build.md) — Git-filtered flake input and narrow callPackage evaluated the CPU source package; throwing CUDA/ROCm arguments also proved CPU runtime evaluation lazy. Parent registers this exact package as intersect; pilot commands evaluated directly before public export registration. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: build](../docs/acceleration/intersect-build.md) — Source VST3 built with four cores/one Nix job; artifact check /nix/store/m6d2x3cc9s5mgaqz7f2pz2bkd8saaccy-intersect-artifacts passed. Actual CPU closure has 51 paths, 126078440 NAR bytes and no CUDA/cuDNN/ROCm/MIGraphX packages. No bundled model or plugin release binary. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: load](../docs/acceleration/intersect-build.md) — Headless dlopen(RTLD_NOW) and GetPluginFactory symbol lookup passed for the built VST3; binary SHA-256 f2cbc995fe443852fe9f249b31ac60dfa11658c9720dcf31175cfd89d7f9e9a0. This is library loading, not a DAW/GUI/audio-host or inference test. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: load](../docs/acceleration/intersect-build.md) — Model-free ORT dlopen/GetApi(API 24), exact version 1.24.2 and CreateEnv/ReleaseEnv passed; check /nix/store/bdgkxzpvx8blyfcnzrg8spld7f5c13i9-intersect-provider-api. No session/model run, provider append or GPU execution was attempted. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
 
 **stem-separation: linux/aarch64, cpu/onnxruntime-cpu**
 
@@ -1312,33 +1303,21 @@ Next action: Pin aarch64 CPU artifact and check ABI separately from x86_64.
 
 **stem-separation: linux/x86_64, nvidia/onnxruntime-cuda**
 
-Source revision: `f89e556d074ee46d88717ddfe92a84d3df824879`; runtime ID: `intersect-ort-1.24.2-linux-x64-cuda12-cudart-12.9.79-cudnn-9.22.0.52`. Validation reason: Parent registered conditional intersect-cuda12 after independent source-build/core-load review; its alias drvPath matches the tested derivation. Cache-only dependency gate succeeded; pinned runtime patched with zero missing dependencies, source VST3 compiled and headless-loaded, and core ORT API 24/CreateEnv passed. Provider DSO relocation trace exits before initializers; no provider append, session, model, device initialization or hardware execution. Model-free acquisition evidence is limited to the documented cache-only dependency procedure, not arbitrary cold source fallback..
+Source revision: `f89e556d074ee46d88717ddfe92a84d3df824879`; runtime ID: `null`. Validation reason: Withheld: exact runtime archive/ABI and notice closure must be verified before any package selector or provider execution..
 
-Next action: Use conditional intersect-cuda12 only with explicit per-invocation opt-in and the documented cache-only dependency procedure; install one INTERSECT variant because plugin identity is shared. Model/provider/audio-host execution remains not-run; separately authorized execution must prove CUDA graph-node placement without mistaking CPU fallback for acceleration.
+Next action: Complete archive provenance, notices and exact ABI review before activation or separately authorised model/provider execution. Do not co-install identical plugin identities.
 
 - [upstream: assessment](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/StemSeparationJob.cpp) — Typed CUDA provider append with device 0; failed provider configuration warns and attempts CPU, not proof of GPU node placement or recovery from all execution failures. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
 - [upstream: assessment](https://github.com/tucktuckg00se/intersect-ort-providers/blob/033694837dccf898bc8195de02953f71ab8b5490/scripts/repack_linux.sh) — Distinct CUDA12/CUDA13 repacks originate from official Microsoft ORT 1.24.2 releases. The local evaluated candidate selects CUDA 12 only; no CUDA 13 package is implemented. (revision: `033694837dccf898bc8195de02953f71ab8b5490`).
-- [verification: evaluation](../docs/acceleration/intersect-build.md) — Actual narrow callPackage evaluator resolved this CUDA 12 plugin derivation and runtime derivation /nix/store/nalvlm3m3fnym9jj4jw4qa0xvyrrml6v-intersect-ort-cuda12-1.24.2.drv against locked nixpkgs fd1462031fdee08f65fd0b4c6b64e22239a77870. Initial archive-only audit /nix/store/42vlavbshmn26blq034qc06k06pnxyhk-intersect-cuda12-archive-audit exercised artifact selection; that historical audit alone was not build/load acceptance. Separate subsequent linked build/load subjects follow. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: build](../docs/acceleration/intersect-build.md) — Official model-free ORT bundle installed/patched against cache-only-realized cudart 12.9.79, cuDNN 9.22.0.52 and pinned CUDA dependency libraries. Diagnostic: auto-patchelf: 0 dependencies could not be satisfied. Provider DSO no-initializer loader-trace relocation check reported no missing libraries/undefined symbols. Runtime NAR hash sha256-xFoBda0IthRQkOPaQd9ijYIfTZW6W4KN/8l0ba3T1sw=. No TensorRT or driver bundled; no CUDA API executed. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: build](../docs/acceleration/intersect-build.md) — Pinned source plugin variant compiled/linked at four cores/one job with the privately selected patched CUDA runtime. Artifact check /nix/store/j1qjhzdy0hrspz3gz4hbqdk51xl0f4x5-intersect-artifacts passed. Plugin NAR hash sha256-tTKz3TXrY+tr9st6kDi8IvV1id7Vvn1lZXVzQsK7qVY=. No model download or prebuilt plugin substitution. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: load](../docs/acceleration/intersect-build.md) — Headless VST3 dlopen(RTLD_NOW)/GetPluginFactory symbol check passed. Binary SHA-256 d3d570fa5a8650a2a9f549d3cffd836040ac128f19460545a06f392517a0f0ec. No host/audio/model/provider execution. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: load](../docs/acceleration/intersect-build.md) — Core ORT dlopen/GetApi/API 24, exact version 1.24.2 and CreateEnv/ReleaseEnv passed in /nix/store/ci7m6g0n5bxbkxih1mg02993dfd6531m-intersect-provider-api. This never appended CUDA, loaded a model, constructed a session, initialized a GPU or ran graph nodes. Provider DSO trace is dependency/relocation evidence, not a provider-initializer or GPU execution result. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: assessment](../pkgs/intersect/runtime.nix) — Exact packaged runtime recipe cites the selected official archive and lazily selected locked CUDA dependencies; upstream CUDA 13 and vendor archive metadata remain separately identified pins. Public alias registration is documented in docs/acceleration/intersect-build.md and was evaluated to the identical recorded plugin derivation. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
 
 **stem-separation: linux/x86_64, amd/onnxruntime-migraphx**
 
-Source revision: `f89e556d074ee46d88717ddfe92a84d3df824879`; runtime ID: `intersect-ort-1.24.2-linux-x64-migraphx-rocm-7.2.3-migraphx-7.2.3`. Validation reason: Authorized retry supersedes size-only deferral. Cached CLR/MIGraphX 7.2.3 dependencies realized without model-bearing source fetch; pinned ORT runtime patched with zero missing dependencies, source VST3 built/headless-loaded and core ORT API 24/CreateEnv passed. Provider DSO no-initializer relocation trace passed, not provider initialization. AMD hardware execution remains deliberately outside campaign policy for model/provider/host; no HIP/device API or session was called..
+Source revision: `f89e556d074ee46d88717ddfe92a84d3df824879`; runtime ID: `null`. Validation reason: Withheld: exact runtime archive/ABI and notice closure must be verified before any package selector or provider execution..
 
-Next action: Use conditional intersect-migraphx only with explicit experimental opt-in and the documented cache-only dependency procedure; choose one INTERSECT variant because plugin identity is shared. Full provider initialization/execution compatibility with upstream reported ROCm 7.2.2 provenance is not established by 7.2.3 relocation success. Preserve experimental status and AMD model/provider/host policy skips.
+Next action: Complete archive provenance, notices and exact ABI review before activation or separately authorised model/provider execution. Do not co-install identical plugin identities.
 
 - [upstream: assessment](https://github.com/tucktuckg00se/INTERSECT/blob/f89e556d074ee46d88717ddfe92a84d3df824879/src/audio/StemSeparationJob.cpp) — Typed AppendExecutionProvider_MIGraphX is implemented, distinct from legacy ROCm EP; provider configuration failure attempts CPU. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
 - [upstream: assessment](https://github.com/tucktuckg00se/intersect-ort-providers/blob/033694837dccf898bc8195de02953f71ab8b5490/.github/workflows/build.yml) — Current upstream ROCm 7.2.2 container workflow builds MIGraphX with tests skipped; tag workflow differed. Local evaluated 7.2.3 dependency candidate is separate, and neither implies AMD acceptance. (revision: `033694837dccf898bc8195de02953f71ab8b5490`).
-- [verification: evaluation](../docs/acceleration/intersect-build.md) — Actual narrow callPackage evaluator resolved this experimental plugin derivation and runtime /nix/store/gkvvi36pbw0ijkj6yjhlk6qgl3dr5994-intersect-ort-migraphx-1.24.2.drv with locked ROCm/MIGraphX 7.2.3. Initial archive-only audit /nix/store/6vav7npp5gg8h9ir4r3ljc4dig02wfn7-intersect-migraphx-archive-audit established ELF observations, not acceptance. Separate subsequent linked build/core-load evidence follows; AMD hardware acceptance remains policy-skipped. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: build](../docs/acceleration/intersect-build.md) — ORT bundle built/patched using unchanged recipe and cache-only-realized CLR/MIGraphX 7.2.3 libraries. Diagnostic: auto-patchelf: 0 dependencies could not be satisfied. Provider DSO no-initializer relocation trace resolved libmigraphx_c.so.3/libamdhip64.so.7 with no missing libraries/undefined symbols. Runtime NAR hash sha256-VByBlbRY6quGclyZ6Ud9aB/6zOXv/8l93INcFHMbhJg=. This validates packaging/linker resolution, not provider initialization or every execution ABI path. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: build](../docs/acceleration/intersect-build.md) — Pinned source VST3 variant compiled/linked with private patched runtime, four cores/one job. Artifact check /nix/store/i7himknan6akz6fd6vckq1jh0zf8b9nc-intersect-artifacts passed. Plugin NAR hash sha256-H1VayaR4lheiSSQGLKEiYBU/XJ+BFltjygPPYvS25wc=. Protected model-bearing framework sources were not fetched or built. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: load](../docs/acceleration/intersect-build.md) — Headless VST3 dlopen(RTLD_NOW)/GetPluginFactory symbol check passed. Binary SHA-256 5923705b7c5f22897bff529da5cc290d009aa36b2cb6690b4a1b0035dfcdd0f0. This does not open a DAW or call an AMD device/provider API. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: load](../docs/acceleration/intersect-build.md) — Core ORT dlopen/GetApi/API 24/version 1.24.2 and CreateEnv/ReleaseEnv passed in /nix/store/s7sm73qkmkmghifgm3w3w3r3nhs9v7dy-intersect-provider-api. No MIGraphX append, provider initializer, HIP/device initialization, session/model or AMD hardware execution. Provider dependency/relocation tracing is distinct from this actual core-library load result. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
-- [verification: assessment](../pkgs/intersect/runtime.nix) — Exact packaged runtime recipe pins the official ORT archive and locked ROCm/MIGraphX 7.2.3 dependencies; unresolved upstream 7.2.2 build-provenance pins are separately identified. The parent conditional alias is an experimental-support opt-in, not a new claim about MIGraphX licensing. Public alias evaluation matched the identical recorded plugin derivation; see docs/acceleration/intersect-build.md. (revision: `f89e556d074ee46d88717ddfe92a84d3df824879`).
 
 **stem-separation: windows/x86_64, cpu/onnxruntime-cpu**
 
@@ -1367,7 +1346,7 @@ Next action: Resolve DirectML.dll version and native Windows NVIDIA node placeme
 
 **stem-separation: windows/x86_64, amd/onnxruntime-directml**
 
-Source revision: `f89e556d074ee46d88717ddfe92a84d3df824879`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately outside this campaign, including native Windows DirectML; no build/load run..
+Source revision: `f89e556d074ee46d88717ddfe92a84d3df824879`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately not supported by the release scope, including native Windows DirectML; no build/load run..
 
 Next action: Resolve DLL pin and native Windows ABI while retaining AMD hardware policy skips.
 
@@ -1462,7 +1441,7 @@ Next action: Preserve the CPU synthesis baseline and separate optional SDK/sampl
 
 Source revision: `1c56c4be304255f1c397dad725ea784f15a55ef5`; runtime ID: `null`. Validation reason: Source assessment only; no build or execution authorized..
 
-Next action: Reconcile existing consumer selection with the chosen upstream release and pin JUCE/FFTW before CPU package verification.
+Next action: Reconcile the Nixpkgs recipe with the chosen upstream release and pin JUCE/FFTW before CPU package verification.
 
 - [upstream: assessment](https://github.com/VASTDynamics/Vaporizer2/blob/1c56c4be304255f1c397dad725ea784f15a55ef5/VASTvaporizer/Source/Engine/VASTXperience.cpp) — processAudioBuffer dispatches polyphonic synthesis to m_Poly.processAudioBuffer and processes FX buses. The inspected synthesis route is conventional C++ DSP. (revision: `1c56c4be304255f1c397dad725ea784f15a55ef5`).
 
@@ -1533,9 +1512,9 @@ Next action: Resolve Projucer/JUCE module paths and the chosen release before na
 
 [Pinned source assessment](acceleration/AUDIO-072.md). License evidence: Unknown at suite level: API null and no root license in inspected contents. Review: `not-audited`; implementation gate: `false`; consumer judgement required: `true`.
 
-Concerns: Per-plugin license notices remain uninspected.
+Concerns: Reconcile literal GPL-2.0 headers with zita GPL-3.0-or-later before reconsidering the held Windows comparisons.
 
-Next action: Keep six product-level CPU assessments; verify each product after dependency pinning. Suite-level missing license metadata is informational; inspect per-file grants and preserve notices without blocking technical work.
+Next action: Keep six product-level CPU assessments. Resolve per-file and dependency grants, preserve notices and verify each product independently after authorization.
 
 - [upstream: assessment](https://github.com/brummer10/ToneTwistPlugs/blob/5fac29094050eecf665479921e6ebbd3595b2281/Makefile) — plugins and install targets enumerate exactly MetalTone, CollisionDrive, Rumor, TubeScreamer, ValveCaster and BoobTube. NewPedal exists as a template but is not in the built/installed product set. DPF supplies plugin formats; no neural or GPU-audio provider is selected. (revision: `5fac29094050eecf665479921e6ebbd3595b2281`).
 - [upstream: assessment](https://github.com/brummer10/ToneTwistPlugs/blob/5fac29094050eecf665479921e6ebbd3595b2281/plugins/MetalTone/MetalTone_dist.cc) — Distortion stage is Faust-generated C++ with resampling and a static metalzone nonlinear table, not a model-loader/inference framework. (revision: `5fac29094050eecf665479921e6ebbd3595b2281`).
@@ -1711,7 +1690,7 @@ Next action: Resolve JUCE/Projucer dependency and Linux exporter details before 
 
 Concerns: Full grant and individual product notices not located in captured evidence.
 
-Next action: Reconcile Cargo.lock and thirteen product artifact identities before authorized CPU packaging; no neural GPU provider identified.
+Next action: Keep the thirteen assessed products separate from the later held 16-product TRACT 0.2.0 Windows selection. Verify lock, ordered patches, Multosis stack behavior and identities per format.
 
 - [upstream: assessment](https://github.com/xxx/tract-plugin-pack/blob/d51775b383f339d0c72e02f6d59b99798ef93b89/Cargo.toml) — Workspace declares thirteen plugin products and local tract-dsp, not a neural Tract dependency. (revision: `d51775b383f339d0c72e02f6d59b99798ef93b89`).
 - [upstream: assessment](https://github.com/xxx/tract-plugin-pack/blob/d51775b383f339d0c72e02f6d59b99798ef93b89/tract-dsp/Cargo.toml) — Feature-gated CPU realfft/rustfft STFT and partitioned convolution. (revision: `d51775b383f339d0c72e02f6d59b99798ef93b89`).
@@ -1744,7 +1723,7 @@ Next action: Review streaming DSP dependency and latency before an authorized Li
 
 [Pinned source assessment](acceleration/AUDIO-081.md). License evidence: AGPL-3.0 port API; README distinguishes original MIT project. Review: `not-audited`; implementation gate: `false`; consumer judgement required: `true`.
 
-Concerns: Port license does not resolve existing package's separate Lumena dependency uncertainty.
+Concerns: The original Lumen and pinned Lumena contain matching MIT texts. Scope, assets and combined terms remain unresolved there; the original stays conditional. This port is a different source.
 
 Next action: Reconcile release source, related original-package identity and Linux bundle layout before CPU packaging; do not infer ML from image-to-sound branding.
 
@@ -1897,7 +1876,7 @@ Concerns: NAM profile and third-party terms not audited.
 
 Next action: Choose a NAM-bearing commit explicitly, preserve CPU default and model/telemetry review, then authorize a CPU baseline and callback/host acceptance separately.
 
-- [upstream: assessment](https://github.com/elarmuzik1993/Distortion/blob/c65f1e04efa808203d95c2c90828e173117501ca/CMakeLists.txt) — Current HEAD pins and compiles NAM Core/Eigen; example-model test fixtures are not campaign model execution. (revision: `c65f1e04efa808203d95c2c90828e173117501ca`).
+- [upstream: assessment](https://github.com/elarmuzik1993/Distortion/blob/c65f1e04efa808203d95c2c90828e173117501ca/CMakeLists.txt) — Current HEAD pins and compiles NAM Core/Eigen; example-model test fixtures are not source review model execution. (revision: `c65f1e04efa808203d95c2c90828e173117501ca`).
 - [upstream: assessment](https://github.com/elarmuzik1993/Distortion/blob/c65f1e04efa808203d95c2c90828e173117501ca/Source/Nam/NamProfile.cpp) — Actual profile parse, prewarm and model.process integration establishes local CPU inference. (revision: `c65f1e04efa808203d95c2c90828e173117501ca`).
 - [upstream: assessment](https://github.com/sdatkinson/NeuralAmpModelerCore/blob/0b3d3c97b0859a3a8c92a8628c4dd89a25eb5842/NAM/wavenet/model.cpp) — Pinned WaveNet implementation uses Eigen matrix processing, not a GPU provider. (revision: `0b3d3c97b0859a3a8c92a8628c4dd89a25eb5842`).
 - [upstream: assessment](https://github.com/sdatkinson/NeuralAmpModelerCore/blob/0b3d3c97b0859a3a8c92a8628c4dd89a25eb5842/NAM/lstm.cpp) — Pinned LSTM performs CPU Eigen noalias matrix-vector inference. (revision: `0b3d3c97b0859a3a8c92a8628c4dd89a25eb5842`).
@@ -1915,7 +1894,7 @@ Next action: Select this NAM-bearing source rather than v2.3.0 and authorize CPU
 
 **nam-profile: windows/unknown, cpu/nam-eigen**
 
-Source revision: `c65f1e04efa808203d95c2c90828e173117501ca`; runtime ID: `null`. Validation reason: Native Windows source route only; no Windows or Wine campaign execution..
+Source revision: `c65f1e04efa808203d95c2c90828e173117501ca`; runtime ID: `null`. Validation reason: Native Windows source route only; no Windows or Wine source review execution..
 
 Next action: Build and validate a selected NAM-bearing native Windows revision separately; do not transfer results to Wine.
 
@@ -1944,7 +1923,7 @@ Next action: Keep local ORT CPU baseline; reconcile v350/3.2.0 and model provena
 - [upstream: assessment](https://github.com/innermost47/ai-dj/blob/dcc21142fe62283e61f1ab096ec3a6e004dc813d/src/managers/core/GenerationManager.cpp) — Release routing selects local versus API generation and launches work off playback path; file is blob-identical to inspected HEAD. (revision: `dcc21142fe62283e61f1ab096ec3a6e004dc813d`).
 - [upstream: assessment](https://github.com/innermost47/ai-dj/blob/dcc21142fe62283e61f1ab096ec3a6e004dc813d/src/engines/DjIaClient.cpp) — Release client POSTs to configured /process endpoint; blob-identical to inspected HEAD. Server package/provider is separate. (revision: `dcc21142fe62283e61f1ab096ec3a6e004dc813d`).
 - [upstream: assessment](https://github.com/innermost47/obsidian-neural-gpu-server/blob/29ed0cdcb971ff5840243bcf43f988055b97396d/settings.py) — Maps official SAO1/SA3, RoyalCities Foundation-1 and six separate author-hosted checkpoint/config pairs; no model revisions are fixed. (revision: `29ed0cdcb971ff5840243bcf43f988055b97396d`).
-- [upstream: assessment](https://github.com/innermost47/obsidian-neural-gpu-server/blob/29ed0cdcb971ff5840243bcf43f988055b97396d/requirements.txt) — Framework/library lower bounds and unpinned dependencies are not a locked runtime environment; upstream installer success is not campaign verification. (revision: `29ed0cdcb971ff5840243bcf43f988055b97396d`).
+- [upstream: assessment](https://github.com/innermost47/obsidian-neural-gpu-server/blob/29ed0cdcb971ff5840243bcf43f988055b97396d/requirements.txt) — Framework/library lower bounds and unpinned dependencies are not a locked runtime environment; upstream installer success is not source review verification. (revision: `29ed0cdcb971ff5840243bcf43f988055b97396d`).
 
 **local-sa3: linux/x86_64, cpu/onnxruntime-cpu**
 
@@ -2003,7 +1982,7 @@ Next action: Pin macOS dependency/model artifacts and validate MPS separately fr
 
 **gpu-server: linux/unknown, amd/pytorch-rocm**
 
-Source revision: `29ed0cdcb971ff5840243bcf43f988055b97396d`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately outside this campaign. No ROCm port or pinned runtime/model tuple exists in this assessment..
+Source revision: `29ed0cdcb971ff5840243bcf43f988055b97396d`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately not supported by the release scope. No ROCm port or pinned runtime/model tuple exists in this assessment..
 
 Next action: Port installer/dependencies and audit ROCm/HIP dtype, bitsandbytes and kernel compatibility; select immutable models/runtime before non-hardware checks, retain AMD execution policy skips.
 
@@ -2184,7 +2163,7 @@ Next action: Keep optional CPU clip AI distinct from DAW hosting and debug plugi
 - [upstream: assessment](https://github.com/nota-daw/nota/blob/11771f8ab93b6c40e236e1c8ecf87c7f86d984eb/src/managed/Nota.Infrastructure/Ai/StemSeparator.cs) — htdemucs ONNX runs mix/mag tensor inputs with spec/wave outputs; surrounding STFT and overlap-add are local C# DSP. (revision: `11771f8ab93b6c40e236e1c8ecf87c7f86d984eb`).
 - [upstream: assessment](https://github.com/nota-daw/nota/blob/11771f8ab93b6c40e236e1c8ecf87c7f86d984eb/src/managed/Nota.Infrastructure/Ai/PitchTranscriber.cs) — basic-pitch local ONNX tensor execution and note/onset decoding, separate from stem separation. (revision: `11771f8ab93b6c40e236e1c8ecf87c7f86d984eb`).
 - [upstream: assessment](https://github.com/nota-daw/nota/blob/11771f8ab93b6c40e236e1c8ecf87c7f86d984eb/src/managed/Nota.Infrastructure/ModelStore/ModelCatalog.cs) — Source pins CPU ORT 1.23.2 archives for six native OS/architecture targets and two optional models' URLs, sizes, hashes and declared terms. (revision: `11771f8ab93b6c40e236e1c8ecf87c7f86d984eb`).
-- [upstream: assessment](https://github.com/nota-daw/nota/blob/11771f8ab93b6c40e236e1c8ecf87c7f86d984eb/src/managed/Nota.Infrastructure/ModelStore/ModelStore.cs) — Explicit InstallAsync verifies declared size/hash before installing runtime/model assets; no download or execution performed in campaign. (revision: `11771f8ab93b6c40e236e1c8ecf87c7f86d984eb`).
+- [upstream: assessment](https://github.com/nota-daw/nota/blob/11771f8ab93b6c40e236e1c8ecf87c7f86d984eb/src/managed/Nota.Infrastructure/ModelStore/ModelStore.cs) — Explicit InstallAsync verifies declared size/hash before installing runtime/model assets; no download or execution performed under the release scope. (revision: `11771f8ab93b6c40e236e1c8ecf87c7f86d984eb`).
 
 **stem-separation: linux/x86_64, cpu/onnxruntime-cpu**
 
@@ -2230,7 +2209,7 @@ Next action: If authorized, implement optional CUDA selection with compatible ma
 
 **stem-separation: linux/x86_64, amd/onnxruntime-migraphx**
 
-Source revision: `11771f8ab93b6c40e236e1c8ecf87c7f86d984eb`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately outside this campaign. MIGraphX is a prospective port, with no integrated provider/runtime tuple or package..
+Source revision: `11771f8ab93b6c40e236e1c8ecf87c7f86d984eb`; runtime ID: `null`. Validation reason: AMD hardware execution is deliberately not supported by the release scope. MIGraphX is a prospective port, with no integrated provider/runtime tuple or package..
 
 Next action: Investigate explicit MIGraphX session integration and ABI-compatible pinned provider bundle only if authorized; retain CPU route and policy-skip AMD model/provider/host hardware stages.
 
@@ -2246,7 +2225,7 @@ Next action: Preserve separately copyrighted user-supplied firmware boundary; in
 
 - [upstream: assessment](https://github.com/RobCZart82/VDX7-JUCE/blob/78a4dd752bbff1d6ca23a202c346fab854317b8a/Source/VDX7Engine.cpp) — loadRomImage validates HD6303R reset vector, loads firmware, boots dx7_ and steps firmware cycles; hardware emulation rather than neural inference. (revision: `78a4dd752bbff1d6ca23a202c346fab854317b8a`).
 - [upstream: assessment](https://github.com/RobCZart82/VDX7-JUCE/blob/78a4dd752bbff1d6ca23a202c346fab854317b8a/Source/PluginProcessor.cpp) — Processor manages ROM identity and state/MIDI/engine ownership; no ROM acquired or executed during assessment. (revision: `78a4dd752bbff1d6ca23a202c346fab854317b8a`).
-- [upstream: assessment](https://github.com/RobCZart82/VDX7-JUCE/blob/78a4dd752bbff1d6ca23a202c346fab854317b8a/CMakeLists.txt) — Build selects JUCE and dx7Lib from retromulator full revision d5473776a0449d60a997b91bdc888598a33265ac; ROM-free test declarations do not establish campaign compile/test success. (revision: `78a4dd752bbff1d6ca23a202c346fab854317b8a`).
+- [upstream: assessment](https://github.com/RobCZart82/VDX7-JUCE/blob/78a4dd752bbff1d6ca23a202c346fab854317b8a/CMakeLists.txt) — Build selects JUCE and dx7Lib from retromulator full revision d5473776a0449d60a997b91bdc888598a33265ac; ROM-free test declarations do not establish compile/test success. (revision: `78a4dd752bbff1d6ca23a202c346fab854317b8a`).
 
 ### AUDIO-103 — lheiler/hollow_plugin
 

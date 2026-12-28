@@ -3,6 +3,7 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   patchelf,
@@ -33,7 +34,12 @@ gccStdenv.mkDerivation {
 
   dontPatchELF = true;
 
+  passthru = { inherit juceSource; };
   postPatch = ''
+    grep -Fq 'add_subdirectory(libs/JUCE)' CMakeLists.txt
+    test -f libs/JUCE/CMakeLists.txt
+    rm -rf libs/JUCE
+    cp -r ${juceSource} libs/JUCE
     # Disable JUCE post-build copy (tries to write to system VST3/LV2 dirs)
     substituteInPlace CMakeLists.txt \
       --replace-fail 'COPY_PLUGIN_AFTER_BUILD TRUE' \
@@ -88,10 +94,12 @@ gccStdenv.mkDerivation {
     runHook postInstall
   '';
 
+  postInstall = (import ../../lib/native-notices.nix { inherit lib juceSource; }).ripplerx;
+
   meta = {
     description = "Physical modelling synthesiser (modal/waveguide/Karplus-Strong)";
     homepage = "https://github.com/tiagolr/ripplerx";
-    license = lib.licenses.gpl3Only;
+    license = [ lib.licenses.gpl3Only lib.licenses.agpl3Only ];
     platforms = lib.platforms.linux;
   };
 }

@@ -14,4 +14,4 @@
 
 Native Linux CPU source-build lead; freeze shared library/submodule inputs before packaging. No evidence-supported CUDA, ROCm, DirectML or Wine acceleration route; do not add provider dependencies. Empty backend/pin/model arrays are intentional, not an unresolved neural model.
 
-Assessment is source inspection only. Evaluation, build, load, model execution, provider execution and host validation were **not-run**. No AMD backend was established; any future AMD hardware model/provider/host stages must remain **not-run-policy** because AMD hardware execution is outside this campaign. Packaging and host MIDI-routing checks are next. Existing catalog copyright evidence is unchanged and not a technical gate.
+Assessment is source inspection only. Evaluation, build, load, model execution, provider execution and host validation were **not-run**. No AMD backend was established; any future AMD hardware model/provider/host stages must remain **not-run-policy** because AMD hardware execution is outside the documented validation scope. Packaging and host MIDI-routing checks are next. Existing catalog copyright evidence is unchanged and not a technical gate.

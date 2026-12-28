@@ -11,9 +11,15 @@
   stdenv,
   which,
   xxd,
+  applyLifecycleFix ? true,
 }:
 
-stdenv.mkDerivation {
+let
+  # Shared with 2.0: both Engine headers are identical at these pins.
+  fix = ../toneshifteq2/join-before-cleanup.patch;
+in
+assert builtins.hashFile "sha256" fix == "a814d77c5be780f06aa794da4cc2a7b74982694688d8f8f9b294310cc9f1f772";
+stdenv.mkDerivation ({
   pname = "toneshifteq";
   version = "1.3.0";
 
@@ -80,4 +86,8 @@ stdenv.mkDerivation {
     license = with lib.licenses; [ bsd3 bsd0 mit isc zlib afl20 asl20 ];
     platforms = [ "x86_64-linux" ];
   };
-}
+} // lib.optionalAttrs applyLifecycleFix {
+  # The migration control disables both fixes to reproduce upstream 1.3.
+  patches = [ fix ./clap-state.patch ];
+  patchFlags = [ "-p1" "--fuzz=0" "--forward" ];
+})

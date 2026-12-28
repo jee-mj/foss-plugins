@@ -1,0 +1,45 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,15 @@
+ cmake_minimum_required(VERSION 3.22)
++
++# FOSS-Plugins qualification 2026-12-28: native x86_64 Linux VST3 only.
++# Preserve processor/editor/IDs/factory source; choose the existing reviewed local JUCE pin.
++if(NOT FETCHCONTENT_FULLY_DISCONNECTED OR NOT FETCHCONTENT_UPDATES_DISCONNECTED
++    OR NOT IS_ABSOLUTE "${FETCHCONTENT_SOURCE_DIR_JUCE}"
++    OR NOT EXISTS "${FETCHCONTENT_SOURCE_DIR_JUCE}/CMakeLists.txt"
++    OR NOT OF_BUILD_PLUGIN OR NOT DEFINED OF_BUILD_TESTS OR OF_BUILD_TESTS OR BUILD_TESTING
++    OR OPENAM_BUILD_CLAP OR OPENAM_ENABLE_JACK OR OPENAM_ASIO_SDK_DIR
++    OR OF_BUILD_TOOLS OR JUCE_BUILD_EXAMPLES OR JUCE_BUILD_EXTRAS OR JUCE_COPY_PLUGIN_AFTER_BUILD)
++  message(FATAL_ERROR "Require the disconnected FOSS-Plugins native VST3 qualification flags")
++endif()
+ 
+ project(OpenFruit VERSION 2.0.3 LANGUAGES C CXX)
+ 
+@@ -18,16 +29,7 @@
+ include(FetchContent)
+ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/OpenAMSuite.cmake)
+ 
+-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../openClapper/build/_deps/juce-src/CMakeLists.txt")
+-    FetchContent_Declare(juce
+-        SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../openClapper/build/_deps/juce-src")
+-else()
+-    FetchContent_Declare(juce
+-        GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+-        GIT_TAG 8.0.9
+-        GIT_SHALLOW TRUE)
+-endif()
+-FetchContent_MakeAvailable(juce)
++add_subdirectory("${FETCHCONTENT_SOURCE_DIR_JUCE}" "${CMAKE_BINARY_DIR}/_alan_juce" EXCLUDE_FROM_ALL)
+ 
+ # Engine DSP: transport, sequencer, voices, mixing. Plain C++, no JUCE.
+ file(GLOB OF_DSP_SOURCES CONFIGURE_DEPENDS Source/Engine/Dsp/*.cpp)
+@@ -87,7 +89,7 @@
+         PRODUCT_NAME "openFruit"
+         PLUGIN_MANUFACTURER_CODE Amrc
+         PLUGIN_CODE Ofrt
+-        FORMATS VST3 AU LV2 Standalone
++        FORMATS VST3
+         LV2URI "https://github.com/alanmarcero/openFruit"
+         VST3_CATEGORIES Instrument Drum Sampler
+         AU_MAIN_TYPE kAudioUnitType_MusicDevice

@@ -20,4 +20,4 @@ Package attribute/runtime ID null; no inference runtime pins or model references
 
 ## Validation / next action
 
-All six validation stages **not-run**. Pin dependency commits/hashes and check CPU ISA compatibility before packaging. Validate plugin/standalone and Wine independently if selected. No AMD hardware was exercised; any later AMD model/provider/host stages must remain `not-run-policy` for this campaign.
+All six validation stages **not-run**. Pin dependency commits/hashes and check CPU ISA compatibility before packaging. Validate plugin/standalone and Wine independently if selected. No AMD hardware was exercised; any later AMD model/provider/host stages must remain `not-run-policy` for the documented validation scope.

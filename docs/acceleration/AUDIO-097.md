@@ -7,4 +7,8 @@ Inspected the catalog's packaged source pin, **`2c9798ded641988d59e6d5e79fa88feb
 - [IR matching](https://github.com/brummer10/ToneShiftEQ/blob/2c9798ded641988d59e6d5e79fa88feb2d9ff13c/EQ12/IRMatch/IRtoEQ.h): analytic IR-to-EQ machinery, not an NN runtime.
 - [Makefile](https://github.com/brummer10/ToneShiftEQ/blob/2c9798ded641988d59e6d5e79fa88feb2d9ff13c/EQ12/Makefile): native CLAP/LV2/VST3 sources, AudioFFT, libxputty, sndfile and CPU threading; no neural provider linkage.
 
-Components distinguish `eq-dsp` from `ir-match-analysis` (both conventional DSP). No neural/GPU backend records are appropriate. Existing `toneshifteq` packaging and earlier verification remain in the catalog unchanged; this assessment does not rerun or transfer those checks to an acceleration backend. All campaign stages were unrun. Copyright notices preserved. Next: retain CPU baseline and perform host/audio acceptance under separate authorization.
+Components distinguish `eq-dsp` from `ir-match-analysis` (both
+conventional DSP). No neural/GPU backend is involved. The native
+`toneshifteq` recipe and distinct experimental EQ 2 selection are described
+in [ToneShift EQ](../toneshifteq.md). An ordinary package build or artifact
+check does not establish accelerator execution.

@@ -1,0 +1,1575 @@
+diff --git a/plugins/magneto/CMakeLists.txt b/plugins/magneto/CMakeLists.txt
+index aa7caa0..aa224f7 100644
+--- a/plugins/magneto/CMakeLists.txt
++++ b/plugins/magneto/CMakeLists.txt
+@@ -23,6 +23,7 @@ if(DOWNSPOUT_ENABLE_DPF AND DOWNSPOUT_DPF_DIR)
+             src/dpf/MagnetoUI.cpp
+     )
+     target_link_libraries(magneto-dsp PUBLIC downspout_magneto_core)
++    target_compile_definitions(magneto-vst3 PRIVATE DOWNSPOUT_MAGNETO_VST3_STATE)
+     target_link_libraries(magneto-ui PUBLIC downspout-project-options)
+     target_include_directories(magneto PUBLIC
+         "${CMAKE_CURRENT_SOURCE_DIR}/include"
+diff --git a/plugins/magneto/README.md b/plugins/magneto/README.md
+index 0c9b199..41bc7bb 100644
+--- a/plugins/magneto/README.md
++++ b/plugins/magneto/README.md
+@@ -18,8 +18,10 @@ paper is underspecified are in [docs/design.md](docs/design.md).
+
+ ## Using it
+
+-Magneto is an instrument: no audio input, stereo output, and it makes sound as
+-soon as it is loaded — an engine idling at 850 rpm.
++Magneto is a stereo instrument with no audio input. **Note Gate** is **On**
++by default: hold a MIDI note to hear the engine. The last release fades to
++silence in 8 ms. Select **Off** for a continuous engine, including audible
++idle and CC-only use. Complete pre-gate saves recall that continuous mode.
+
+ **Speed and load.** RPM and Throttle are ordinary automatable parameters. Set
+ **Speed source** to *Host Sync* to lock the engine cycle to host tempo instead,
+@@ -30,16 +32,18 @@ engine reaches a new speed.
+ **Playing it.** A MIDI note sets crankshaft speed rather than gating a voice.
+ The note is transposed down two octaves first, so the usable range sits
+ comfortably on the keyboard: C1 idles near 980 rpm, C2 cruises at about 1960,
+-and C4 hits the 9000 rpm limit. With four cylinders the firing rate lands on the
++and C4 runs near 7849 rpm. With four cylinders the firing rate lands on the
+ pitch actually played, because firing rate = cylinders x engine cycle rate, so
+ it can be played as a very rough bass instrument. Note velocity sets Throttle on
+ the same scale as CC 1, so a soft note idles at that speed and a hard one is
+-under full load. Note-off is ignored — the engine holds the last speed and load
+-it was given and Inertia does the rest. Notes still set Throttle while **Speed
+-source** is *Host Sync*, but not RPM, which Sync owns.
++under full load. The engine holds the last speed and load even when inaudible.
++Releasing a note does not retune to an earlier key. In *Host Sync*, velocity
++still sets Throttle; the note's RPM is stored for a return to *Manual*.
+
+ **MIDI control.** Notes and controllers are both gated by **MIDI in**
+-(off, a single channel, or all).
++(Off, a single channel, or All). Changing the filter clears held notes. With
++MIDI In Off, Note Gate On is silent; Note Gate Off still runs continuously.
++CCs never open the gate. The tachometer and lamp follow the running engine.
+
+ | CC | Control |
+ |----|---------|
+@@ -99,8 +103,4 @@ audibly changes the engine.
+
+ ## Status
+
+-Core DSP, deterministic tests, the VST3 target and the catalogue screenshot are
+-complete. Host validation in REAPER is pending; the panel has been reviewed
+-against the repository's UI screenshot criteria and revised twice (a clipped
+-Drive row, a firing diagram that never rendered, and two captions running off
+-their panels).
++Host validation and a new panel screenshot with Note Gate are pending.
+diff --git a/plugins/magneto/docs/design.md b/plugins/magneto/docs/design.md
+index 8765526..bb2ed92 100644
+--- a/plugins/magneto/docs/design.md
++++ b/plugins/magneto/docs/design.md
+@@ -22,6 +22,8 @@ leaves open and the choices made here, so behaviour stays traceable.
+ include/magneto_core_types.hpp     Parameters, EngineState, TransportSnapshot
+ include/magneto_params.hpp         ParamSpec table, enum tables, CC map (shared DSP/UI)
+ include/magneto_engine.hpp         clampParameters / activate / processBlock
++include/magneto_fields.hpp         writable fields by parameter ID
++include/magneto_note_gate.hpp      held keys, event spans and stereo gate
+ include/magneto_serialization.hpp  version=1 key=value text state
+ include/modules/DelayLine.hpp      power-of-two ring, linear and Hermite reads
+ include/modules/Waveguide.hpp      bidirectional pair, two-phase read/scatter/write
+@@ -108,9 +110,8 @@ reaches the tailpipe only after the manifold junction, pipe, muffler and outlet.
+ `kIntakeMakeup`, `kBlockMakeup` and `kExhaustMakeup` put them on comparable
+ footing. These are measured, not derived.
+
+-**MIDI notes.** A plugin-level addition, and a deliberate departure from how a
+-synth normally behaves: a note sets crankshaft speed instead of starting a
+-voice, and note-off is ignored. The note is transposed by
++**MIDI notes.** Notes control a single running engine, not independent
++voices. The note is transposed by
+ `kNoteTransposeSemitones = -24` before being read as a frequency and converted
+ with `rpm = 120 x hz`. Two octaves is not arbitrary — with four cylinders the
+ firing rate then equals the pitch played, since firing = cylinders x cycle rate,
+@@ -118,6 +119,24 @@ and the 400-9000 rpm range maps onto roughly C0 to D#4. Velocity sets Throttle
+ on exactly the scale CC 1 uses, so the two controls cannot disagree about what a
+ given value means.
+
++**Note Gate.** On by default. Each accepted channel/key has a press count;
++note-off or zero-velocity note-on releases one. CC 120 and 123–127 release
++that channel. No sustain latch. Filter/mode changes, state recall, reactivation,
++stop and observed timeline jumps clear holds. Live playing works while stopped.
++The gate follows delivered MIDI offsets, with a 3 ms attack and 8 ms release
++on the final stereo outputs. The model and meters run even at zero gain.
++A full 512-event DPF buffer could mean lost releases, so it clears holds and
++requires a new attack in a subsequent unsaturated block. Off keeps the old
++block-start controls and continuous sound. Parameter automation still uses
++DPF block timing, not the MIDI sample offsets.
++
++**Recall.** `note_gate` is appended at ID 29 after the status outputs. Both
++modes are explicit on save. Only the complete original version=1 writer image
++without this field implies continuous mode; empty and partial states default
++to On. The Magneto VST3 reader mirrors the restored gate into both caches
++before ordinary outer parameter replay. Never save held keys or ramps. Older
++readers do not understand the new field; keep separate session backups.
++
+ **Controller numbers.** CC 1-4 drive Throttle, RPM, Silencing and Growl because
+ those are the CC numbers Drift's four lanes emit by default
+ (`plugins/drift/include/drift_core.hpp`), so the pair works with no
+diff --git a/plugins/magneto/include/magneto_core_types.hpp b/plugins/magneto/include/magneto_core_types.hpp
+index 718df9d..88fbf80 100644
+--- a/plugins/magneto/include/magneto_core_types.hpp
++++ b/plugins/magneto/include/magneto_core_types.hpp
+@@ -80,7 +80,7 @@ struct InputMidiEvent {
+
+ // ── Parameters ─────────────────────────────────────────────────────────────
+ //
+-// Field order matches ParamId in magneto_params.hpp. Defaults here and in
++// Field order skips the read-only meters. Defaults here and in
+ // kParameterSpecs must agree; magneto_core_tests.cpp asserts that.
+
+ struct Parameters {
+@@ -116,6 +116,7 @@ struct Parameters {
+     float listen = 0.0f;  // index into kListenTable
+     float width = 0.60f;
+     float level = 0.75f;
++    float noteGate = 1.0f;  // 0 = continuous, 1 = require a held note
+ };
+
+ // ── Engine state ───────────────────────────────────────────────────────────
+diff --git a/plugins/magneto/include/magneto_fields.hpp b/plugins/magneto/include/magneto_fields.hpp
+new file mode 100644
+index 0000000..6423229
+--- /dev/null
++++ b/plugins/magneto/include/magneto_fields.hpp
+@@ -0,0 +1,54 @@
++#pragma once
++
++#include "magneto_core_types.hpp"
++#include "magneto_params.hpp"
++
++namespace downspout::magneto {
++
++// One field map for the wrapper and state codec, indexed by actual ParamId.
++using FieldPointer = float Parameters::*;
++inline constexpr std::array<FieldPointer, kParameterCount> kFields = {{
++    &Parameters::cylinders,
++    &Parameters::displacement,
++    &Parameters::compression,
++    &Parameters::ignition,
++    &Parameters::asymmetry,
++    &Parameters::blockGain,
++    &Parameters::intakeLen,
++    &Parameters::intakeGain,
++    &Parameters::turbulence,
++    &Parameters::extractorLen,
++    &Parameters::pipeLen,
++    &Parameters::mufflerLen,
++    &Parameters::mufflerAction,
++    &Parameters::outletLen,
++    &Parameters::outletGain,
++    &Parameters::backfire,
++    &Parameters::rpm,
++    &Parameters::throttle,
++    &Parameters::rpmSource,
++    &Parameters::syncRatio,
++    &Parameters::idleRpm,
++    &Parameters::inertia,
++    &Parameters::seed,
++    &Parameters::midiCh,
++    &Parameters::listen,
++    &Parameters::width,
++    &Parameters::level,
++    nullptr,  // outRpm
++    nullptr,  // outBackfire
++    &Parameters::noteGate,
++}};
++
++static_assert([] {
++    std::size_t inputs = 0;
++    for (std::size_t i = 0; i < kFields.size(); ++i)
++    {
++        if ((kFields[i] == nullptr) != kParameterSpecs[i].output)
++            return false;
++        inputs += kFields[i] != nullptr;
++    }
++    return inputs == kInputParameterCount;
++}());
++
++}  // namespace downspout::magneto
+diff --git a/plugins/magneto/include/magneto_note_gate.hpp b/plugins/magneto/include/magneto_note_gate.hpp
+new file mode 100644
+index 0000000..433d5a0
+--- /dev/null
++++ b/plugins/magneto/include/magneto_note_gate.hpp
+@@ -0,0 +1,226 @@
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <cmath>
++#include <cstdint>
++#include <numeric>
++
++namespace downspout::magneto {
++
++// Transient state only. The engine, including its control clock, never stops.
++class NoteGate {
++public:
++    static constexpr std::uint32_t kCapacity = 512; // pinned DPF kMaxMidiEvents
++
++    void activate(double rate) noexcept
++    {
++        clear();
++        cold_ = true;
++        playing_ = moving_ = frozen_ = false;
++        attack_ = samples(rate, 3);
++        release_ = samples(rate, 8);
++    }
++
++    // Called before frame-zero MIDI. A repeated automation value is not a reset.
++    void beginBlock(bool enabled, bool reset, bool playing, std::uint64_t position,
++                    std::uint32_t frames) noexcept
++    {
++        if (cold_)
++        {
++            cold_ = false;
++            gain_ = target_ = enabled ? 0.0f : 1.0f;
++            elapsed_ = length_ = 0;
++        }
++        if (reset || enabled != enabled_)
++            clear();
++        enabled_ = enabled;
++
++        // Stopped live playing is valid. Distinguish a frozen/missing clock
++        // from repeated seeks, and rebase on the first moving block after it.
++        if (playing_ && !playing)
++            clear();
++        if (playing_ && playing)
++        {
++            const auto delta = position - position_;
++            if (delta == 0)
++            {
++                if (moving_)
++                    clear();
++                frozen_ = true;
++                moving_ = false;
++            }
++            else
++            {
++                if (!frozen_ && (delta > previousFrames_ + 1 || delta + 1 < previousFrames_))
++                    clear();
++                frozen_ = false;
++                moving_ = true;
++            }
++        }
++        else
++            moving_ = frozen_ = false;
++        playing_ = enabled && playing;
++        position_ = position;
++        previousFrames_ = frames;
++    }
++
++    // Gated mode only. Event supplies frame, size and inline data. Render
++    // half-open spans; all messages at a boundary precede its first sample.
++    template<class Event, class Render, class Control>
++    void processMidi(const Event* events, std::uint32_t count, std::uint32_t frames,
++                     int filter, Render render, Control control) noexcept
++    {
++        if (!events || filter == 0)
++            count = 0;
++        // A full DPF list may have dropped releases. Preserve controls but
++        // require a new attack in a later, unsaturated block.
++        const bool saturated = count >= kCapacity;
++        if (saturated)
++        {
++            clear();
++            count = kCapacity;
++        }
++        const auto* order = orderedIndices(events, count);
++        std::uint32_t cursor = 0;
++        for (std::uint32_t i = 0; i < count; ++i)
++        {
++            const auto& e = events[order ? order[i] : i];
++            if (e.size != 3 || e.data[1] >= 128 || e.data[2] >= 128)
++                continue;
++            const auto kind = e.data[0] & 0xf0;
++            const auto channel = e.data[0] & 0x0f;
++            if ((kind != 0x80 && kind != 0x90 && kind != 0xb0) || (filter != 17 && filter != channel + 1))
++                continue;
++
++            const auto key = e.data[1];
++            const auto value = e.data[2];
++            const auto edge = std::min(e.frame, frames);
++            if (cursor < edge)
++                render(cursor, edge - cursor);
++            cursor = edge;
++
++            // Late releases/panic still count at the boundary; never start
++            // a note or write a control outside the supplied block.
++            if (kind == 0xb0)
++            {
++                if (key == 120 || key >= 123)
++                    clearChannel(channel);
++                else if (edge < frames)
++                    control(kind, key, value);
++                continue;
++            }
++            auto& depth = depths_[channel][key];
++            if (kind == 0x80 || value == 0)
++            {
++                if (depth && --depth == 0)
++                    --held_;
++            }
++            else if (edge < frames)
++            {
++                if (depth == UINT16_MAX)
++                {
++                    clearChannel(channel);
++                    continue;
++                }
++                if (!saturated && depth++ == 0)
++                    ++held_;
++                control(kind, key, value);
++            }
++        }
++        if (cursor < frames)
++            render(cursor, frames - cursor);
++    }
++
++    // After clipping, level and finite checks, with one envelope for both
++    // channels. Bypass at unity, including the entire settled continuous path.
++    void apply(float* left, float* right, std::uint32_t frames) noexcept
++    {
++        const float next = !enabled_ || held_ ? 1.0f : 0.0f;
++        if (next != target_)
++        {
++            start_ = gain_;
++            target_ = next;
++            length_ = next ? attack_ : release_;
++            elapsed_ = 0;
++        }
++        std::uint32_t i = 0;
++        for (; i < frames && elapsed_ < length_; ++i)
++        {
++            const double t = static_cast<double>(++elapsed_) / length_;
++            gain_ = elapsed_ == length_ ? target_
++                : static_cast<float>(start_ + (target_ - start_) * (t * t * (3.0 - 2.0 * t)));
++            if (gain_ == 0.0f)
++                left[i] = right[i] = 0.0f;
++            else
++            {
++                left[i] *= gain_;
++                right[i] *= gain_;
++            }
++        }
++        if (gain_ == 0.0f && i < frames)
++        {
++            std::fill_n(left + i, frames - i, 0.0f);
++            std::fill_n(right + i, frames - i, 0.0f);
++        }
++    }
++
++private:
++    static std::uint32_t samples(double rate, int ms) noexcept
++    {
++        return static_cast<std::uint32_t>(std::clamp(std::ceil(rate * ms / 1000.0), 1.0, double(UINT32_MAX)));
++    }
++
++    void clear() noexcept
++    {
++        depths_ = {};
++        held_ = 0;
++    }
++
++    void clearChannel(int channel) noexcept
++    {
++        for (auto& depth : depths_[channel])
++        {
++            held_ -= depth != 0;
++            depth = 0;
++        }
++    }
++
++    // Merging VST3 CC queues with notes can deliver nonmonotonic offsets.
++    // Usually already sorted. Otherwise stable bottom-up merge, no heap.
++    template<class Event>
++    const std::uint16_t* orderedIndices(const Event* events, std::uint32_t n) noexcept
++    {
++        if (n < 2 || std::is_sorted(events, events + n, [](const Event& a, const Event& b) {
++                return a.frame < b.frame;
++            }))
++            return nullptr;
++        auto* src = order_.data();
++        auto* dst = scratch_.data();
++        std::iota(src, src + n, 0);
++        for (std::uint32_t width = 1; width < n; width *= 2)
++        {
++            for (std::uint32_t i = 0; i < n; i += 2 * width)
++            {
++                auto* mid = src + std::min(n, i + width);
++                auto* end = src + std::min(n, i + 2 * width);
++                std::merge(src + i, mid, mid, end, dst + i, [events](auto a, auto b) {
++                    return events[a].frame < events[b].frame;
++                });
++            }
++            std::swap(src, dst);
++        }
++        return src;
++    }
++
++    std::array<std::uint16_t, kCapacity> order_ {}, scratch_ {};
++    std::array<std::array<std::uint16_t, 128>, 16> depths_ {};
++    std::uint32_t held_ = 0; // occupied channel/pitch pairs, not total presses
++    bool cold_ = true, enabled_ = true;
++    bool playing_ = false, moving_ = false, frozen_ = false;
++    std::uint64_t position_ = 0, previousFrames_ = 0;
++    std::uint32_t attack_ = 1, release_ = 1, elapsed_ = 0, length_ = 0;
++    float start_ = 0.0f, gain_ = 0.0f, target_ = 0.0f;
++};
++
++}  // namespace downspout::magneto
+diff --git a/plugins/magneto/include/magneto_params.hpp b/plugins/magneto/include/magneto_params.hpp
+index de24a1d..0d514e0 100644
+--- a/plugins/magneto/include/magneto_params.hpp
++++ b/plugins/magneto/include/magneto_params.hpp
+@@ -10,8 +10,8 @@ namespace downspout::magneto {
+
+ // ── Parameters ─────────────────────────────────────────────────────────────
+ //
+-// 27 host-writable parameters followed by 2 read-only status parameters the UI
+-// uses to show the processor's live state (smoothed RPM and the backfire lamp).
++// Host IDs are append-only. The two read-only status parameters (smoothed
++// RPM and backfire lamp) stay at 27 and 28, BEFORE the Note Gate input.
+ //
+ // Parameters 0–17 come from the SIVE'15 engine model (Baldan et al.); 18–26 are
+ // plugin-level additions for host integration. See docs/design.md.
+@@ -52,10 +52,11 @@ enum class ParamId : std::uint32_t {
+     // Read-only status
+     outRpm,
+     outBackfire,
++    noteGate = 29,
+ };
+
+-inline constexpr std::size_t kParameterCount = 29;
+-inline constexpr std::size_t kInputParameterCount = 27;
++inline constexpr std::size_t kParameterCount = 30;
++inline constexpr std::size_t kInputParameterCount = 28;  // count, not an ID limit
+
+ struct ParamSpec {
+     const char* symbol;
+@@ -103,10 +104,19 @@ inline constexpr std::array<ParamSpec, kParameterCount> kParameterSpecs = {{
+
+     {"out_rpm", "Engine RPM", "rpm", 0.0f, 9000.0f, 0.0f, false, true},
+     {"out_backfire", "Backfire Lamp", "", 0.0f, 1.0f, 0.0f, false, true},
++    {"note_gate", "Note Gate", "", 0.0f, 1.0f, 1.0f, true, false},
+ }};
+
+ // ── Enumerated value tables ────────────────────────────────────────────────
+
++inline constexpr std::array<const char*, 2> kNoteGateNames = {{"Off", "On"}};
++
++// Same midpoint as DPF's Boolean conversion. Invalid input uses the safe default.
++[[nodiscard]] inline float noteGateValue(float value) noexcept
++{
++    return !std::isfinite(value) || value > 0.5f ? 1.0f : 0.0f;
++}
++
+ inline constexpr std::array<const char*, 2> kRpmSourceNames = {{
+     "Manual",
+     "Host Sync",
+diff --git a/plugins/magneto/include/magneto_serialization.hpp b/plugins/magneto/include/magneto_serialization.hpp
+index 303ac8d..28708fb 100644
+--- a/plugins/magneto/include/magneto_serialization.hpp
++++ b/plugins/magneto/include/magneto_serialization.hpp
+@@ -8,7 +8,9 @@
+ namespace downspout::magneto {
+
+ // Stable textual state: "version=1\n" followed by one key=value line per
+-// host-writable parameter, keyed by the symbols in magneto_params.hpp.
++// host-writable parameter, keyed by the symbols in magneto_params.hpp. Both
++// new modes are explicit. Only the complete pre-gate writer image implies Off;
++// empty and partial states retain the On default. Held keys are never saved.
+ [[nodiscard]] std::string serializeParameters(const Parameters& params);
+
+ // Strict parse. Any malformed line or unknown key rejects the whole document;
+diff --git a/plugins/magneto/profile.ttl b/plugins/magneto/profile.ttl
+index cb52eef..8b37104 100644
+--- a/plugins/magneto/profile.ttl
++++ b/plugins/magneto/profile.ttl
+@@ -15,7 +15,7 @@ dsp:magneto a trn:PluginProfile ;
+     trn:accepts trn:Midi ;
+     trn:produces trn:Audio ;
+     trn:requires trn:HostTransport ;
+-    trn:caution "Notes set engine speed rather than gating voices, and note-off is ignored. Low Silencing with high Throttle is loud and bass-heavy." ;
++    trn:caution "Hold a MIDI note for sound by default. With Note Gate Off the engine runs continuously. Low Silencing with high Throttle is loud and bass-heavy." ;
+     trn:recommendedAfter dsp:drift ;
+     trn:parameter [ rdfs:label "Cylinders" ; trn:symbol "cylinders" ; trn:range "1-12" ;
+                     rdfs:comment "Number of cylinders; firing rate is cylinders x engine cycle rate." ] ;
+@@ -71,4 +71,6 @@ dsp:magneto a trn:PluginProfile ;
+                     rdfs:comment "Stereo spread of the three sources." ] ;
+     trn:parameter [ rdfs:label "Level" ; trn:symbol "level" ; trn:range "0-100" ;
+                     rdfs:comment "Output level." ] ;
++    trn:parameter [ rdfs:label "Note Gate" ; trn:symbol "note_gate" ; trn:range "Off, On" ;
++                    rdfs:comment "On (default): require held notes for sound. Off: continuous engine. Last RPM and throttle persist in both modes." ] ;
+     pu:supportedPlatform pu:Windows, pu:MacOS, pu:Linux .
+diff --git a/plugins/magneto/src/dpf/MagnetoPlugin.cpp b/plugins/magneto/src/dpf/MagnetoPlugin.cpp
+index 5c335c6..c8b44f3 100644
+--- a/plugins/magneto/src/dpf/MagnetoPlugin.cpp
++++ b/plugins/magneto/src/dpf/MagnetoPlugin.cpp
+@@ -1,10 +1,11 @@
+ #include "DistrhoPlugin.hpp"
+
+ #include "magneto_engine.hpp"
+-#include "magneto_params.hpp"
++#include "magneto_fields.hpp"
++#include "magneto_note_gate.hpp"
+ #include "magneto_serialization.hpp"
+
+-#include <array>
++#include <atomic>
+ #include <cstring>
+ #include <string>
+
+@@ -25,38 +26,7 @@ enum StateIndex : uint32_t {
+     kStateCount
+ };
+
+-// Address of each host-writable field, in ParamId order.
+-using FieldPointer = float CoreParameters::*;
+-
+-constexpr std::array<FieldPointer, core::kInputParameterCount> kFields = {{
+-    &CoreParameters::cylinders,
+-    &CoreParameters::displacement,
+-    &CoreParameters::compression,
+-    &CoreParameters::ignition,
+-    &CoreParameters::asymmetry,
+-    &CoreParameters::blockGain,
+-    &CoreParameters::intakeLen,
+-    &CoreParameters::intakeGain,
+-    &CoreParameters::turbulence,
+-    &CoreParameters::extractorLen,
+-    &CoreParameters::pipeLen,
+-    &CoreParameters::mufflerLen,
+-    &CoreParameters::mufflerAction,
+-    &CoreParameters::outletLen,
+-    &CoreParameters::outletGain,
+-    &CoreParameters::backfire,
+-    &CoreParameters::rpm,
+-    &CoreParameters::throttle,
+-    &CoreParameters::rpmSource,
+-    &CoreParameters::syncRatio,
+-    &CoreParameters::idleRpm,
+-    &CoreParameters::inertia,
+-    &CoreParameters::seed,
+-    &CoreParameters::midiCh,
+-    &CoreParameters::listen,
+-    &CoreParameters::width,
+-    &CoreParameters::level,
+-}};
++static_assert(std::atomic<bool>::is_always_lock_free);
+
+ }  // namespace
+
+@@ -66,7 +36,7 @@ public:
+         : Plugin(static_cast<uint32_t>(core::kParameterCount), 0, kStateCount)
+     {
+         parameters_ = core::clampParameters(parameters_);
+-        core::activate(engineState_, getSampleRate());
++        prepareEngine(getSampleRate());
+     }
+
+ protected:
+@@ -129,6 +99,20 @@ protected:
+             parameter.hints = kParameterIsInteger;
+             break;
+
++        case core::ParamId::noteGate:
++        {
++            static ParameterEnumerationValue values[] = {
++                {0.0f, core::kNoteGateNames[0]},
++                {1.0f, core::kNoteGateNames[1]},
++            };
++            parameter.hints |= kParameterIsBoolean;
++            parameter.enumValues.count = 2;
++            parameter.enumValues.restrictedMode = true;
++            parameter.enumValues.values = values;
++            parameter.enumValues.deleteLater = false;
++            break;
++        }
++
+         case core::ParamId::rpmSource:
+         {
+             static ParameterEnumerationValue values[] = {
+@@ -213,13 +197,16 @@ protected:
+             return;
+         const std::string text = (value != nullptr) ? value : "";
+         if (const auto loaded = core::deserializeParameters(text))
++        {
+             parameters_ = *loaded;
++            resetKeys_.store(true);
++        }
+     }
+
+     float getParameterValue(const uint32_t index) const override
+     {
+-        if (index < core::kInputParameterCount)
+-            return parameters_.*kFields[index];
++        if (index < core::kFields.size() && core::kFields[index])
++            return parameters_.*core::kFields[index];
+
+         switch (static_cast<core::ParamId>(index))
+         {
+@@ -231,18 +218,19 @@ protected:
+
+     void setParameterValue(const uint32_t index, const float value) override
+     {
+-        if (index >= core::kInputParameterCount)
++        if (index >= core::kFields.size() || !core::kFields[index])
+             return;  // output parameters are read-only
+-        parameters_.*kFields[index] = value;
++        const float gate = parameters_.noteGate;
++        const float channel = parameters_.midiCh;
++        parameters_.*core::kFields[index] = value;
+         parameters_ = core::clampParameters(parameters_);
++        if (parameters_.noteGate != gate || parameters_.midiCh != channel)
++            resetKeys_.store(true);
+     }
+
+-    void activate() override { core::activate(engineState_, getSampleRate()); }
++    void activate() override { prepareEngine(getSampleRate()); }
+
+-    void sampleRateChanged(const double newSampleRate) override
+-    {
+-        core::activate(engineState_, newSampleRate);
+-    }
++    void sampleRateChanged(double rate) override { prepareEngine(rate); }
+
+     void run(const float**,
+              float** outputs,
+@@ -250,11 +238,15 @@ protected:
+              const MidiEvent* midiEvents,
+              const uint32_t midiEventCount) override
+     {
+-        handleMidi(midiEvents, midiEventCount);
++        if (!frames)
++            return;
++        const bool gated = parameters_.noteGate != 0.0f;
++        if (!gated)
++            handleMidi(midiEvents, midiEventCount); // legacy block-start timing
+
++        const TimePosition& pos = getTimePosition();
+         CoreTransport transport;
+         {
+-            const TimePosition& pos = getTimePosition();
+             transport.playing = pos.playing;
+             if (pos.bbt.valid)
+             {
+@@ -268,17 +260,31 @@ protected:
+             }
+         }
+
+-        core::processBlock(engineState_, parameters_, transport, frames, getSampleRate(),
+-                           outputs[0], outputs[1]);
++        gate_.beginBlock(gated, resetKeys_.exchange(false), pos.playing, pos.frame, frames);
++        const double rate = getSampleRate();
++        const auto render = [&](uint32_t start, uint32_t length) {
++            float* left = outputs[0] + start;
++            float* right = outputs[1] + start;
++            core::processBlock(engineState_, parameters_, transport, length, rate, left, right);
++            gate_.apply(left, right, length);
++        };
++        if (!gated)
++            render(0, frames);
++        else
++            gate_.processMidi(midiEvents, midiEventCount, frames, static_cast<int>(parameters_.midiCh),
++                              render, [this](int kind, uint8_t key, uint8_t value) {
++                                  applyControl(kind, key, value);
++                              });
+     }
+
+ private:
+-    // Incoming CC and notes are written through to host parameters so the
+-    // panel, the automation lane and the controller never disagree about the
+-    // value. DPF has no DSP-side path for pushing a parameter change back to
+-    // the host or panel, so the control does not move on screen; the live RPM
+-    // readout comes from the output parameters instead, which is how the panel
+-    // stays honest under MIDI control.
++    void prepareEngine(double rate)
++    {
++        core::activate(engineState_, rate);
++        gate_.activate(engineState_.sampleRate);
++    }
++
++    // Continuous mode retains the old event order and block-start writes.
+     void handleMidi(const MidiEvent* const events, const uint32_t count)
+     {
+         const int channelSetting = static_cast<int>(parameters_.midiCh + 0.5f);
+@@ -300,33 +306,32 @@ private:
+             if (channelSetting <= 16 && channel != channelSetting)
+                 continue;
+
+-            if (kind == 0xB0)
+-            {
+-                applyController(event.data[1], event.data[2]);
+-            }
+-            else if (event.data[2] != 0)
+-            {
+-                // A note sets the crankshaft speed rather than gating a voice,
+-                // so note-off is deliberately ignored: the engine holds the
+-                // speed and load it was last given. Inertia does the rest.
+-                setParameterValue(static_cast<uint32_t>(core::ParamId::rpm),
+-                                  core::noteToRpm(static_cast<int>(event.data[1])));
+-                setParameterValue(static_cast<uint32_t>(core::ParamId::throttle),
+-                                  core::velocityToThrottle(static_cast<int>(event.data[2])));
+-            }
++            if (kind == 0xB0 || event.data[2] != 0)
++                applyControl(kind, event.data[1], event.data[2]);
+         }
+     }
+
+-    void applyController(const uint8_t controller, const uint8_t value)
++    void applyControl(int kind, uint8_t key, uint8_t value)
+     {
++        if (kind == 0x90)
++        {
++            // Both modes retain the last speed and load, even under Host Sync.
++            setParameterValue(static_cast<uint32_t>(core::ParamId::rpm), core::noteToRpm(key));
++            setParameterValue(static_cast<uint32_t>(core::ParamId::throttle), core::velocityToThrottle(value));
++            return;
++        }
+         core::ParamId target = core::ParamId::throttle;
+-        if (!core::controllerTarget(controller, target))
++        if (!core::controllerTarget(key, target))
+             return;
+         setParameterValue(static_cast<uint32_t>(target), core::controllerToParameter(target, value));
+     }
+
+     CoreParameters parameters_;
+     CoreState engineState_;
++    core::NoteGate gate_;
++    // Only the audio owner mutates held keys. As before, the host must
++    // serialize wholesale Parameters replacement against processing.
++    std::atomic<bool> resetKeys_ {false};
+
+     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MagnetoPlugin)
+ };
+diff --git a/plugins/magneto/src/dpf/MagnetoUI.cpp b/plugins/magneto/src/dpf/MagnetoUI.cpp
+index 725ce0c..912cd61 100644
+--- a/plugins/magneto/src/dpf/MagnetoUI.cpp
++++ b/plugins/magneto/src/dpf/MagnetoUI.cpp
+@@ -18,6 +18,7 @@ namespace {
+
+ using downspout::magneto::kListenNames;
+ using downspout::magneto::kMidiChannelNames;
++using downspout::magneto::kNoteGateNames;
+ using downspout::magneto::kParameterCount;
+ using downspout::magneto::kParameterSpecs;
+ using downspout::magneto::kRpmSourceNames;
+@@ -142,7 +143,7 @@ protected:
+     {
+         if (index < values_.size())
+         {
+-            values_[index] = value;
++            values_[index] = index == idx(ParamId::noteGate) ? downspout::magneto::noteGateValue(value) : value;
+             repaint();
+         }
+     }
+@@ -281,7 +282,11 @@ private:
+             wrapped += span;
+         if (wrapped > spec.maximum)
+             wrapped -= span;
++        if (parameter == idx(ParamId::noteGate))
++            editParameter(parameter, true);
+         commit(parameter, wrapped);
++        if (parameter == idx(ParamId::noteGate))
++            editParameter(parameter, false);
+     }
+
+     void setFromMouse(const Slider& slider, const float mouseX)
+@@ -488,8 +493,9 @@ private:
+         drawSlider(ParamId::idleRpm, "Idle rpm (stopped)", {colB, top + 2.0f * rowH, columnW, rowH},
+                    kDriveAccent, syncing());
+
+-        drawStepper(ParamId::midiCh, "MIDI in channel", {colC, top, columnW, rowH},
+-                    kMidiChannelNames.data());
++        const float half = (columnW - 10.0f) * 0.5f;
++        drawStepper(ParamId::midiCh, "MIDI In", {colC, top, half, rowH}, kMidiChannelNames.data());
++        drawStepper(ParamId::noteGate, "Note Gate", {colC + half + 10.0f, top, half, rowH}, kNoteGateNames.data());
+         drawSlider(ParamId::seed, "Seed (backfire, turbulence)", {colC, top + rowH, columnW, rowH}, kDriveAccent);
+
+         const auto& t = theme();
+@@ -503,8 +509,10 @@ private:
+
+         // The controller map is fixed, so spell it out rather than making the
+         // user find it in the manual.
+-        text(colC, top + 2.0f * rowH - 4.0f, "Notes set RPM, two octaves down;", nullptr);
+-        text(colC, top + 2.0f * rowH + 9.0f, "velocity sets throttle.", nullptr);
++        text(colC, top + 2.0f * rowH - 4.0f, "Notes: RPM -24 st; velocity: throttle", nullptr);
++        text(colC, top + 2.0f * rowH + 9.0f,
++             !intValue(ParamId::noteGate) ? "Gate Off: continuous"
++             : !intValue(ParamId::midiCh) ? "Gate On: MIDI In is Off" : "Gate On: hold notes", nullptr);
+         text(colC, top + 2.0f * rowH + 22.0f, "CC 1 throttle  2 rpm  3 silencing  4 growl", nullptr);
+         text(colC, top + 2.0f * rowH + 35.0f, "5 pipe  6 turbulence  7 output  11 throttle", nullptr);
+     }
+diff --git a/plugins/magneto/src/magneto_engine.cpp b/plugins/magneto/src/magneto_engine.cpp
+index 6906d35..5fedea8 100644
+--- a/plugins/magneto/src/magneto_engine.cpp
++++ b/plugins/magneto/src/magneto_engine.cpp
+@@ -233,6 +233,7 @@ Parameters clampParameters(const Parameters& raw)
+     p.listen = clampToSpec(ParamId::listen, p.listen);
+     p.width = clampToSpec(ParamId::width, p.width);
+     p.level = clampToSpec(ParamId::level, p.level);
++    p.noteGate = noteGateValue(p.noteGate);
+
+     return p;
+ }
+diff --git a/plugins/magneto/src/magneto_serialization.cpp b/plugins/magneto/src/magneto_serialization.cpp
+index 4daa4e9..42d5142 100644
+--- a/plugins/magneto/src/magneto_serialization.cpp
++++ b/plugins/magneto/src/magneto_serialization.cpp
+@@ -1,9 +1,8 @@
+ #include "magneto_serialization.hpp"
+
+ #include "magneto_engine.hpp"
+-#include "magneto_params.hpp"
++#include "magneto_fields.hpp"
+
+-#include <array>
+ #include <cstddef>
+ #include <cstdlib>
+ #include <string_view>
+@@ -11,39 +10,7 @@
+ namespace downspout::magneto {
+ namespace {
+
+-// Address of each host-writable field, in ParamId order, so serialization and
+-// parsing both stay in step with kParameterSpecs.
+-using FieldPointer = float Parameters::*;
+-
+-constexpr std::array<FieldPointer, kInputParameterCount> kFields = {{
+-    &Parameters::cylinders,
+-    &Parameters::displacement,
+-    &Parameters::compression,
+-    &Parameters::ignition,
+-    &Parameters::asymmetry,
+-    &Parameters::blockGain,
+-    &Parameters::intakeLen,
+-    &Parameters::intakeGain,
+-    &Parameters::turbulence,
+-    &Parameters::extractorLen,
+-    &Parameters::pipeLen,
+-    &Parameters::mufflerLen,
+-    &Parameters::mufflerAction,
+-    &Parameters::outletLen,
+-    &Parameters::outletGain,
+-    &Parameters::backfire,
+-    &Parameters::rpm,
+-    &Parameters::throttle,
+-    &Parameters::rpmSource,
+-    &Parameters::syncRatio,
+-    &Parameters::idleRpm,
+-    &Parameters::inertia,
+-    &Parameters::seed,
+-    &Parameters::midiCh,
+-    &Parameters::listen,
+-    &Parameters::width,
+-    &Parameters::level,
+-}};
++constexpr auto kGate = static_cast<std::size_t>(ParamId::noteGate);
+
+ [[nodiscard]] bool parseFloat(const std::string_view text, float& out)
+ {
+@@ -58,13 +25,13 @@ constexpr std::array<FieldPointer, kInputParameterCount> kFields = {{
+     return true;
+ }
+
+-}  // namespace
+-
+-std::string serializeParameters(const Parameters& params)
++std::string legacyImage(const Parameters& params)
+ {
+     std::string text = "version=" + std::to_string(kStateVersion) + "\n";
+-    for (std::size_t i = 0; i < kInputParameterCount; ++i)
++    for (std::size_t i = 0; i < kGate; ++i)
+     {
++        if (!kFields[i])
++            continue;
+         text += kParameterSpecs[i].symbol;
+         text += '=';
+         text += std::to_string(params.*kFields[i]);
+@@ -73,9 +40,20 @@ std::string serializeParameters(const Parameters& params)
+     return text;
+ }
+
++}  // namespace
++
++std::string serializeParameters(const Parameters& params)
++{
++    std::string text = legacyImage(params);
++    text += kParameterSpecs[kGate].symbol;
++    text += noteGateValue(params.noteGate) ? "=1\n" : "=0\n";
++    return text;
++}
++
+ std::optional<Parameters> deserializeParameters(const std::string& text)
+ {
+     Parameters params;
++    bool sawGate = false;
+
+     std::size_t start = 0;
+     while (start <= text.size())
+@@ -103,13 +81,19 @@ std::optional<Parameters> deserializeParameters(const std::string& text)
+             continue;
+
+         bool matched = false;
+-        for (std::size_t i = 0; i < kInputParameterCount; ++i)
++        for (std::size_t i = 0; i < kFields.size(); ++i)
+         {
+-            if (key != kParameterSpecs[i].symbol)
++            if (!kFields[i] || key != kParameterSpecs[i].symbol)
+                 continue;
+             float parsed = 0.0f;
+             if (!parseFloat(value, parsed))
+                 return std::nullopt;
++            if (i == kGate)
++            {
++                if (sawGate || (parsed != 0.0f && parsed != 1.0f))
++                    return std::nullopt;
++                sawGate = true;
++            }
+             params.*kFields[i] = parsed;
+             matched = true;
+             break;
+@@ -122,7 +106,11 @@ std::optional<Parameters> deserializeParameters(const std::string& text)
+             break;
+     }
+
+-    return clampParameters(params);
++    params = clampParameters(params);
++    // Absence alone is not evidence of an old save: DPF's default is empty.
++    if (!sawGate && text == legacyImage(params))
++        params.noteGate = 0.0f;
++    return params;
+ }
+
+ }  // namespace downspout::magneto
+diff --git a/plugins/magneto/tests/magneto_core_tests.cpp b/plugins/magneto/tests/magneto_core_tests.cpp
+index 20f68f8..2c40a10 100644
+--- a/plugins/magneto/tests/magneto_core_tests.cpp
++++ b/plugins/magneto/tests/magneto_core_tests.cpp
+@@ -5,7 +5,8 @@
+ #endif
+
+ #include "magneto_engine.hpp"
+-#include "magneto_params.hpp"
++#include "magneto_fields.hpp"
++#include "magneto_note_gate.hpp"
+ #include "magneto_serialization.hpp"
+
+ #include <algorithm>
+@@ -128,6 +129,14 @@ void testSpecDefaultsMatchParameters()
+     assert(std::fabs(p.level - kParameterSpecs[26].defaultValue) < 1.0e-6f);
+     assert(kParameterSpecs[27].output);
+     assert(kParameterSpecs[28].output);
++    static_assert(static_cast<int>(ParamId::outRpm) == 27 && static_cast<int>(ParamId::outBackfire) == 28);
++    static_assert(static_cast<int>(ParamId::noteGate) == 29 && kParameterCount == 30 && kInputParameterCount == 28);
++    for (std::size_t i = 0; i < kFields.size(); ++i)
++        if (kFields[i])
++            assert(p.*kFields[i] == kParameterSpecs[i].defaultValue);
++    assert(p.noteGate == 1 && std::strcmp(kParameterSpecs[29].symbol, "note_gate") == 0);
++    assert(kParameterSpecs[29].integer && !kParameterSpecs[29].output);
++    assert(noteGateValue(0.5f) == 0 && noteGateValue(0.501f) == 1 && noteGateValue(NAN) == 1);
+     std::puts("PASS: testSpecDefaultsMatchParameters");
+ }
+
+@@ -280,8 +289,10 @@ void testGrowlChangesOutput()
+ void testOutputFiniteUnderExtremes()
+ {
+     // Every parameter driven to each end of its range against a stressed rest.
+-    for (std::size_t index = 0; index < kInputParameterCount; ++index)
++    for (std::size_t index = 0; index < kFields.size(); ++index)
+     {
++        if (!kFields[index])
++            continue;
+         for (int end = 0; end < 2; ++end)
+         {
+             auto state = makeEngine();
+@@ -295,38 +306,7 @@ void testOutputFiniteUnderExtremes()
+             p.level = 1.0f;
+
+             const ParamSpec& s = kParameterSpecs[index];
+-            const float value = (end == 0) ? s.minimum : s.maximum;
+-            switch (static_cast<ParamId>(index))
+-            {
+-            case ParamId::cylinders: p.cylinders = value; break;
+-            case ParamId::displacement: p.displacement = value; break;
+-            case ParamId::compression: p.compression = value; break;
+-            case ParamId::ignition: p.ignition = value; break;
+-            case ParamId::asymmetry: p.asymmetry = value; break;
+-            case ParamId::blockGain: p.blockGain = value; break;
+-            case ParamId::intakeLen: p.intakeLen = value; break;
+-            case ParamId::intakeGain: p.intakeGain = value; break;
+-            case ParamId::turbulence: p.turbulence = value; break;
+-            case ParamId::extractorLen: p.extractorLen = value; break;
+-            case ParamId::pipeLen: p.pipeLen = value; break;
+-            case ParamId::mufflerLen: p.mufflerLen = value; break;
+-            case ParamId::mufflerAction: p.mufflerAction = value; break;
+-            case ParamId::outletLen: p.outletLen = value; break;
+-            case ParamId::outletGain: p.outletGain = value; break;
+-            case ParamId::backfire: p.backfire = value; break;
+-            case ParamId::rpm: p.rpm = value; break;
+-            case ParamId::throttle: p.throttle = value; break;
+-            case ParamId::rpmSource: p.rpmSource = value; break;
+-            case ParamId::syncRatio: p.syncRatio = value; break;
+-            case ParamId::idleRpm: p.idleRpm = value; break;
+-            case ParamId::inertia: p.inertia = value; break;
+-            case ParamId::seed: p.seed = value; break;
+-            case ParamId::midiCh: p.midiCh = value; break;
+-            case ParamId::listen: p.listen = value; break;
+-            case ParamId::width: p.width = value; break;
+-            case ParamId::level: p.level = value; break;
+-            default: break;
+-            }
++            p.*kFields[index] = (end == 0) ? s.minimum : s.maximum;
+
+             p = clampParameters(p);
+             const TransportSnapshot transport;
+@@ -598,7 +578,22 @@ void testSerializeRoundtrip()
+
+     // Empty state is the default patch; malformed state is rejected outright.
+     const auto empty = deserializeParameters("");
+-    assert(empty.has_value());
++    assert(empty && empty->noteGate == 1);
++    assert(text.ends_with("note_gate=1\n"));
++    const auto legacy = text.substr(0, text.find("note_gate="));
++    p.noteGate = 0;
++    const auto migrated = deserializeParameters(legacy);
++    assert(migrated && std::memcmp(&*migrated, &p, sizeof(p)) == 0);
++    assert(serializeParameters(p) == legacy + "note_gate=0\n");
++    assert(deserializeParameters(serializeParameters(p))->noteGate == 0);
++    assert(deserializeParameters("version=1\nrpm=4800.000000\n")->noteGate == 1);
++    auto future = legacy;
++    future.replace(0, std::string("version=1").size(), "version=2");
++    assert(deserializeParameters(future)->noteGate == 1);
++    assert(!deserializeParameters("out_rpm=1\n"));
++    assert(!deserializeParameters(text + "note_gate=0\n"));
++    for (const auto* bad : {"", "-1", "0.5", "2", "nan", "inf", "abc"})
++        assert(!deserializeParameters(std::string("note_gate=") + bad));
+     assert(!deserializeParameters("version=1\nbogus_key=1\n").has_value());
+     assert(!deserializeParameters("no_equals_sign\n").has_value());
+     assert(!deserializeParameters("version=1\nrpm=abc\n").has_value());
+@@ -611,6 +606,122 @@ void testSerializeRoundtrip()
+     std::puts("PASS: testSerializeRoundtrip");
+ }
+
++struct TestMidi {
++    std::uint32_t frame;
++    std::uint8_t data[3];
++    unsigned size = 3;
++};
++
++void testGateEnvelope()
++{
++    for (const unsigned rate : {44100u, 48000u, 96000u, 192000u})
++    for (const unsigned block : {1u, 37u, 64u, 256u, 1024u})
++    {
++        const unsigned attack = (3 * rate + 999) / 1000, release = (8 * rate + 999) / 1000;
++        const unsigned on = 64, off = on + attack + 47;
++        NoteGate gate;
++        gate.activate(rate);
++        for (unsigned f = 0; f < off + release + 1024; f += block)
++        {
++            std::array<float, 1024> l, r;
++            l.fill(1.0f);
++            r.fill(-0.5f);
++            TestMidi events[2];
++            unsigned n = 0;
++            if (f <= on && on < f + block) events[n++] = {on - f, {0x90, 36, 90}};
++            if (f <= off && off < f + block) events[n++] = {off - f, {0x80, 36, 64}};
++            gate.beginBlock(true, false, true, f, block);
++            gate.processMidi(events, n, block, 17, [&](unsigned start, unsigned length) {
++                gate.apply(l.data() + start, r.data() + start, length);
++            }, [](int, int, int) {});
++            for (unsigned i = 0; i < block; ++i)
++            {
++                const auto t = f + i;
++                const double x = t < on ? 0 : t < off ? std::min(1.0, double(t - on + 1) / attack)
++                                                     : 1.0 - std::min(1.0, double(t - off + 1) / release);
++                assert(std::fabs(l[i] - x*x*(3 - 2*x)) < 1e-7);
++                assert(r[i] == -0.5f * l[i]);
++                if (x == 0) assert(l[i] == 0 && !std::signbit(l[i]) && !std::signbit(r[i]));
++                if (x == 1) assert(l[i] == 1);
++            }
++        }
++    }
++    std::puts("PASS: testGateEnvelope");
++}
++
++void testGateEvents()
++{
++    static_assert(sizeof(NoteGate) < 8192);
++    NoteGate gate;
++    gate.activate(48000);
++    std::array<float, 512> l, r;
++    unsigned writes = 0;
++    auto render = [&](unsigned start, unsigned n) {
++        std::fill_n(l.data() + start, n, 1.0f);
++        std::fill_n(r.data() + start, n, 1.0f);
++        gate.apply(l.data() + start, r.data() + start, n);
++    };
++    auto control = [&](int, int, int) { ++writes; };
++    auto run = [&](std::initializer_list<TestMidi> events, int channel = 17, bool reset = false,
++                   bool enabled = true, bool playing = false, unsigned frame = 0) {
++        gate.beginBlock(enabled, reset, playing, frame, 512);
++        gate.processMidi(events.begin(), events.size(), 512, channel, render, control);
++        return l.back();
++    };
++    const TestMidi a {0, {0x90, 36, 100}}, b {0, {0x90, 42, 90}}, other {0, {0x9f, 36, 80}};
++    const TestMidi up {0, {0x80, 36, 12}}, zero {0, {0x90, 36, 0}}, upB {0, {0x80, 42, 0}};
++    gAllocations.store(0);
++    gCountAllocations.store(true);
++    assert(run({up, zero, {0, {0x90, 128, 12}}, {0, {0x90, 36, 128}}, {0, {0x90, 36, 1}, 2},
++                {0, {0x90, 36, 1}, 5}, {512, {0x90, 36, 1}}}) == 0 && writes == 0);
++    assert(run({other}, 1) == 0 && run({a}, 0) == 0 && writes == 0);
++    assert(run({a, a, up}) == 1 && run({zero}) == 0);
++    assert(run({a, b, upB}) == 1 && run({up}) == 0);
++    assert(run({a, b, up}) == 1 && run({upB}) == 0);
++    assert(run({a, up}) == 0 && l[0] == 0);
++    assert(run({{50, {0x90, 36, 0}}, {5, {0x80, 36, 0}}, {5, {0x90, 36, 80}}}) == 0);
++    assert(l[4] == 0 && l[5] > 0 && l[49] > 0 && l[50] < l[49]);
++    for (std::uint8_t cc : {120, 123, 124, 125, 126, 127})
++    {
++        assert(run({a, other, a, {0, {0xb0, cc, 0}}}) == 1);
++        assert(run({{0, {0xbf, cc, 0}}}) == 0);
++    }
++    assert(run({a, {0, {0xb0, 64, 127}}, {0, {0xb0, 121, 0}}}) == 1);
++    assert(run({{999, {0x80, 36, 0}}}) == 1 && run({}) == 0);
++    assert(run({a, {430, {0x80, 36, 0}}, {500, {0x90, 36, 80}}}) < 1);
++    assert(l[499] < l[500] && l[500] - l[499] < 0.001f && run({}) == 1);
++    assert(run({}, 17, true) == 0 && l.front() > 0.99f);
++    assert(run({}, 0, true, false) == 1 && l.front() < 0.001f);
++    assert(run({}) == 0 && l.front() > 0.99f);
++    auto roll = [&](unsigned frame) { return run({}, 17, false, true, true, frame); };
++    assert(run({a}) == 1 && roll(0) == 1 && roll(513) == 1 && roll(1024) == 1);
++    assert(roll(0) == 0 && run({a}, 17, false, true, true, 512) == 1);
++    assert(roll(512) == 0 && run({a}, 17, false, true, true, 512) == 1);
++    assert(roll(512) == 1 && roll(5000) == 1 && roll(9000) == 0);
++    assert(run({a}, 17, false, true, true, 9512) == 1 && run({}) == 0 && run({a}) == 1);
++    std::array<TestMidi, NoteGate::kCapacity> full;
++    full.fill(a);
++    const unsigned before = writes;
++    gate.beginBlock(true, false, false, 0, 512);
++    gate.processMidi(full.data(), full.size(), 512, 17, render, control);
++    assert(writes == before + full.size() && l.back() == 0 && run({a}) == 1);
++    gate.activate(96000);
++    assert(run({}) == 0 && l[0] == 0);
++    assert(run({{511, {0x90, 36, 127}}}) > 0 && l[510] == 0);
++    assert(run({}) == 1 && run({}) == 1);
++    gate.activate(48000);
++    // Overflowing a single channel/key cannot wrap its depth or stick open.
++    for (unsigned block = 0; block < 256; ++block)
++    {
++        gate.beginBlock(true, false, false, 0, 512);
++        gate.processMidi(full.data(), 256, 512, 17, render, control);
++    }
++    assert(l.back() == 0 && run({a, up}) == 0);
++    gCountAllocations.store(false);
++    assert(gAllocations.load() == 0);
++    std::puts("PASS: testGateEvents");
++}
++
+ void testDeterministicAcrossBlockSizes()
+ {
+     Parameters p;
+@@ -957,6 +1068,8 @@ int main()
+     testStoppedTransportHoldsIdle();
+     testClampParametersEnforcesRange();
+     testSerializeRoundtrip();
++    testGateEnvelope();
++    testGateEvents();
+     testDeterministicAcrossBlockSizes();
+     testNoAllocationAfterActivate();
+     testNoteToRpm();
+diff --git a/plugins/magneto/tests/magneto_vst3_fixture.cpp b/plugins/magneto/tests/magneto_vst3_fixture.cpp
+new file mode 100644
+index 0000000..156e8c2
+--- /dev/null
++++ b/plugins/magneto/tests/magneto_vst3_fixture.cpp
+@@ -0,0 +1,335 @@
++// Standalone native differential, not a host or installed target. Compile this
++// TU plus MagnetoPlugin.cpp and both core sources against each pinned tree
++// (HAVE_DGL, DISTRHO_PLUGIN_TARGET_VST3; DOWNSPOUT_MAGNETO_VST3_STATE on
++// patched only). Pipe the old executable into the new one. No view is created.
++#ifdef NDEBUG
++# undef NDEBUG
++#endif
++#include "DistrhoPluginMain.cpp"
++#include "magneto_engine.hpp"
++#include "magneto_params.hpp"
++
++#include <cassert>
++#include <iostream>
++#include <iterator>
++#include <memory>
++
++// Link the real separate-controller code, but fail on any UI request.
++v3_plugin_view** DISTRHO::dpf_plugin_view_create(v3_host_application**, void*, double)
++{
++    std::abort();
++}
++
++using namespace DISTRHO;
++namespace core = downspout::magneto;
++static_assert(DPF_VST3_USES_SEPARATE_CONTROLLER && kVst3InternalParameterCount == 2082);
++constexpr unsigned base = kVst3InternalParameterCount, gate = base + 29;
++constexpr bool patched = core::kParameterCount == 30;
++
++static bool processing = false;
++void* operator new(std::size_t n)
++{
++    assert(!processing);
++    if (auto* p = std::malloc(n ? n : 1)) return p;
++    throw std::bad_alloc();
++}
++void* operator new[](std::size_t n) { return ::operator new(n); }
++void operator delete(void* p) noexcept { std::free(p); }
++void operator delete[](void* p) noexcept { std::free(p); }
++void operator delete(void* p, std::size_t) noexcept { std::free(p); }
++void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
++
++// Minimal single-threaded in-memory Travesty streams and MIDI/automation queues.
++static std::string state(PluginVst3& plugin, const std::string& input = {})
++{
++    static std::string bytes;
++    static std::size_t cursor;
++    bytes = input;
++    cursor = 0;
++    v3_bstream_cpp stream {};
++    stream.stream.write = [](void*, void* src, int32_t n, int32_t* written) -> v3_result {
++        bytes.append(static_cast<const char*>(src), n);
++        *written = n;
++        return V3_OK;
++    };
++    stream.stream.read = [](void*, void* dst, int32_t n, int32_t* read) -> v3_result {
++        *read = std::min<std::size_t>(n, bytes.size() - cursor);
++        std::memcpy(dst, bytes.data() + cursor, *read);
++        cursor += *read;
++        return V3_OK;
++    };
++    auto* ptr = reinterpret_cast<v3_bstream*>(&stream);
++    assert((input.empty() ? plugin.getState(&ptr) : plugin.setState(&ptr)) == V3_OK);
++    return bytes;
++}
++
++static v3_event note(int frame, int velocity = 97, bool off = false)
++{
++    v3_event e {};
++    e.sample_offset = frame;
++    e.type = off ? V3_EVENT_NOTE_OFF : V3_EVENT_NOTE_ON;
++    if (off) e.note_off = {0, 36, velocity / 127.0f, -1, 0};
++    else e.note_on = {0, 36, 0, velocity / 127.0f, 0, -1};
++    return e;
++}
++
++struct Point { v3_param_id id; double value; int offset = 0; };
++struct Rig {
++    PluginVst3 dsp {nullptr, true};
++    v3_process_context ctx {};
++    float audio[2][1024] {};
++    Rig()
++    {
++        v3_process_setup setup {V3_OFFLINE, V3_SAMPLE_32, 1024, 48000};
++        assert(dsp.setupProcessing(&setup) == V3_OK);
++        assert(dsp.activateBus(V3_AUDIO, V3_OUTPUT, 0, true) == V3_OK);
++        assert(dsp.setActive(true) == V3_OK);
++        ctx.sample_rate = 48000;
++        ctx.time_sig_numerator = ctx.time_sig_denom = 4;
++        ctx.bpm = 120;
++    }
++    ~Rig() { assert(dsp.setActive(false) == V3_OK); }
++
++    void run(std::initializer_list<v3_event> events = {}, Point point = {})
++    {
++        static const v3_event* first;
++        static uint32_t count;
++        first = events.begin();
++        count = events.size();
++        v3_event_list_cpp list {};
++        list.list.get_event_count = [](void*) { return count; };
++        list.list.get_event = [](void*, int32_t i, v3_event* e) -> v3_result { *e = first[i]; return V3_OK; };
++        auto* ep = reinterpret_cast<v3_event_list*>(&list);
++        static Point p;
++        p = point;
++        static v3_param_value_queue_cpp q {};
++        q.queue.get_param_id = [](void*) { return p.id; };
++        q.queue.get_point_count = [](void*) { return 1; };
++        q.queue.get_point = [](void*, int32_t, int32_t* offset, double* v) -> v3_result {
++            *offset = p.offset; *v = p.value; return V3_OK;
++        };
++        q.queue.add_point = [](void*, int32_t, double, int32_t*) -> v3_result { return V3_OK; };
++        static auto* qp = reinterpret_cast<v3_param_value_queue*>(&q);
++        v3_param_changes_cpp changes {};
++        changes.changes.get_param_count = [](void*) { return p.id ? 1 : 0; };
++        changes.changes.get_param_data = [](void*, int32_t) { return &qp; };
++        changes.changes.add_param_data = [](void*, const v3_param_id*, int32_t*) { return &qp; };
++        auto* cp = reinterpret_cast<v3_param_changes*>(&changes);
++        float* channels[] = {audio[0], audio[1]};
++        v3_audio_bus_buffers bus {2, 0, {channels}};
++        v3_process_data data {V3_OFFLINE, V3_SAMPLE_32, 1024, 0, 1, nullptr, &bus, &cp, &cp, &ep, nullptr, &ctx};
++        processing = true;
++        assert(dsp.process(&data) == V3_OK);
++        processing = false;
++        ctx.project_time_in_samples += data.nframes;
++    }
++    bool silent(unsigned start = 0, unsigned end = 1024) const
++    {
++        for (const auto& channel : audio)
++            for (unsigned i = start; i < end; ++i)
++                if (channel[i] != 0 || std::signbit(channel[i])) return false;
++        return true;
++    }
++};
++
++// Remove only the two newly appended entries when comparing old writer bytes.
++static std::string legacyPart(std::string chunk)
++{
++    if (patched)
++    {
++        for (const std::string& token : {std::string("note_gate=0\n"), std::string("note_gate\0" "0\0", 12)})
++        {
++            const auto pos = chunk.find(token);
++            assert(pos != std::string::npos);
++            chunk.erase(pos, token.size());
++        }
++    }
++    return chunk;
++}
++
++// Compare all original descriptors, controls, both output channels and meters
++// under identical block segmentation. Include the old writer's *actual* chunk.
++static std::string continuous()
++{
++    Rig r;
++    std::string trace;
++    auto append = [&](const auto& x) { trace.append(reinterpret_cast<const char*>(&x), sizeof x); };
++    for (unsigned i = 0; i < 29; ++i)
++    {
++        v3_param_info info;
++        assert(r.dsp.getParameterInfo(base + i, &info) == V3_OK && info.param_id == base + i);
++        append(info);
++        const auto& s = core::kParameterSpecs[i];
++        trace += s.symbol;
++        append(s.minimum); append(s.maximum); append(s.defaultValue); append(s.integer); append(s.output);
++    }
++    if (patched) assert(r.dsp.setParameterNormalized(gate, 0) == V3_OK);
++    for (int i = 0; i < 8; ++i)
++    {
++        if (i == 3) r.ctx.state = V3_PROCESS_CTX_PLAYING | V3_PROCESS_CTX_PROJECT_TIME_VALID |
++                                  V3_PROCESS_CTX_TIME_SIG_VALID | V3_PROCESS_CTX_TEMPO_VALID;
++        if (i == 4) r.ctx.bpm = 145;
++        if (i == 5) r.ctx.state &= ~V3_PROCESS_CTX_PLAYING;
++        if (i == 6) r.ctx.state |= V3_PROCESS_CTX_PLAYING;
++        switch (i)
++        {
++        case 1: r.run({note(64), note(255, 20, true)}, {kVst3InternalParameterMidiCC_start + 1, 0.8, 171}); break;
++        case 2: r.run({note(300, 0)}); break;
++        case 3: r.run({}, {base + 18, 1}); break;
++        case 4: r.run({}, {base + 24, 1}); break;
++        case 5: r.run({note(95, 32)}, {base + 23, 0}); break;
++        case 6: r.run({}, {base + 23, 1}); break;
++        case 7: r.run({}, {base + 18, 0}); break;
++        default: r.run(); break;
++        }
++        assert(!r.silent());
++        append(r.audio);
++        append(r.dsp.getParameterNormalized(base + 27));
++        append(r.dsp.getParameterNormalized(base + 28));
++    }
++    return trace + legacyPart(state(r.dsp));
++}
++
++static void testAudio()
++{
++    for (int listen = 0; listen < 4; ++listen)
++    {
++        Rig r;
++        assert(r.dsp.setParameterNormalized(base + 24, listen / 3.0) == V3_OK);
++        assert(r.dsp.setParameterNormalized(base + 26, 1) == V3_OK);
++        assert(r.dsp.setParameterNormalized(base + 15, 1) == V3_OK);
++        r.run({note(64), note(255, 70, true)});
++        assert(r.silent(0, 64) && !r.silent(207, 255) && !r.silent(255, 638) && r.silent(638));
++        auto engine = std::make_unique<core::EngineState>();
++        core::activate(*engine, 48000);
++        core::Parameters p;
++        p.listen = listen; p.level = p.backfire = 1;
++        float raw[2][1024];
++        core::processBlock(*engine, p, {}, 64, 48000, raw[0], raw[1]);
++        p.rpm = core::noteToRpm(36); p.throttle = core::velocityToThrottle(97);
++        core::processBlock(*engine, p, {}, 960, 48000, raw[0] + 64, raw[1] + 64);
++        for (int i = 64; i < 638; ++i)
++        {
++            const double x = i < 255 ? std::min(1.0, (i - 63) / 144.0) : (638 - i) / 384.0;
++            for (int c = 0; c < 2; ++c)
++                assert(r.audio[c][i] == raw[c][i] * float(x*x*(3-2*x)));
++        }
++        r.run();
++        assert(r.silent() && r.dsp.getParameterNormalized(base + 27) > 0);
++    }
++}
++
++static void testSync()
++{
++    Rig r;
++    r.ctx.state = V3_PROCESS_CTX_PLAYING | V3_PROCESS_CTX_PROJECT_TIME_VALID |
++                  V3_PROCESS_CTX_TIME_SIG_VALID | V3_PROCESS_CTX_TEMPO_VALID;
++    assert(r.dsp.setParameterNormalized(base + 21, 0) == V3_OK); // shortest inertia
++    r.run({note(0)}, {base + 18, 1});
++    r.ctx.bpm = 125;
++    auto settle = [&](double rpm, bool silent) {
++        for (int i = 0; i < 6; ++i) r.run();
++        assert(std::fabs(r.dsp.getParameterNormalized(base + 27) * 9000 - rpm) < 0.1);
++        assert(r.silent() == silent);
++    };
++    settle(2 * r.ctx.bpm * core::kSyncRatioValues[3], false);
++    r.ctx.state &= ~V3_PROCESS_CTX_PLAYING;
++    r.run();
++    assert(r.silent(383));
++    settle(core::Parameters{}.idleRpm, true);
++    r.run({note(3), note(500, 20, true)});
++    assert(!r.silent(200, 500) && r.silent(883));
++    const auto saved = state(r.dsp);
++    assert(saved.find("\nrpm=" + std::to_string(core::noteToRpm(36)) + "\n") != std::string::npos);
++    assert(saved.find("\nthrottle=" + std::to_string(core::velocityToThrottle(97)) + "\n") != std::string::npos);
++    r.run({}, {base + 18, 0});
++    settle(core::noteToRpm(36), true);
++}
++
++static void testRecall(const std::string& old)
++{
++    Rig r;
++    PluginVst3 controller(nullptr, false);
++    v3_param_info info;
++    assert(controller.getParameterCount() == 2112 && controller.getParameterInfo(gate, &info) == V3_OK);
++    assert(info.param_id == 2111 && info.default_normalised_value == 1 && info.step_count == 1);
++    assert(info.flags == (V3_PARAM_CAN_AUTOMATE | V3_PARAM_IS_LIST));
++    assert(r.dsp.getParameterNormalized(gate) == 1 && controller.getParameterNormalized(gate) == 1);
++    r.run();
++    assert(r.silent());
++    r.run({}, {kVst3InternalParameterMidiCC_start + 1, 1, 50});
++    assert(r.silent() && state(r.dsp).find("throttle=1.000000\n") != std::string::npos);
++    r.run({note(0)});
++    const auto held = state(r.dsp);
++    assert(!r.silent() && held.find("note_gate=1\n") != std::string::npos);
++    r.run({}, {base + 23, 1}); // same MIDI In
++    assert(!r.silent());
++    Rig fresh;
++    state(fresh.dsp, held);
++    fresh.run();
++    assert(fresh.silent());
++    state(r.dsp, held);
++    r.run();
++    assert(!r.silent(0, 383) && r.silent(383));
++    r.run({note(0), note(100), note(120, 0)});
++    assert(!r.silent(800));
++    r.run({note(0, 60, true)});
++    assert(r.silent(383));
++    r.run({note(2)}, {kVst3InternalParameterMidiCC_start + 123, 0, 205});
++    assert(!r.silent(150, 205) && r.silent(588));
++    r.run({note(0)});
++    r.run({}, {base + 23, 0});
++    assert(r.silent(383));
++    r.run({note(0)});
++    assert(r.silent());
++    r.run({note(0)}, {base + 23, 1});
++    assert(!r.silent());
++    // Component set_state and controller set_component_state share this reader.
++    Rig virgin;
++    for (auto* instance : {&virgin.dsp, &fresh.dsp, &r.dsp, &controller})
++    {
++        state(*instance, old);
++        assert(instance->getParameterNormalized(gate) == 0);
++        assert(legacyPart(state(*instance)) == old);
++    }
++    virgin.run();
++    assert(!virgin.silent(0, 144));
++    const auto off = state(r.dsp);
++    assert(off.find("note_gate=0\n") != std::string::npos);
++    fresh.run();
++    assert(!fresh.silent(600));
++    assert(controller.setParameterNormalized(gate, 1) == V3_OK && controller.getParameterNormalized(gate) == 1);
++    r.run({}, {gate, 1});
++    assert(r.dsp.getParameterNormalized(gate) == 1 && r.silent(383));
++    state(r.dsp, off);
++    r.run();
++    assert(!r.silent(600));
++    r.run({}, {gate, 1});
++    assert(r.silent(383));
++    r.run({note(0)});
++    assert(!r.silent());
++    assert(r.dsp.setActive(false) == V3_OK && r.dsp.setActive(true) == V3_OK);
++    r.run();
++    assert(r.silent());
++}
++
++int main()
++{
++    d_nextBufferSize = 1024;
++    d_nextSampleRate = 48000;
++    d_nextCanRequestParameterValueChanges = true;
++    const auto trace = continuous();
++    if (!patched)
++    {
++        std::cout.write(trace.data(), trace.size());
++        return 0;
++    }
++    const std::string baseline(std::istreambuf_iterator<char>(std::cin), {});
++    assert(baseline == trace);
++    const auto old = baseline.substr(baseline.rfind("__dpf_state_begin__"));
++    std::cout << "PASS continuous: matching " << trace.size() << " bytes; old chunk " << old.size() << " bytes\n";
++    testAudio();
++    testSync();
++    testRecall(old);
++    std::cout << "PASS native DPF: stereo envelope, CC, sync, lifecycle, old/new state, component/controller caches\n";
++}
+diff --git a/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp b/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
+index 851a6ef..8a209bf 100644
+--- a/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
++++ b/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
+@@ -40,6 +40,11 @@
+ #include "../DistrhoPluginUtils.hpp"
+ #include "../extra/ScopedPointer.hpp"
+
++#ifdef DOWNSPOUT_MAGNETO_VST3_STATE
++# include "magneto_params.hpp"
++#endif
++// Keep DPF diagnostic line numbers unchanged for all other targets.
++#line 43
+ #define DPF_VST3_MAX_BUFFER_SIZE 32768
+ #define DPF_VST3_MAX_SAMPLE_RATE 384000
+ #define DPF_VST3_MAX_LATENCY     DPF_VST3_MAX_SAMPLE_RATE * 10
+@@ -1083,6 +1088,29 @@ public:
+                         {
+                             fStateMap[key] = value;
+                             fPlugin.setState(key, value);
++                           #ifdef DOWNSPOUT_MAGNETO_VST3_STATE
++                            // Old Magneto chunks have no outer note_gate pair. Sync both
++                            // component and controller caches from the inner restore;
++                            // any explicit parameter pairs below still take precedence.
++                            constexpr uint32_t gate = static_cast<uint32_t>(downspout::magneto::ParamId::noteGate);
++                            static_assert(DPF_VST3_USES_SEPARATE_CONTROLLER && gate == 29);
++                            constexpr uint32_t slot = kVst3InternalParameterBaseCount + gate;
++                            DISTRHO_SAFE_ASSERT_RETURN(gate < fParameterCount &&
++                                fPlugin.getParameterSymbol(gate) == "note_gate", V3_INTERNAL_ERR);
++                            const float restored = fPlugin.getParameterValue(gate);
++                            if (key == "parameters" && fCachedParameterValues[slot] != restored)
++                            {
++                                fCachedParameterValues[slot] = restored;
++                                if (fIsComponent)
++                                {
++                                    componentValuesChanged = true;
++                                    fParameterValuesChangedDuringProcessing[slot] = true;
++                                }
++                                if (connectedToUI)
++                                    fParameterValueChangesForUI[slot] = true;
++                            }
++                           #endif
++                           #line 1086
+
+                            #if DISTRHO_PLUGIN_HAS_UI
+                             if (connectedToUI)

@@ -1,0 +1,558 @@
+diff --git a/plugins/lifeform/include/lifeform_processor.hpp b/plugins/lifeform/include/lifeform_processor.hpp
+index 7e05436a4c1cd9c79e80eca00f4c136ba0be30a2..0f04ffd3d99fbe652d9a4cd32e046a68d4674c6a 100644
+--- a/plugins/lifeform/include/lifeform_processor.hpp
++++ b/plugins/lifeform/include/lifeform_processor.hpp
+@@ -40,8 +40,10 @@ struct ProcessResult {
+ class Processor {
+ public:
+     void init(double sampleRate);
++    void setSampleRate(double sampleRate);
+     void activate();
+
++    void restoreSeedSelection(float value);
+     void setParameter(std::uint32_t index, float value);
+     [[nodiscard]] float getParameter(std::uint32_t index) const noexcept;
+     [[nodiscard]] const Status& getStatus() const noexcept;
+@@ -61,13 +63,11 @@ private:
+     };
+
+     struct PendingNoteOff {
+-        bool active = false;
+         std::uint8_t status = 0;
+         std::uint8_t note = 0;
+-        std::uint32_t framesLeft = 0;
++        std::uint64_t due = 0; // Samples from the start of this block.
+     };
+
+-    void resetToDefaults();
+     void clearCells();
+     void randomizeCells();
+     void seedPattern();
+@@ -76,7 +76,7 @@ private:
+     bool handleGridPress(std::uint8_t note);
+     bool handleTopButton(std::uint8_t cc, ProcessResult& result, std::uint32_t frame);
+     bool handleSideButton(std::uint8_t cc);
+-    void processPendingNoteOffs(ProcessResult& result, std::uint32_t frameCount);
++    void releaseThrough(ProcessResult& result, std::uint32_t frame, bool panic = false);
+     void scheduleClockedGenerations(std::array<std::uint32_t, 32>& frames,
+                                     std::uint32_t& count,
+                                     std::uint32_t frameCount,
+@@ -86,6 +86,7 @@ private:
+                                  std::uint32_t frameCount,
+                                  double bpm);
+     void runGeneration(ProcessResult& result, std::uint32_t frame);
++    void evolveCells();
+     void emitCurrentCells(ProcessResult& result, std::uint32_t frame);
+     void emitCell(ProcessResult& result,
+                   std::uint32_t frame,
+@@ -98,9 +99,7 @@ private:
+                   std::uint8_t note,
+                   std::uint8_t velocity,
+                   std::uint32_t gateFrames);
+-    void appendNoteOff(std::uint8_t status, std::uint8_t note, std::uint32_t framesLeft);
+-    void requestPanic();
+-    void runPanic(ProcessResult& result);
++    void runPanic(ProcessResult& result, std::uint32_t frame);
+     void emitLedFeedback(ProcessResult& result, bool force);
+     void appendMidi(ProcessResult& result,
+                     std::uint32_t frame,
+@@ -128,6 +127,7 @@ private:
+     std::array<std::uint8_t, kTopButtonCCs.size()> lastTopLeds_ {};
+     std::array<std::uint8_t, 8> lastSideLeds_ {};
+     std::array<PendingNoteOff, 192> pendingNoteOffs_ {};
++    std::size_t pendingCount_ = 0;
+     std::uint64_t generation_ = 0;
+     HostClock hostClock_ {};
+     double freeBeatSamples_ = 0.0;
+diff --git a/plugins/lifeform/src/dpf/LifeformPlugin.cpp b/plugins/lifeform/src/dpf/LifeformPlugin.cpp
+index f9778fc55a062a69cf13870f7b228cc72e949945..a2102390fe5b46e1fdbe6e586c17612cfe8aefba 100644
+--- a/plugins/lifeform/src/dpf/LifeformPlugin.cpp
++++ b/plugins/lifeform/src/dpf/LifeformPlugin.cpp
+@@ -1,4 +1,5 @@
+ #include "DistrhoPlugin.hpp"
++#include "LifeformState.hpp"
+
+ #include "lifeform_params.hpp"
+ #include "lifeform_processor.hpp"
+@@ -408,7 +409,7 @@ protected:
+
+     void sampleRateChanged(const double newSampleRate) override
+     {
+-        processor_.init(newSampleRate);
++        processor_.setSampleRate(newSampleRate);
+     }
+
+     void run(const float**, float** outputs, uint32_t frames, const MidiEvent* midiEvents, uint32_t midiEventCount) override
+@@ -431,11 +432,17 @@ protected:
+     }
+
+ private:
++    friend void restoreLifeformSeed(Plugin&, float);
+     Processor processor_ {};
+
+     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(LifeformPlugin)
+ };
+
++void restoreLifeformSeed(Plugin& plugin, const float value)
++{
++    static_cast<LifeformPlugin&>(plugin).processor_.restoreSeedSelection(value);
++}
++
+ Plugin* createPlugin()
+ {
+     return new LifeformPlugin();
+diff --git a/plugins/lifeform/src/dpf/LifeformState.hpp b/plugins/lifeform/src/dpf/LifeformState.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..d30addc61582389fcf9adde873f09cf0c431a514
+--- /dev/null
++++ b/plugins/lifeform/src/dpf/LifeformState.hpp
+@@ -0,0 +1,11 @@
++#pragma once
++
++#include "DistrhoPlugin.hpp"
++#include "lifeform_params.hpp"
++
++START_NAMESPACE_DISTRHO
++
++// Only the VST3 state reader distinguishes recall from a live Seed action.
++void restoreLifeformSeed(Plugin& plugin, float value);
++
++END_NAMESPACE_DISTRHO
+diff --git a/plugins/lifeform/src/lifeform_processor.cpp b/plugins/lifeform/src/lifeform_processor.cpp
+index ccfabab7c3468576c246ca126ad0b5dd56429b77..00af6966cc40b34eb9b6eef0f49951db7da80c54 100644
+--- a/plugins/lifeform/src/lifeform_processor.cpp
++++ b/plugins/lifeform/src/lifeform_processor.cpp
+@@ -62,25 +62,25 @@ constexpr std::array<std::array<int, 8>, static_cast<std::size_t>(ScaleId::count
+
+ void Processor::init(const double sampleRate)
+ {
+-    sampleRate_ = sampleRate > 1.0 ? sampleRate : 48000.0;
++    setSampleRate(sampleRate);
++    for (std::uint32_t i = 0; i < kParameterCount; ++i)
++        parameters_[i] = parameterDefault(i);
++    seedPattern();
+     activate();
+ }
+
+-void Processor::activate()
++void Processor::setSampleRate(const double sampleRate)
+ {
+-    resetToDefaults();
++    sampleRate_ = sampleRate > 1.0 ? sampleRate : 48000.0;
+ }
+
+-void Processor::resetToDefaults()
++void Processor::activate()
+ {
+-    for (std::uint32_t i = 0; i < kParameterCount; ++i)
+-        parameters_[i] = parameterDefault(i);
+-    cells_.fill(false);
+-    born_.fill(false);
++    // A host may already have restored the board and parameters.
+     lastCellLeds_.fill(255u);
+     lastTopLeds_.fill(255u);
+     lastSideLeds_.fill(255u);
+-    pendingNoteOffs_.fill({});
++    pendingCount_ = 0;
+     generation_ = 0;
+     hostClock_ = {};
+     freeBeatSamples_ = 0.0;
+@@ -88,7 +88,6 @@ void Processor::resetToDefaults()
+     ledInitialized_ = false;
+     panicRequested_ = false;
+     suppressLedFeedbackOnce_ = false;
+-    seedPattern();
+     updateStatus();
+ }
+
+@@ -117,6 +116,12 @@ float Processor::parameterDefault(const std::uint32_t index) const noexcept
+     }
+ }
+
++void Processor::restoreSeedSelection(const float value)
++{
++    // Saved cells and Density describe the actual board, not a seed recipe.
++    parameters_[kParamSeed] = static_cast<float>(clampValue(static_cast<int>(std::lround(value)), 0, 7));
++}
++
+ void Processor::setParameter(const std::uint32_t index, float value)
+ {
+     if (index >= kParameterCount)
+@@ -170,22 +175,17 @@ void Processor::setParameter(const std::uint32_t index, float value)
+         value = 0.0f;
+         break;
+     case kParamSeed:
+-        value = static_cast<float>(clampValue(static_cast<int>(std::lround(value)), 0, 7));
+-        parameters_[index] = value;
++        restoreSeedSelection(value);
+         seedPattern();
+-        updateStatus();
+         return;
+     case kParamStep:
+         if (value > 0.5f)
+-        {
+-            ProcessResult ignored {};
+-            runGeneration(ignored, 0);
+-        }
++            evolveCells(); // No MIDI sink here; only MIDI Step can arm releases.
+         value = 0.0f;
+         break;
+     case kParamPanic:
+         if (value > 0.5f)
+-            requestPanic();
++            panicRequested_ = true;
+         value = 0.0f;
+         break;
+     case kParamStatusActive:
+@@ -227,9 +227,8 @@ ProcessResult Processor::processBlock(const std::uint32_t frameCount,
+                                       const std::uint32_t inputEventCount)
+ {
+     ProcessResult result {};
+-    processPendingNoteOffs(result, frameCount);
+     if (panicRequested_)
+-        runPanic(result);
++        runPanic(result, 0);
+
+     const int clockMode = static_cast<int>(std::lround(parameters_[kParamClockMode]));
+     const bool running = parameters_[kParamRunning] >= 0.5f;
+@@ -270,10 +269,21 @@ ProcessResult Processor::processBlock(const std::uint32_t frameCount,
+         {
+             if (handleMidi(inputEvents[midiIndex], result))
+                 forceLeds = true;
++            if (panicRequested_)
++            {
++                runPanic(result, midiFrame);
++                generationCount = 0;
++            }
+             ++midiIndex;
+         }
+     }
+
++    // Include gates born here. A due time of frameCount belongs to the next block.
++    if (frameCount != 0)
++        releaseThrough(result, frameCount - 1);
++    for (std::size_t i = 0; i < pendingCount_; ++i)
++        pendingNoteOffs_[i].due -= frameCount;
++
+     const bool periodicRefresh = ledRefreshSamples_ >= static_cast<std::uint32_t>(sampleRate_ * 0.75);
+     if (suppressLedFeedbackOnce_)
+     {
+@@ -423,7 +433,7 @@ bool Processor::handleTopButton(const std::uint8_t cc, ProcessResult& result, co
+     case 5: setParameter(kParamMutation, parameters_[kParamMutation] - 0.04f); break;
+     case 6: setParameter(kParamMutation, parameters_[kParamMutation] + 0.04f); break;
+     case 7: setParameter(kParamDensity, parameters_[kParamDensity] + 0.06f); break;
+-    case 8: requestPanic(); runPanic(result); break;
++    case 8: panicRequested_ = true; break;
+     default: break;
+     }
+     return true;
+@@ -439,22 +449,20 @@ bool Processor::handleSideButton(const std::uint8_t cc)
+     return true;
+ }
+
+-void Processor::processPendingNoteOffs(ProcessResult& result, const std::uint32_t frameCount)
++void Processor::releaseThrough(ProcessResult& result, const std::uint32_t frame, const bool panic)
+ {
+-    for (PendingNoteOff& pending : pendingNoteOffs_)
++    // Compact in attack order; a later attack can have a shorter gate.
++    const auto count = pendingCount_;
++    pendingCount_ = 0;
++    for (std::size_t i = 0; i < count; ++i)
+     {
+-        if (!pending.active)
+-            continue;
+-
+-        if (pending.framesLeft <= frameCount)
+-        {
+-            appendMidi(result, pending.framesLeft, pending.status, pending.note, 0u);
+-            pending.active = false;
+-        }
++        const auto& off = pendingNoteOffs_[i];
++        if (off.due <= frame)
++            appendMidi(result, static_cast<std::uint32_t>(off.due), off.status, off.note, 0u);
++        else if (panic)
++            appendMidi(result, frame, off.status, off.note, 0u);
+         else
+-        {
+-            pending.framesLeft -= frameCount;
+-        }
++            pendingNoteOffs_[pendingCount_++] = off;
+     }
+ }
+
+@@ -546,8 +554,13 @@ void Processor::scheduleFreeGenerations(std::array<std::uint32_t, 32>& frames,
+
+ void Processor::runGeneration(ProcessResult& result, const std::uint32_t frame)
+ {
++    releaseThrough(result, frame); // Off before a same-frame retrigger.
+     emitCurrentCells(result, frame);
++    evolveCells();
++}
+
++void Processor::evolveCells()
++{
+     std::array<bool, kCellCount> next {};
+     std::array<bool, kCellCount> nextBorn {};
+     for (std::size_t row = 0; row < kGridHeight; ++row)
+@@ -639,41 +652,17 @@ void Processor::emitNote(ProcessResult& result,
+                          const std::uint8_t velocity,
+                          const std::uint32_t gateFrames)
+ {
+-    const std::uint8_t status = static_cast<std::uint8_t>(0x90u | (channel & 0x0fu));
+-    appendMidi(result, frame, status, note, velocity);
+-    appendNoteOff(status, note, gateFrames);
+-}
+-
+-void Processor::appendNoteOff(const std::uint8_t status, const std::uint8_t note, const std::uint32_t framesLeft)
+-{
+-    for (PendingNoteOff& pending : pendingNoteOffs_)
+-    {
+-        if (!pending.active)
+-        {
+-            pending.active = true;
+-            pending.status = status;
+-            pending.note = note;
+-            pending.framesLeft = framesLeft;
+-            return;
+-        }
+-    }
+-}
+-
+-void Processor::requestPanic()
+-{
+-    panicRequested_ = true;
++    // Reserve both events, including room to panic in this callback.
++    if (pendingCount_ == pendingNoteOffs_.size() || result.eventCount + pendingCount_ + 2 > result.events.size())
++        return;
++    appendMidi(result, frame, static_cast<std::uint8_t>(0x90u | channel), note, velocity);
++    pendingNoteOffs_[pendingCount_++] = {static_cast<std::uint8_t>(0x80u | channel), note,
++                                        static_cast<std::uint64_t>(frame) + gateFrames};
+ }
+
+-void Processor::runPanic(ProcessResult& result)
++void Processor::runPanic(ProcessResult& result, const std::uint32_t frame)
+ {
+-    for (PendingNoteOff& pending : pendingNoteOffs_)
+-    {
+-        if (pending.active)
+-        {
+-            appendMidi(result, 0, pending.status, pending.note, 0u);
+-            pending.active = false;
+-        }
+-    }
++    releaseThrough(result, frame, true);
+
+     appendSysex(result, kProgrammerModeSysex.data(), static_cast<std::uint16_t>(kProgrammerModeSysex.size()));
+     appendClearAllSysex(result);
+@@ -749,7 +738,7 @@ void Processor::appendMidi(ProcessResult& result,
+                            const std::uint8_t data1,
+                            const std::uint8_t data2)
+ {
+-    if (result.eventCount >= result.events.size())
++    if (result.eventCount + pendingCount_ >= result.events.size())
+         return;
+
+     MidiMessage& event = result.events[result.eventCount++];
+diff --git a/plugins/lifeform/tests/lifeform_core_tests.cpp b/plugins/lifeform/tests/lifeform_core_tests.cpp
+index d88711a8965603ef6403850994a0bd2155c8a124..57a0259b6fed1e08704219220f7048a1b627e919 100644
+--- a/plugins/lifeform/tests/lifeform_core_tests.cpp
++++ b/plugins/lifeform/tests/lifeform_core_tests.cpp
+@@ -225,6 +225,125 @@ void testGrid(const ClockMode mode, const std::uint32_t frames, const double rat
+     checkBlock(p, atSample(start, bpm, rate), frames);
+ }
+
++Processor freshProcessor()
++{
++    Processor p;
++    p.init(48000.0);
++    return p;
++}
++
++void testSession()
++{
++    auto p = freshProcessor();
++    p.setParameter(kParamClear, 1.0f);
++    p.setParameter(kParamRunning, 0.0f);
++    p.setParameter(kParamRootNote, 50.0f);
++    p.setParameter(kParamClockMode, 1.0f);
++    p.setParameter(kParamLedFeedback, 0.0f);
++    p.setParameter(kParamPassInput, 1.0f);
++    p.setParameter(kParamEmitMode, 1.0f);
++    p.setParameter(kParamBaseChannel, 16.0f);
++    p.setParameter(kParamGate, 0.0f);
++    p.setParameter(kParamDensity, 0.75f);
++    p.activate();
++    require(p.getStatus().activeCells == 0 && !p.getParameter(kParamRunning), "empty stopped board lost");
++    p.setParameter(0, 1.0f);
++    p.restoreSeedSelection(6.0f);
++    p.setSampleRate(96000.0);
++    p.activate();
++    require(p.getParameter(kParamSeed) == 6 && p.getParameter(kParamDensity) == 0.75f &&
++            p.getParameter(kParamClockMode) == 1 && p.getParameter(kParamPassInput) == 1 &&
++            p.getParameter(kParamEmitMode) == 1 && p.getParameter(kParamStatusCellStart) == 1 &&
++            p.getStatus().activeCells == 1 && p.getStatus().births == 1, "lost board or reapplied Seed");
++    const auto beat = atSample(48000, 120, 96000);
++    require(p.processBlock(512, beat, nullptr, 0).eventCount == 0, "stopped board emitted MIDI");
++    p.setParameter(kParamRunning, 1.0f);
++    const auto r = p.processBlock(4096, beat, nullptr, 0);
++    require(r.eventCount == 2 && r.events[0].data[0] == 0x9f && r.events[0].data[1] == 38 &&
++            r.events[1].frame == 3840 && containsMidi(r, 0x8f, 38, 0), "rate or routing not retained");
++    p.activate();
++    require(!p.getStatus().generation && !p.getStatus().activeCells, "reactivation reseeded extinct board");
++
++    // Restore did not consume randomness. A live reselection must still act.
++    auto twin = freshProcessor();
++    twin.setParameter(kParamSeed, 6.0f);
++    p.setParameter(kParamSeed, 6.0f);
++    require(p.getParameter(kParamDensity) == 0.20f && p.getStatus().activeCells > 0, "live Seed ignored");
++    for (std::uint32_t i = 0; i < kCellCount; ++i)
++        require(p.getParameter(i) == twin.getParameter(i), "restore consumed a random draw");
++}
++
++void expectGroup(const ProcessResult& r, const unsigned first, const std::uint32_t frame, const bool on)
++{
++    require(r.eventCount >= first + 3, "missing blinker events");
++    for (unsigned i = 0; i < 3; ++i)
++    {
++        const auto& e = r.events[first + i];
++        require(e.frame == frame && e.size == 3 && e.data[0] == (on ? 0x94 : 0x84) &&
++                (e.data[2] > 0) == on, "wrong blinker event offset, channel or type");
++    }
++}
++
++void testGates()
++{
++    auto p = freshProcessor();
++    p.setParameter(kParamGate, 0.0f);
++    p.setParameter(kParamLedFeedback, 0.0f);
++    auto stopped = atSample(48000);
++    stopped.playing = false;
++    auto r = p.processBlock(4096, atSample(23872), nullptr, 0);
++    require(r.eventCount == 6, "same-block gate");
++    expectGroup(r, 0, 128, true);
++    expectGroup(r, 3, 2048, false);
++    for (unsigned i = 0; i < 3; ++i)
++        require(r.events[i].data[1] == 52 + i && r.events[3 + i].data[1] == 52 + i, "release pitch");
++
++    p.activate();
++    require(p.getStatus().births == 2 && p.getParameter(kParamStatusCellStart + cellIndex(2, 3)) == 1,
++            "evolved board or birth flags lost on activation");
++    r = p.processBlock(2048, atSample(47872), nullptr, 0);
++    require(r.eventCount == 3, "release belongs in successor");
++    expectGroup(r, 0, 128, true);
++    r = p.processBlock(512, atSample(24000), nullptr, 0);
++    require(r.eventCount == 6, "edge retrigger");
++    expectGroup(r, 0, 0, false);
++    expectGroup(r, 3, 0, true);
++    p.setParameter(kParamBaseChannel, 1.0f);
++    p.setParameter(kParamGate, 1.0f);
++    p.setParameter(kParamClear, 1.0f);
++    r = p.processBlock(2048, stopped, nullptr, 0);
++    require(r.eventCount == 3, "clear lost release");
++    expectGroup(r, 0, 1408, false);
++
++    p = freshProcessor();
++    p.setParameter(kParamLedFeedback, 0.0f);
++    p.setParameter(kParamGate, 0.0f);
++    p.setParameter(kParamStep, 1.0f);
++    require(p.getStatus().generation == 1 && !p.processBlock(2048, stopped, nullptr, 0).eventCount,
++            "parameter Step should evolve without orphan releases");
++    const MidiMessage steps[] {{128, 3, {0xb0, 92, 127}}, {512, 3, {0xb0, 92, 127}}, {2100, 3, {0xb0, 99, 127}}};
++    r = p.processBlock(4096, stopped, steps, 3);
++    expectGroup(r, 0, 128, true);
++    expectGroup(r, 3, 512, true);
++    expectGroup(r, 6, 2048, false);
++    expectGroup(r, 9, 2100, false);
++    require(!r.status.generation && !p.getParameter(kParamRunning) && containsLargeClearSysex(r), "MIDI panic");
++    require(!p.processBlock(4096, stopped, nullptr, 0).eventCount, "duplicate releases after panic");
++
++    p = freshProcessor();
++    p.setParameter(kParamLedFeedback, 0.0f);
++    p.setParameter(kParamGate, 0.0f);
++    expectGroup(p.processBlock(512, atSample(24000), nullptr, 0), 0, 0, true);
++    p.setParameter(kParamPanic, 1.0f);
++    expectGroup(p.processBlock(512, stopped, nullptr, 0), 0, 0, false);
++    require(!p.processBlock(4096, stopped, nullptr, 0).eventCount, "parameter panic left MIDI pending");
++
++    p = freshProcessor();
++    const MidiMessage panic {64, 3, {0xb0, 99, 127}};
++    r = p.processBlock(512, atSample(23872), &panic, 1);
++    require(!r.status.generation && !p.getParameter(kParamRunning), "generation after MIDI panic");
++}
++
+ } // namespace
+
+ int main()
+@@ -245,8 +364,7 @@ int main()
+     using downspout::lifeform::kParamStatusGeneration;
+     using downspout::lifeform::cellIndex;
+
+-    Processor processor;
+-    processor.init(48000.0);
++    auto processor = freshProcessor();
+     processor.setParameter(kParamLedFeedback, 0.0f);
+     processor.setParameter(kParamRunning, 0.0f);
+     for (std::uint32_t i = 0; i < 64; ++i)
+@@ -279,7 +397,7 @@ int main()
+     require(processor.getParameter(kParamStatusCellStart + cellIndex(3, 2)) == 0.0f,
+             "lifeform blinker should clear left arm");
+
+-    processor.activate();
++    processor = freshProcessor();
+     processor.setParameter(kParamLedFeedback, 0.0f);
+     processor.setParameter(kParamRunning, 0.0f);
+     for (std::uint32_t i = 0; i < 64; ++i)
+@@ -290,7 +408,7 @@ int main()
+     require(countNoteOns(result) == 8,
+             "lifeform lean emit mode should limit dense patterns to eight musical note-ons");
+
+-    processor.activate();
++    processor = freshProcessor();
+     processor.setParameter(kParamLedFeedback, 0.0f);
+     processor.setParameter(kParamRunning, 0.0f);
+     processor.setParameter(kParamEmitMode, 1.0f);
+@@ -302,7 +420,7 @@ int main()
+     require(countNoteOns(result) == 64,
+             "lifeform full emit mode should preserve all-cell musical output");
+
+-    processor.activate();
++    processor = freshProcessor();
+     processor.setParameter(kParamLedFeedback, 0.0f);
+     processor.setParameter(kParamRunning, 0.0f);
+     for (std::uint32_t i = 0; i < 64; ++i)
+@@ -324,7 +442,7 @@ int main()
+     require(processor.getParameter(kParamStatusCellStart + cellIndex(0, 1)) == 0.0f,
+             "lifeform wrapped blinker should clear the wrapped right arm");
+
+-    processor.activate();
++    processor = freshProcessor();
+     processor.setParameter(kParamLedFeedback, 0.0f);
+     processor.setParameter(kParamRunning, 0.0f);
+     MidiMessage press {};
+@@ -346,7 +464,7 @@ int main()
+     require(processor.getParameter(kParamStatusCellStart + cellIndex(5, 6)) == 0.0f,
+             "lifeform Launchpad pad press should flip a cell off");
+
+-    processor.activate();
++    processor = freshProcessor();
+     processor.setParameter(kParamLedFeedback, 0.0f);
+     processor.setParameter(kParamRunning, 0.0f);
+     MidiMessage foreignNote {};
+@@ -361,7 +479,7 @@ int main()
+     result = processor.processBlock(128, transport, &foreignNote, 1);
+     require(containsMidi(result, 0x99, 100, 64), "lifeform pass input switch should forward unhandled MIDI");
+
+-    processor.activate();
++    processor = freshProcessor();
+     processor.setParameter(kParamLedFeedback, 0.0f);
+     processor.setParameter(kParamRunning, 0.0f);
+     for (std::uint32_t i = 0; i < 64; ++i)
+@@ -394,6 +512,8 @@ int main()
+     processor.setParameter(kParamSeed, 1.0f);
+     require(processor.getStatus().activeCells >= 5.0f, "lifeform seed control should load an organism");
+
++    testSession();
++    testGates();
+     for (const auto mode : {ClockMode::host, ClockMode::autoClock})
+     {
+         testTransport(mode);

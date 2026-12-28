@@ -22,5 +22,5 @@ No archive, DAW routing, latency or hardware result was tested.
 ## Backend disposition and next action
 
 One non-neural harmonizer DSP component; empty backend/runtime/model arrays.
-Investigate Linux CPU source packaging and MIDI/multi-output behavior. All campaign
+Investigate Linux CPU source packaging and MIDI/multi-output behavior. All validation
 validation stages were not run.

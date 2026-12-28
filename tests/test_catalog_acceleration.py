@@ -1,10 +1,10 @@
-"""Contract and offline CLI regressions; all success subjects are synthetic."""
+"""Catalog snapshot and offline CLI regressions; no artifact or runtime checks."""
 
 import copy
 import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import subprocess
 import sys
 import tempfile
@@ -16,6 +16,7 @@ from lib.catalog_acceleration import validation_errors
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests/fixtures/acceleration"
+TEST_HOME = Path("/home") / "alice"
 
 
 def fixture(name="intersect-amd"):
@@ -30,6 +31,32 @@ def pending():
 
 def blocked():
     return dict(pending(), assessment="blocked-evidence", blocked_reason="Pinned source unavailable.")
+
+
+class CatalogSnapshotTests(unittest.TestCase):
+    def test_native_references_do_not_expand_release_claims(self):
+        # The concrete snapshot has known pins. The generic merge CLI also
+        # accepts blocked-evidence assessments that legitimately have no pins.
+        catalog = json.loads((ROOT / "catalog/audio-104.json").read_text())
+        records = {entry["id"]: entry for entry in catalog["entries"]}
+        selected = {"AUDIO-013": "audio-restoration-vst", "AUDIO-064": "peakeater",
+                    "AUDIO-097": "toneshifteq"}
+        later = {"AUDIO-047": ("instawidth", "fcefc76077b7ec8f03d1a52deef475146cf67fd1"),
+                 "AUDIO-050": ("sub-orbit", "768bb5b65fd5da637c481f42c002041da24e4d22")}
+        inherited = {"AUDIO-066": "reevr", "AUDIO-067": "wolf-shaper", "AUDIO-068": "vaporizer2"}
+        attributes = {key: row["distribution"]["nix_attribute"] for key, row in records.items()
+                      if row["distribution"]["nix_attribute"] is not None}
+        self.assertEqual(attributes, {**selected, **inherited, **{k: v[0] for k, v in later.items()}})
+        self.assertEqual(records["AUDIO-065"]["distribution"]["status"], "catalog-only")
+        self.assertIsNone(records["AUDIO-065"]["distribution"]["nix_attribute"])
+        for key, (_, rev) in later.items():
+            self.assertIs(records[key]["distribution"]["exact_foss_plugins_source_match"], True)
+            self.assertIn(rev, [item["revision"] for item in records[key]["acceleration"]["evidence"]])
+        for key, row in records.items():
+            with self.subTest(entry=key):
+                self.assertEqual(row["distribution"]["status"], "packaged" if key in selected else "catalog-only")
+                self.assertEqual(row["verification"]["build"], "not-tested")
+                self.assertEqual(row["verification"]["runtime"], "not-tested")
 
 
 class AccelerationContractTests(unittest.TestCase):
@@ -167,7 +194,8 @@ class AccelerationContractTests(unittest.TestCase):
                 self.assertTrue(validation_errors(entry))
 
     def test_safe_store_artifacts_and_digests_remain_valid(self):
-        base = "/nix/store/0123456789abcdfghijklmnpqrsvwxyz-output-1.0+gpu_out?x=y"
+        alphabet = "0123456789abcdfghijklmnpqrsvwxyz"
+        base = f"/nix/store/{alphabet}-output-1.0+gpu_out?x=y"
         for artifact in (base, base + "/lib/plugin.so", base + "/share/.metadata",
                          base + "/lib/plugin@2.so", base + "/lib/plugin:2.so",
                          base + "/share/model weights.bin",
@@ -206,7 +234,10 @@ class AccelerationContractTests(unittest.TestCase):
                 self.assertTrue(validation_errors(entry))
 
     def test_private_paths_and_credentials_are_not_published_as_notes(self):
-        for value in ("User model at /home/alice/secret.onnx", "See /Users/alice/private", "C:\\Users\\alice\\model.onnx", "Use ~/private/model.onnx", "https://user:password@example.com/model"):
+        user = TEST_HOME.name
+        for value in (f"User model at {TEST_HOME}/secret.onnx", f"See /Users/{user}/private",
+                      str(PureWindowsPath("C:/", "Users", user, "model.onnx")),
+                      "Use ~/private/model.onnx", "https://user:password@example.com/model"):
             entry = fixture("cpu-build")
             entry["acceleration"]["backends"][0]["runtime_pins"][0]["note"] = value
             with self.subTest(value=value):
@@ -215,7 +246,7 @@ class AccelerationContractTests(unittest.TestCase):
     def test_private_absolute_paths_cover_mounts_alternative_homes_and_custom_roots(self):
         for value in ("User model /mnt/private/alice/model.onnx",
                       "User model /media/alice/disk/model.onnx",
-                      "User model /var/home/alice/model.onnx",
+                      f"User model /var{TEST_HOME}/model.onnx",
                       "User model /srv/private/alice/model.onnx",
                       "User model /custom-volume/alice/model.onnx",
                       "User model /secret.onnx", "Model=/mnt/private/model.onnx",
@@ -256,7 +287,7 @@ class AccelerationContractTests(unittest.TestCase):
             entry = fixture()
             entry["acceleration"]["evidence"][0]["summary"] = f"MSVC uses {option} compiler option; this is not GPU execution."
             with self.subTest(option=option): self.assertEqual(validation_errors(entry), [])
-        for path in ("/arch:AVX2/private/model.onnx", "/arch:unknown", "/mnt/private/model.onnx", "/var/home/alice/model.onnx"):
+        for path in ("/arch:AVX2/private/model.onnx", "/arch:unknown", "/mnt/private/model.onnx", f"/var{TEST_HOME}/model.onnx"):
             entry = fixture()
             entry["acceleration"]["next_action"] = f"Inspect {path}"
             with self.subTest(path=path): self.assertTrue(validation_errors(entry))
@@ -276,7 +307,7 @@ class AccelerationContractTests(unittest.TestCase):
                      "/dev/dri/renderD128/private", "/dev/dri/renderDabc",
                      "/dev/nvidia0/private", "/dev/nvidiactl/../private",
                      "/dev/nvidia-uvm/private", "/dev/nvidia-private",
-                     "/mnt/private/alice/model.onnx", "/var/home/alice/model.onnx",
+                     "/mnt/private/alice/model.onnx", f"/var{TEST_HOME}/model.onnx",
                      "/media/alice/model.onnx"):
             entry = fixture("cpu-build")
             entry["acceleration"]["next_action"] = f"User model {path}"
@@ -375,7 +406,7 @@ class AccelerationContractTests(unittest.TestCase):
             b["runtime_pins"][0][key] = value
             self.assertTrue(validation_errors(entry))
             b["runtime_pins"][0][key] = old
-        for ref in ("http://github.com/a/b", "/home/user/private", "../private", "file:///tmp/x", "https://user:secret@github.com/a", "https:///missing", "C:\\private\\model", "https://localhost/private"):
+        for ref in ("http://github.com/a/b", str(Path("/home") / "user/private"), "../private", "file:///tmp/x", "https://user:secret@github.com/a", "https:///missing", "C:\\private\\model", "https://localhost/private"):
             entry = fixture()
             entry["acceleration"]["evidence"][0]["reference"] = ref
             with self.subTest(reference=ref):

@@ -1,0 +1,489 @@
+diff --git a/plugins/luma/include/luma_processor.hpp b/plugins/luma/include/luma_processor.hpp
+index fa5948b7a7bb202fa3c6695fbe027c13a2bdd461..29dfc15984df715a36ba37f5e6e3a9138fe28146 100644
+--- a/plugins/luma/include/luma_processor.hpp
++++ b/plugins/luma/include/luma_processor.hpp
+@@ -4,6 +4,7 @@
+
+ #include <array>
+ #include <cstdint>
++#include <optional>
+
+ namespace downspout::luma {
+
+@@ -51,6 +52,19 @@ public:
+                                std::uint32_t inputEventCount);
+
+ private:
++    struct DeferredStep {
++        std::uint64_t key;
++        double due; // Absolute grid position for Host, remaining samples for Free.
++    };
++
++    struct HostClock {
++        double start = 0.0;
++        double end = 0.0;
++        double tolerance = 0.0;
++        std::optional<std::uint64_t> lastDispatched;
++        std::optional<DeferredStep> pending;
++    };
++
+     struct PendingNoteOff {
+         bool active = false;
+         std::uint8_t status = 0;
+@@ -77,6 +91,8 @@ private:
+                               std::uint32_t frameCount,
+                               const TransportSnapshot& transport);
+     void scheduleFreeSteps(ProcessResult& result, std::uint32_t frameCount, double bpm);
++    [[nodiscard]] double swingSteps(std::uint64_t key) const noexcept;
++    bool dispatchIfDue(ProcessResult& result, std::uint32_t frameCount, double offset, std::uint64_t key);
+     void emitStep(ProcessResult& result, std::uint32_t frame, std::uint64_t step);
+     void emitCell(ProcessResult& result,
+                   std::uint32_t frame,
+@@ -116,7 +132,8 @@ private:
+     std::array<std::uint8_t, 9> lastTopLeds_ {};
+     std::array<std::uint8_t, 8> lastSideLeds_ {};
+     std::array<PendingNoteOff, 128> pendingNoteOffs_ {};
+-    std::uint64_t lastHostStep_ = static_cast<std::uint64_t>(-1);
++    HostClock host_ {};
++    std::optional<DeferredStep> freePending_;
+     std::uint64_t freeStep_ = 0;
+     double freeStepSamples_ = 0.0;
+     std::uint32_t ledRefreshSamples_ = 0;
+diff --git a/plugins/luma/src/luma_processor.cpp b/plugins/luma/src/luma_processor.cpp
+index 06c28e3fdbfb520fa13cad2e75cfda0f9eb5de08..c83d72ff901645f8d7c5711a05d1ac2da1cf2cd0 100644
+--- a/plugins/luma/src/luma_processor.cpp
++++ b/plugins/luma/src/luma_processor.cpp
+@@ -6,6 +6,18 @@
+ namespace downspout::luma {
+ namespace {
+
++// One clock per block; a carried step uses the same budget as a new one.
++constexpr unsigned kClockAttempts = 8;
++constexpr double kFrameEpsilon = 1.0e-7;
++
++[[nodiscard]] double stepPeriod(const double sampleRate, const double bpm) noexcept
++{
++    if (!(bpm > 0.0) || !std::isfinite(bpm))
++        return 0.0;
++    const double period = sampleRate * 60.0 / std::max(1.0, bpm) / 4.0;
++    return std::isfinite(period) && period >= 1.0 ? period : 0.0;
++}
++
+ template <typename T>
+ [[nodiscard]] T clampValue(const T value, const T minimum, const T maximum) noexcept
+ {
+@@ -86,7 +98,8 @@ void Processor::resetToDefaults()
+     ledRefreshSamples_ = 0;
+     freeStep_ = 0;
+     freeStepSamples_ = 0.0;
+-    lastHostStep_ = static_cast<std::uint64_t>(-1);
++    freePending_.reset();
++    host_ = {};
+     ledInitialized_ = false;
+     updateStatus();
+ }
+@@ -211,8 +224,12 @@ ProcessResult Processor::processBlock(const std::uint32_t frameCount,
+
+     if (useHost && transport.valid && transport.playing)
+         scheduleClockedSteps(result, frameCount, transport);
+-    else if (useFree)
+-        scheduleFreeSteps(result, frameCount, transport.bpm > 1.0 ? transport.bpm : 120.0);
++    else
++    {
++        host_ = {};
++        if (useFree)
++            scheduleFreeSteps(result, frameCount, transport.bpm > 1.0 ? transport.bpm : 120.0);
++    }
+
+     const bool periodicRefresh = ledRefreshSamples_ >= static_cast<std::uint32_t>(sampleRate_ * 0.75);
+     emitLedFeedback(result, forceLeds || periodicRefresh || !ledInitialized_);
+@@ -342,51 +359,108 @@ void Processor::scheduleClockedSteps(ProcessResult& result,
+                                      const std::uint32_t frameCount,
+                                      const TransportSnapshot& transport)
+ {
+-    const double safeBpm = std::max(1.0, transport.bpm);
+-    const double beatsPerSecond = safeBpm / 60.0;
+-    const double startBeat = transport.bar * std::max(1.0, transport.beatsPerBar) + transport.barBeat;
+-    const double stepsPerBeat = 4.0;
+-    const double startStep = startBeat * stepsPerBeat;
+-    const double endStep = startStep + static_cast<double>(frameCount) * beatsPerSecond * stepsPerBeat / sampleRate_;
+-
+-    std::uint64_t firstStep = static_cast<std::uint64_t>(std::floor(startStep));
+-    if (static_cast<double>(firstStep) < startStep - 1.0e-9)
+-        ++firstStep;
++    const double period = stepPeriod(sampleRate_, transport.bpm);
++    if (frameCount == 0 || period == 0.0 || !(transport.beatsPerBar > 0.0))
++    {
++        host_ = {};
++        return;
++    }
+
+-    const std::uint64_t lastStep = static_cast<std::uint64_t>(std::floor(endStep + 1.0e-9));
+-    for (std::uint64_t step = firstStep; step <= lastStep; ++step)
++    // Keep the signed origin for offsets. Only narrow nonnegative, exact unit keys.
++    const double startBeat = transport.bar * std::max(1.0, transport.beatsPerBar) + transport.barBeat;
++    const double start = 4.0 * startBeat;
++    const double end = start + frameCount / period;
++    constexpr double keyLimit = 0x1p53 - kClockAttempts;
++    if (!std::isfinite(start) || !std::isfinite(end) || start <= -keyLimit || end >= keyLimit || end <= start)
+     {
+-        if (step == lastHostStep_)
+-            continue;
++        host_ = {};
++        return;
++    }
+
+-        const double stepBeat = static_cast<double>(step) / stepsPerBeat;
+-        const double frame = (stepBeat - startBeat) / beatsPerSecond * sampleRate_;
+-        const double swingDelay = (step % 2u) == 1u
+-            ? parameters_[kParamSwing] * (sampleRate_ / beatsPerSecond / stepsPerBeat) * 0.45
+-            : 0.0;
+-        const double swungFrame = frame + swingDelay;
+-        if (swungFrame >= -0.5 && swungFrame < static_cast<double>(frameCount))
++    // Compare against the previous window at its own tempo, within half a sample.
++    if (std::abs(start - host_.start) < host_.tolerance && std::abs(end - host_.end) < host_.tolerance)
++        return;
++    if (std::abs(start - host_.end) >= host_.tolerance)
++        host_ = {};
++    host_.start = start;
++    host_.end = end;
++    host_.tolerance = 0.5 / period;
++
++    // Use the same grid tolerance on both edges of the half-open nominal window.
++    constexpr double gridEpsilon = 1.0e-9;
++    const double first = std::max(0.0, std::ceil(start - gridEpsilon));
++    unsigned index = 0;
++    for (unsigned attempt = 0; attempt < kClockAttempts; ++attempt)
++    {
++        if (!host_.pending)
+         {
+-            emitStep(result, static_cast<std::uint32_t>(std::max(0.0, std::round(swungFrame))), step);
+-            lastHostStep_ = step;
++            const double nominal = first + index++;
++            if (nominal >= end - gridEpsilon)
++                break;
++            const auto key = static_cast<std::uint64_t>(nominal);
++            if (key == host_.lastDispatched)
++                continue;
++            // Latch swing on the nominal crossing. The delay is less than one step.
++            host_.pending = DeferredStep{key, nominal + swingSteps(key)};
+         }
++
++        const DeferredStep step = *host_.pending;
++        if (!dispatchIfDue(result, frameCount, (step.due - start) * period, step.key))
++            break;
++        host_.lastDispatched = step.key;
++        host_.pending.reset();
+     }
+ }
+
+ void Processor::scheduleFreeSteps(ProcessResult& result, const std::uint32_t frameCount, const double bpm)
+ {
+-    const double samplesPerStep = sampleRate_ * 60.0 / std::max(1.0, bpm) / 4.0;
+-    double local = freeStepSamples_;
+-    while (local < static_cast<double>(frameCount))
++    const double period = stepPeriod(sampleRate_, bpm);
++    if (frameCount == 0 || period == 0.0)
++        return;
++
++    // Advance the full nominal span even if the budget drops some keys. A period
++    // of at least one sample keeps this count no larger than frameCount.
++    const double span = std::max(0.0, frameCount - freeStepSamples_ - kFrameEpsilon);
++    const auto count = static_cast<std::uint64_t>(std::ceil(span / period));
++    unsigned index = 0;
++    for (unsigned attempt = 0; attempt < kClockAttempts; ++attempt)
+     {
+-        const double swingDelay = (freeStep_ % 2u) == 1u ? parameters_[kParamSwing] * samplesPerStep * 0.45 : 0.0;
+-        const double frame = local + swingDelay;
+-        if (frame < static_cast<double>(frameCount))
+-            emitStep(result, static_cast<std::uint32_t>(std::round(frame)), freeStep_);
+-        ++freeStep_;
+-        local += samplesPerStep;
++        if (!freePending_)
++        {
++            if (index >= count)
++                break;
++            const auto key = freeStep_ + index;
++            const double due = freeStepSamples_ + (index + swingSteps(key)) * period;
++            freePending_ = DeferredStep{key, due};
++            ++index;
++        }
++
++        if (!dispatchIfDue(result, frameCount, freePending_->due, freePending_->key))
++        {
++            freePending_->due = std::max(0.0, freePending_->due - frameCount);
++            break;
++        }
++        freePending_.reset();
+     }
+-    freeStepSamples_ = local - static_cast<double>(frameCount);
++    freeStep_ += count;
++    freeStepSamples_ = std::max(0.0, freeStepSamples_ + static_cast<double>(count) * period - frameCount);
++}
++
++double Processor::swingSteps(const std::uint64_t key) const noexcept
++{
++    return key % 2u == 1u ? parameters_[kParamSwing] * 0.45 : 0.0;
++}
++
++bool Processor::dispatchIfDue(ProcessResult& result, const std::uint32_t frameCount,
++                              const double offset, const std::uint64_t key)
++{
++    // Stabilise half-sample ties across splits. A hit rounded to the end is
++    // still pending; its small negative residual belongs at successor frame 0.
++    const double frame = std::round(std::max(0.0, offset) + kFrameEpsilon);
++    if (frame >= frameCount)
++        return false;
++    emitStep(result, static_cast<std::uint32_t>(frame), key);
++    return true;
+ }
+
+ void Processor::emitStep(ProcessResult& result, const std::uint32_t frame, const std::uint64_t step)
+diff --git a/plugins/luma/tests/luma_core_tests.cpp b/plugins/luma/tests/luma_core_tests.cpp
+index 78568fab508acae704a46d9a1902d533779b6d16..49b9db025736c85f417b14cb8705348052a95611 100644
+--- a/plugins/luma/tests/luma_core_tests.cpp
++++ b/plugins/luma/tests/luma_core_tests.cpp
+@@ -1,7 +1,9 @@
+ #include "luma_processor.hpp"
+
+ #include <array>
++#include <cmath>
+ #include <cstdlib>
++#include <initializer_list>
+ #include <iostream>
+
+ namespace {
+@@ -48,6 +50,191 @@ bool hasNoteOn(const downspout::luma::ProcessResult& result)
+     return false;
+ }
+
++using namespace downspout::luma;
++
++TransportSnapshot at(const std::uint32_t sample, const double bpm = 120.0, const bool playing = true)
++{
++    const double beat = sample * bpm / (48000.0 * 60.0);
++    const double bar = std::floor(beat / 4.0);
++    return {true, playing, bar, beat - bar * 4.0, 4.0, bpm};
++}
++
++Processor bassClock(const ClockMode mode, const float swing = 0.0f)
++{
++    Processor p;
++    p.init(48000.0);
++    p.setParameter(kParamClockMode, static_cast<float>(mode));
++    p.setParameter(kParamSwing, swing);
++    p.setParameter(kParamLedFeedback, 0.0f);
++    p.setParameter(kParamPassInput, 0.0f);
++    p.setParameter(kParamDensity, 1.0f);
++    p.setParameter(kParamEnergy, 1.0f);
++    p.setParameter(kParamCellStart, 1.0f);
++    p.setParameter(kParamCellStart + 1, 1.0f);
++    return p;
++}
++
++struct BassEvent {
++    std::uint32_t sample;
++    std::uint8_t note;
++    std::uint8_t velocity;
++};
++
++void expectBass(const MidiMessage& event, const BassEvent expected, const std::uint32_t start = 0)
++{
++    require(start + event.frame == expected.sample, "wrong bass event time");
++    require(event.size == 3 && event.data[0] == 0x91 && event.data[1] == expected.note &&
++            event.data[2] == expected.velocity, "wrong bass event bytes");
++}
++
++void checkBlock(Processor& p, const TransportSnapshot& t, const std::uint32_t frames, const float step,
++                const std::initializer_list<BassEvent> expected = {})
++{
++    const auto result = p.processBlock(frames, t, nullptr, 0);
++    require(result.status.currentStep == step, "unexpected clock step");
++    require(result.eventCount == expected.size(), "unexpected number of bass events");
++    std::size_t i = 0;
++    for (const auto& hit : expected)
++    {
++        require(result.events[i].frame < frames, "bass event outside block");
++        expectBass(result.events[i++], hit);
++    }
++}
++
++void checkHostEdges(const ClockMode mode)
++{
++    auto origin = bassClock(mode);
++    checkBlock(origin, at(0), 512, 0, {{0, 24, 118}});
++    checkBlock(origin, at(512), 512, 0);
++
++    auto middle = bassClock(mode);
++    checkBlock(middle, at(5760), 512, 1, {{240, 26, 119}});
++    auto last = bassClock(mode);
++    checkBlock(last, at(5489), 512, 1, {{511, 26, 119}});
++    auto edge = bassClock(mode);
++    checkBlock(edge, at(5488), 512, 0);
++    checkBlock(edge, at(6000), 512, 1, {{0, 26, 119}});
++
++    auto bar = bassClock(mode);
++    checkBlock(bar, at(95744), 512, 0, {{256, 24, 118}});
++    checkBlock(bar, at(96256), 512, 0);
++}
++
++void checkRoundedEdge(const ClockMode mode)
++{
++    auto p = bassClock(mode);
++    if (mode == ClockMode::free)
++    {
++        checkBlock(p, at(0, 123), 4096, 0, {{0, 24, 118}});
++        checkBlock(p, at(4096, 123), 1502, 0);
++    }
++    // Step 1 is 255.659 samples into this block. Its rounded frame is not writable here.
++    checkBlock(p, at(5598, 123), 256, 0);
++    checkBlock(p, at(5854, 123), 256, 1, {{0, 26, 119}});
++    checkBlock(p, at(6110, 123), 256, 1);
++}
++
++void checkSwingCarry(const ClockMode mode)
++{
++    auto edge = bassClock(mode, 0.5f);
++    checkBlock(edge, at(0), 4096, 0, {{0, 24, 118}});
++    checkBlock(edge, at(4096), 3254, 0); // Swung hit exactly at the end.
++    checkBlock(edge, at(7350), 512, 1, {{0, 26, 119}});
++
++    auto mixed = bassClock(mode, 0.5f);
++    checkBlock(mixed, at(0, 180), 4096, 0, {{0, 24, 118}});
++    mixed.setParameter(kParamSwing, 0.0f);
++    // Dispatch the latched odd hit first, then advance to the silent even step.
++    checkBlock(mixed, at(4096, 180), 4096, 2, {{804, 26, 119}});
++}
++
++void checkPartition(const ClockMode mode, const std::uint32_t frames, const float swing,
++                    const std::uint32_t oddSample)
++{
++    auto p = bassClock(mode, swing);
++    auto twin = bassClock(mode, swing);
++    // Make step 2 audible too, so a delayed odd step cannot shift the even one.
++    p.setParameter(kParamCellStart + 2, 1.0f);
++    twin.setParameter(kParamCellStart + 2, 1.0f);
++    const std::array<BassEvent, 3> ons {{{0, 24, 118}, {oddSample, 26, 119}, {12000, 28, 120}}};
++    std::size_t next = 0;
++    for (std::uint32_t start = 0; start <= 12000; start += frames)
++    {
++        const auto t = mode == ClockMode::free ? at(0, 120, false) : at(start);
++        const auto a = p.processBlock(frames, t, nullptr, 0);
++        const auto b = twin.processBlock(frames, t, nullptr, 0);
++        const float step = start + frames <= oddSample ? 0.0f : start + frames <= 12000 ? 1.0f : 2.0f;
++        require(a.status.currentStep == step && b.status.currentStep == step, "status moved off the audible grid");
++        require(a.eventCount == b.eventCount, "clock event count should be deterministic");
++        for (std::uint32_t i = 0; i < a.eventCount; ++i)
++        {
++            const auto& event = a.events[i];
++            const auto& other = b.events[i];
++            require(event.frame < frames, "clock event outside block");
++            require(event.frame == other.frame && event.size == other.size && event.data == other.data,
++                    "clock event should be deterministic");
++            if (event.data[2] == 0) // Gate countdown is callback-relative, not part of the onset grid.
++                continue;
++            require(next < ons.size(), "duplicate onset");
++            expectBass(event, ons[next++], start);
++        }
++    }
++    require(next == ons.size(), "lost onset across callback split");
++}
++
++void checkTransport(const ClockMode mode)
++{
++    auto p = bassClock(mode);
++    checkBlock(p, at(0, 120, false), 512, 0);
++    checkBlock(p, at(0), 512, 0, {{0, 24, 118}});
++    checkBlock(p, at(0), 512, 0); // Repeated playing window.
++    checkBlock(p, at(0, 120, false), 512, 0);
++    checkBlock(p, at(0), 512, 0, {{0, 24, 118}});
++    checkBlock(p, at(6000), 512, 1, {{0, 26, 119}});
++    checkBlock(p, at(8000), 512, 1);
++    checkBlock(p, at(6000), 512, 1, {{0, 26, 119}}); // Same key after a locate.
++    checkBlock(p, at(12000), 512, 2); // Silent step still advances status.
++    checkBlock(p, at(5760), 512, 1, {{240, 26, 119}});
++
++    auto multi = bassClock(mode);
++    checkBlock(multi, at(0, 180), 4096, 1, {{0, 24, 118}, {4000, 26, 119}});
++    checkBlock(multi, at(0, 180), 4096, 1);
++
++    auto delayed = bassClock(mode, 0.5f);
++    checkBlock(delayed, at(5632), 512, 0);
++    checkBlock(delayed, at(6144, 120, false), 512, 0);
++    checkBlock(delayed, at(6144), 2048, 0); // Stop discarded the carry.
++    checkBlock(delayed, at(5632), 512, 0);
++    checkBlock(delayed, at(7168), 512, 0); // Locate discarded it too.
++    checkBlock(delayed, at(5632), 512, 0);
++    delayed.setParameter(kParamSwing, 0.0f);
++    checkBlock(delayed, at(5632), 512, 0); // Repeat must not re-sample swing.
++    auto faster = at(6144);
++    faster.bpm = 180.0;
++    checkBlock(delayed, faster, 1024, 1, {{804, 26, 119}});
++}
++
++void checkClockSwitchAndRelease()
++{
++    auto p = bassClock(ClockMode::host, 0.5f);
++    checkBlock(p, at(5632), 512, 0);
++    p.setParameter(kParamClockMode, static_cast<float>(ClockMode::free));
++    checkBlock(p, at(0, 120, false), 4096, 0, {{0, 24, 118}});
++    p.setParameter(kParamClockMode, static_cast<float>(ClockMode::host));
++    checkBlock(p, at(6144), 2048, 0); // No stale Host hit.
++    p.setParameter(kParamClockMode, static_cast<float>(ClockMode::free));
++    checkBlock(p, at(0, 120, false), 4096, 1, {{3254, 26, 119}});
++
++    auto gate = bassClock(ClockMode::host);
++    gate.setParameter(kParamGate, 0.0f);
++    checkBlock(gate, at(5760), 512, 1, {{240, 26, 119}});
++    const auto stopped = at(6272, 120, false);
++    for (int i = 0; i < 3; ++i)
++        checkBlock(gate, stopped, 512, 1);
++    checkBlock(gate, stopped, 512, 1, {{384, 26, 0}});
++    checkBlock(gate, stopped, 512, 1);
++}
++
+ } // namespace
+
+ int main()
+@@ -77,6 +264,7 @@ int main()
+     pad.data[2] = 127;
+
+     TransportSnapshot stopped {};
++    stopped.valid = true;
+     auto result = processor.processBlock(64, stopped, &pad, 1);
+     require(processor.getParameter(kParamCellStart) == 1.0f, "luma Launchpad pad should toggle a cell");
+     require(processor.getParameter(kParamStatusCellStart) == 1.0f, "luma status pad mirror should track hardware toggles");
+@@ -105,6 +293,7 @@ int main()
+     require(result.eventCount == 0, "luma LED disabled should suppress idle LED output");
+
+     MidiMessage foreignNote {};
++    foreignNote.frame = 23;
+     foreignNote.size = 3;
+     foreignNote.data[0] = 0x99;
+     foreignNote.data[1] = 100;
+@@ -115,6 +304,25 @@ int main()
+     processor.setParameter(kParamPassInput, 1.0f);
+     result = processor.processBlock(64, stopped, &foreignNote, 1);
+     require(hasMessage(result, 0x99, 100, 64), "luma pass input switch should forward unhandled MIDI");
++    require(result.events[0].frame == foreignNote.frame, "pass input should retain its offset");
++
++    result = processor.processBlock(64, transport, &pad, 1);
++    require(result.eventCount == 1 && hasMessage(result, 0x91, 24, 118), "pad input should precede clock work");
++
++    for (const auto mode : {ClockMode::host, ClockMode::autoClock, ClockMode::free})
++    {
++        if (mode != ClockMode::free)
++        {
++            checkHostEdges(mode);
++            checkTransport(mode);
++        }
++        checkRoundedEdge(mode);
++        checkSwingCarry(mode);
++        checkPartition(mode, 512, 0.0f, 6000);
++        checkPartition(mode, 512, 0.5f, 7350);
++        checkPartition(mode, 4096, 0.5f, 7350);
++    }
++    checkClockSwitchAndRelease();
+
+     return 0;
+ }

@@ -1,0 +1,101 @@
+diff --git a/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp b/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
+index 9ee4b3c1b2dfd8b462556ea39bae1615b3d0d23b..0a5f7c686170038bdb3b4080773813b9ef4b5dae 100644
+--- a/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
++++ b/third_party/DPF/distrho/src/DistrhoPluginVST3.cpp
+@@ -66,6 +66,12 @@
+ #ifdef DOWNSPOUT_LIFEFORM_VST3
+ # include "LifeformState.hpp"
+ #endif
++#if DPF_VST3_USES_SEPARATE_CONTROLLER && defined(DOWNSPOUT_LIFEFORM_VST3)
++namespace DownspoutGrid = downspout::lifeform;
++#elif DPF_VST3_USES_SEPARATE_CONTROLLER && defined(DOWNSPOUT_LUMA_VST3)
++# include "luma_params.hpp"
++namespace DownspoutGrid = downspout::luma;
++#endif
+ #ifdef DOWNSPOUT_SYRINX_VST3_STATE
+ # include "syrinx_vst3_state.hpp"
+ #endif
+@@ -764,6 +770,25 @@ public:
+         }
+       #endif
+
++       #if DPF_VST3_USES_SEPARATE_CONTROLLER && (defined(DOWNSPOUT_LIFEFORM_VST3) || defined(DOWNSPOUT_LUMA_VST3))
++        // The Boolean cache above holds the delivered level, not the self-resetting
++        // DSP value. Only a new high fires; a low just rearms the next press.
++        if (fIsComponent && index == DownspoutGrid::kParamClear && value == ranges.max &&
++            fPlugin.isParameterInput(index) && fPlugin.isParameterTrigger(index))
++        {
++            fPlugin.setParameterValue(index, value);
++
++            // Don't deduplicate the next edit against a pre-Clear cell. Leave
++            // output mirrors alone so processing still publishes their changes.
++            for (uint32_t i = 0; i < DownspoutGrid::kCellCount; ++i)
++            {
++                const uint32_t cell = DownspoutGrid::kParamCellStart + i;
++                fCachedParameterValues[kVst3InternalParameterBaseCount + cell] = fPlugin.getParameterValue(cell);
++            }
++            return;
++        }
++       #endif
++       #line 754
+         if (!fPlugin.isParameterOutputOrTrigger(index))
+             fPlugin.setParameterValue(index, value);
+     }
+@@ -1634,6 +1659,33 @@ public:
+         }
+       #endif
+
++       #if DPF_VST3_USES_SEPARATE_CONTROLLER && (defined(DOWNSPOUT_LIFEFORM_VST3) || defined(DOWNSPOUT_LUMA_VST3))
++        // First/last point coalescing can lose a whole Clear pulse. Keep DPF's
++        // two phases: frame zero before run, later points at the block boundary.
++        const auto handleClearPulse = [this](v3_param_value_queue** queue, v3_param_id id, bool beforeRun) {
++            if (!fIsComponent || id != kVst3InternalParameterCount + DownspoutGrid::kParamClear)
++                return false;
++
++            const int32_t count = v3_cpp_obj(queue)->get_point_count(queue);
++            if (count < 2)
++                return false;
++
++            for (int32_t j = 0; j < count; ++j)
++            {
++                int32_t offset;
++                double normalized;
++                if (v3_cpp_obj(queue)->get_point(queue, j, &offset, &normalized) != V3_OK)
++                    break;
++                if (beforeRun && offset != 0)
++                    break;
++                if (!beforeRun && offset == 0)
++                    continue;
++                _setNormalizedPluginParameterValue(DownspoutGrid::kParamClear, normalized);
++            }
++            return true;
++        };
++       #endif
++       #line 1558
+         if (v3_param_changes** const inparamsptr = data->input_params)
+         {
+             int32_t offset;
+@@ -1671,6 +1723,11 @@ public:
+                 }
+                #endif
+
++               #if DPF_VST3_USES_SEPARATE_CONTROLLER && (defined(DOWNSPOUT_LIFEFORM_VST3) || defined(DOWNSPOUT_LUMA_VST3))
++                if (handleClearPulse(queue, rindex, true))
++                    continue;
++               #endif
++               #line 1595
+                 if (v3_cpp_obj(queue)->get_point_count(queue) <= 0)
+                     continue;
+
+@@ -1716,6 +1773,11 @@ public:
+                     continue;
+                #endif
+
++               #if DPF_VST3_USES_SEPARATE_CONTROLLER && (defined(DOWNSPOUT_LIFEFORM_VST3) || defined(DOWNSPOUT_LUMA_VST3))
++                if (handleClearPulse(queue, rindex, false))
++                    continue;
++               #endif
++               #line 1640
+                 const int32_t pcount = v3_cpp_obj(queue)->get_point_count(queue);
+
+                 if (pcount <= 0)

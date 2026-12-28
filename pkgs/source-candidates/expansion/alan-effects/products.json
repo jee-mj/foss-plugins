@@ -1,0 +1,191 @@
+{
+  "openWallLimiter": {
+    "version": "1.10.9",
+    "target": "openWallLimiter",
+    "plugFlag": "OWL_BUILD_PLUGIN",
+    "testFlag": "BUILD_TESTING",
+    "mpl": false,
+    "commit": "eca9002effe73e67bb70bd763c0f12864cb7a276",
+    "noticePaths": [
+      "THIRD_PARTY.md",
+      "LICENSE",
+      "assets/ARTWORK.md",
+      "third_party/openMaster-LICENSE.txt"
+    ],
+    "expectedId": "com.alanmarcero.openwalllimiter",
+    "code": "Owli"
+  },
+  "openClapper": {
+    "version": "3.13.6",
+    "target": "OpenClapper",
+    "plugFlag": "OC_BUILD_PLUGIN",
+    "testFlag": "OC_BUILD_TESTS",
+    "mpl": true,
+    "commit": "130a61f94ba7ccc9387f25c00e1e113c2c646b70",
+    "noticePaths": [
+      "LICENSE"
+    ],
+    "expectedId": "com.alanmarcero.openclapper",
+    "code": "Oclp"
+  },
+  "openSmacker": {
+    "version": "3.0.3",
+    "target": "OpenSmacker",
+    "plugFlag": "OS_BUILD_PLUGIN",
+    "testFlag": "OS_BUILD_TESTS",
+    "mpl": true,
+    "commit": "331c289de57148f9ef985634c3dbb8f3acd762bc",
+    "noticePaths": [
+      "LICENSE"
+    ],
+    "expectedId": "com.alanmarcero.opensmacker",
+    "code": "Osmk"
+  },
+  "openHatter": {
+    "version": "4.10.5",
+    "target": "OpenHatter",
+    "plugFlag": "OH_BUILD_PLUGIN",
+    "testFlag": "OH_BUILD_TESTS",
+    "mpl": true,
+    "commit": "34e06e044d7a4ab0293e1269ed16aa7550c1bd49",
+    "noticePaths": [
+      "LICENSE"
+    ],
+    "expectedId": "com.alanmarcero.openhatter",
+    "code": "Ohat"
+  },
+  "openTunerEQ": {
+    "version": "1.9.10",
+    "target": "openTunerEQ",
+    "plugFlag": "OTE_BUILD_PLUGIN",
+    "testFlag": "OTE_BUILD_TESTS",
+    "mpl": false,
+    "commit": "eba2e822619820e7671eff5835b6ff7cfa61b4c4",
+    "noticePaths": [
+      "LICENSE",
+      "assets/ANALOG-CYBER.md"
+    ],
+    "expectedId": "com.alanmarcero.opentunereq",
+    "code": "OtEq"
+  },
+  "openBassSpace": {
+    "version": "2.8.6",
+    "target": "openBassSpace",
+    "plugFlag": "OBS_BUILD_PLUGIN",
+    "testFlag": "OBS_BUILD_TESTS",
+    "mpl": false,
+    "commit": "bb7fb6e22927970ef8ed7a131de7bdc9ce11b63a",
+    "noticePaths": [
+      "LICENSE",
+      "assets/ANALOG-CYBER.md",
+      "third_party/notices/libebur128.txt"
+    ],
+    "expectedId": "com.alanmarcero.openbassspace",
+    "code": "Obsp"
+  },
+  "openSausage": {
+    "version": "1.11.10",
+    "target": "openSausage",
+    "plugFlag": "OS_BUILD_PLUGIN",
+    "testFlag": "OS_BUILD_TESTS",
+    "mpl": false,
+    "commit": "87ead40e40073b9c8ede8881f9fe66244a21130b",
+    "noticePaths": [
+      "THIRD_PARTY.md",
+      "LICENSE",
+      "assets/PROMPTS.md",
+      "assets/ANALOG-CYBER.md",
+      "assets/EXPRESSION-PROMPT.md"
+    ],
+    "expectedId": "com.alanmarcero.opensausage",
+    "code": "Osag"
+  },
+  "openDucker": {
+    "version": "2.8.9",
+    "target": "openDucker",
+    "plugFlag": "OD_BUILD_PLUGIN",
+    "testFlag": "BUILD_TESTING",
+    "mpl": false,
+    "commit": "52faa151ad22a536c3ac71ffe095c53b6a180415",
+    "noticePaths": [
+      "THIRD_PARTY.md",
+      "LICENSE",
+      "assets/ARTWORK.md",
+      "assets/ANALOG-CYBER.md"
+    ],
+    "expectedId": "com.alanmarcero.openducker",
+    "code": "Oduk"
+  },
+  "openEDMFilter": {
+    "version": "1.14.9",
+    "target": "OpenEDMFilter",
+    "plugFlag": "OEF_BUILD_PLUGIN",
+    "testFlag": "OEF_BUILD_TESTS",
+    "mpl": false,
+    "commit": "427743a5dcaebdfbe96dd308a7ec8d4fa82e1e6a",
+    "noticePaths": [
+      "LICENSE",
+      "assets/ANALOG-CYBER.md"
+    ],
+    "expectedId": "com.alanmarcero.openedmfilter",
+    "code": "Oedf"
+  },
+  "openEDMDelay": {
+    "version": "1.8.9",
+    "target": "openEDMDelay",
+    "plugFlag": "OED_BUILD_PLUGIN",
+    "testFlag": "OED_BUILD_TESTS",
+    "mpl": false,
+    "commit": "73262be58c4d68cd0cf7407759ddb783004394fb",
+    "noticePaths": [
+      "THIRD_PARTY.md",
+      "LICENSE",
+      "assets/ARTWORK.md",
+      "licenses/openEDMFilter-MIT.txt"
+    ],
+    "expectedId": "com.alanmarcero.openedmdelay",
+    "code": "Oedl"
+  },
+  "openKicker": {
+    "version": "3.13.5",
+    "target": "OpenEDMKick",
+    "plugFlag": "OEK_BUILD_PLUGIN",
+    "testFlag": "OEK_BUILD_TESTS",
+    "mpl": true,
+    "commit": "5cd6ad6ea0a28b3b495f028dbd158b356f2c0976",
+    "noticePaths": [
+      "LICENSE"
+    ],
+    "expectedId": "com.alanmarcero.openkicker",
+    "code": "Oedk"
+  },
+  "openGlitchFX": {
+    "version": "1.9.9",
+    "target": "openGlitchFX",
+    "plugFlag": "OGFX_BUILD_PLUGIN",
+    "testFlag": "OGFX_BUILD_TESTS",
+    "mpl": false,
+    "commit": "3e685ff29fa94441fba23de1edd6398d0884a7c8",
+    "noticePaths": [
+      "LICENSE",
+      "assets/ANALOG-CYBER.md"
+    ],
+    "expectedId": "com.alanmarcero.openglitchfx",
+    "code": "Ogfx"
+  },
+  "openFruit": {
+    "version": "2.0.3",
+    "target": "OpenFruit",
+    "plugFlag": "OF_BUILD_PLUGIN",
+    "testFlag": "OF_BUILD_TESTS",
+    "mpl": true,
+    "commit": "25f10dd96e95959b3f12792d82c43c02f1a17ece",
+    "noticePaths": [
+      "LICENSE",
+      "assets/fonts/OFL-Jost.txt",
+      "assets/fonts/OFL-JetBrainsMono.txt"
+    ],
+    "expectedId": "com.alanmarcero.openfruit",
+    "code": "Ofrt"
+  }
+}

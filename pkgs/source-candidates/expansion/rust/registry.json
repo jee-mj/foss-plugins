@@ -1,0 +1,190 @@
+{
+  "nixpkgsRevision": "6aa7b2cef3e53e8098d6f01a7dc8f54b350f4957",
+  "patches": {
+    "0001-restore-original-lamp-view.patch": "fd6de26da0f70ffdb8fb42805560af3b7ee635c88e794180c9be577ff4c1cdfb",
+    "hojte-bridge-window-only.preapplied.patch": "f0466a4c8ffbea8d011860b4f6826304c819727c4b280b7c32221d8fdb1ee8d7"
+  },
+  "products": {
+    "cloud-weave": {
+      "cargoPackage": "pad",
+      "formats": {
+        "clap": {
+          "identity": "org.fossaudiolab.cloud-weave"
+        },
+        "vst3": {
+          "identity": "466F414C436C6F756450616430303031"
+        }
+      },
+      "license": "GPL-3.0-or-later",
+      "name": "Cloud Weave",
+      "noticeProjection": "hojte-neutral-notices",
+      "privateEligibility": "eligible-local-source",
+      "productId": "cloud-weave",
+      "publicAdmission": false,
+      "publicGate": "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+      "sourceProjection": "hojte-neutral-source",
+      "version": "0.10.0"
+    },
+    "low-thread": {
+      "cargoPackage": "bass",
+      "formats": {
+        "clap": {
+          "identity": "org.fossaudiolab.low-thread"
+        },
+        "vst3": {
+          "identity": "466F414C4C6F77546872656164303031"
+        }
+      },
+      "license": "GPL-3.0-or-later",
+      "name": "Low Thread",
+      "noticeProjection": "hojte-rhythm-notices",
+      "privateEligibility": "eligible-local-source",
+      "productId": "low-thread",
+      "publicAdmission": false,
+      "publicGate": "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+      "sourceProjection": "hojte-rhythm-source",
+      "version": "0.10.0"
+    },
+    "prism-bend": {
+      "cargoPackage": "pitch_shifter",
+      "formats": {
+        "clap": {
+          "identity": "org.fossaudiolab.prism-bend"
+        },
+        "vst3": {
+          "identity": "466F414C507269736D42656E64303031"
+        }
+      },
+      "license": "GPL-3.0-or-later",
+      "name": "Prism Bend",
+      "noticeProjection": "hojte-neutral-notices",
+      "privateEligibility": "eligible-local-source",
+      "productId": "prism-bend",
+      "publicAdmission": false,
+      "publicGate": "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+      "sourceProjection": "hojte-neutral-source",
+      "version": "0.10.0"
+    },
+    "pulse-forge": {
+      "cargoPackage": "drums",
+      "formats": {
+        "clap": {
+          "identity": "org.fossaudiolab.pulse-forge"
+        },
+        "vst3": {
+          "identity": "466F414C50756C73654472756D303031"
+        }
+      },
+      "license": "GPL-3.0-or-later",
+      "name": "Pulse Forge",
+      "noticeProjection": "hojte-rhythm-notices",
+      "privateEligibility": "eligible-local-source",
+      "productId": "pulse-forge",
+      "publicAdmission": false,
+      "publicGate": "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+      "sourceProjection": "hojte-rhythm-source",
+      "version": "0.10.0"
+    },
+    "signal-kiln": {
+      "cargoPackage": "amp",
+      "formats": {
+        "clap": {
+          "identity": "org.fossaudiolab.signal-kiln"
+        },
+        "vst3": {
+          "identity": "466F414C5369676E616C4B696C6E3031"
+        }
+      },
+      "license": "GPL-3.0-or-later",
+      "name": "Signal Kiln",
+      "noticeProjection": "hojte-amp-notices",
+      "privateEligibility": "eligible-local-source",
+      "productId": "signal-kiln",
+      "publicAdmission": false,
+      "publicGate": "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+      "sourceProjection": "hojte-amp-source",
+      "version": "0.10.0"
+    },
+    "silica-chime": {
+      "cargoPackage": "bells",
+      "formats": {
+        "clap": {
+          "identity": "org.fossaudiolab.silica-chime"
+        },
+        "vst3": {
+          "identity": "466F414C53696C69636142656C6C3031"
+        }
+      },
+      "license": "GPL-3.0-or-later",
+      "name": "Silica Chime",
+      "noticeProjection": "hojte-neutral-notices",
+      "privateEligibility": "eligible-local-source",
+      "productId": "silica-chime",
+      "publicAdmission": false,
+      "publicGate": "Complete port attribution, linked/source and notice closure; independent name; no stock or original mark claim.",
+      "sourceProjection": "hojte-neutral-source",
+      "version": "0.10.0"
+    }
+  },
+  "projections": {
+    "hojte-amp-notices": {
+      "kind": "notices",
+      "narHash": "sha256-A+Dl31GgUtjx4VdOlvv2+BU6eT+kkVNScvOpw1zTzCU=",
+      "publicBuildVerification": "pending",
+      "storeName": "hojte-amp-notices-projection",
+      "upstreamRevision": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+    },
+    "hojte-amp-source": {
+      "cargoLockSha256": "d97e3951760633f3b7a382cea0c39b6ccc3102c31f1d188d3cbd827ac7555b13",
+      "kind": "source",
+      "narHash": "sha256-a3UM0vGEhx3HdPGXV9a0GtntpCaoM9iM/Oj7hPiEw20=",
+      "publicBuildVerification": "pending",
+      "storeName": "hojte-amp-source-projection",
+      "upstreamRevision": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+    },
+    "hojte-neutral-notices": {
+      "kind": "notices",
+      "narHash": "sha256-UjAnVQH++cSncuEYjmZcvsrKJI9QQROhl/uxCKxu3sg=",
+      "publicBuildVerification": "pending",
+      "storeName": "hojte-neutral-notices-projection",
+      "upstreamRevision": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+    },
+    "hojte-neutral-source": {
+      "cargoLockSha256": "147e495c8fd52dc61a0ce0c4814193b33dc2f39c24464446345caeedae3597cd",
+      "kind": "source",
+      "narHash": "sha256-BoNPBMIkhQNJzzRuZMeqS+KD+KNp+Y5kyJA1/DMRq9k=",
+      "publicBuildVerification": "pending",
+      "storeName": "hojte-neutral-source-projection",
+      "upstreamRevision": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+    },
+    "hojte-rhythm-notices": {
+      "kind": "notices",
+      "narHash": "sha256-B3MXiF3JYSHcUlhywPCYZKf44MZrYdY9LC0NX3coqaA=",
+      "publicBuildVerification": "pending",
+      "storeName": "hojte-rhythm-notices-projection",
+      "upstreamRevision": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+    },
+    "hojte-rhythm-source": {
+      "cargoLockSha256": "cc0d5d9830a79379d1013d86ff6787702ab734fc36e7b71bd754e632dfc8b231",
+      "kind": "source",
+      "narHash": "sha256-Uiq82I66gqWTLOCPBXIzml7fgYM7pRrsJfDC9mDA4DQ=",
+      "publicBuildVerification": "pending",
+      "storeName": "hojte-rhythm-source-projection",
+      "upstreamRevision": "1450a7cebd8bd8d8118d894e1b64c607998a082e"
+    }
+  },
+  "purpose": "optional local source-candidate registry; no public admission or stock equivalence",
+  "receipts": {
+    "hojte-offline-r2-changes.json": {
+      "originalReceiptSha256": "ad4f7a7d5a908656d4804d80ccf81cacca6248b7a055da06e329b2ac805e254b",
+      "redacted": false,
+      "sha256": "ad4f7a7d5a908656d4804d80ccf81cacca6248b7a055da06e329b2ac805e254b"
+    },
+    "hojte-vendor-manifest-delta.json": {
+      "originalReceiptSha256": "0e076ced3acf2afc848bc5eed06f2baa266c08b32d5805b0a2fafdf5bd27e74e",
+      "redacted": false,
+      "sha256": "0e076ced3acf2afc848bc5eed06f2baa266c08b32d5805b0a2fafdf5bd27e74e"
+    }
+  },
+  "schema": "foss-expansion-rust-source-candidates/1"
+}

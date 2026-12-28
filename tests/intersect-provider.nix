@@ -1,6 +1,15 @@
-{ runCommand, stdenv, binutils, unzip, intersect, archiveAudit ? false }:
+{ lib, callPackage, runCommand, stdenv, binutils, unzip, intersect, archiveAudit ? false }:
 
 # A model-free ORT ABI/load check, never a provider-execution test.
+assert intersect.provider != "cuda12" || lib.hasInfix "-cudart-12." intersect.runtimeId;
+assert !(builtins.tryEval ((callPackage ../pkgs/intersect/runtime.nix {
+  provider = "cuda12";
+  cudaPackages_12_9 = { cuda_cudart.version = "13.5"; };
+}).drvPath)).success;
+assert builtins.isString ((callPackage ../pkgs/intersect/runtime.nix {
+  provider = "cpu";
+  cudaPackages_12_9 = throw "CPU runtime must not force CUDA 12 package set";
+}).drvPath);
 if archiveAudit then
   # Exercise the real runtime artifact selection without downloading its GPU
   # closure. Output libraries are deliberately unpatched and never loaded here.

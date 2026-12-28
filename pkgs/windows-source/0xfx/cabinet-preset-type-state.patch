@@ -1,0 +1,219 @@
+--- a/src/engine/internal/engine_internal.h
++++ b/src/engine/internal/engine_internal.h
+@@ -95,6 +95,7 @@
+ typedef struct {
+     volatile bool  loaded;         /* volatile: checked by audio thread, set by GUI thread */
+     bool           bypass;
++    fx_cab_type_t  stock_type;
+     kiss_fft_cpx  *ir_fft;         /* pre-computed IR FFT (fft_size/2+1 bins) */
+     float         *overlap_buf;    /* overlap-add tail buffer (fft_size floats) */
+     kiss_fft_cpx  *fft_buf;        /* scratch: FFT output (fft_size/2+1 bins) */
+--- a/src/engine/fx_engine.h
++++ b/src/engine/fx_engine.h
+@@ -213,6 +213,7 @@
+ void         fx_cab_set_bypass(fx_engine_t *engine, fx_chain_id chain,
+                                bool bypass);
+ bool         fx_cab_get_bypass(fx_engine_t *engine, fx_chain_id chain);
++fx_cab_type_t fx_cab_get_stock_type(fx_engine_t *engine, fx_chain_id chain);
+ 
+ /* Custom cab metadata. Non-empty on custom cabs; empty on synthetic/bundled.
+  * Presets persist all three so a reload can restore the same IR, display
+--- a/src/engine/internal/engine.c
++++ b/src/engine/internal/engine.c
+@@ -525,6 +525,7 @@
+     bool ok = fx_cab_load_synth_buffer(&engine->chains[chain].cab, ir_buf,
+                                   SYNTH_IR_GEN_LEN, FX_MAX_BLOCK_SIZE);
+     free(ir_buf);
++    if (ok) engine->chains[chain].cab.stock_type = params->cab_type;
+     return ok;
+     #undef SYNTH_IR_GEN_LEN
+ }
+@@ -581,6 +582,11 @@
+     return engine->chains[chain].cab.bypass;
+ }
+ 
++fx_cab_type_t fx_cab_get_stock_type(fx_engine_t *engine, fx_chain_id chain) {
++    if (!engine || chain < 0 || chain >= engine->num_chains) return FX_CAB_1X12_OPEN;
++    return engine->chains[chain].cab.stock_type;
++}
++
+ /* ── Microphone simulation — per chain ────────────────────────── */
+ 
+ void fx_mic_set_type(fx_engine_t *engine, fx_chain_id chain,
+--- a/src/engine/internal/preset.c
++++ b/src/engine/internal/preset.c
+@@ -127,6 +127,10 @@
+     return obj;
+ }
+ 
++static const char *cab_type_keys[] = {
++    "1x12_open", "2x12_closed", "4x12_straight", "4x12_slant"
++};
++
+ static cJSON *serialize_chain(fx_signal_chain_t *chain) {
+     cJSON *obj = cJSON_CreateObject();
+     if (!obj) return NULL;
+@@ -149,6 +153,8 @@
+     cJSON *cab = cJSON_AddObjectToObject(obj, "cab");
+     if (cab) {
+         cJSON_AddBoolToObject(cab, "bypass", chain->cab.bypass);
++        if (chain->cab.stock_type >= 0 && chain->cab.stock_type < FX_CAB_TYPE_COUNT)
++            cJSON_AddStringToObject(cab, "type", cab_type_keys[chain->cab.stock_type]);
+         if (chain->cab.custom_ir_path[0]) {
+             cJSON_AddStringToObject(cab, "custom_ir_path",    chain->cab.custom_ir_path);
+             cJSON_AddStringToObject(cab, "custom_name",       chain->cab.custom_name);
+@@ -336,35 +342,39 @@
+         }
+     }
+ 
+-    /* Cab bypass + custom IR metadata */
++    /* Restore stock cabinet selection or custom IR, then apply bypass.
++     * direct_flat denotes no cabinet filtering in the factory presets. */
+     cJSON *cab = cJSON_GetObjectItem(obj, "cab");
+     if (cJSON_IsObject(cab)) {
+-        cJSON *bypass = cJSON_GetObjectItem(cab, "bypass");
+-        if (cJSON_IsBool(bypass)) {
+-            fx_cab_set_bypass(engine, chain_idx, cJSON_IsTrue(bypass));
+-        }
+-        cJSON *ir_path_j    = cJSON_GetObjectItem(cab, "custom_ir_path");
+-        cJSON *cname_j      = cJSON_GetObjectItem(cab, "custom_name");
+-        cJSON *cimg_j       = cJSON_GetObjectItem(cab, "custom_image_path");
+-        const char *ir_path = (cJSON_IsString(ir_path_j) && ir_path_j->valuestring)
+-                              ? ir_path_j->valuestring : "";
++        cJSON *type_j = cJSON_GetObjectItem(cab, "type");
++        cJSON *bypass_j = cJSON_GetObjectItem(cab, "bypass");
++        cJSON *ir_path_j = cJSON_GetObjectItem(cab, "custom_ir_path");
++        cJSON *cname_j = cJSON_GetObjectItem(cab, "custom_name");
++        cJSON *cimg_j = cJSON_GetObjectItem(cab, "custom_image_path");
++        const char *type = cJSON_IsString(type_j) ? type_j->valuestring : "";
++        const char *ir_path = cJSON_IsString(ir_path_j) ? ir_path_j->valuestring : "";
++        fx_cab_type_t stock = FX_CAB_1X12_OPEN;
++        for (int k = 0; k < FX_CAB_TYPE_COUNT; ++k)
++            if (!strcmp(type, cab_type_keys[k])) stock = (fx_cab_type_t)k;
++        bool direct = !strcmp(type, "direct_flat");
++        bool loaded = false;
+         if (*ir_path) {
+-            if (fx_cab_load_ir(engine, chain_idx, ir_path)) {
+-                if (cJSON_IsString(cname_j) && cname_j->valuestring)
++            loaded = fx_cab_load_ir(engine, chain_idx, ir_path);
++            if (loaded) {
++                if (cJSON_IsString(cname_j))
+                     fx_cab_set_custom_name(engine, chain_idx, cname_j->valuestring);
+-                if (cJSON_IsString(cimg_j) && cimg_j->valuestring)
++                if (cJSON_IsString(cimg_j))
+                     fx_cab_set_custom_image_path(engine, chain_idx, cimg_j->valuestring);
+             } else {
+-                FX_WARN("Preset %s: custom IR not loadable — falling back to synthetic",
+-                        ir_path);
+-                fx_cab_clear_custom_ir_path(engine, chain_idx);
+-                fx_cab_params_t params = { FX_CAB_4X12_STRAIGHT, FX_MIC_ON_AXIS,
+-                                            80.0f, 0.5f, 0.5f };
+-                fx_cab_generate_ir(engine, chain_idx, &params);
++                FX_WARN("Preset %s: custom IR not loadable; using stock cabinet", ir_path);
+             }
+-        } else {
+-            fx_cab_clear_custom_ir_path(engine, chain_idx);
+         }
++        if (!loaded) {
++            fx_cab_params_t params = { stock, FX_MIC_ON_AXIS, 80.0f, 0.5f, 0.5f };
++            loaded = fx_cab_generate_ir(engine, chain_idx, &params);
++            if (!loaded) return false;
++        }
++        fx_cab_set_bypass(engine, chain_idx, direct || cJSON_IsTrue(bypass_j));
+     }
+ 
+     /* Mix */
+@@ -475,12 +485,12 @@
+ 
+             if (i == 0) {
+                 /* Chain 0 always exists — just configure it */
+-                load_chain_from_json(engine, cobj, 0);
++                if (!load_chain_from_json(engine, cobj, 0)) { cJSON_Delete(root); return false; }
+             } else {
+                 /* Create additional chain */
+                 fx_chain_id cid = fx_chain_create(engine);
+                 if (cid >= 0) {
+-                    load_chain_from_json(engine, cobj, cid);
++                    if (!load_chain_from_json(engine, cobj, cid)) { cJSON_Delete(root); return false; }
+                 }
+             }
+         }
+--- a/src/plugin/plugin.c
++++ b/src/plugin/plugin.c
+@@ -699,6 +699,12 @@
+ 
+ /* The embedded editor writes normalized values directly to the engine.
+  * Capture its gain-related controls before saving or recreating the engine. */
++static void sync_cab_controls(OxFXPlugin *p, fx_chain_id chain, int type_index, int bypass_index)
++{
++    p->param_values[type_index] = fx_cab_get_stock_type(p->engine, chain);
++    p->param_values[bypass_index] = fx_cab_get_bypass(p->engine, chain) ? 1.0f : 0.0f;
++}
++
+ static void sync_gain_controls(OxFXPlugin *p)
+ {
+     if (!p->engine) return;
+@@ -706,9 +712,11 @@
+     p->param_values[IDX_CHAIN_MODE] = p->chain_b_id >= 0 ? 1.0f : 0.0f;
+     p->param_values[IDX_MIX_A] = fx_chain_get_mix(p->engine, FX_CHAIN_DEFAULT);
+     sync_amp_from_engine(p, FX_CHAIN_DEFAULT, IDX_A_AMP_START, IDX_A_AMP_MODEL);
++    sync_cab_controls(p, FX_CHAIN_DEFAULT, IDX_A_CAB_TYPE, IDX_A_CAB_BYPASS);
+     if (p->chain_b_id >= 0) {
+         p->param_values[IDX_MIX_B] = fx_chain_get_mix(p->engine, p->chain_b_id);
+         sync_amp_from_engine(p, p->chain_b_id, IDX_B_AMP_START, IDX_B_AMP_MODEL);
++        sync_cab_controls(p, p->chain_b_id, IDX_B_CAB_TYPE, IDX_B_CAB_BYPASS);
+     }
+     p->param_values[IDX_MASTER_VOLUME] = fx_engine_get_master_volume(p->engine);
+ }
+@@ -958,10 +966,7 @@
+     /* ── Chain A amp knobs ─────────────────────────────────────── */
+     sync_amp_from_engine(p, FX_CHAIN_DEFAULT, IDX_A_AMP_START, IDX_A_AMP_MODEL);
+ 
+-    /* Chain A cab — cab type is synthetic so we leave cached value;
+-     * cab bypass we can read back */
+-    p->param_values[IDX_A_CAB_BYPASS] = fx_cab_get_bypass(p->engine,
+-                                                            FX_CHAIN_DEFAULT) ? 1.0f : 0.0f;
++    sync_cab_controls(p, FX_CHAIN_DEFAULT, IDX_A_CAB_TYPE, IDX_A_CAB_BYPASS);
+ 
+     /* Chain A mic */
+     p->param_values[IDX_A_MIC_TYPE] = (float)fx_mic_get_type(p->engine,
+@@ -1002,8 +1007,7 @@
+ 
+         /* Chain B amp knobs */
+         sync_amp_from_engine(p, p->chain_b_id, IDX_B_AMP_START, IDX_B_AMP_MODEL);
+-        p->param_values[IDX_B_CAB_BYPASS] = fx_cab_get_bypass(p->engine,
+-                                                                p->chain_b_id) ? 1.0f : 0.0f;
++        sync_cab_controls(p, p->chain_b_id, IDX_B_CAB_TYPE, IDX_B_CAB_BYPASS);
+         p->param_values[IDX_B_MIC_TYPE] = (float)fx_mic_get_type(p->engine,
+                                                                    p->chain_b_id);
+         p->param_values[IDX_B_MIC_DISTANCE] = fx_mic_get_param(p->engine,
+@@ -1446,6 +1450,8 @@
+         if (index < NUM_AMP_KNOBS)
+             return amp_from_engine(index, fx_amp_get_param(p->engine, FX_CHAIN_DEFAULT, AMP_KNOBS[index].amp_param));
+         if (index == IDX_A_AMP_MODEL) return fx_amp_get_model(p->engine, FX_CHAIN_DEFAULT);
++        if (index == IDX_A_CAB_TYPE) return fx_cab_get_stock_type(p->engine, FX_CHAIN_DEFAULT);
++        if (index == IDX_A_CAB_BYPASS) return fx_cab_get_bypass(p->engine, FX_CHAIN_DEFAULT);
+         if (index == IDX_CHAIN_MODE) return chain_b >= 0 ? 1.0 : 0.0;
+         if (index == IDX_MIX_A) return fx_chain_get_mix(p->engine, FX_CHAIN_DEFAULT);
+         if (chain_b >= 0) {
+@@ -1454,6 +1460,8 @@
+                 return amp_from_engine(k, fx_amp_get_param(p->engine, chain_b, AMP_KNOBS[k].amp_param));
+             }
+             if (index == IDX_B_AMP_MODEL) return fx_amp_get_model(p->engine, chain_b);
++            if (index == IDX_B_CAB_TYPE) return fx_cab_get_stock_type(p->engine, chain_b);
++            if (index == IDX_B_CAB_BYPASS) return fx_cab_get_bypass(p->engine, chain_b);
+             if (index == IDX_MIX_B) return fx_chain_get_mix(p->engine, chain_b);
+         }
+         if (index == IDX_MASTER_VOLUME) return fx_engine_get_master_volume(p->engine);
+--- a/src/gui/gui_render.cpp
++++ b/src/gui/gui_render.cpp
+@@ -1128,6 +1128,9 @@
+                                      bool is_plugin) {
+     if (!gui || !gui->engine) return;
+     fx_engine_t *engine = gui->engine;
++    gui->cab_type = fx_cab_get_stock_type(engine, FX_CHAIN_DEFAULT);
++    if (fx_chain_get_count(engine) > 1)
++        gui->cab_type_b = fx_cab_get_stock_type(engine, 1);
+ 
+     /* Per-frame theme apply — only when an explicit theme is selected.
+      * Plugins use this for per-instance palettes; each plugin has its own

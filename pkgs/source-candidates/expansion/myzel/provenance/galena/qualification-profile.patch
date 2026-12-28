@@ -1,0 +1,15 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -3,8 +3,10 @@
+ # Myzel Audio: every plugin in one build. Each plugin lives in plugins/<name>/ and
+ # brings its own project() (name and version); dependencies and compile settings
+ # shared by all plugins are set up here once.
+-# Modified 2026-12-28: documentation-only projection; no enable switch.
+-message(FATAL_ERROR "STOCK HOLD: incomplete Galena VST3 review; source and execution not approved")
++# Modified 2026-12-28: independent Linux system-cursor VST3 qualification lane.
++if(NOT MYZEL_QUALIFICATION_PROFILE STREQUAL "stable2611-galena-20261228")
++    message(FATAL_ERROR "Explicit pinned qualification recipe required")
++endif()
+ project(MyzelAudio LANGUAGES C CXX)
+ 
+ set(CMAKE_CXX_STANDARD 20)

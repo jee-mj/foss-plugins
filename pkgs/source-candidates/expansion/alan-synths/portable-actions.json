@@ -1,0 +1,382 @@
+{
+  "am08-scalar": {
+    "CMakeLists.txt": {
+      "mode": "patch-upstream",
+      "patch": "provenance/am08-scalar/CMakeLists.txt.patch"
+    },
+    "DERIVATIVE-NOTICE.md": {
+      "mode": "local-code",
+      "source": "portable-deltas/am08-scalar/DERIVATIVE-NOTICE.md"
+    },
+    "LICENSE": {
+      "mode": "copy-upstream"
+    },
+    "README.md": {
+      "mode": "copy-upstream"
+    },
+    "VERSION": {
+      "mode": "copy-upstream"
+    },
+    "cmake/OpenAMSuite.cmake": {
+      "mode": "copy-upstream"
+    },
+    "dsp/AnalogUnison.h": {
+      "mode": "copy-upstream"
+    },
+    "dsp/Dsp.h": {
+      "mode": "copy-upstream"
+    },
+    "dsp/Engine.cpp": {
+      "mode": "copy-upstream"
+    },
+    "dsp/Engine.h": {
+      "mode": "copy-upstream"
+    },
+    "dsp/Fx.h": {
+      "mode": "copy-upstream"
+    },
+    "dsp/Params.cpp": {
+      "mode": "copy-upstream"
+    },
+    "dsp/Params.h": {
+      "mode": "copy-upstream"
+    },
+    "dsp/Presets.cpp": {
+      "mode": "patch-upstream",
+      "patch": "provenance/am08-scalar/dsp_Presets.cpp.patch"
+    },
+    "dsp/Presets.h": {
+      "mode": "copy-upstream"
+    },
+    "dsp/Prm.cpp": {
+      "mode": "copy-upstream"
+    },
+    "dsp/Prm.h": {
+      "mode": "copy-upstream"
+    },
+    "dsp/ScalarFactoryData.inc": {
+      "generator": "tools/make_scalar_factory.py",
+      "mode": "generate"
+    },
+    "fonts/ArchivoCondensed-Bold.ttf": {
+      "mode": "copy-upstream"
+    },
+    "fonts/ArchivoSemiCondensed-Bold.ttf": {
+      "mode": "copy-upstream"
+    },
+    "fonts/Michroma-Regular.ttf": {
+      "mode": "copy-upstream"
+    },
+    "fonts/OFL-Archivo.txt": {
+      "mode": "copy-upstream"
+    },
+    "fonts/OFL-Michroma.txt": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH1.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH10.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH11.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH12.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH13.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH14.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH15.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH16.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH17.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH18.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH19.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH2.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH20.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH21.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH22.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH23.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH24.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH25.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH26.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH27.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH28.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH29.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH3.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH30.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH31.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH32.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH33.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH34.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH35.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH36.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH37.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH38.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH39.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH4.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH40.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH41.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH42.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH43.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH44.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH45.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH46.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH47.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH48.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH49.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH5.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH50.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH51.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH52.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH53.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH54.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH55.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH56.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH57.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH58.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH59.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH6.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH60.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH61.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH62.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH63.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH64.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH7.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH8.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATCH9.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATPRE1.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATPRE2.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATPRE3.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATPRE4.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATPRE5.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATPRE6.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATPRE7.PRM": {
+      "mode": "copy-upstream"
+    },
+    "patches/JP08_PATPRE8.PRM": {
+      "mode": "copy-upstream"
+    },
+    "src/PanelDialog.h": {
+      "mode": "copy-upstream"
+    },
+    "src/PatchFolderIO.h": {
+      "mode": "copy-upstream"
+    },
+    "src/PluginEditor.cpp": {
+      "mode": "patch-upstream",
+      "patch": "provenance/am08-scalar/src_PluginEditor.cpp.patch"
+    },
+    "src/PluginEditor.h": {
+      "mode": "copy-upstream"
+    },
+    "src/PluginProcessor.cpp": {
+      "mode": "patch-upstream",
+      "patch": "provenance/am08-scalar/src_PluginProcessor.cpp.patch"
+    },
+    "src/PluginProcessor.h": {
+      "mode": "patch-upstream",
+      "patch": "provenance/am08-scalar/src_PluginProcessor.h.patch"
+    },
+    "src/WindowSize.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/AbSlots.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/ExtendedSettings.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/ExtendedSettingsDialog.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/LastSessionState.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/LockFreeQueue.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/LowLatencyStandaloneApp.cpp": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/MidiCcMapping.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/MidiOutFramer.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/ParameterUndo.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/PatchBankManager.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/PatchBrowserComponent.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/PostFxRack.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/SafetyLimiter.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/SectionZoom.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/StandaloneAudioBridge.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/SuiteToolbar.h": {
+      "mode": "copy-upstream"
+    },
+    "src/suite/WavDragButton.h": {
+      "mode": "copy-upstream"
+    },
+    "src/ui/LcdFont.h": {
+      "mode": "copy-upstream"
+    },
+    "src/ui/Look.cpp": {
+      "mode": "patch-upstream",
+      "patch": "provenance/am08-scalar/src_ui_Look.cpp.patch"
+    },
+    "src/ui/Look.h": {
+      "mode": "copy-upstream"
+    },
+    "tools/make_scalar_factory.py": {
+      "mode": "local-code",
+      "source": "portable-deltas/am08-scalar/tools/make_scalar_factory.py"
+    }
+  }
+}

@@ -26,10 +26,10 @@ The catalog's `v2.3.0` resolves to **`377f2832d33dec48ecf9929b8f39401ff52e34df`*
 
 ## Models, routes and validation
 
-The useful baseline is `nam-eigen` CPU inference. Native Linux, Windows and macOS source routes are described separately in the JSON; architecture remains unknown rather than inferred from an uninspected artifact. Wine has no campaign evidence. No named export exists for this catalog-only entry: all integration statuses are not-packaged and package attributes null.
+The useful baseline is `nam-eigen` CPU inference. Native Linux, Windows and macOS source routes are described separately in the JSON; architecture remains unknown rather than inferred from an uninspected artifact. Wine has no local evidence. No named export exists for this catalog-only entry: all integration statuses are not-packaged and package attributes null.
 
 Profiles are **user-supplied**, with unknown selected bytes, hash, size and terms. No model was acquired. NAM Core example models are test fixtures referenced by CMake and upstream notices, not evidence that an end-user profile was licensed or executed. NAM Core is MIT and Eigen MPL-2.0 per upstream notices; these do not license arbitrary `.nam` profiles. Preserve GPL-3.0 plugin, profile and third-party rights review separately. Reporting/telemetry concerns already in the catalog remain informational and need review before any host run.
 
-All six validation stages on each recorded CPU backend are **not-run**. No upstream test or speed claim is a campaign result. No GPU route is advertised; AMD hardware was not exercised.
+All six validation stages on each recorded CPU backend are **not-run**. No upstream test or speed claim is a local test result. No GPU route is advertised; AMD hardware was not exercised.
 
 Next action: select a NAM-bearing source revision, finish dependency/profile provenance review, then separately authorize a CPU baseline and callback/deadline/host tests.

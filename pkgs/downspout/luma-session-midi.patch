@@ -1,0 +1,418 @@
+diff --git a/plugins/luma/include/luma_processor.hpp b/plugins/luma/include/luma_processor.hpp
+index 29dfc15984df715a36ba37f5e6e3a9138fe28146..a558f707531a977d5396d7c3283a129aa6e2b667 100644
+--- a/plugins/luma/include/luma_processor.hpp
++++ b/plugins/luma/include/luma_processor.hpp
+@@ -40,6 +40,7 @@ struct ProcessResult {
+ class Processor {
+ public:
+     void init(double sampleRate);
++    void setSampleRate(double sampleRate);
+     void activate();
+
+     void setParameter(std::uint32_t index, float value);
+@@ -66,10 +67,9 @@ private:
+     };
+
+     struct PendingNoteOff {
+-        bool active = false;
+         std::uint8_t status = 0;
+         std::uint8_t note = 0;
+-        std::uint32_t framesLeft = 0;
++        std::uint64_t due = 0; // Samples from the start of this block.
+     };
+
+     enum class AgentRole {
+@@ -79,14 +79,13 @@ private:
+         drum,
+     };
+
+-    void resetToDefaults();
+     void clearCells();
+     void randomizeCells();
+     bool handleMidi(const MidiMessage& event, ProcessResult& result);
+     bool handleGridPress(std::uint8_t note);
+-    bool handleTopButton(std::uint8_t cc);
++    bool handleTopButton(std::uint8_t cc, ProcessResult& result, std::uint32_t frame);
+     bool handleSideButton(std::uint8_t cc);
+-    void processPendingNoteOffs(ProcessResult& result, std::uint32_t frameCount);
++    void releaseThrough(ProcessResult& result, std::uint32_t frame, bool panic = false);
+     void scheduleClockedSteps(ProcessResult& result,
+                               std::uint32_t frameCount,
+                               const TransportSnapshot& transport);
+@@ -105,7 +104,6 @@ private:
+                   std::uint8_t note,
+                   std::uint8_t velocity,
+                   std::uint32_t gateFrames);
+-    void appendNoteOff(std::uint8_t status, std::uint8_t note, std::uint32_t framesLeft);
+     void emitLedFeedback(ProcessResult& result, bool force);
+     void appendMidi(ProcessResult& result,
+                     std::uint32_t frame,
+@@ -132,6 +130,7 @@ private:
+     std::array<std::uint8_t, 9> lastTopLeds_ {};
+     std::array<std::uint8_t, 8> lastSideLeds_ {};
+     std::array<PendingNoteOff, 128> pendingNoteOffs_ {};
++    std::size_t pendingCount_ = 0;
+     HostClock host_ {};
+     std::optional<DeferredStep> freePending_;
+     std::uint64_t freeStep_ = 0;
+diff --git a/plugins/luma/src/dpf/LumaPlugin.cpp b/plugins/luma/src/dpf/LumaPlugin.cpp
+index 81e9de87a2d062adba59cb4c8256c6afc9e42311..aa954da8ab07ae89ffdb5b61f6ced6a8fae05420 100644
+--- a/plugins/luma/src/dpf/LumaPlugin.cpp
++++ b/plugins/luma/src/dpf/LumaPlugin.cpp
+@@ -352,7 +352,7 @@ protected:
+
+     void sampleRateChanged(const double newSampleRate) override
+     {
+-        processor_.init(newSampleRate);
++        processor_.setSampleRate(newSampleRate);
+     }
+
+     void run(const float**, float** outputs, uint32_t frames, const MidiEvent* midiEvents, uint32_t midiEventCount) override
+diff --git a/plugins/luma/src/luma_processor.cpp b/plugins/luma/src/luma_processor.cpp
+index c83d72ff901645f8d7c5711a05d1ac2da1cf2cd0..30960889ef5b478bd17dde3e7f4526fa29516f7b 100644
+--- a/plugins/luma/src/luma_processor.cpp
++++ b/plugins/luma/src/luma_processor.cpp
+@@ -77,30 +77,32 @@ constexpr std::array<std::array<int, 8>, static_cast<std::size_t>(ScaleId::count
+
+ void Processor::init(const double sampleRate)
+ {
+-    sampleRate_ = sampleRate > 1.0 ? sampleRate : 48000.0;
++    setSampleRate(sampleRate);
++    for (std::uint32_t i = 0; i < kParameterCount; ++i)
++        parameters_[i] = parameterDefault(i);
++    cells_.fill(false);
+     activate();
+ }
+
+-void Processor::activate()
++void Processor::setSampleRate(const double sampleRate)
+ {
+-    resetToDefaults();
++    sampleRate_ = sampleRate > 1.0 ? sampleRate : 48000.0;
+ }
+
+-void Processor::resetToDefaults()
++void Processor::activate()
+ {
+-    for (std::uint32_t i = 0; i < kParameterCount; ++i)
+-        parameters_[i] = parameterDefault(i);
+-    cells_.fill(false);
++    // A host may already have restored the pads and parameters.
+     lastCellLeds_.fill(255u);
+     lastTopLeds_.fill(255u);
+     lastSideLeds_.fill(255u);
+-    pendingNoteOffs_.fill({});
++    pendingCount_ = 0;
+     ledRefreshSamples_ = 0;
+     freeStep_ = 0;
+     freeStepSamples_ = 0.0;
+     freePending_.reset();
+     host_ = {};
+     ledInitialized_ = false;
++    status_ = {};
+     updateStatus();
+ }
+
+@@ -207,8 +209,6 @@ ProcessResult Processor::processBlock(const std::uint32_t frameCount,
+ {
+     ProcessResult result {};
+
+-    processPendingNoteOffs(result, frameCount);
+-
+     bool forceLeds = false;
+     for (std::uint32_t i = 0; i < inputEventCount; ++i)
+     {
+@@ -231,6 +231,12 @@ ProcessResult Processor::processBlock(const std::uint32_t frameCount,
+             scheduleFreeSteps(result, frameCount, transport.bpm > 1.0 ? transport.bpm : 120.0);
+     }
+
++    // Include gates born here. A due time of frameCount belongs to the next block.
++    if (frameCount != 0)
++        releaseThrough(result, frameCount - 1);
++    for (std::size_t i = 0; i < pendingCount_; ++i)
++        pendingNoteOffs_[i].due -= frameCount;
++
+     const bool periodicRefresh = ledRefreshSamples_ >= static_cast<std::uint32_t>(sampleRate_ * 0.75);
+     emitLedFeedback(result, forceLeds || periodicRefresh || !ledInitialized_);
+     ledRefreshSamples_ = periodicRefresh ? 0u : ledRefreshSamples_ + frameCount;
+@@ -277,7 +283,7 @@ bool Processor::handleMidi(const MidiMessage& event, ProcessResult& result)
+     }
+     if (status == 0xb0u && data2 > 0u)
+     {
+-        if (handleTopButton(data1) || handleSideButton(data1))
++        if (handleTopButton(data1, result, event.frame) || handleSideButton(data1))
+             return true;
+     }
+
+@@ -301,7 +307,7 @@ bool Processor::handleGridPress(const std::uint8_t note)
+     return true;
+ }
+
+-bool Processor::handleTopButton(const std::uint8_t cc)
++bool Processor::handleTopButton(const std::uint8_t cc, ProcessResult& result, const std::uint32_t frame)
+ {
+     const int index = findIndex(cc, kTopButtonCCs.data(), kTopButtonCCs.size());
+     if (index < 0)
+@@ -318,8 +324,8 @@ bool Processor::handleTopButton(const std::uint8_t cc)
+     case 6: clearCells(); break;
+     case 7: randomizeCells(); break;
+     case 8:
++        releaseThrough(result, frame, true);
+         clearCells();
+-        pendingNoteOffs_.fill({});
+         break;
+     default: break;
+     }
+@@ -336,22 +342,20 @@ bool Processor::handleSideButton(const std::uint8_t cc)
+     return true;
+ }
+
+-void Processor::processPendingNoteOffs(ProcessResult& result, const std::uint32_t frameCount)
++void Processor::releaseThrough(ProcessResult& result, const std::uint32_t frame, const bool panic)
+ {
+-    for (PendingNoteOff& pending : pendingNoteOffs_)
++    // Compact in attack order; a later attack can have a shorter gate.
++    const auto count = pendingCount_;
++    pendingCount_ = 0;
++    for (std::size_t i = 0; i < count; ++i)
+     {
+-        if (!pending.active)
+-            continue;
+-
+-        if (pending.framesLeft <= frameCount)
+-        {
+-            appendMidi(result, pending.framesLeft, pending.status, pending.note, 0u);
+-            pending.active = false;
+-        }
++        const auto& off = pendingNoteOffs_[i];
++        if (off.due <= frame)
++            appendMidi(result, static_cast<std::uint32_t>(off.due), off.status, off.note, 0u);
++        else if (panic)
++            appendMidi(result, frame, off.status, off.note, 0u);
+         else
+-        {
+-            pending.framesLeft -= frameCount;
+-        }
++            pendingNoteOffs_[pendingCount_++] = off;
+     }
+ }
+
+@@ -465,6 +469,7 @@ bool Processor::dispatchIfDue(ProcessResult& result, const std::uint32_t frameCo
+
+ void Processor::emitStep(ProcessResult& result, const std::uint32_t frame, const std::uint64_t step)
+ {
++    releaseThrough(result, frame); // Off before a same-frame retrigger.
+     status_.currentStep = static_cast<float>(step % 16u);
+     for (std::size_t row = 0; row < kGridHeight; ++row)
+     {
+@@ -512,24 +517,12 @@ void Processor::emitNote(ProcessResult& result,
+                          const std::uint8_t velocity,
+                          const std::uint32_t gateFrames)
+ {
+-    const std::uint8_t status = static_cast<std::uint8_t>(0x90u | (channel & 0x0fu));
+-    appendMidi(result, frame, status, note, velocity);
+-    appendNoteOff(status, note, gateFrames);
+-}
+-
+-void Processor::appendNoteOff(const std::uint8_t status, const std::uint8_t note, const std::uint32_t framesLeft)
+-{
+-    for (PendingNoteOff& pending : pendingNoteOffs_)
+-    {
+-        if (!pending.active)
+-        {
+-            pending.active = true;
+-            pending.status = status;
+-            pending.note = note;
+-            pending.framesLeft = framesLeft;
+-            return;
+-        }
+-    }
++    // Reserve both events, including room to panic in this callback.
++    if (pendingCount_ == pendingNoteOffs_.size() || result.eventCount + pendingCount_ + 2 > result.events.size())
++        return;
++    appendMidi(result, frame, static_cast<std::uint8_t>(0x90u | channel), note, velocity);
++    pendingNoteOffs_[pendingCount_++] = {static_cast<std::uint8_t>(0x80u | channel), note,
++                                        static_cast<std::uint64_t>(frame) + gateFrames};
+ }
+
+ void Processor::emitLedFeedback(ProcessResult& result, const bool force)
+@@ -595,7 +588,7 @@ void Processor::appendMidi(ProcessResult& result,
+                            const std::uint8_t data1,
+                            const std::uint8_t data2)
+ {
+-    if (result.eventCount >= result.events.size())
++    if (result.eventCount + pendingCount_ >= result.events.size())
+         return;
+
+     MidiMessage& event = result.events[result.eventCount++];
+diff --git a/plugins/luma/tests/luma_core_tests.cpp b/plugins/luma/tests/luma_core_tests.cpp
+index 49b9db025736c85f417b14cb8705348052a95611..c60e3b47831446035162c7316e290a816bfb6128 100644
+--- a/plugins/luma/tests/luma_core_tests.cpp
++++ b/plugins/luma/tests/luma_core_tests.cpp
+@@ -78,12 +78,13 @@ struct BassEvent {
+     std::uint32_t sample;
+     std::uint8_t note;
+     std::uint8_t velocity;
++    std::uint8_t status = 0x91;
+ };
+
+ void expectBass(const MidiMessage& event, const BassEvent expected, const std::uint32_t start = 0)
+ {
+     require(start + event.frame == expected.sample, "wrong bass event time");
+-    require(event.size == 3 && event.data[0] == 0x91 && event.data[1] == expected.note &&
++    require(event.size == 3 && event.data[0] == expected.status && event.data[1] == expected.note &&
+             event.data[2] == expected.velocity, "wrong bass event bytes");
+ }
+
+@@ -138,14 +139,14 @@ void checkSwingCarry(const ClockMode mode)
+ {
+     auto edge = bassClock(mode, 0.5f);
+     checkBlock(edge, at(0), 4096, 0, {{0, 24, 118}});
+-    checkBlock(edge, at(4096), 3254, 0); // Swung hit exactly at the end.
++    checkBlock(edge, at(4096), 3254, 0, {{2359, 24, 0, 0x81}}); // Swung hit exactly at the end.
+     checkBlock(edge, at(7350), 512, 1, {{0, 26, 119}});
+
+     auto mixed = bassClock(mode, 0.5f);
+     checkBlock(mixed, at(0, 180), 4096, 0, {{0, 24, 118}});
+     mixed.setParameter(kParamSwing, 0.0f);
+     // Dispatch the latched odd hit first, then advance to the silent even step.
+-    checkBlock(mixed, at(4096, 180), 4096, 2, {{804, 26, 119}});
++    checkBlock(mixed, at(4096, 180), 4096, 2, {{804, 26, 119}, {2359, 24, 0, 0x81}});
+ }
+
+ void checkPartition(const ClockMode mode, const std::uint32_t frames, const float swing,
+@@ -157,13 +158,15 @@ void checkPartition(const ClockMode mode, const std::uint32_t frames, const floa
+     p.setParameter(kParamCellStart + 2, 1.0f);
+     twin.setParameter(kParamCellStart + 2, 1.0f);
+     const std::array<BassEvent, 3> ons {{{0, 24, 118}, {oddSample, 26, 119}, {12000, 28, 120}}};
+-    std::size_t next = 0;
+-    for (std::uint32_t start = 0; start <= 12000; start += frames)
++    const std::array<BassEvent, 3> offs {{{6455, 24, 0, 0x81}, {oddSample + 6455, 26, 0, 0x81}, {18455, 28, 0, 0x81}}};
++    std::size_t nextOn = 0, nextOff = 0;
++    for (std::uint32_t start = 0; start <= offs.back().sample; start += frames)
+     {
+         const auto t = mode == ClockMode::free ? at(0, 120, false) : at(start);
+         const auto a = p.processBlock(frames, t, nullptr, 0);
+         const auto b = twin.processBlock(frames, t, nullptr, 0);
+-        const float step = start + frames <= oddSample ? 0.0f : start + frames <= 12000 ? 1.0f : 2.0f;
++        const auto end = start + frames;
++        const float step = end <= oddSample ? 0.0f : end <= 12000 ? 1.0f : end <= 12000 + oddSample ? 2.0f : 3.0f;
+         require(a.status.currentStep == step && b.status.currentStep == step, "status moved off the audible grid");
+         require(a.eventCount == b.eventCount, "clock event count should be deterministic");
+         for (std::uint32_t i = 0; i < a.eventCount; ++i)
+@@ -173,13 +176,19 @@ void checkPartition(const ClockMode mode, const std::uint32_t frames, const floa
+             require(event.frame < frames, "clock event outside block");
+             require(event.frame == other.frame && event.size == other.size && event.data == other.data,
+                     "clock event should be deterministic");
+-            if (event.data[2] == 0) // Gate countdown is callback-relative, not part of the onset grid.
+-                continue;
+-            require(next < ons.size(), "duplicate onset");
+-            expectBass(event, ons[next++], start);
++            if (event.data[0] == 0x81)
++            {
++                require(nextOff < nextOn, "unmatched bass release");
++                expectBass(event, offs[nextOff++], start);
++            }
++            else
++            {
++                require(nextOn < ons.size(), "duplicate onset");
++                expectBass(event, ons[nextOn++], start);
++            }
+         }
+     }
+-    require(next == ons.size(), "lost onset across callback split");
++    require(nextOn == ons.size() && nextOff == offs.size(), "lost event across callback split");
+ }
+
+ void checkTransport(const ClockMode mode)
+@@ -198,7 +207,7 @@ void checkTransport(const ClockMode mode)
+
+     auto multi = bassClock(mode);
+     checkBlock(multi, at(0, 180), 4096, 1, {{0, 24, 118}, {4000, 26, 119}});
+-    checkBlock(multi, at(0, 180), 4096, 1);
++    checkBlock(multi, at(0, 180), 4096, 1, {{2359, 24, 0, 0x81}});
+
+     auto delayed = bassClock(mode, 0.5f);
+     checkBlock(delayed, at(5632), 512, 0);
+@@ -223,7 +232,7 @@ void checkClockSwitchAndRelease()
+     p.setParameter(kParamClockMode, static_cast<float>(ClockMode::host));
+     checkBlock(p, at(6144), 2048, 0); // No stale Host hit.
+     p.setParameter(kParamClockMode, static_cast<float>(ClockMode::free));
+-    checkBlock(p, at(0, 120, false), 4096, 1, {{3254, 26, 119}});
++    checkBlock(p, at(0, 120, false), 4096, 1, {{311, 24, 0, 0x81}, {3254, 26, 119}});
+
+     auto gate = bassClock(ClockMode::host);
+     gate.setParameter(kParamGate, 0.0f);
+@@ -231,10 +240,62 @@ void checkClockSwitchAndRelease()
+     const auto stopped = at(6272, 120, false);
+     for (int i = 0; i < 3; ++i)
+         checkBlock(gate, stopped, 512, 1);
+-    checkBlock(gate, stopped, 512, 1, {{384, 26, 0}});
++    checkBlock(gate, stopped, 512, 1, {{112, 26, 0, 0x81}});
+     checkBlock(gate, stopped, 512, 1);
+ }
+
++void checkSession()
++{
++    auto p = bassClock(ClockMode::host, 0.5f);
++    p.setParameter(kParamGate, 0.0f);
++    p.setParameter(kParamPassInput, 1.0f);
++    p.setParameter(kParamOutputMode, static_cast<float>(OutputMode::single));
++    p.setParameter(kParamBaseChannel, 16.0f);
++    checkBlock(p, at(5632), 512, 0);
++    p.activate();
++    checkBlock(p, at(6144), 2048, 0); // No stale deferred attack after activation.
++    p.activate();
++    checkBlock(p, at(6000), 4096, 1, {{1350, 26, 119, 0x9f}, {3270, 26, 0, 0x8f}});
++    p.setSampleRate(96000);
++    require(p.getParameter(kParamStatusStep) == 1.0f, "rate change reset step");
++    p.activate();
++    require(p.getParameter(kParamStatusStep) == 0.0f && p.getStatus().ledActivity == 0.0f &&
++            p.getStatus().activeCells == 2.0f && p.getParameter(kParamStatusCellStart + 1) == 1.0f &&
++            p.getParameter(kParamCellStart) == 1.0f && p.getParameter(kParamPassInput) == 1.0f &&
++            p.getParameter(kParamSwing) == 0.5f && p.getParameter(kParamClockMode) == 1.0f &&
++            p.getParameter(kParamDensity) == 1.0f, "reactivation lost pads or retained clock state");
++    checkBlock(p, at(0), 4096, 0, {{0, 24, 118, 0x9f}, {3840, 24, 0, 0x8f}});
++    p.setParameter(kParamClear, 1.0f);
++    p.activate();
++    checkBlock(p, at(0), 512, 0);
++}
++
++void checkGates()
++{
++    const auto stopped = at(48000, 120, false);
++    auto p = bassClock(ClockMode::host);
++    p.setParameter(kParamGate, 0.0f);
++    checkBlock(p, at(47872), 4096, 8, {{128, 24, 118}, {2048, 24, 0, 0x81}});
++    checkBlock(p, at(95872), 2048, 0, {{128, 24, 118}});
++    checkBlock(p, at(48000), 512, 8, {{0, 24, 0, 0x81}, {0, 24, 118}});
++    p.setParameter(kParamGate, 1.0f);
++    p.setParameter(kParamBaseChannel, 7.0f);
++    p.setParameter(kParamClear, 1.0f);
++    checkBlock(p, stopped, 2048, 8, {{1408, 24, 0, 0x81}});
++
++    // Two overlapping attacks of the same key. The earlier one is already due at panic.
++    auto held = bassClock(ClockMode::host);
++    held.setParameter(kParamGate, 0.0f);
++    checkBlock(held, at(48000), 1024, 8, {{0, 24, 118}});
++    checkBlock(held, at(96000), 768, 0, {{0, 24, 118}});
++    const MidiMessage panic {200, 3, {0xb0, 99, 127}};
++    const auto result = held.processBlock(512, stopped, &panic, 1);
++    require(result.eventCount == 2 && result.status.activeCells == 0, "panic must release and clear");
++    expectBass(result.events[0], {128, 24, 0, 0x81});
++    expectBass(result.events[1], {200, 24, 0, 0x81});
++    checkBlock(held, stopped, 2048, 0);
++}
++
+ } // namespace
+
+ int main()
+@@ -323,6 +384,8 @@ int main()
+         checkPartition(mode, 4096, 0.5f, 7350);
+     }
+     checkClockSwitchAndRelease();
++    checkSession();
++    checkGates();
+
+     return 0;
+ }

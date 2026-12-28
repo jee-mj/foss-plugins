@@ -1,0 +1,28 @@
+--- a/vendor/nice-plug/src/wrapper/vst3/view.rs
++++ b/vendor/nice-plug/src/wrapper/vst3/view.rs
+@@ -621,7 +621,8 @@
+-        let mut editor_handle = inner.editor_window.borrow_mut();
+-        if editor_handle.is_some() {
++        // Native destruction can synchronously re-enter the view on Windows.
++        let detached = inner.editor_window.borrow_mut().take();
++        if let Some(editor_handle) = detached {
+             inner.is_editor_open.store(false, Ordering::SeqCst);
+-            *editor_handle = None;
++            drop(editor_handle);
+-
++
+             kResultOk
+         } else {
+--- a/vendor/nice-plug/src/wrapper/clap/wrapper.rs
++++ b/vendor/nice-plug/src/wrapper/clap/wrapper.rs
+@@ -2886,6 +2886,7 @@
+-        let mut editor_handle = wrapper.editor_window.borrow_mut();
+-        if editor_handle.is_some() {
+-            *editor_handle = None;
++        // End the RefCell borrow before destroying the native window.
++        let detached = wrapper.editor_window.borrow_mut().take();
++        if let Some(editor_handle) = detached {
++            drop(editor_handle);
+         } else {
+             #[cfg(debug_assertions)]
+             crate::nice_warn!("Tried destroying editor while the editor was not active");

@@ -1,0 +1,8 @@
+Acoustic Loom is an independent derivative of David Stokarski's
+ST AG 0.2.8 and ST Shell. Original copyright and AGPL notices apply.
+Not endorsed by the original publisher. Separate plugin and state identity.
+Source changes dated 2026-12-28: JUCE X11 standard system cursors and external
+drag cursor handling, package-managed updates without an embedded updater,
+icon-free independent branding, and native build flags without LTO.
+Original DSP and applicable legal notices remain. See original source and
+third-party licences and supplied source modification patches.

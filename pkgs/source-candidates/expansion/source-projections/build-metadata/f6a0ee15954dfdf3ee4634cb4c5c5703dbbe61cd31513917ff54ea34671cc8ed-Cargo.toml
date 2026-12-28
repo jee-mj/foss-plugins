@@ -1,0 +1,29 @@
+[package]
+name = "bass"
+
+[lib]
+crate-type = [ "cdylib", "lib",]
+
+[lints]
+workspace = true
+
+[package.version]
+workspace = true
+
+[package.edition]
+workspace = true
+
+[package.authors]
+workspace = true
+
+[package.license]
+workspace = true
+
+[dependencies.nih_plug]
+workspace = true
+
+[dependencies.nih_plug_egui]
+workspace = true
+
+[dependencies.suite_common]
+workspace = true

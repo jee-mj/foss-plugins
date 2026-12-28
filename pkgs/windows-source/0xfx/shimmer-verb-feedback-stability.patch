@@ -1,0 +1,60 @@
+--- a/src/engine/internal/pedals.c
++++ b/src/engine/internal/pedals.c
+@@ -1800,12 +1800,14 @@
+     for (int i = 0; i < SHIMMER_NUM_COMBS; i++) {
+         s->comb_len[i] = (int)((float)shimmer_comb_lens_44k[i] * scale) + 1;
+         s->comb_buf[i] = (float *)calloc((size_t)s->comb_len[i], sizeof(float));
++        if (!s->comb_buf[i]) goto allocation_failed;
+         s->comb_pos[i] = 0;
+         s->comb_filt[i] = 0.0f;
+     }
+     for (int i = 0; i < SHIMMER_NUM_ALLPASS; i++) {
+         s->ap_len[i] = (int)((float)shimmer_allpass_lens_44k[i] * scale) + 1;
+         s->ap_buf[i] = (float *)calloc((size_t)s->ap_len[i], sizeof(float));
++        if (!s->ap_buf[i]) goto allocation_failed;
+         s->ap_pos[i] = 0;
+     }
+     s->pitch_read_pos = 0.0f;
+@@ -1814,6 +1816,12 @@
+     p->params[0] = 0.6f;  /* decay */
+     p->params[1] = 0.4f;  /* shimmer */
+     p->params[2] = 0.3f;  /* mix */
++    return;
++
++allocation_failed:
++    for (int i = 0; i < SHIMMER_NUM_COMBS; ++i) free(s->comb_buf[i]);
++    for (int i = 0; i < SHIMMER_NUM_ALLPASS; ++i) free(s->ap_buf[i]);
++    free(s);
+ }
+ 
+ static void shimmer_verb_process(fx_pedal_instance_t *p, float *buf, int n, float sr) {
+@@ -1821,9 +1829,13 @@
+     if (!s) return;
+     (void)sr;
+ 
+-    float feedback = 0.7f + p->params[0] * 0.28f;  /* 0.7-0.98 */
+-    float shimmer  = p->params[1];                   /* 0-1 */
+-    float mix      = p->params[2];
++    float decay = isfinite(p->params[0]) ? fminf(1.0f, fmaxf(0.0f, p->params[0])) : 0.6f;
++    float shimmer = isfinite(p->params[1]) ? fminf(1.0f, fmaxf(0.0f, p->params[1])) : 0.4f;
++    float mix = isfinite(p->params[2]) ? fminf(1.0f, fmaxf(0.0f, p->params[2])) : 0.3f;
++    float feedback = 0.7f + decay * 0.28f;  /* 0.7-0.98 total */
++    // Reserve part of first comb's existing budget for pitch feedback,
++    // rather than adding an extra loop whose gain can exceed unity.
++    float pitch_fraction = shimmer * 0.5f;
+ 
+     /* Use comb_buf[0] as the octave-shift source buffer */
+     int   pitch_buf_len = s->comb_len[0];
+@@ -1853,9 +1865,10 @@
+             s->comb_filt[c] = out * 0.6f + s->comb_filt[c] * 0.4f;
+ 
+             /* Feedback signal: normal verb feedback + shimmer (pitched) signal */
+-            float fb_in = dry + s->comb_filt[c] * feedback;
++            float fb_in = dry + feedback * s->comb_filt[c];
+             if (c == 0) {
+-                fb_in += pitched * shimmer * feedback * 0.5f;
++                fb_in = dry + feedback * ((1.0f - pitch_fraction) * s->comb_filt[c]
++                                          + pitch_fraction * pitched);
+             }
+             cb[pos] = fb_in;
+             s->comb_pos[c] = (pos + 1) % s->comb_len[c];

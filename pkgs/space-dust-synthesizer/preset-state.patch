@@ -1,0 +1,114 @@
+Space Dust 1.0.18 (708714eb48762bd45dfbc7c8729536b8b162d365)
+Validate only packaged factory XML and complete sparse state before selection.
+
+--- /dev/null
++++ b/Source/PresetState.h
+@@ -0,0 +1,108 @@
++#pragma once
++
++#include <juce_audio_processors/juce_audio_processors.h>
++#include <charconv>
++#include <cmath>
++#include <cstring>
++#include <set>
++
++namespace PresetState
++{
++    constexpr int maxBytes = 64 * 1024;
++
++    // Use the string parser, never resolve entities relative to a preset file.
++    inline std::unique_ptr<juce::XmlElement> parse(const char* bytes, int size)
++    {
++        if (size <= 0 || size > maxBytes || std::memchr(bytes, 0, static_cast<size_t>(size))
++            || !juce::CharPointer_UTF8::isValidString(bytes, size))
++            return {};
++
++        auto text = juce::String::fromUTF8(bytes, size).trim();
++        if (text.startsWith("<?xml "))
++            text = text.fromFirstOccurrenceOf("?>", false, false).trimStart();
++        // This format uses one root and self-closing PARAM nodes. JUCE may
++        // accept mismatched closing tags or ignore text after a first root.
++        if (!text.startsWith("<PARAMETERS") || !text.endsWith("</PARAMETERS>")
++            || text.contains("<!") || text.contains("<?")
++            || text.indexOf("</") != text.lastIndexOf("</PARAMETERS>"))
++            return {};
++        return juce::XmlDocument::parse(text);
++    }
++
++    // Only the two sparse shapes shipped alongside the 206-ID layout.
++    // This is a factory reader, NOT the user or host-state schema.
++    inline juce::ValueTree complete(juce::AudioProcessorValueTreeState& apvts,
++                                    const juce::XmlElement& xml)
++    {
++        if (!xml.hasTagName("PARAMETERS") || xml.getNumAttributes() > 3)
++            return {};
++        std::set<juce::String> attributes;
++        for (int i = 0; i < xml.getNumAttributes(); ++i)
++        {
++            const auto& key = xml.getAttributeName(i);
++            if ((key != "presetName" && key != "cheezeGuyActivated"
++                 && key != "lastActiveTabIndex") || !attributes.insert(key).second)
++                return {};
++        }
++
++        juce::ValueTree result("PARAMETERS");
++        std::set<juce::String> seen;
++        auto append = [&](const juce::String& id, const juce::String* number)
++        {
++            auto* parameter = apvts.getParameter(id);
++            if (parameter == nullptr || !seen.insert(id).second)
++                return false;
++
++            float value;
++            if (number == nullptr)
++            {
++                // 1.0.18 also ships PARAM nodes without a value, including MPE.
++                if (id != "noiseType" && id != "filterOversample" && id != "filterKeyTrack"
++                    && id != "modFilter1KeyTrack" && id != "modFilter2KeyTrack"
++                    && id != "mpeMode" && id != "mpePitchBendRange"
++                    && id != "mpePressureDepth" && id != "mpeTimbreDepth")
++                    return false;
++                value = parameter->convertFrom0to1(parameter->getDefaultValue());
++            }
++            else
++            {
++                const char* first = number->toRawUTF8();
++                const char* last = first + number->getNumBytesAsUTF8();
++                const auto parsed = std::from_chars(first, last, value);
++                if (parsed.ec != std::errc{} || parsed.ptr != last)
++                    return false;
++            }
++            const auto& range = parameter->getNormalisableRange();
++            if (!std::isfinite(value) || value < range.start || value > range.end
++                || (parameter->isDiscrete() && std::trunc(value) != value))
++                return false;
++
++            juce::ValueTree item("PARAM");
++            item.setProperty("id", id, nullptr);
++            item.setProperty("value", value, nullptr);
++            result.appendChild(item, nullptr);
++            return true;
++        };
++
++        for (auto* child : xml.getChildIterator())
++        {
++            const bool present = child->hasAttribute("value");
++            if (!child->hasTagName("PARAM") || child->getNumChildElements() != 0
++                || !child->hasAttribute("id") || child->getNumAttributes() != (present ? 2 : 1))
++                return {};
++            const auto value = child->getStringAttribute("value");
++            if (!append(child->getStringAttribute("id"), present ? &value : nullptr))
++                return {};
++        }
++        const auto count = seen.size();
++        if (count == 201 || count == 202)
++        {
++            for (const auto* id : { "filterKeyTrack", "filterOversample", "modFilter1KeyTrack", "modFilter2KeyTrack" })
++                if (!append(id, nullptr))
++                    return {};
++            if (count == 201 && !append("noiseType", nullptr))
++                return {};
++        }
++        return seen.size() == 206 ? result : juce::ValueTree{};
++    }
++}

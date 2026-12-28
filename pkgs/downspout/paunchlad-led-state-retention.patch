@@ -1,0 +1,316 @@
+diff --git a/plugins/paunchlad/README.md b/plugins/paunchlad/README.md
+index 5007d5e..d3092ec 100644
+--- a/plugins/paunchlad/README.md
++++ b/plugins/paunchlad/README.md
+@@ -11,14 +11,14 @@ It is both practical and playable:
+ - Launchpad MIDI input triggers momentary performance actions;
+ - generated alarms, sirens, snare hits, crashes, subs, lasers, horns, bubbles,
+   and monster effects are mixed into the audio output and delay;
+-- MIDI output sends Launchpad Mini Mk3 Programmer Mode LED feedback by default.
++- MIDI output can send opt-in Launchpad Mini Mk3 Programmer Mode LED feedback.
+ 
+-LED feedback follows the same approach as Luma: it is on by default so the
+-Launchpad enters programmer mode and the grid uses the reliable `11..88` pad
+-map. Leave it on when the plugin's MIDI output is routed directly back to the
+-Launchpad hardware. Turn it off when the plugin's MIDI output is routed onward
+-to instruments, because Launchpad LED updates are ordinary MIDI note/CC
+-messages and can otherwise play notes.
++LED feedback is off by default. Enable it only when the plugin's MIDI output
++is routed directly back to the Launchpad hardware. Opting in initializes
++programmer mode and uses the `11..88` pad map. Changed lamps update on
++performance gestures, with a periodic full refresh. Keep it off when MIDI is
++routed onward to instruments: Launchpad LED updates are ordinary MIDI
++note/CC messages and can otherwise play notes.
+ 
+ If the Launchpad and on-screen grid do not line up, use the `Map` button to
+ cycle the pad orientation. The same map is applied to input presses and LED
+@@ -52,8 +52,8 @@ not match the UI.
+ 2. Send snare, percussion, vocal, or full drum bus audio into that track.
+ 3. Enable the Launchpad MIDI input for that track, but avoid also routing the
+    same Launchpad input directly to a synth track unless you want those notes.
+-4. Set the track's `MIDI Hardware Output` to the Launchpad output port for LED
+-   feedback. This is the recommended setup and matches Luma.
++4. Set the track's `MIDI Hardware Output` to the Launchpad output port, then
++   explicitly enable `LED Feedback` if desired.
+ 5. If you route PaunchLad's MIDI output onward to instruments instead, turn
+    `LED Feedback` off.
+ 
+diff --git a/plugins/paunchlad/docs/design.md b/plugins/paunchlad/docs/design.md
+index ce04fd3..4a2b7e6 100644
+--- a/plugins/paunchlad/docs/design.md
++++ b/plugins/paunchlad/docs/design.md
+@@ -18,9 +18,9 @@ Core roles:
+ 
+ The first pass supports two Launchpad input layouts:
+ 
+-- programmer grid mode, using notes `11..88`, is the default because LED
+-  feedback is on by default and sends the same programmer-mode setup used by
+-  Luma;
++- programmer grid mode, using notes `11..88`, is selected when LED
++  feedback is explicitly enabled and sends the programmer-mode setup;
++  feedback is disabled by default;
+ - linear chromatic note mode, using notes `36..99`, is accepted when LED
+   feedback is off. This deliberately takes priority over split custom/user maps
+   because the note ranges overlap and a single pad press cannot disambiguate
+diff --git a/plugins/paunchlad/include/paunchlad_params.hpp b/plugins/paunchlad/include/paunchlad_params.hpp
+index 18c78b7..249363d 100644
+--- a/plugins/paunchlad/include/paunchlad_params.hpp
++++ b/plugins/paunchlad/include/paunchlad_params.hpp
+@@ -46,7 +46,7 @@ inline constexpr std::array<ParamSpec, 8> kControlParamSpecs = {{
+     {"siren_level", "Siren", 0.0f, 1.0f, 0.50f, false, false, false, false},
+     {"spring", "Spring", 0.0f, 1.0f, 0.35f, false, false, false, false},
+     {"output", "Output", 0.0f, 1.0f, 0.78f, false, false, false, false},
+-    {"led_feedback", "LED Feedback", 0.0f, 1.0f, 1.0f, true, true, false, false},
++    {"led_feedback", "LED Feedback", 0.0f, 1.0f, 0.0f, true, true, false, false},
+ }};
+ 
+ inline constexpr std::array<std::uint8_t, 9> kTopButtonCCs = {{
+diff --git a/plugins/paunchlad/include/paunchlad_processor.hpp b/plugins/paunchlad/include/paunchlad_processor.hpp
+index d0dd8da..f7a1aea 100644
+--- a/plugins/paunchlad/include/paunchlad_processor.hpp
++++ b/plugins/paunchlad/include/paunchlad_processor.hpp
+@@ -35,6 +35,7 @@ enum class LaunchpadInputLayout {
+ 
+ class Processor {
+ public:
++    Processor();
+     void init(double sampleRate);
+     void activate();
+ 
+diff --git a/plugins/paunchlad/src/paunchlad_processor.cpp b/plugins/paunchlad/src/paunchlad_processor.cpp
+index e3a7e85..6ec1b3d 100644
+--- a/plugins/paunchlad/src/paunchlad_processor.cpp
++++ b/plugins/paunchlad/src/paunchlad_processor.cpp
+@@ -29,6 +29,11 @@ constexpr std::array<std::uint8_t, 9> kProgrammerModeSysex = {{
+ 
+ } // namespace
+ 
++Processor::Processor()
++{
++    resetToDefaults();
++}
++
+ void Processor::init(const double sampleRate)
+ {
+     sampleRate_ = sampleRate > 1.0 ? sampleRate : 48000.0;
+@@ -40,16 +45,17 @@ void Processor::init(const double sampleRate)
+ 
+ void Processor::activate()
+ {
+-    resetToDefaults();
++    // Hosts restore controls before activation; only reset audio/controller
++    // runtime state, never scalar settings or explicit hardware opt-in.
++    clearPerformance();
++    ledInitialized_ = false;
++    ledRefreshSamples_ = 0;
+ }
+ 
+ void Processor::resetToDefaults()
+ {
+     for (std::uint32_t i = 0; i < kParameterCount; ++i)
+         parameters_[i] = parameterDefault(i);
+-    clearPerformance();
+-    ledInitialized_ = false;
+-    ledRefreshSamples_ = 0;
+ }
+ 
+ void Processor::clearPerformance()
+@@ -153,6 +159,13 @@ void Processor::setParameter(const std::uint32_t index, float value)
+     if (index == kParamLedFeedback)
+     {
+         value = value >= 0.5f ? 1.0f : 0.0f;
++        if (value != parameters_[index])
++        {
++            // A later opt-in needs a new programmer-mode message and full
++            // board refresh, even if hardware was previously enabled.
++            ledInitialized_ = false;
++            ledRefreshSamples_ = 0;
++        }
+     }
+     else if (index == kParamPadMap)
+     {
+@@ -195,19 +208,15 @@ ProcessResult Processor::processBlock(const float* inLeft,
+                                       const std::uint32_t inputEventCount)
+ {
+     ProcessResult result {};
+-    bool forceLeds = false;
+-
+     for (std::uint32_t i = 0; i < inputEventCount; ++i)
+-    {
+-        if (handleMidi(inputEvents[i]))
+-            forceLeds = true;
+-    }
++        handleMidi(inputEvents[i]);
+ 
+     processAudio(inLeft, inRight, outLeft, outRight, frameCount);
+     decayCellFlashes(frameCount);
+ 
+     const bool periodicRefresh = ledRefreshSamples_ >= static_cast<std::uint32_t>(sampleRate_ * 0.75);
+-    emitLedFeedback(result, forceLeds || periodicRefresh || !ledInitialized_);
++    // Pad/controller actions update changed lamps, not the entire board.
++    emitLedFeedback(result, periodicRefresh || !ledInitialized_);
+     ledRefreshSamples_ = periodicRefresh ? 0u : ledRefreshSamples_ + frameCount;
+     result.status = status_;
+     return result;
+diff --git a/plugins/paunchlad/tests/paunchlad_core_tests.cpp b/plugins/paunchlad/tests/paunchlad_core_tests.cpp
+index ae672d8..11e0750 100644
+--- a/plugins/paunchlad/tests/paunchlad_core_tests.cpp
++++ b/plugins/paunchlad/tests/paunchlad_core_tests.cpp
+@@ -34,6 +34,73 @@ bool containsMidi(const downspout::paunchlad::ProcessResult& result,
+     return false;
+ }
+ 
++void testHardwareOptInAndStateRetention()
++{
++    using namespace downspout::paunchlad;
++    static_assert(kParamLedFeedback==71 && kParamDry==64 && kParamPadMap==72 && kParamPanic==73);
++    Processor off, on;
++    off.init(48000.0); on.init(48000.0);
++    require(off.getParameter(kParamLedFeedback)==0.0f, "hardware LED must default off");
++    for(std::uint32_t k=kParamDry;k<kParamLedFeedback;++k)
++        require(off.getParameter(k)==kControlParamSpecs[k-kParamDry].defaultValue,
++                "default audio control changed");
++    std::array<float,512> inL{},inR{},offL{},offR{},onL{},onR{};
++    inL[0]=0.02f; inR[0]=0.02f;
++    auto a=off.processBlock(inL.data(),inR.data(),offL.data(),offR.data(),512,nullptr,0);
++    require(a.eventCount==0, "fresh idle must emit no hardware MIDI");
++    on.setParameter(kParamLedFeedback,1.0f);
++    auto b=on.processBlock(inL.data(),inR.data(),onL.data(),onR.data(),512,nullptr,0);
++    require(b.eventCount==82 && b.events[0].size==9 && b.events[0].data[0]==0xf0,
++            "explicit hardware enable must initialize programmer mode and 81 lamps");
++    require(offL==onL && offR==onR, "LED enable changed dry/wet DSP");
++    // Same direct pad trigger with fresh matched RNG/engine history.
++    const std::uint32_t pad=static_cast<std::uint32_t>(cellIndex(0,0));
++    off.setParameter(pad,1.0f); on.setParameter(pad,1.0f);
++    a=off.processBlock(inL.data(),inR.data(),offL.data(),offR.data(),512,nullptr,0);
++    b=on.processBlock(inL.data(),inR.data(),onL.data(),onR.data(),512,nullptr,0);
++    require(a.eventCount==0 && b.eventCount<81, "pad changes should update only changed LEDs");
++    require(offL==onL && offR==onR, "hardware toggle changed matched pad DSP");
++    MidiMessage padNote{};padNote.size=3;padNote.data[0]=0x90;padNote.data[1]=gridToNote(0,0);padNote.data[2]=100;
++    a=off.processBlock(inL.data(),inR.data(),offL.data(),offR.data(),512,&padNote,1);
++    b=on.processBlock(inL.data(),inR.data(),onL.data(),onR.data(),512,&padNote,1);
++    require(a.eventCount==0 && b.eventCount<81, "recognized MIDI pad caused full board retransmission");
++    require(offL==onL && offR==onR, "unambiguous programmer note mapped differently");
++    bool periodic=false;
++    for(int block=0;block<96;++block) {
++        a=off.processBlock(inL.data(),inR.data(),offL.data(),offR.data(),512,nullptr,0);
++        b=on.processBlock(inL.data(),inR.data(),onL.data(),onR.data(),512,nullptr,0);
++        require(a.eventCount==0, "default off emitted periodic hardware MIDI");
++        if(b.eventCount==81)periodic=true;
++        require(offL==onL && offR==onR, "hardware refresh changed DSP");
++    }
++    require(periodic,"explicit hardware opt-in retains periodic refresh");
++    on.setParameter(kParamLedFeedback,0.0f);
++    require(on.processBlock(nullptr,nullptr,onL.data(),onR.data(),512,nullptr,0).eventCount==0,
++            "disable must immediately suppress hardware MIDI");
++    on.setParameter(kParamLedFeedback,1.0f);
++    require(on.processBlock(nullptr,nullptr,onL.data(),onR.data(),512,nullptr,0).eventCount==82,
++            "re-enable must initialize programmer mode again");
++    // All scalar controls, restored before/after activation, stay exact.
++    Processor state;
++    for(std::uint32_t k=kParamDry;k<kParamLedFeedback;++k)state.setParameter(k,0.21f);
++    state.setParameter(kParamLedFeedback,1.0f);state.setParameter(kParamPadMap,2.0f);
++    for(double rate:{44100.0,48000.0,96000.0}) {
++        state.init(rate);state.activate();
++        for(std::uint32_t k=kParamDry;k<kParamLedFeedback;++k)
++            require(state.getParameter(k)==0.21f,"activation reset scalar control");
++        require(state.getParameter(kParamPadMap)==2.0f && state.getParameter(kParamLedFeedback)==1.0f,
++                "activation reset hardware settings");
++        b=state.processBlock(nullptr,nullptr,onL.data(),onR.data(),512,nullptr,0);
++        require(b.eventCount==82,"restored on must initialize hardware");
++    }
++    state.setParameter(kParamWet,0.67f);state.setParameter(kParamLedFeedback,0.0f);
++    state.activate();
++    require(state.getParameter(kParamWet)==0.67f && state.getParameter(kParamLedFeedback)==0.0f,
++            "late restored off/control did not survive activation");
++    require(state.processBlock(nullptr,nullptr,onL.data(),onR.data(),512,nullptr,0).eventCount==0,
++            "saved off reactivated hardware");
++}
++
+ } // namespace
+ 
+ int main()
+@@ -47,8 +114,14 @@ int main()
+     using downspout::paunchlad::kParamSirenLevel;
+     using downspout::paunchlad::kParamStatusCellStart;
+ 
++    testHardwareOptInAndStateRetention();
+     Processor processor;
+-    processor.init(48000.0);
++    const auto resetFixture = [&]() {
++        processor = Processor{};
++        processor.init(48000.0);
++        processor.setParameter(kParamLedFeedback,1.0f);
++    };
++    resetFixture();
+ 
+     std::array<float, 512> inLeft {};
+     std::array<float, 512> inRight {};
+@@ -67,7 +140,7 @@ int main()
+     require(processor.getParameter(kParamStatusCellStart + downspout::paunchlad::cellIndex(6, 6)) == 1.0f,
+             "paunchlad status cell should reflect triggered visible pad 2,7 alarm");
+     require(containsMidi(result, 0x90, gridToNote(6, 6), kLedPurple),
+-            "paunchlad LED feedback should follow Luma-style programmer mode by default");
++            "paunchlad explicit LED feedback follows programmer mode");
+ 
+     float alarmPeak = 0.0f;
+     for (std::size_t i = 0; i < outLeft.size(); ++i)
+@@ -78,7 +151,7 @@ int main()
+     result = processor.processBlock(inLeft.data(), inRight.data(), outLeft.data(), outRight.data(), 512, &alarm, 1);
+     require(result.eventCount == 0, "paunchlad should stop emitting LED MIDI when LED feedback is disabled");
+ 
+-    processor.activate();
++    resetFixture();
+     processor.setParameter(kParamPadMap, 2.0f);
+     MidiMessage rotatedAlarm {};
+     rotatedAlarm.size = 3;
+@@ -91,7 +164,7 @@ int main()
+     require(containsMidi(result, 0x90, gridToNote(1, 1), kLedPurple),
+             "paunchlad pad map should rotate LED feedback back onto the hardware pad");
+ 
+-    processor.activate();
++    resetFixture();
+     processor.setParameter(kParamSirenLevel, 0.0f);
+     inLeft.fill(0.0f);
+     inRight.fill(0.0f);
+@@ -99,7 +172,7 @@ int main()
+     float mutedPeak = 0.0f;
+     for (std::size_t i = 0; i < outLeft.size(); ++i)
+         mutedPeak = std::max(mutedPeak, std::max(std::fabs(outLeft[i]), std::fabs(outRight[i])));
+-    processor.activate();
++    resetFixture();
+     processor.setParameter(kParamSirenLevel, 1.0f);
+     result = processor.processBlock(inLeft.data(), inRight.data(), outLeft.data(), outRight.data(), 512, &alarm, 1);
+     float loudPeak = 0.0f;
+@@ -107,7 +180,7 @@ int main()
+         loudPeak = std::max(loudPeak, std::max(std::fabs(outLeft[i]), std::fabs(outRight[i])));
+     require(loudPeak > mutedPeak + 0.005f, "paunchlad siren level parameter should change generated alarm output");
+ 
+-    processor.activate();
++    resetFixture();
+     MidiMessage snare {};
+     snare.size = 3;
+     snare.data[0] = 0x90;
+@@ -121,7 +194,7 @@ int main()
+         snarePeak = std::max(snarePeak, std::max(std::fabs(outLeft[i]), std::fabs(outRight[i])));
+     require(snarePeak > 0.005f, "paunchlad visible pad 4,3 should produce audible snare echo output");
+ 
+-    processor.activate();
++    resetFixture();
+     processor.setParameter(kParamLedFeedback, 0.0f);
+     inLeft[0] = 1.0f;
+     inRight[0] = 1.0f;
+@@ -134,11 +207,11 @@ int main()
+     require(processor.getParameter(kParamStatusCellStart + downspout::paunchlad::cellIndex(2, 3)) == 1.0f,
+             "paunchlad should map linear chromatic Launchpad-style notes when LEDs are disabled");
+ 
+-    processor.activate();
++    resetFixture();
+     std::array<float, 512> dryLeft {};
+     std::array<float, 512> dryRight {};
+     processor.processBlock(inLeft.data(), inRight.data(), dryLeft.data(), dryRight.data(), 512, nullptr, 0);
+-    processor.activate();
++    resetFixture();
+     MidiMessage drop {};
+     drop.size = 3;
+     drop.data[0] = 0x90;

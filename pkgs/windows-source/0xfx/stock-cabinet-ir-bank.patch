@@ -1,0 +1,425 @@
+--- a/src/engine/internal/engine_internal.h
++++ b/src/engine/internal/engine_internal.h
+@@ -197,6 +197,13 @@
+     fx_signal_chain_t   chains[FX_MAX_CHAINS];
+     int                 num_chains;
+ 
++    // Stock cabinet banks are built before processing and never replaced.
++    fx_cab_state_t      stock_cabs[FX_MAX_CHAINS][FX_CAB_TYPE_COUNT];
++    bool                stock_ready;
++    unsigned            stock_select[FX_MAX_CHAINS]; // low 3 bits: 0 none, 1..4 stock; upper bits generation
++    unsigned            stock_last[FX_MAX_CHAINS];   // audio thread only
++    unsigned            stock_bypass[FX_MAX_CHAINS];
++
+     /* Studio processors (post-amp rack gear) */
+     fx_studio_instance_t studio[FX_MAX_STUDIO_TOTAL];
+     int                  num_studio;
+@@ -248,6 +255,7 @@
+                      float engine_rate);
+ bool fx_cab_load_buffer(fx_cab_state_t *cab, const float *ir_data, int ir_len, int block_size);
+ bool fx_cab_load_synth_buffer(fx_cab_state_t *cab, const float *ir_data, int ir_len, int block_size);
++bool fx_cab_load_stock_wav(fx_cab_state_t *cab, const char *path, int block_size, float rate);
+ void fx_cab_synth_ir_generate(const fx_cab_params_t *params, float *ir_out, int ir_len,
+                                float sample_rate);
+ bool fx_cab_load_bundled(fx_cab_state_t *cab, int preset_idx, int block_size);
+--- a/src/engine/fx_engine.h
++++ b/src/engine/fx_engine.h
+@@ -208,6 +208,10 @@
+ 
+ bool         fx_cab_load_ir(fx_engine_t *engine, fx_chain_id chain,
+                             const char *wav_path);
++/* Prepare stock cabinets once, while processing is stopped. A NULL/missing
++ * directory uses the synthetic fallback. No disk access during selection. */
++bool         fx_engine_prepare_stock_cabs(fx_engine_t *engine, const char *directory);
++bool         fx_cab_select_stock(fx_engine_t *engine, fx_chain_id chain, fx_cab_type_t type);
+ bool         fx_cab_generate_ir(fx_engine_t *engine, fx_chain_id chain,
+                                 const fx_cab_params_t *params);
+ void         fx_cab_set_bypass(fx_engine_t *engine, fx_chain_id chain,
+--- a/src/engine/internal/cab_ir.c
++++ b/src/engine/internal/cab_ir.c
+@@ -91,8 +91,9 @@
+ 
+ /* ── Load IR from WAV file ───────────────────────────────────── */
+ 
+-bool fx_cab_load_wav(fx_cab_state_t *cab, const char *wav_path, int block_size,
+-                     float engine_rate) {
++static bool cab_load_buffer(fx_cab_state_t *cab, const float *ir_data, int ir_len, int block_size, bool normalized);
++static bool cab_load_wav(fx_cab_state_t *cab, const char *wav_path, int block_size,
++                     float engine_rate, bool stock) {
+     if (!cab || !wav_path || block_size <= 0) return false;
+ 
+     /* ── Pre-validate via header inspection ──────────────────────
+@@ -206,7 +207,7 @@
+ 
+     /* Load via fx_cab_load_buffer which handles thread-safe swap.
+      * load_buffer clears custom_ir_path, so record it after success. */
+-    bool ok = fx_cab_load_buffer(cab, ir_data, ir_len, block_size);
++    bool ok = cab_load_buffer(cab, ir_data, ir_len, block_size, stock);
+ 
+     if (ok) {
+         size_t n = sizeof(cab->custom_ir_path) - 1;
+@@ -222,6 +223,14 @@
+     return ok;
+ }
+ 
++bool fx_cab_load_wav(fx_cab_state_t *cab, const char *path, int block_size, float rate) {
++    return cab_load_wav(cab, path, block_size, rate, false);
++}
++
++bool fx_cab_load_stock_wav(fx_cab_state_t *cab, const char *path, int block_size, float rate) {
++    return cab_load_wav(cab, path, block_size, rate, true);
++}
++
+ /* ── Load IR from raw float buffer ───────────────────────────── */
+ 
+ static bool cab_load_buffer(fx_cab_state_t *cab, const float *ir_data, int ir_len,
+@@ -282,13 +291,14 @@
+     }
+ 
+     /* ── Step 2: Disable cab processing (audio thread will pass through) ── */
++    bool had_data = cab->ir_fft != NULL;
+     cab->loaded = false;
+ 
+     /* Brief wait so any in-flight fx_cab_process() call finishes with the
+      * old pointers before we swap or free them. Without this, rapid cab
+      * swaps (e.g. mouse-wheel scrolling the cab list) can double-free or
+      * corrupt the heap. 20 ms covers any reasonable audio block. */
+-    cab_brief_wait();
++    if (had_data) cab_brief_wait();
+ 
+     /* ── Step 3: Save old pointers for deferred free ── */
+     kiss_fft_cpx  *old_ir_fft  = cab->ir_fft;
+--- a/src/engine/internal/engine.c
++++ b/src/engine/internal/engine.c
+@@ -12,6 +12,81 @@
+ /* Per-model defaults — used in fx_amp_init when we add model-specific defaults */
+ /* static const float amp_defaults[FX_AMP_COUNT][FX_AMP_PARAM_COUNT] = { ... }; */
+ 
++
++// GCC/Clang lock-free unsigned loads/stores. This candidate is built with
++// MinGW GCC; stock selection must never allocate, sleep or take a lock.
++static unsigned stock_code(fx_engine_t *e, int c) {
++    return __atomic_load_n(&e->stock_select[c], __ATOMIC_ACQUIRE);
++}
++
++static void set_stock_code(fx_engine_t *e, int c, unsigned which) {
++    unsigned old = stock_code(e, c);
++    for (;;) {
++        if ((old & 7u) == which) return;
++        unsigned next = ((old + 8u) & ~7u) | which;
++        if (__atomic_compare_exchange_n(&e->stock_select[c], &old, next, false,
++                                        __ATOMIC_RELEASE, __ATOMIC_RELAXED)) return;
++    }
++}
++
++static void process_chain_cab(fx_engine_t *e, int c, float *buf, int n) {
++    unsigned code = stock_code(e, c), which = code & 7u;
++    if (!e->stock_ready || !which) {
++        e->stock_last[c] = ~0u;
++        fx_cab_process(&e->chains[c].cab, buf, n);
++        return;
++    }
++    if (__atomic_load_n(&e->stock_bypass[c], __ATOMIC_ACQUIRE)) {
++        e->stock_last[c] = ~0u;
++        return;
++    }
++    fx_cab_state_t *cab = &e->stock_cabs[c][which-1];
++    if (e->stock_last[c] != code) {
++        memset(cab->overlap_buf, 0, sizeof(float) * (size_t)cab->fft_size);
++        e->stock_last[c] = code;
++    }
++    fx_cab_process(cab, buf, n);
++}
++
++bool fx_engine_prepare_stock_cabs(fx_engine_t *e, const char *directory) {
++    if (!e || e->stock_ready || !__atomic_always_lock_free(sizeof(unsigned), 0)) return false;
++    static const char *names[] = {"1x12_open.wav", "2x12_closed.wav", "4x12_straight.wav", "4x12_slant.wav"};
++    for (int c=0; c<FX_MAX_CHAINS; ++c) {
++        e->stock_last[c] = ~0u;
++        for (int t=0; t<FX_CAB_TYPE_COUNT; ++t) {
++            fx_cab_state_t *cab = &e->stock_cabs[c][t];
++            bool ok = false;
++            if (directory && *directory) {
++                char path[768];
++                int len = snprintf(path, sizeof(path), "%s/%s", directory, names[t]);
++                if (len>0 && (size_t)len<sizeof(path))
++                    ok = fx_cab_load_stock_wav(cab, path, FX_MAX_BLOCK_SIZE, e->sample_rate);
++            }
++            if (!ok) {
++                float ir[2048];
++                fx_cab_params_t p = {(fx_cab_type_t)t, FX_MIC_ON_AXIS, 80.0f, 0.5f, 0.5f};
++                fx_cab_synth_ir_generate(&p, ir, 2048, e->sample_rate);
++                ok = fx_cab_load_synth_buffer(cab, ir, 2048, FX_MAX_BLOCK_SIZE);
++            }
++            if (!ok) {
++                for (int a=0;a<FX_MAX_CHAINS;++a)
++                    for(int b=0;b<FX_CAB_TYPE_COUNT;++b) fx_cab_free(&e->stock_cabs[a][b]);
++                return false;
++            }
++        }
++    }
++    e->stock_ready = true;
++    return true;
++}
++
++bool fx_cab_select_stock(fx_engine_t *e, fx_chain_id c, fx_cab_type_t type) {
++    if (!e || !e->stock_ready || c<0 || c>=e->num_chains || type<0 || type>=FX_CAB_TYPE_COUNT)
++        return false;
++    __atomic_store_n(&e->stock_bypass[c], 0u, __ATOMIC_RELEASE);
++    set_stock_code(e, c, (unsigned)type+1);
++    return true;
++}
++
+ /* ── Engine lifecycle ─────────────────────────────────────────── */
+ 
+ fx_engine_t *fx_engine_create(float sample_rate) {
+@@ -61,6 +136,9 @@
+         fx_cab_free(&engine->chains[i].cab);
+     }
+ 
++    for (int c=0;c<FX_MAX_CHAINS;++c)
++        for (int t=0;t<FX_CAB_TYPE_COUNT;++t) fx_cab_free(&engine->stock_cabs[c][t]);
++
+     /* Free looper slot buffers */
+     looper_free(&engine->looper);
+ 
+@@ -127,7 +205,7 @@
+     if (engine->num_chains == 1) {
+         /* Single chain: process in-place, no mixing needed */
+         fx_amp_process(&engine->chains[0].amp, buf, num_frames, sr);
+-        fx_cab_process(&engine->chains[0].cab, buf, num_frames);
++        process_chain_cab(engine, 0, buf, num_frames);
+         fx_mic_process(&engine->chains[0].mic, buf, num_frames, sr);
+ 
+         /* Post-amp pedals */
+@@ -150,7 +228,7 @@
+ 
+             /* Amp + cab + mic sim for this chain */
+             fx_amp_process(&engine->chains[c].amp, chain_buf, num_frames, sr);
+-            fx_cab_process(&engine->chains[c].cab, chain_buf, num_frames);
++            process_chain_cab(engine, c, chain_buf, num_frames);
+             fx_mic_process(&engine->chains[c].mic, chain_buf, num_frames, sr);
+ 
+             /* TODO: per-chain post-fx (needs chain-specific pedal assignment) */
+@@ -432,6 +510,8 @@
+     if (!engine || engine->num_chains >= FX_MAX_CHAINS) return -1;
+ 
+     int id = engine->num_chains;
++    set_stock_code(engine, id, 0);
++    __atomic_store_n(&engine->stock_bypass[id], 0u, __ATOMIC_RELEASE);
+     fx_signal_chain_t *c = &engine->chains[id];
+     memset(c, 0, sizeof(*c));
+     c->active = true;
+@@ -447,6 +527,7 @@
+ void fx_chain_destroy(fx_engine_t *engine, fx_chain_id id) {
+     if (!engine || id <= 0 || id >= engine->num_chains) return;
+     /* Don't allow destroying chain 0 (default) */
++    set_stock_code(engine, id, 0);
+     fx_cab_free(&engine->chains[id].cab);
+     engine->chains[id].active = false;
+ 
+@@ -507,8 +588,10 @@
+                     const char *wav_path) {
+     if (!engine || chain < 0 || chain >= engine->num_chains || !wav_path)
+         return false;
+-    return fx_cab_load_wav(&engine->chains[chain].cab, wav_path,
++    bool ok = fx_cab_load_wav(&engine->chains[chain].cab, wav_path,
+                            FX_MAX_BLOCK_SIZE, engine->sample_rate);
++    if (ok) set_stock_code(engine, chain, 0);
++    return ok;
+ }
+ 
+ bool fx_cab_generate_ir(fx_engine_t *engine, fx_chain_id chain,
+@@ -516,6 +599,11 @@
+     if (!engine || chain < 0 || chain >= engine->num_chains || !params)
+         return false;
+ 
++    if (engine->stock_ready && params->mic_pos == FX_MIC_ON_AXIS &&
++        params->speaker_fs == 80.0f && params->brightness == 0.5f &&
++        params->resonance == 0.5f)
++        return fx_cab_select_stock(engine, chain, params->cab_type);
++
+     #define SYNTH_IR_GEN_LEN 2048
+     float *ir_buf = (float *)malloc(sizeof(float) * SYNTH_IR_GEN_LEN);
+     if (!ir_buf) return false;
+@@ -525,23 +613,29 @@
+     bool ok = fx_cab_load_synth_buffer(&engine->chains[chain].cab, ir_buf,
+                                   SYNTH_IR_GEN_LEN, FX_MAX_BLOCK_SIZE);
+     free(ir_buf);
+-    if (ok) engine->chains[chain].cab.stock_type = params->cab_type;
++    if (ok) {
++        engine->chains[chain].cab.stock_type = params->cab_type;
++        set_stock_code(engine, chain, 0);
++    }
+     return ok;
+     #undef SYNTH_IR_GEN_LEN
+ }
+ 
+ const char *fx_cab_get_custom_ir_path(fx_engine_t *engine, fx_chain_id chain) {
+     if (!engine || chain < 0 || chain >= engine->num_chains) return "";
++    if (engine->stock_ready && (stock_code(engine, chain) & 7u)) return "";
+     return engine->chains[chain].cab.custom_ir_path;
+ }
+ 
+ const char *fx_cab_get_custom_name(fx_engine_t *engine, fx_chain_id chain) {
+     if (!engine || chain < 0 || chain >= engine->num_chains) return "";
++    if (engine->stock_ready && (stock_code(engine, chain) & 7u)) return "";
+     return engine->chains[chain].cab.custom_name;
+ }
+ 
+ const char *fx_cab_get_custom_image_path(fx_engine_t *engine, fx_chain_id chain) {
+     if (!engine || chain < 0 || chain >= engine->num_chains) return "";
++    if (engine->stock_ready && (stock_code(engine, chain) & 7u)) return "";
+     return engine->chains[chain].cab.custom_image_path;
+ }
+ 
+@@ -574,17 +668,24 @@
+ 
+ void fx_cab_set_bypass(fx_engine_t *engine, fx_chain_id chain, bool bypass) {
+     if (!engine || chain < 0 || chain >= engine->num_chains) return;
++    if (engine->stock_ready && (stock_code(engine, chain) & 7u)) {
++        __atomic_store_n(&engine->stock_bypass[chain], bypass ? 1u : 0u, __ATOMIC_RELEASE);
++        return;
++    }
+     engine->chains[chain].cab.bypass = bypass;
+ }
+ 
+ bool fx_cab_get_bypass(fx_engine_t *engine, fx_chain_id chain) {
+     if (!engine || chain < 0 || chain >= engine->num_chains) return false;
++    if (engine->stock_ready && (stock_code(engine, chain) & 7u))
++        return __atomic_load_n(&engine->stock_bypass[chain], __ATOMIC_ACQUIRE) != 0;
+     return engine->chains[chain].cab.bypass;
+ }
+ 
+ fx_cab_type_t fx_cab_get_stock_type(fx_engine_t *engine, fx_chain_id chain) {
+     if (!engine || chain < 0 || chain >= engine->num_chains) return FX_CAB_1X12_OPEN;
+-    return engine->chains[chain].cab.stock_type;
++    unsigned type = stock_code(engine, chain) & 7u;
++    return type ? (fx_cab_type_t)(type-1) : engine->chains[chain].cab.stock_type;
+ }
+ 
+ /* ── Microphone simulation — per chain ────────────────────────── */
+--- a/src/plugin/plugin.c
++++ b/src/plugin/plugin.c
+@@ -76,6 +76,50 @@
+ static void dbg_log(const char *fmt, ...) { (void)fmt; }
+ #endif
+ 
++
++// Resolve the module's own resources with no process-wide CWD change.
++// Called only while creating/recreating the engine, never in process().
++static fx_engine_t *create_plugin_engine(float rate)
++{
++    fx_engine_t *e = fx_engine_create(rate);
++    if (!e) return NULL;
++#ifdef _WIN32
++    const char *dir = NULL;
++    char module_path[512], directory[640];
++    HMODULE module = NULL;
++    if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
++                           GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
++                           (LPCSTR)&create_plugin_engine, &module)) {
++        DWORD n = GetModuleFileNameA(module, module_path, sizeof(module_path));
++        if (n > 0 && n < sizeof(module_path)) {
++            char *sep = strrchr(module_path, '\\');
++            if (sep) {
++                char *ext = strrchr(sep+1, '.');
++                bool vst3 = ext && _stricmp(ext, ".vst3") == 0;
++                bool clap = ext && _stricmp(ext, ".clap") == 0;
++                *sep = 0;
++                if (vst3) {
++                    char *parent = strrchr(module_path, '\\');
++                    if (!parent || _stricmp(parent+1, "x86_64-win")) vst3 = false;
++                    else *parent = 0;
++                }
++                const char *suffix = vst3 ? "Resources/ir/bundled" :
++                                     clap ? "0xFX-resources/ir/bundled" : NULL;
++                if (suffix) {
++                    int len = snprintf(directory, sizeof(directory), "%s/%s", module_path, suffix);
++                    if (len > 0 && (size_t)len < sizeof(directory)) dir = directory;
++                }
++            }
++        }
++    }
++    if (!fx_engine_prepare_stock_cabs(e, dir)) {
++        fx_engine_destroy(e);
++        return NULL;
++    }
++#endif
++    return e;
++}
++
+ /* ── Parameter layout constants ─────────────────────────────────── */
+ 
+ #define NUM_AMP_KNOBS    12
+@@ -1109,7 +1153,7 @@
+     p->theme_id     = -1;
+     p->gui_wrapper  = NULL;
+ 
+-    p->engine = fx_engine_create(p->sample_rate);
++    p->engine = create_plugin_engine(p->sample_rate);
+     if (!p->engine) {
+         free(p);
+         return NULL;
+@@ -1759,7 +1803,7 @@
+     /* Clear chain B — belongs to old engine */
+     p->chain_b_id = -1;
+ 
+-    p->engine = fx_engine_create(p->sample_rate);
++    p->engine = create_plugin_engine(p->sample_rate);
+ 
+     /* Restore full parameter state after engine re-create */
+     if (p->engine) {
+@@ -1999,7 +2043,7 @@
+             p->studio_ids[i] = -1;
+         p->chain_b_id = -1;
+ 
+-        p->engine = fx_engine_create(p->sample_rate);
++        p->engine = create_plugin_engine(p->sample_rate);
+ 
+         /* Reset all params to defaults and apply */
+         if (p->engine) {
+--- a/src/engine/internal/preset.c
++++ b/src/engine/internal/preset.c
+@@ -131,7 +131,8 @@
+     "1x12_open", "2x12_closed", "4x12_straight", "4x12_slant"
+ };
+ 
+-static cJSON *serialize_chain(fx_signal_chain_t *chain) {
++static cJSON *serialize_chain(fx_engine_t *engine, int index) {
++    fx_signal_chain_t *chain = &engine->chains[index];
+     cJSON *obj = cJSON_CreateObject();
+     if (!obj) return NULL;
+ 
+@@ -152,13 +153,15 @@
+     /* Cab */
+     cJSON *cab = cJSON_AddObjectToObject(obj, "cab");
+     if (cab) {
+-        cJSON_AddBoolToObject(cab, "bypass", chain->cab.bypass);
+-        if (chain->cab.stock_type >= 0 && chain->cab.stock_type < FX_CAB_TYPE_COUNT)
+-            cJSON_AddStringToObject(cab, "type", cab_type_keys[chain->cab.stock_type]);
+-        if (chain->cab.custom_ir_path[0]) {
+-            cJSON_AddStringToObject(cab, "custom_ir_path",    chain->cab.custom_ir_path);
+-            cJSON_AddStringToObject(cab, "custom_name",       chain->cab.custom_name);
+-            cJSON_AddStringToObject(cab, "custom_image_path", chain->cab.custom_image_path);
++        cJSON_AddBoolToObject(cab, "bypass", fx_cab_get_bypass(engine, index));
++        fx_cab_type_t type = fx_cab_get_stock_type(engine, index);
++        if (type >= 0 && type < FX_CAB_TYPE_COUNT)
++            cJSON_AddStringToObject(cab, "type", cab_type_keys[type]);
++        const char *ir_path = fx_cab_get_custom_ir_path(engine, index);
++        if (ir_path && *ir_path) {
++            cJSON_AddStringToObject(cab, "custom_ir_path", ir_path);
++            cJSON_AddStringToObject(cab, "custom_name", fx_cab_get_custom_name(engine, index));
++            cJSON_AddStringToObject(cab, "custom_image_path", fx_cab_get_custom_image_path(engine, index));
+         }
+     }
+ 
+@@ -230,7 +233,7 @@
+     if (chains) {
+         for (int i = 0; i < engine->num_chains; i++) {
+             if (!engine->chains[i].active) continue;
+-            cJSON *c = serialize_chain(&engine->chains[i]);
++            cJSON *c = serialize_chain(engine, i);
+             if (c) cJSON_AddItemToArray(chains, c);
+         }
+     }

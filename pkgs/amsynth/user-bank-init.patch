@@ -1,0 +1,140 @@
+amsynth 2.0.1 (Linux): retain the native first-run default and user-bank
+format. Never truncate an existing default, dangling link or competing
+creator's file when the factory source becomes available. Do not shadow
+a failed legacy migration with new data.
+
+--- a/src/core/filesystem.cpp
++++ b/src/core/filesystem.cpp
+@@ -22,5 +22,9 @@
+ #include "filesystem.h"
+
++#include <cerrno>
++#include <cstdio>
+ #include <cstdlib>
++#include <filesystem>
++#include <fcntl.h>
+ #include <iostream>
+ #include <fstream>
+@@ -46,3 +50,3 @@ filesystem::filesystem()
+     const char *env_home = getenv("HOME");
+-    if (!env_home) {
++    if (!env_home || env_home[0] != '/') {
+         return;
+@@ -61,3 +65,4 @@ filesystem::filesystem()
+     const char *env_xdg_data_home = getenv("XDG_DATA_HOME");
+-    std::string xdg_data_home = env_xdg_data_home ? std::string(env_xdg_data_home) : home + "/.local/share";
++    std::string xdg_data_home = env_xdg_data_home && env_xdg_data_home[0] == '/'
++        ? env_xdg_data_home : home + "/.local/share";
+     std::string amsynth_data_dir = xdg_data_home + "/amsynth";
+@@ -75,13 +80,39 @@ filesystem::filesystem()
+     }
+
+-    if (!exists(amsynth_data_dir) &&
+-        !move(home + "/.amsynth", amsynth_data_dir) &&
+-        !(create_dir(amsynth_data_dir) && create_dir(user_banks))) {
+-        std::cerr << "Error: could not create " << amsynth_data_dir << std::endl;
++    // A clean home may lack .local/share, or just the banks directory.
++    std::error_code ec;
++    std::filesystem::create_directories(xdg_data_home, ec);
++    if (ec)
++        return;
++    struct stat st;
++    if (!exists(amsynth_data_dir) && lstat((home + "/.amsynth").c_str(), &st) == 0 &&
++        (!S_ISDIR(st.st_mode) || !move(home + "/.amsynth", amsynth_data_dir)) &&
++        !exists(amsynth_data_dir))
++        return;
++    if (std::filesystem::is_symlink(amsynth_data_dir, ec) ||
++        std::filesystem::is_symlink(user_banks, ec))
++        return;
++    std::filesystem::create_directories(user_banks, ec);
++    if (ec) {
++        std::cerr << "Error: could not create " << user_banks << std::endl;
++        return;
+     }
+
+-    if (!exists(default_bank) &&
+-        !move(home + "/.amSynth.presets", default_bank) &&
+-        !copy(PKGDATADIR "/banks/amsynth_factory.bank", default_bank)) {
++    if (lstat(default_bank.c_str(), &st) == 0 || errno != ENOENT)
++        return;
++    const auto legacy = home + "/.amSynth.presets";
++    if (lstat(legacy.c_str(), &st) == 0) {
++        if (S_ISREG(st.st_mode))
++            move(legacy, default_bank);
++        return;
++    }
++    if (errno != ENOENT)
++        return;
++    // Linux upstream starts with one writable 26-program user bank.
++    // Only this missing native default is seeded, not the whole library.
++    std::ifstream seed(PKGDATADIR "/banks/amsynth_factory.bank", std::ios::binary);
++    std::string data(29796, '\0');
++    if (!seed.read(data.data(), data.size()) || seed.peek() != EOF ||
++        (!create_bank(default_bank, data) && errno != EEXIST)) {
+         std::cerr << "Error: could not create " << default_bank << std::endl;
+     }
+@@ -118,13 +149,11 @@
+ }
+
+-bool filesystem::copy(const std::string &from, const std::string &to)
++bool filesystem::create_bank(const std::string &path, const std::string &data)
+ {
+-    std::ifstream input(from.c_str(), std::ios::in | std::ios::binary);
+-    if (!input.is_open()) {
++    auto file = std::fopen(path.c_str(), "wx");
++    if (!file)
+         return false;
+-    }
+-    std::ofstream output(to.c_str(), std::ios::out | std::ios::binary);
+-    output << input.rdbuf();
+-    return true;
++    const bool written = std::fwrite(data.data(), 1, data.size(), file) == data.size();
++    return std::fclose(file) == 0 && written;
+ }
+
+@@ -147,3 +176,11 @@ bool filesystem::move(const std::string &from, const std::string &to)
+ {
++#ifdef __linux__
++    // stat() reports dangling links as missing. Never replace them, or
++    // a destination created by another instance during initialization.
++    struct stat st;
++    return lstat(from.c_str(), &st) == 0 && !S_ISLNK(st.st_mode) &&
++        renameat2(AT_FDCWD, from.c_str(), AT_FDCWD, to.c_str(), RENAME_NOREPLACE) == 0;
++#else
+     return rename(from.c_str(), to.c_str()) == 0;
++#endif
+ }
+--- a/src/core/filesystem.h
++++ b/src/core/filesystem.h
+@@ -30,4 +30,5 @@ public:
+
+     static filesystem& get();
++    static bool create_bank(const std::string &path, const std::string &data = "amSynth\nEOF\n");
+
+     // data
+@@ -45,6 +46,4 @@ private:
+     filesystem();
+
+-    bool copy(const std::string &from, const std::string &to);
+-
+     bool create_dir(const std::string &path);
+
+--- a/src/core/synth/PresetController.cpp
++++ b/src/core/synth/PresetController.cpp
+@@ -495,11 +495,7 @@ bool PresetController::createUserBank(const std::string &name)
+ {
+-	auto path = filesystem::get().user_banks + "/" + name + ".bank";
+-	if (std::ifstream(path, std::ios::in).is_open())
+-		return false;
+-	auto file = std::ofstream(path, std::ios::out);
+-	if (!file.is_open())
+-		return false;
+-	file << "amSynth\nEOF\n";
+-	file.close();
+-	return true;
++	const auto &dir = filesystem::get().user_banks;
++	return !dir.empty() && !name.empty() &&
++		name.find('/') == std::string::npos &&
++		name.find('\0') == std::string::npos &&
++		filesystem::create_bank(dir + "/" + name + ".bank");
+ }

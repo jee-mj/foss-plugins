@@ -3,22 +3,36 @@
   fetchFromGitHub,
   gccStdenv,
   juceRuntime,
+  juceSource,
   lib,
   ninja,
   onnxruntime,
   patchelf,
   pkg-config,
   pluginArtifacts,
+  requireFile,
   stdenv,
 }:
 
 # NeuralNote uses ONNX Runtime via the nixpkgs onnxruntime package (shared library, 1.24.4).
 # Upstream was built against 1.14.1 but the C API is backward compatible.
-# The model (features_model.ort) is committed in the source repo.
-
+let
+  digest = "d04950c724bdca20410f45f978cb86e0dd8cfaf1c8de686d79bfe8451800069a";
+  model = (requireFile {
+    name = "features_model.ort";
+    sha256 = digest;
+    hashMode = "flat";
+    message = ''
+      NeuralNote 1.1.0 requires a separately authorized features_model.ort.
+      No download. See docs/release/dependencies/neuralnote-model.md before import.
+    '';
+  }).overrideAttrs (_: { allowSubstitutes = false; });
+in
 gccStdenv.mkDerivation {
   pname = "neuralnote";
   version = "1.1.0";
+  allowSubstitutes = false;
+  preferLocalBuild = true;
 
   src = fetchFromGitHub {
     owner = "DamRsn";
@@ -39,7 +53,13 @@ gccStdenv.mkDerivation {
 
   dontPatchELF = true;
 
+  passthru = { inherit juceSource model; };
   postPatch = ''
+    grep -Fq 'add_subdirectory(ThirdParty/JUCE)' CMakeLists.txt
+    test -f ThirdParty/JUCE/CMakeLists.txt
+    rm -rf ThirdParty/JUCE
+    cp -r ${juceSource} ThirdParty/JUCE
+
     # Replace the ONNX Runtime import block to use nixpkgs shared library.
     # The original uses STATIC IMPORTED with hardcoded ThirdParty paths.
     # We remove lines 118-139 (onnxruntime import setup including platform conditionals).
@@ -66,10 +86,11 @@ INSERTEOF
     # Disable RTNeural CPM.cmake download attempt
     echo '# CPM disabled — Nix provides all dependencies' > ThirdParty/RTNeural/cmake/CPM.cmake
 
-    # Provide the ONNX model (features_model.ort).
-    # The original build.sh moves this from the ONNX Runtime archive.
-    # We provide it from the pre-converted model.
-    cp ${../../repackaged/onnxruntime-neuralnote/features_model.ort} Lib/ModelData/features_model.ort
+    # Never use build.sh or fall back to another model.
+    test -f ${model} && test ! -L ${model} || exit 1
+    test "$(stat -c %s ${model})" = 176672
+    echo '${digest}  ${model}' | sha256sum -c -
+    cp --remove-destination ${model} Lib/ModelData/features_model.ort
   '';
 
   configurePhase = ''
@@ -122,17 +143,20 @@ INSERTEOF
     runHook postInstall
   '';
 
+  postInstall = (import ../../lib/native-notices.nix { inherit lib juceSource; }).neuralnote;
+
   meta = {
     description = "Audio to MIDI transcription plugin using deep learning";
     homepage = "https://github.com/DamRsn/NeuralNote";
-    license = lib.licenses.asl20;
+    license = [ lib.licenses.asl20 lib.licenses.agpl3Only ];
     platforms = lib.platforms.linux;
     fossPlugins = {
       classification = "accept-source";
       reviewed-commit = "f979e51dfeab54d5921858af39403308ab06e60c";
       reviewed-date = "2026-07-22";
       formats = [ "vst3" "standalone" ];
-      risk = "low";
+      manualModelRequired = true;
+      risk = "model provenance unresolved";
     };
   };
 }

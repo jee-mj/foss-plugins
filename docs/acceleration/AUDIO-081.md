@@ -17,6 +17,6 @@ The pinned README itself describes a deterministic Lens engine. Any ML marketing
 
 The `release` tag resolves separately to `4b2239d1bcd2685a708b1fe5fc0a2118f90992bd`; the release API lists only `Lumen.so`. That binary was not inspected, so the HEAD assessment does not validate that payload or its bundle layout.
 
-No inference backends or model references are warranted. All campaign stages remain not-run. Rights: preserve the port's AGPL-3.0 evidence and original MIT-project distinction; dependency and related-package rights remain separate informational review items.
+No inference backends or model references are warranted. All validation stages remain not-run. Rights: preserve the port's AGPL-3.0 evidence and original MIT-project distinction; dependency and related-package rights remain separate informational review items.
 
 Next action: reconcile the release source, port/original bundle identity and Linux VST3 layout before CPU packaging.

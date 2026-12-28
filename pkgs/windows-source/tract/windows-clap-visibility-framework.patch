@@ -1,0 +1,71 @@
+--- a/src/editor.rs
++++ b/src/editor.rs
+@@ -39,6 +39,12 @@
+         parent: ParentWindowHandle,
+         context: Arc<dyn GuiContext>,
+     ) -> Box<dyn Any + Send>;
++
++    /// Return the editor-owned Win32 child handle, if supported. The wrapper calls this on the GUI thread.
++    #[cfg(target_os = "windows")]
++    fn win32_child_handle(&self, _handle: &(dyn Any + Send)) -> Option<isize> {
++        None
++    }
+
+     /// Returns the (current) size of the editor in pixels as a `(width, height)` pair. This size
+     /// must be reported in _logical pixels_, i.e. the size before being multiplied by the DPI
+--- a/src/wrapper/clap/wrapper.rs
++++ b/src/wrapper/clap/wrapper.rs
+@@ -2821,15 +2821,44 @@
+         // This is only relevant for floating windows
+     }
+
+-    unsafe extern "C" fn ext_gui_show(_plugin: *const clap_plugin) -> bool {
+-        // TODO: Does this get used? Is this only for the free-standing window extension? (which we
+-        //       don't implement) This wouldn't make any sense for embedded editors.
+-        false
+-    }
+-
+-    unsafe extern "C" fn ext_gui_hide(_plugin: *const clap_plugin) -> bool {
+-        // TODO: Same as the above
+-        false
++    #[cfg(target_os = "windows")]
++    unsafe fn set_embedded_visibility(plugin: *const clap_plugin, visible: bool) -> bool {
++        use windows::Win32::Foundation::HWND;
++        use windows::Win32::UI::WindowsAndMessaging::{
++            GetWindowLongPtrW, IsWindow, ShowWindow, GWL_STYLE, SW_HIDE, SW_SHOWNA, WS_VISIBLE,
++        };
++        check_null_ptr!(false, plugin, (*plugin).plugin_data);
++        let wrapper = &*((*plugin).plugin_data as *const Self);
++        // Resolve only the editor's own native child. Never hide the host parent.
++        // Release every Rust guard before ShowWindow can synchronously re-enter.
++        let hwnd = {
++            let handle = wrapper.editor_handle.lock();
++            let editor = wrapper.editor.borrow();
++            match (handle.as_ref(), editor.as_ref()) {
++                (Some(handle), Some(editor)) => editor.lock().win32_child_handle(handle.as_ref()),
++                _ => None,
++            }
++        };
++        let Some(hwnd) = hwnd.filter(|h| *h != 0) else { return false; };
++        let hwnd = HWND(hwnd);
++        if !IsWindow(hwnd).as_bool() { return false; }
++        let _ = ShowWindow(hwnd, if visible { SW_SHOWNA } else { SW_HIDE });
++        IsWindow(hwnd).as_bool()
++            && ((GetWindowLongPtrW(hwnd, GWL_STYLE) & WS_VISIBLE.0 as isize) != 0) == visible
++    }
++
++    unsafe extern "C" fn ext_gui_show(plugin: *const clap_plugin) -> bool {
++        #[cfg(target_os = "windows")]
++        { return Self::set_embedded_visibility(plugin, true); }
++        #[cfg(not(target_os = "windows"))]
++        { let _ = plugin; false }
++    }
++
++    unsafe extern "C" fn ext_gui_hide(plugin: *const clap_plugin) -> bool {
++        #[cfg(target_os = "windows")]
++        { return Self::set_embedded_visibility(plugin, false); }
++        #[cfg(not(target_os = "windows"))]
++        { let _ = plugin; false }
+     }
+
+     unsafe extern "C" fn ext_latency_get(plugin: *const clap_plugin) -> u32 {

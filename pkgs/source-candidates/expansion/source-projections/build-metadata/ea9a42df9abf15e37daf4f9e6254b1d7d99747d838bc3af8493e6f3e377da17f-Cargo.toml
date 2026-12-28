@@ -1,0 +1,35 @@
+[package]
+edition = "2021"
+name = "ab_glyph"
+version = "0.2.32"
+authors = [ "Alex Butler <alexheretic@gmail.com>",]
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "API for loading, scaling, positioning and rasterizing OpenType font glyphs."
+readme = "README.md"
+keywords = [ "text", "ttf", "truetype", "otf", "opentype",]
+license = "Apache-2.0"
+repository = "https://github.com/alexheretic/ab-glyph"
+
+[features]
+default = [ "std", "variable-fonts", "gvar-alloc",]
+gvar-alloc = [ "owned_ttf_parser/gvar-alloc",]
+libm = [ "ab_glyph_rasterizer/libm", "owned_ttf_parser/no-std-float",]
+std = [ "owned_ttf_parser/default", "ab_glyph_rasterizer/default",]
+variable-fonts = [ "owned_ttf_parser/variable-fonts",]
+
+[lib]
+name = "ab_glyph"
+path = "src/lib.rs"
+
+[dependencies.ab_glyph_rasterizer]
+version = "0.1.2"
+default-features = false
+
+[dependencies.owned_ttf_parser]
+version = "0.25"
+default-features = false
